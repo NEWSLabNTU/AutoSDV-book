@@ -1,35 +1,28 @@
-# Datasets & Rosbags
+# Datasets and Rosbags
 
-What to replay, how to get it, and how to record your own.
+The recordings you can replay, how to get them, and what your own recordings contain.
 
-## The COSS Park test bag
+## COSS Park Test Bag
 
-The recording every simulation page uses.
+| | |
+|---|---|
+| Path | `data/rosbags/outdoor_20251226_153115` |
+| Content | 157 s at COSS Park: parked for 115.7 s, then a 41 s drive at up to 1.58 m/s |
+| Size | 1.6 GiB to download, 2.8 GiB unpacked, about 4.4 GiB needed in between |
+| Map | `data/COSS-map-planning`, in the repository |
 
 ```bash
 just coss download-rosbag
 ```
 
-A 1.6 GiB download that unpacks to 2.8 GiB in
-`data/rosbags/outdoor_20251226_153115`, with about 4.4 GiB needed in between.
-It installs `synology-dl` with `cargo` if that is missing, so Rust has to be
-present; it verifies the SHA-256 of the `.db3` afterwards and deletes the
-download if it does not match. Re-running it checks the checksum and exits, so
-it is safe in a script and safe after an interrupted download.
+The recipe verifies the recording's SHA-256. When the recording is already there it checks
+it and exits. It installs `synology-dl` with `cargo` if that is missing, so Rust must be
+present. `just demo run` fetches the recording by itself.
 
-The matching map needs no download at all — `data/COSS-map-planning` is
-committed to the repository.
+## Leo Drive Bus-ODD Dataset
 
-The recording is 157 seconds: parked for the first 115.7 s, then a 41 s drive at
-up to 1.58 m/s.
-
-`just demo run` fetches it automatically if it is missing, so you rarely need to
-call this directly.
-
-## The Leo Drive Bus-ODD dataset
-
-An Autoware Foundation dataset with camera streams, useful for testing visual
-localization. Tools live in the `scripts/leodrive-bus-launch` submodule.
+An Autoware Foundation dataset with camera streams. The tools are in the
+`scripts/leodrive-bus-launch` submodule.
 
 | Sensor | Model | Count |
 |--------|-------|-------|
@@ -40,100 +33,57 @@ localization. Tools live in the `scripts/leodrive-bus-launch` submodule.
 
 ```bash
 cd scripts/leodrive-bus-launch
-just setup          # download ~10.9 GB and migrate to Autoware 1.5.0
+just setup          # Python tools, message packages, download (~10.9 GB), migration
 just play data/all-sensors-bag1_migrated
 ```
 
-The migration step is not optional: the dataset was recorded against
-`autoware_auto_*` message types, which Autoware 1.5.0 no longer defines. `just
-migrate-all` rewrites the bags to `autoware_*`.
+The migration rewrites the bags from the `autoware_auto_*` message types to the
+`autoware_*` types of Autoware 1.5.0. Play the `_migrated` bags.
 
-## ROS 2 bags, in general
-
-A bag is a recording of topic traffic. Four uses, all of them relevant here:
-
-- **Record** sensor data during a drive, for analysis afterwards
-- **Replay** it to test and tune algorithms against unchanging input
-- **Share** a recording, so a colleague debugs the same data you saw
-- **Diagnose** a fault that only happened once
-
-### Recording
+## Your Recordings
 
 ```bash
-ros2 bag record <topic> <topic> ...   # named topics
-ros2 bag record -a                    # everything
-ros2 bag record -a -o <directory>     # choose the output directory
+just bag record                 # to rosbags/outdoor_<date>_<time>
+just bag play                   # the newest rosbags/outdoor_*, with --clock
+just bag map car_b              # a GLIM point cloud map from the newest recording
 ```
 
-AutoSDV's own recorder selects the outdoor sensor topic set for you:
+`just bag record` records the topics in `scripts/rosbag/outdoor_topics.txt`, plus `/clock`:
 
-```bash
-just bag record
-```
+| Group | Topics |
+|---|---|
+| LiDAR, as the driver publishes it | `/sensing/lidar/iv_points`, `/sensing/lidar/velodyne_points`, `/sensing/lidar/velodyne_packets` |
+| Transforms | `/tf_static`, `/tf` |
+| ZED | `/sensing/camera/zedxm/imu/data`, joint states, status, description |
+| GNSS | the u-blox fix, velocity and NMEA topics, `/sensing/gnss/ntrip/rtcm` |
+| Vehicle | `/vehicle/status/*`, `/vehicle/engage`, `/vehicle/doors/status` |
 
-Recording `-a` on a running stack captures a great deal — several GB per minute
-with a 3-D LiDAR. Recording a named subset is usually what you want, except when
-you intend to visualise the result in RViz later, which needs the transforms and
-metadata topics too.
+A topic nobody publishes is absent from the bag. Camera images and
+`/sensing/lidar/concatenated/pointcloud` are not recorded: the logging simulation computes
+the concatenated cloud from the raw one.
 
-### Inspecting
+### Replay in the Logging Simulation
 
-```bash
-ros2 bag info <bag>
-```
-
-Topics, message counts, duration and the message types — check this first when
-a replay does nothing, because a bag recorded against different message
-definitions will play without error and satisfy no subscriber.
-
-### Playing
-
-```bash
-ros2 bag play <bag>
-ros2 bag play <bag> --clock              # publish /clock — required for use_sim_time
-ros2 bag play <bag> -r 2.0               # double speed
-ros2 bag play <bag> --loop               # or -l
-ros2 bag play <bag> --topics /a /b       # only these topics
-ros2 bag play <bag> --start-offset 30    # skip the first 30 s
-```
-
-`--clock` is the one to remember. The logging simulation runs with
-`use_sim_time:=true`, so without it the stack's clock never advances and nothing
-happens at all.
-
-`just bag play` plays the most recent recording in `rosbags/` with `--clock`
-already set.
-
-## Recording your own
-
-For a recording that will drive a logging simulation, you need at minimum:
-
-- the LiDAR point cloud
-- the IMU
-- the vehicle velocity report
-- `/tf` and `/tf_static`
-- GNSS, if you intend to initialise from it
-
-`just bag record` selects this set. If you record by hand, `/tf_static` is the
-one most often forgotten, and its absence produces a replay where every frame
-transform is missing and nothing localizes.
-
-To replay your own recording, point the launch at your own map:
-
-```bash
-play_launch launch autosdv_launch logging_simulation.launch.yaml \
-  map_path:=/path/to/your/map
-```
-
-and validate the map first:
+A recording needs the raw LiDAR cloud, the IMU, `/vehicle/status/velocity_status` and
+`/tf_static`. Name the car that made it, its sensor suite, and your map:
 
 ```bash
 just map check /path/to/your/map cuda_ndt
+play_launch launch autosdv_launch logging_simulator.launch.yaml \
+  vehicle_id:=car_b sensor_suite:=robin_zed map_path:=/path/to/your/map
 ```
 
-See [Maps](../guides/maps.md).
+- Play with `--clock`. The simulation runs on simulated time, and without a clock nothing
+  happens and no error appears.
+- Leave `/tf` out, with `ros2 bag play <bag> --clock --topics <topic> ...`: it also holds
+  the recorded stack's own `map` to `base_link` transforms. `just bag play` does not leave
+  it out.
+- Check `ros2 bag info <bag>` when a replay does nothing.
 
-## Next steps
+For an indoor map made with GLIM, `just map replay car_b <map_dir> <bag>` does all of this:
+it starts the stack with the indoor preset, leaves `/tf` out, sets the initial pose, records
+the localization output and prints a report. See
+[Recording Replay](../guides/maps.md#recording-replay).
 
-- [Logging Simulation](../tutorial/03-logging-simulation.md)
-- [COSS Park Scenario](./coss-park-scenario.md)
+[Map and Rosbag Data](../tutorial/05-map-and-rosbag.md) covers bags in general, and
+[Maps](../guides/maps.md) covers making a map.

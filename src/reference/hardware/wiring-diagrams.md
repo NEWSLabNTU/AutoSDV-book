@@ -1,64 +1,62 @@
 # Wiring Diagrams
 
-Every electrical connection on the vehicle, in three figures: the signal and
-data links, the power distribution, and the Jetson's 40-pin header pin by
-pin. The figures are generated from source in the book repository
-(`just diagrams`), so a wiring change is a change to one file there.
+Every electrical connection on the vehicle: signals, power, and the Jetson's 40-pin header.
+The parts are listed in [Core Components](./core-components.md). The figures are generated
+from source in the book repository (`just diagrams`).
 
-⚠️ **WARNING**: Always disconnect both batteries before wiring changes.
+!!! warning "Disconnect both batteries before you change any wiring"
 
-## Signals and data
+## Signals and Data
 
-![Signal and data connections](../../figures/wiring/overview.svg)
+![Signal and data: sensors into the Jetson](../../figures/wiring/overview-data.svg)
+
+![Signal and data: the Jetson out to the motor and the steering](../../figures/wiring/overview-drive.svg)
 
 | Link | From | To | Carries |
 |---|---|---|---|
-| GMSL2 | ZED X Mini | ZED Link capture card | stereo video and the camera's IMU; also powers the camera |
+| GMSL2 | ZED X Mini | ZED Link capture card | stereo video, the camera's IMU data, and the camera's power |
 | Samtec CSI | ZED Link | Jetson AGX Orin (underside) | camera data |
-| Ethernet | LiDAR | Jetson | point clouds (addresses below) |
-| USB | 5G router (optional) | Jetson, via a USB-to-Ethernet adapter | uplink |
-| USB | GNSS receiver (optional) | Jetson | position fixes |
-| GPIO | KY-003 hall sensor | Jetson header pin 16 | one pulse per magnet, 12 per wheel turn |
-| I2C bus 7 | Jetson header pins 3 and 5 | PCA9685, address 0x40 | PWM commands |
-| PWM | PCA9685 ch0, ch1 | selector switch | the Orin's throttle and steer pulses |
-| PWM | RC receiver | selector switch | the joystick's throttle and steer pulses |
-| PWM | selector switch | motor ESC (throttle), steering servo (steer) | whichever source the switch selects |
+| Ethernet | LiDAR | Jetson | point clouds |
+| USB | 5G router (optional) | Jetson, through a USB-to-Ethernet adapter | uplink |
+| USB | GNSS receiver (optional) | Jetson | position fixes, and the receiver's power; its PPS output is not wired |
+| GPIO | KY-003 Hall sensor | Jetson header pin 16 | one low pulse per magnet |
+| I2C bus 7 | Jetson header pins 3 and 5 | PCA9685 | PWM commands |
+| PWM | PCA9685 channels 0 and 1 | selector switch | the Orin's throttle and steering pulses |
+| PWM | RC receiver | selector switch | the transmitter's throttle and steering pulses |
+| PWM | selector switch | motor ESC, steering servo | the source that the switch selects |
 | 3 phases | motor ESC | brushless motor | motor current |
 
-The selector switch decides who drives: in one position the ESC and the servo
-see the PCA9685's pulses, in the other the receiver's. The Orin is not told
-which; it reads the car's state from the hall sensor and the camera either
-way.
+The selector switch decides who drives: the Orin through the PCA9685, or the transmitter
+through the receiver. The Orin is not told which.
 
 ## Power
 
-![Power distribution](../../figures/wiring/power.svg)
+![Power: the drive battery](../../figures/wiring/power-drive.svg)
 
-Two batteries, two switches, and no connection between the two sides other
-than signal ground. The PCA9685 only carries signals: its logic runs on the
-Orin's 5 V and its V+ terminal is unused, because the steering servo is
-powered from the drive battery through the ESC's BEC:
+![Power: the computer and sensor battery](../../figures/wiring/power-computer.svg)
+
+Two batteries feed two separate sides. Only the signal ground connects them, and neither
+battery charges or feeds the other.
 
 | Rail | Source | Loads |
 |---|---|---|
-| 22.2 V (6S LiPo) | upper power switch, then the DC-DC converter | — |
-| 12 V | DC-DC converter output | Jetson AGX Orin (DC jack), ZED Link, LiDAR, 5G router |
-| 11.1 V (3S LiPo) | powertrain switch | motor ESC |
+| 22.2 V | upper battery (6S LiPo), through the upper power switch | DC-DC converter |
+| 12 V | DC-DC converter | Jetson AGX Orin (DC jack), ZED Link, LiDAR, 5G router |
+| 11.1 V | lower battery (3S LiPo), through the powertrain switch | motor ESC |
 | 6 V | the ESC's built-in BEC, over its receiver lead | RC receiver, steering servo |
-| 5 V | Jetson header pins 2 and 4 | KY-003; PCA9685 logic (VCC) |
+| 5 V | Jetson header pins 2 and 4 | KY-003, PCA9685 logic |
 
-Each battery has its own cell monitor with an alarm on the JST-XH balance
-lead. The ZED X Mini draws its power over the GMSL2 cable from the ZED Link,
-which is why it has no line of its own in the power figure.
+Each battery has an XT60 power plug and a JST-XH balance plug. A cell monitor on the balance
+plug sounds an alarm when the voltage is low.
 
-## Jetson AGX Orin 40-pin header
+## Jetson AGX Orin 40-Pin Header
 
 ![40-pin header](../../figures/wiring/orin-header.svg)
 
-Pin numbers are BOARD numbers, the ones `velocity_report.yaml` and
-Jetson.GPIO use. Pin 1 is at the top right when you face the header, marked
-by a white triangle on the carrier board; odd pins run along the top row.
-Pin names are NVIDIA's, from the carrier board specification.
+Pin numbers are BOARD numbers, the ones `velocity_report.yaml` and Jetson.GPIO use. Pin 1
+is at the top right when you face the header, marked by a white triangle on the carrier
+board. Odd pins run along the top row. Pin names are NVIDIA's, from the carrier board
+specification.
 
 | Device | Label | Pin | Pin | Label | Device |
 |---|---|---|---|---|---|
@@ -83,53 +81,36 @@ Pin names are NVIDIA's, from the carrier board specification.
 | | CAN1_DIN | 37 | 38 | I2S_SDIN | |
 | | GND | 39 | 40 | I2S_SDOUT | |
 
-The hall sensor moved from pin 15 to pin 16 on 2026-10-27, after pin 15 on
-one car stopped delivering edges; every car now uses pin 16. Powered from
-5 V, the KY-003's pull-up puts 5 V on its signal pin, which is a 3.3 V input:
-add a 10 kΩ / 20 kΩ divider, or move the pull-up to 3.3 V.
-
 The full pinout is on NVIDIA's
 [hardware layout page](https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/hardware_layout.html).
 
-## Sensors
+## Sensor Connections
 
 ### LiDAR
 
-One LiDAR at a time, on the Jetson's Ethernet port, powered from the 12 V
-rail.
+One LiDAR at a time, on the Jetson's Ethernet port, powered from the 12 V rail. Addresses
+are in the [Sensor Capability Matrix](./sensor-capability-matrix.md#lidar-hardware). The
+UDP ports the shipped configuration expects:
 
-| Model | Address | Ports | Time sync |
-|---|---|---|---|
-| Velodyne VLP-32C | 192.168.1.201 | 2368 (data), 8308 (position) | optional PPS input |
-| Seyond Robin-W | 192.168.1.10 | 2368 | IEEE 1588 PTP |
-| Blickfeld Cube1 | 192.168.1.21 | 8000 | — |
+| Model | UDP port | Time sync |
+|---|---|---|
+| Velodyne VLP-32C, VLP-16 | 2368 (data), 2369 (GNSS) | optional PPS input |
+| Seyond Robin-W | 8010 | PTP (IEEE 1588) |
 
-### Camera and IMU (ZED X Mini)
-
-The ZED X Mini connects to the ZED Link capture card over one GMSL2 Fakra
-cable, which carries video, the camera's IMU data and power. The ZED Link
-sits on the underside of the Jetson AGX Orin, on the Samtec CSI connector,
-and takes 12 V on its own DC input. The camera's IMU is the vehicle's IMU
-(`imu_source:=zed`).
-
-### Hall sensor (KY-003)
+### Hall Sensor
 
 | KY-003 | Jetson header |
 |---|---|
 | + | pin 2 (5 V) |
-| − | pin 14 (GND) |
+| - | pin 14 (GND) |
 | S | pin 16 (GPIO08) |
 
-Twelve magnets on the rear wheel; the
-[hardware page](../../guides/vehicle-control/hardware.md) covers mounting.
+At 5 V, the module's pull-up puts 5 V on the signal pin, which is a 3.3 V input. Add a
+10 kΩ / 20 kΩ divider, or move the pull-up to 3.3 V.
 
-### GNSS receiver (optional)
+## Motor and Steering Connections
 
-A u-blox receiver on USB, powered by the port. Its PPS output is not wired.
-
-## Motor control
-
-### PCA9685 PWM driver
+### PCA9685 PWM Driver
 
 | PCA9685 | Connects to |
 |---|---|
@@ -137,41 +118,44 @@ A u-blox receiver on USB, powered by the port. Its PPS output is not wired.
 | GND | Jetson pin 6 |
 | SDA | Jetson pin 3 (I2C5_DAT, bus 7) |
 | SCL | Jetson pin 5 (I2C5_CLK, bus 7) |
-| V+ | unused: the servo is powered from the ESC's BEC, not from this board |
-| ch0 | motor ESC throttle, through the selector switch |
-| ch1 | steering servo, through the selector switch |
-| ch2–ch15 | free |
+| V+ | unused: the board only carries signals |
+| channel 0 | motor ESC, through the selector switch |
+| channel 1 | steering servo, through the selector switch |
+| channels 2 to 15 | free |
 
-I2C address 0x40, PWM frequency 60 Hz (`pwm_freq` in `actuator.yaml`). The
-channel order is `actuator.yaml`'s: channel 0 is the motor, channel 1 the
-steering.
+The electrical characteristics of the board, the ESC and the servo are in
+[Hardware Details](../../guides/vehicle-control/hardware.md).
 
-### ESC and motor
+### ESC and Servo
 
-The motor ESC is a Dynamite Fuze brushless ESC. It takes the throttle pulse
-from the selector switch and 11.1 V from its own 3S battery through the
-powertrain switch, and drives the 4274 / 1500 kV brushless motor on three
-phase leads. Its built-in 6 V BEC powers the RC receiver over the receiver
-lead, and the steering servo with it, so neither needs a supply of its own;
-the PCA9685 only sends them their pulses.
+| Lead | Connects to |
+|---|---|
+| ESC battery input | lower battery, through the powertrain switch |
+| ESC signal | selector switch (throttle) |
+| ESC receiver lead, 6 V | RC receiver and steering servo supply |
+| ESC phases (3) | brushless motor |
+| Servo signal (white) | selector switch (steering) |
+| Servo power (red) | 6 V from the ESC's BEC |
+| Servo ground (black) | common ground |
 
-## 5G module (optional)
+## 5G Router Connections
 
-MOXA OnCell G4302 or similar: 12 V at 2 A from the DC-DC converter, two SIM
-slots (primary and backup carrier), and an Ethernet port that reaches the
-Jetson through a USB-to-Ethernet adapter.
+The optional 5G router takes 12 V, at up to 2 A, from the DC-DC converter. Its Ethernet port
+reaches the Jetson through a USB-to-Ethernet adapter. See
+[5G/LTE Deployment](../networking/5g-deployment.md).
 
-## Battery management
+## Wiring Practice
 
-| Battery | Use | Monitor |
-|---|---|---|
-| 6S, 22.2 V | computer and sensors | cell monitor with alarm on the 6-cell balance lead |
-| 3S, 11.1 V | drive: ESC, and through its BEC the receiver and servo | cell monitor with alarm on the 3-cell balance lead |
+- Connect the drive battery last, and disconnect it first.
+- Check the polarity before you switch on.
+- Use wire rated for the current on both battery leads and the motor phases. The drive side
+  carries roughly 10 A to 30 A, and the servo up to 1.5 A.
+- Fit a fuse on the battery lead, rated about 10% above the largest expected current.
+- Route the hall sensor's cable and other signal wires away from the motor and ESC leads.
+  Use shielded cable for a signal run longer than 30 cm.
+- Use proper connectors, and insulate every joint with heat shrink.
 
-Each monitor is independent; neither battery charges or feeds the other.
+## Related
 
-## Next Steps
-
-- [Hardware Assembly Guide](../../getting-started/hardware-assembly.md) - Physical assembly
-- [Software Installation](../../getting-started/installation/overview.md) - Software setup
-- [Core Components](../hardware/core-components.md) - Component specifications
+- [Vehicle Assembly](../../getting-started/hardware-assembly.md): the mechanical build
+- [Core Components](./core-components.md): the parts list

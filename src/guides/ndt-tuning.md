@@ -1,12 +1,12 @@
-# Tuning NDT
+# NDT Tuning
 
 NDT is the scan matcher behind `pose_source:=ndt` and `pose_source:=cuda_ndt`.
 It takes a pose prior, a LiDAR scan and a point cloud map, and returns a
 corrected pose. This page is about what to change when that pose is wrong, in
-what order to look, and — more often — how to find out that nothing in NDT
+what order to look, and (more often) how to find out that nothing in NDT
 needs changing at all.
 
-## NDT is usually the last thing wrong
+## Upstream Failures
 
 The matcher sits at the end of a chain: TF, IMU, twist, EKF, point cloud
 preprocessing, map. It fails *loudly* when something earlier in the chain fails
@@ -16,14 +16,14 @@ The failure that prompted this page looked exactly like a tuning problem. NDT
 scored badly, rejected most frames and eventually stopped publishing. The cause
 was a missing TF: nothing published the IMU transform in logging simulation, so
 the EKF never propagated and NDT was handed the same stale prior on every scan.
-Every parameter a person reaches for first — resolution, the convergence
-threshold, the crop box — would have been tuned to compensate for that, and each
+Every parameter a person reaches for first (resolution, the convergence
+threshold, the crop box) would have been tuned to compensate for that, and each
 would have made the stack worse once the TF was fixed.
 
 So the rule is: **prove the chain, then tune the matcher.** The sections below
 are in that order deliberately.
 
-## Get a repeatable replay first
+## Repeatable Replay
 
 A parameter study is worthless if the runs are not comparable. Fix the
 recording, the map, the initial pose and the set of nodes, then change exactly
@@ -34,15 +34,15 @@ terminals, which is the point: the stack runs on simulated time and does
 nothing until a bag drives its clock.
 
 ```bash
-# terminal 1 — the stack, waiting on a clock
+# terminal 1: the stack, waiting on a clock
 play_launch launch --web-addr 0.0.0.0:8081 \
-  autosdv_launch logging_simulation.launch.yaml \
+  autosdv_launch logging_simulator.launch.yaml \
   map_path:="$PWD/data/COSS-map-planning" \
   pose_source:=ndt launch_perception:=false
 ```
 
 ```bash
-# terminal 2 — the recording, driving that clock
+# terminal 2: the recording, driving that clock
 ros2 bag play data/rosbags/outdoor_20251226_153115 --clock
 ```
 
@@ -61,8 +61,8 @@ Three things make successive runs comparable, and all three are easy to skip:
 - **Seed the initial pose deliberately.** Do not let GNSS do it. On this
   recording, GNSS auto-init lands about 5 m apart from run to run, and that
   scatter shows up in the results looking like a parameter difference. Capture a
-  pose once and replay it — see
-  [Localization Diagnostics](./localization-diagnostics.md#seeding-a-run-without-a-human).
+  pose once and replay it; see
+  [Localization Diagnostics](./localization-diagnostics.md#automated-pose-seeding).
 - **Turn off what you are not studying.** `launch_perception:=false` removes the
   TensorRT engine build and the GPU contention along with it.
 - **Build in release.** `-DCMAKE_BUILD_TYPE=Release` does not reach Rust
@@ -75,7 +75,7 @@ Three things make successive runs comparable, and all three are easy to skip:
     They were not run while this page was written. The parameter names, defaults
     and file paths below *were* read out of the tree.
 
-## Which file you are editing
+## Parameter Files
 
 The two pose sources do not share a parameter file, and the values differ.
 Editing the wrong one is the most common way to change nothing at all.
@@ -84,10 +84,13 @@ Editing the wrong one is the most common way to change nothing at all.
 |---|---|
 | `ndt` | `src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml` |
 | `cuda_ndt` | `src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml` |
+| either, with `localization_preset:=indoor` | `src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml` |
 
-The input preprocessing chain — crop box, voxel grid, random downsample — is
+The input preprocessing chain (crop box, voxel grid, random downsample) is
 split the same way, under a `pointcloud_preprocessor/` directory beside each of
-those files.
+the first two files. The indoor preset replaces the voxel grid and random downsample
+files with its own, in the same `indoor/` folder. `ndt_param_file:=` and
+`cuda_ndt_param_file:=` name another file for one run.
 
 With `--symlink-install`, editing one of these YAML files takes effect on the
 next launch with no rebuild. That also means the file you edited *is* the file
@@ -102,11 +105,11 @@ ros2 param get /localization/util/crop_box_filter_measurement_range max_x
 Ask the running node. It is the only answer that is about the stack you are
 looking at.
 
-## What to look at, and in what order
+## Diagnosis Order
 
-### 1. Is the matcher activated?
+### 1. Matcher Activation
 
-Not "is the process alive" — activated. `ndt_scan_matcher` has an
+Activated, not merely "is the process alive". `ndt_scan_matcher` has an
 `is_activated_` latch that only the trigger service sets, and if initialization
 throws before that service is reached, NDT stays off permanently. Nothing
 retries it. Meanwhile the EKF keeps dead-reckoning on IMU and wheel speed, so
@@ -119,9 +122,9 @@ python3 scripts/testing/localization/check_ndt_activated.py
 
 Exit 0 means activated. If it is not, stop here: no parameter changes anything.
 
-### 2. Is the prior chain alive?
+### 2. Prior Chain Health
 
-NDT does not estimate a pose from nothing — it refines the prior the EKF hands
+NDT does not estimate a pose from nothing; it refines the prior the EKF hands
 it. A stale prior degrades the match no matter what the matcher does.
 
 ```bash
@@ -133,7 +136,7 @@ ros2 run tf2_ros tf2_echo base_link <sensor_frame>
 
 A zero-rate topic here is the bug. So is a TF that does not resolve.
 
-Read the *other* nodes' logs, not just the matcher's — `play_log/latest/node/*/err`.
+Read the *other* nodes' logs, not just the matcher's: `play_log/latest/node/*/err`.
 The COSS failure announced itself as thousands of copies of
 `Please publish TF base_link to zedxm_imu_link` from `imu_corrector`, a node
 nobody was watching, while `ndt_scan_matcher` merely reported low scores.
@@ -147,7 +150,7 @@ python3 scripts/testing/localization/check_imu_velocity.py
 It tests them for the three ways they go wrong: wrong axes or signs, a scale
 error, and gaps or a sagging publication rate.
 
-### 3. Is the pose good, independently of NDT's opinion?
+### 3. Independent Pose Quality
 
 NDT's own scores cannot tell you whether NDT is right. Use references it does
 not depend on:
@@ -167,13 +170,13 @@ python3 scripts/testing/localization/ndt_quality_report.py    # scatter, yaw ste
 python3 scripts/testing/localization/ndt_alignment_report.py  # scan-to-map residual
 ```
 
-### 4. Only now, the parameters
+### 4. Parameters
 
 Change one variable per run. When two candidate causes are confounded, a 2x2
-costs two extra runs and settles it — on this map, crossing resolution against
+costs two extra runs and settles it: on this map, crossing resolution against
 crop range reversed the conclusion that either one alone supported.
 
-## What the numbers mean
+## Metrics
 
 | Number | What it is | Healthy |
 |---|---|---|
@@ -184,16 +187,16 @@ crop range reversed the conclusion that either one alone supported.
 | yaw step | frame-to-frame heading change | no isolated large steps |
 | `iteration_num` | optimiser steps per scan | low single digits; pinned at the cap means no pose at all |
 | `exe_time_ms` | one scan match | comfortably inside the 100 ms scan period |
-| NVTL | mean per-point fit score | above its gate with margin — and nothing more (see below) |
+| NVTL | mean per-point fit score | above its gate with margin, and nothing more (see below) |
 
 `initial_to_result_distance` is the most informative single number, and it must
 be split by motion. Near zero parked and much larger while moving means the
-problem is in the prediction path — twist scale, IMU, or an extrinsic — not in
+problem is in the prediction path (twist scale, IMU, or an extrinsic), not in
 the matcher. On the COSS recording that split ran 0.819 m moving against
 0.024 m parked; correcting the wheel-speed scale and the LiDAR mounting yaw took
 the moving figure to 0.049 m without touching a single NDT parameter.
 
-## NVTL gates convergence; it does not rank quality
+## NVTL as a Convergence Gate
 
 `nearest_voxel_transformation_likelihood` is compared against
 `converged_param_nearest_voxel_transformation_likelihood` to decide whether to
@@ -213,7 +216,7 @@ not the pose gets better. Rank on position scatter, yaw step,
 Two further things about it:
 
 **A low NVTL means a bad prior at least as often as a bad matcher.** If it sits
-near its threshold, look upstream before touching the matcher — and note that
+near its threshold, look upstream before touching the matcher, and note that
 the failure is self-reinforcing. Rejected frames stop publishing, the prior gets
 staler, the score falls further. A cliff in the published-pose rate is the
 signature.
@@ -223,10 +226,10 @@ physical quantity: it depends on the resolution, on the point count, and on the
 scoring code being right. Two defects in this project's CUDA matcher inflated it
 by about 1.45x until they were fixed in August 2026, so any threshold recorded
 before then is calibrated against a different scale. **Re-derive a threshold
-from the distribution of the build you are running** — never carry one across a
+from the distribution of the build you are running**; never carry one across a
 version, a map, a resolution or a downsample count.
 
-## The parameters, and when to touch them
+## Tuning Parameters
 
 | Parameter | Reach for it when | Do not use it to |
 |---|---|---|
@@ -237,7 +240,7 @@ version, a map, a resolution or a downsample count.
 | `ndt.max_iterations` | `exe_time_ms` fits the scan period with room to spare | fix non-convergence caused by a stale prior |
 | `initial_pose_estimation.particles_num` | Monte Carlo initialization is unreliable | improve tracking |
 
-### Defaults in the tree
+### Default Values
 
 Read from the two parameter files, 2026-09-21. Where they differ, they differ on
 purpose, and the CUDA file carries the measurements in comments beside each
@@ -270,19 +273,19 @@ value.
 
 `cuda_ndt` has four parameters the CPU path does not:
 
-- `ndt.use_line_search` (`true`) — batched parallel line search, which can cut
+- `ndt.use_line_search` (`true`): batched parallel line search, which can cut
   iterations by about a quarter.
-- `score_estimation.compute_before_scores` (`false`) — scores the scan at the
+- `score_estimation.compute_before_scores` (`false`): scores the scan at the
   initial pose as well, to fill two diagnostic fields nothing else consumes. On
   an AGX Orin the pair costs about 28 ms against a 32 ms alignment. Turn it on
   while tuning to see how far NDT moved the pose, and off again afterwards.
   While off, both fields report NaN rather than 0.0, so a disabled score cannot
   be misread as a genuinely zero one.
-- `initial_pose_estimation.yaw_weight_sigma` (`30.0`, degrees) — how strongly
+- `initial_pose_estimation.yaw_weight_sigma` (`30.0`, degrees): how strongly
   initialization is biased toward the initial heading.
-- `batch.*` (`enabled: false`) — queue several scans for GPU-parallel alignment.
+- `batch.*` (`enabled: false`): queue several scans for GPU-parallel alignment.
 
-### `max_iterations`: the cap that published nothing
+### `max_iterations`
 
 Worth keeping because the failure looks like success. AutoSDV once shipped
 `max_iterations: 15` against Autoware's 30, and `pose_source:=ndt` published no
@@ -308,7 +311,7 @@ grinding through all 15 forever instead of accepting the one frame that would
 have made the rest easy. Both values are now 30; the measured comparison is in
 [the repository's tuning guide](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/guides/ndt-tuning.md#incident-a-max_iterations-cap-that-published-nothing).
 
-## What is not a tuning knob
+## Non-Tunable Settings
 
 These are measurements. Get them right rather than searching over them, because
 a parameter tuned to compensate for one of them is a parameter that will be
@@ -319,7 +322,7 @@ wrong everywhere else:
 - the IMU frame and its axis convention
 - the map itself
 
-## Traps that look like a tuning problem
+## Common Traps
 
 **An uncalibrated mounting rotation.** If the LiDAR is yawed relative to
 `base_link` and the calibration says 0, NDT places the *sensor* correctly and the
@@ -344,7 +347,7 @@ that changed the estimate from a confounded -11.5 degrees to a clean -12.66.
 **A shared GPU.** CUDA NDT measured 67-83 ms per scan through an entire
 investigation, against the few milliseconds it should take. The matcher was
 fine; another process held 26 GB of the 32 GB card. The tell is that *only* the
-wall clock moves — iterations and NVTL were identical, because contention costs
+wall clock moves: iterations and NVTL were identical, because contention costs
 time, not convergence. A timing regression with unchanged iteration counts
 points outside the algorithm.
 
@@ -366,7 +369,7 @@ recordings carry `steering_status` identically zero, because this vehicle has no
 steering angle sensor.
 
 **The map's far field is not as good as its near field.** Scan-to-map residual
-grows with range, and past some distance the map simply ends — on the COSS map,
+grows with range, and past some distance the map simply ends: on the COSS map,
 around 60 m, beyond which very few returns land on any mapped cell. Before
 widening the crop box, measure whether the map deserves it:
 
@@ -385,7 +388,7 @@ Before tuning anything:
 
 - [ ] The replay runs end to end and records diagnostics
 - [ ] Initial pose seeded deliberately, identical across runs
-- [ ] Release build — `just build`, not a hand-rolled colcon without `--cargo-args --release`
+- [ ] Release build: `just build`, not a hand-rolled colcon without `--cargo-args --release`
 - [ ] `check_ndt_activated.py` exits 0
 - [ ] IMU topic publishing, and `imu_corrector`'s log is clean
 - [ ] Twist publishing, and EKF displacement matches reality over a drive
@@ -411,36 +414,14 @@ Validate before believing:
 
 ## Related
 
-- [Localization Diagnostics](./localization-diagnostics.md) — every script named
+- [Localization Diagnostics](./localization-diagnostics.md): every script named
   on this page, and the question each one answers
-- [Localization Methods](./localization-methods.md) — choosing between `ndt`,
+- [Localization Methods](./localization-methods.md): choosing between `ndt`,
   `cuda_ndt` and `mcl`
-- [Maps](./maps.md) — what each method needs, and how to build it
-- [Logging Simulation](../tutorial/03-logging-simulation.md) — the replay this
+- [Maps](./maps.md): what each method needs, and how to build it
+- [Logging Simulation](../tutorial/03-logging-simulation.md): the replay this
   page tunes against, from the beginning
 - The measured results behind this page live in the repository:
   [`docs/reports/cuda-ndt-coss-replay.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/cuda-ndt-coss-replay.md)
   and
   [`docs/reports/localization-open-questions.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/localization-open-questions.md)
-
-<!--
-RECONCILE (phase 2):
-- nav: "NDT Tuning" under Building the Stack > 4.2 Localization, after
-  "Localization Methods"; nav_translations entry "NDT 調校".
-- cross-link FROM guides/localization-methods.md: in the `cuda_ndt` section and
-  in the `ndt` section, link here for "what to change when the pose is wrong".
-- cross-link FROM tutorial/03-logging-simulation.md ("Reading the result"
-  section, which already covers NVTL/TP/exe_ms/iterations at tutorial depth):
-  add a "going deeper" pointer to this page. Do NOT delete that section — it is
-  the right depth for the tutorial; this page is the depth after it.
-- glossary terms to add: NVTL (nearest voxel transformation likelihood), TP
-  (transform probability), convergence gate, initial_to_result_distance, prior.
-- DE-DUPLICATION: this page and tutorial/03 both explain the max_iterations
-  cap. Keep both — tutorial 03 states the symptom, this page states the
-  incident and the fix — but check the wording does not drift apart.
-- OPEN ITEM for a maintainer, not for the book: the `ndt` path ships
-  ndt.resolution 4.0 while cuda_ndt ships 2.0, and the repository's own
-  measurement favours 2.0. The page flags it as a divergence rather than
-  asserting which is right. If that is settled in the tree before phase 3, the
-  warning block under "Defaults in the tree" should be updated or removed.
--->

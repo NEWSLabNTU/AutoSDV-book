@@ -1,70 +1,88 @@
-# Hardware Components and Wiring
+# Core Components
 
-## Hardware Components
+The parts list of the vehicle. How the parts are combined is in
+[Vehicle Build Variants](../../platform-models.md), how they are mounted in
+[Vehicle Assembly](../../getting-started/hardware-assembly.md), and how they are connected in
+[Wiring Diagrams](./wiring-diagrams.md).
 
-The vehicle is assembled using core components and optional supplementary components. The core components include the chassis and other essential parts. Supplementary components, such as the LiDAR and 5G/LTE module, are optional and can be selected based on your specific requirements.
+## Base Vehicle
 
-### Core Components
+Every build uses these parts.
 
-| Items                                                              |
-|--------------------------------------------------------------------|
-| **# Chassis**                                                      |
-| Tekno TKR9500 Truck Kit 16×11×5 inch                               |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# Powertrain**                                                   |
-| Brushless Motor4274 / 1500kv                                       |
-| PCA9685 PWM Driver                                                 |
-| DC-DC Converter IN 24V OUT 12V10A                                  |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# Computer**                                                     |
-| NVIDIA Jetson AGX ORIN Dev. kit 64GB / 32GB                        |
-| Micron P3 PLUS 1000GB SSD                                          |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# Camera**                                                       |
-| ZED X Mini Stereo Camera (Lens Focal Length 2.2mm, with polarizer) |
-| ZED Link Capture Card                                              |
-| GMSL2 Fakra Cable F-F(0.3m)                                        |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# Navigation Sensors**                                           |
-| KY-003 Hall Effect Sensor                                          |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# Battery and Power Supply**                                     |
-| Battery Gens ACE-5000mAh-45C-22.2V-6S1P-XT60                       |
-| Battery 3S 11.1V LiPo for the ESC (model to be recorded)           |
-| Breaker 4230-T110-K0BE-8AB8                                        |
+| Group | Part | Model |
+|---|---|---|
+| Chassis | RC truck kit, 16 × 11 × 5 inch | Tekno TKR9500 |
+| Powertrain | brushless motor | 4274, 1500 kV |
+| | electronic speed controller (ESC) | Dynamite Fuze brushless |
+| | steering servo | model to be recorded |
+| | PWM driver | PCA9685, 16 channels |
+| | RC transmitter and receiver | model to be recorded |
+| | selector switch, Orin or transmitter | model to be recorded |
+| Computer | onboard computer | NVIDIA Jetson AGX Orin Developer Kit, 64 GB or 32 GB |
+| | storage | Micron P3 Plus 1000 GB SSD |
+| Camera | stereo camera with built-in IMU | ZED X Mini, 2.2 mm lens, with polarizer |
+| | capture card | ZED Link |
+| | camera cable | GMSL2 Fakra, female to female, 0.3 m |
+| Speed sensor | Hall effect module | KY-003 |
+| | wheel magnets | 12 small neodymium magnets |
+| Power | upper battery, computer and sensors | Gens ACE 5000 mAh 45C 22.2 V 6S1P, XT60 |
+| | lower battery, drive | 11.1 V 3S LiPo, model to be recorded |
+| | DC-DC converter | 24 V in, 12 V 10 A out |
+| | circuit breaker | 4230-T110-K0BE-8AB8 |
+| | cell monitors, one per battery | model to be recorded |
 
-*Table 1. Core Materials for the vehicle.*
+*Table 1. Core parts of the vehicle.*
 
-### Supplementary: LiDAR Sensors
+The vehicle's IMU is the one in the ZED X Mini. There is no separate IMU.
 
-When choosing a LiDAR sensor, it depends on the specific localization method and desired vision quality. If point cloud-based NDT localization is used, the Velodyne VLP-32C LiDAR is often selected for its panoramic view. In contrast, solid-state LiDARs offer higher point density, making them better suited for detailed scene and object feature extraction, as well as vision-based localization that collaborates with cameras.
+### Jetson Interfaces
 
-| LiDAR Sensor          |                                           |
-|-----------------------|-------------------------------------------|
-| (Choose one of below) |                                           |
-| Seyond Robin-W        | Solid-State LiDAR with 120° FOV           |
-| Blickfeld Cube 1      | Solid-State LiDAR with 70° FOV. (EOL)     |
-| Velodyne VLP-32C      | Mechanical spinning LiDAR with 360° (EOL) |
+| Interface | Ports |
+|---|---|
+| Ethernet | one RJ45, up to 10 GbE; the LiDAR uses it |
+| USB | 4 × USB 3.2 Type-A, 2 × USB 3.2 Type-C |
+| GPIO | [40-pin header](./wiring-diagrams.md#jetson-agx-orin-40-pin-header) with I2C, SPI, UART and PWM |
+| PCIe | M.2 Key M and Key E slots |
+| Display | DisplayPort |
 
-*Table 2. Recommended LiDAR sensor for the vehicle.*
+## LiDAR Sensors
 
-### Supplementary: 5G/LTE Communication
+The LiDAR is optional, and the vehicle carries one at a time.
 
-The Ataya 5G Harmony kit was successfully deployed on the vehicle and underwent examination by NEWSLab at National Taiwan University. The following table lists the key components of the 5G kit. For more detailed specifications and quotes, please visit [Ataya's website](https://www.ataya.io/). Additionally, consulting the Global Mobile Frequencies Database at [Spectrum Monitoring](https://www.spectrummonitoring.com/frequencies.php/) to know available bands in your region.
+| Model | Type |
+|---|---|
+| Seyond Robin-W | solid-state, 120° horizontal field of view |
+| Velodyne VLP-32C | spinning, 360° (end of life) |
+| Velodyne VLP-16 | spinning, 360° |
+| Blickfeld Cube1 | solid-state, 70° horizontal field of view (end of life) |
 
-| 5G/LTE Kit                        |                                                                |
-|-----------------------------------|----------------------------------------------------------------|
-| **# 5G/LTE**                      |                                                                |
-| Ataya Harmony 5G Core Network Kit | Included within a 28-inch suitcase containing the core router. |
-| Askey 5G Sub-6 Indoor Small Cell  | The base station connected to the core network.                |
-| MOXA CCG-1500 Gateway             | Installed on the vehicle as the connector to 5G.               |
+*Table 2. Supported LiDAR sensors.*
 
-*Table 3. Recommended 5G/LTE components for the vehicle.*
+A spinning LiDAR sees all around, which suits point cloud localization (NDT). A solid-state
+LiDAR sees only ahead, with a higher point density. For what each model supports, see the
+[Sensor Capability Matrix](./sensor-capability-matrix.md).
 
+## 5G/LTE Communication
 
-## Procurement Information
+The Ataya Harmony kit has been deployed on the vehicle at NEWSLab, National Taiwan
+University.
 
-The vehicle can be ordered through Hennes Co., including customizable options for additional parts. Note that batteries are excluded from assembly due to shipping constraints and should be sourced locally. You can request a quote via their [Robot Kingdom](https://robotkingdom.com.tw/contact/) website.
+| Part | Role |
+|---|---|
+| Ataya Harmony 5G Core Network Kit | the core network, in a 28-inch suitcase |
+| Askey 5G Sub-6 Indoor Small Cell | the base station, connected to the core network |
+| MOXA CCG-1500 series gateway | the 5G router on the vehicle |
 
-The optional supplementary parts such as LiDARs and 5G modules are up to your specific needs. It is advised to consult with your local agent for procurement assistance.
+*Table 3. 5G/LTE parts.*
 
+Specifications and quotes are on [Ataya's website](https://www.ataya.io/). To find the bands
+available in your region, search the
+[Spectrum Monitoring database](https://www.spectrummonitoring.com/frequencies.php). The
+installation is described in [5G/LTE Deployment](../networking/5g-deployment.md).
+
+## Procurement
+
+You can order the vehicle from Hennes Co., with optional extra parts. Request a quote on
+their [Robot Kingdom](https://robotkingdom.com.tw/contact/) website. Batteries are not
+included, because of shipping restrictions: buy them locally. For LiDARs and 5G parts,
+consult your local agent.

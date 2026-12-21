@@ -1,10 +1,10 @@
 # Maps
 
 Different localization methods consume different map artefacts. Handing a method
-the wrong one usually fails *quietly* — it localizes badly rather than refusing
-to start — which is why this page is mostly about checking.
+the wrong one usually fails *quietly* (it localizes badly rather than refusing
+to start), which is why this page is mostly about checking.
 
-## What each method needs
+## Map Requirements per Method
 
 | `pose_source` | Needs | In the map directory |
 |---------------|-------|----------------------|
@@ -15,10 +15,10 @@ to start — which is why this page is mostly about checking.
 A map directory is passed with `map_path`:
 
 ```bash
-play_launch launch autosdv_launch autosdv.launch.yaml map_path:=data/my_site
+just launch "vehicle_id:=car_b map_path:=data/my_site"
 ```
 
-### How the three artefacts relate
+### Map Artefact Relationships
 
 They are not three independent things you obtain three independent ways. One of
 them is surveyed and the other two are built on top of it:
@@ -36,10 +36,10 @@ pointcloud_map.pcd  ------ slice a height band ----->  occupancy_grid.pgm/.yaml
 ```
 
 The point cloud is the survey. The occupancy grid is a horizontal slice through
-it, which is why [building a grid](#building-an-occupancy-grid) below starts from
+it, which is why [building a grid](#occupancy-grid-generation) below starts from
 a PCD. The lanelet2 map is drawn over the cloud by a human deciding where lanes
 and stop lines go, and `map_projector_info.yaml` is what ties all of them to a
-common frame — georeferenced (`TransverseMercator`, `MGRS`, …) or local
+common frame, georeferenced (`TransverseMercator`, `MGRS`, …) or local
 (`Local`), but the same one for every file in the directory.
 
 Which is also why a directory holds more than its name suggests.
@@ -58,147 +58,137 @@ data/COSS-map-planning/
 So a site is mapped once, and the artefacts for each `pose_source` are produced
 from that one survey.
 
-## Where the point cloud map comes from
+## Point Cloud Map Creation
 
-`pointcloud_map.pcd` is the input everything else depends on, and nothing in this
-repository produces it from nothing: it comes from **driving the site with the
-LiDAR and IMU running, recording that, and putting the recording through a SLAM
-mapper**. The mapper does the part that matters — it estimates the trajectory,
-closes loops where the route revisits itself, and only then stacks the scans into
-one consistent cloud. Concatenating scans at odometry poses does not work; the
-drift shows up as doubled walls.
+`pointcloud_map.pcd` is the input everything else depends on. It comes from driving the
+site with the LiDAR and the IMU running, and putting the recording through a SLAM mapper,
+GLIM. The mapper estimates the trajectory, closes loops where the route revisits itself,
+and only then stacks the scans into one consistent cloud. Stacking scans at odometry poses
+does not work: the drift shows up as doubled walls.
 
-!!! warning "This section was not run for this page"
+[Tutorial 11](../tutorial/11-build-the-map.md) walks through one map from the drive to the
+finished lanes. This section is the reference for its steps. They are set up for the
+VLP-16 (car A) and the Robin-W (cars B and C), and GLIM's settings are tuned for indoor
+sites driven at walking pace.
 
-    Producing a map needs a vehicle, a site and a drive. The commands below are
-    adapted from the GLIM tutorials in a sibling
-    project's tutorials — they are **not** verified against a mapping session
-    here. Everything from [Check a map before you trust it](#check-a-map-before-you-trust-it)
-    onward was run against `data/COSS-map-planning`.
+| Step | Command | Writes |
+|---|---|---|
+| sensors on, motor off | `just map stack car_b` | |
+| recording, in a second terminal | `just map record --vehicle-id car_b` | `rosbags/map_<date>_<time>` |
+| point cloud | `just map glim <bag>` | `<bag>_glim/raw_map.pcd` |
+| map directory | `just map downsample <cloud> <map_dir> --voxel 0.1` | `pointcloud_map.pcd`, `map_projector_info.yaml` |
+| lanes | [Vector Map Builder](../tutorial/vector-map-builder.md), in a browser | `lanelet2_map.osm` |
+| lane check | `just map check-lanelet <map_dir>` | |
+| replay against the map | `just map replay car_b <map_dir> <bag>` | a localization report |
 
-### Record the drive
+### Drive Recording
 
-Record the concatenated cloud, the IMU, and — outdoors — GNSS, plus the
-transforms:
+`just map record` records the raw LiDAR cloud, the ZED's IMU, the wheel speed and the
+transforms. It needs `/tf` as well as `/tf_static`: the ZED publishes the position of its
+IMU only on `/tf`, and without it GLIM assumes that the IMU sits at the LiDAR.
+
+How you drive decides how good the map can be, and no later processing recovers it:
+
+- **Start where the map's origin should be.** GLIM puts the origin at the car's position
+  when the recording begins.
+- **Stand still for 10 s at the start and at the end.** GLIM estimates gravity and the
+  IMU's bias from those seconds.
+- **Drive slowly**, at 0.8 m/s or less, and turn gently.
+- **Close the loop twice**, returning to places you have seen from a similar viewpoint. A
+  route that never revisits itself cannot be corrected.
+- **Avoid moving people and vehicles** where you can. They become smeared ghosts in the
+  cloud.
+
+Ctrl-C ends the recording and checks it: topics, IMU rate, transforms, duration, speed and
+the still periods. Read the result before leaving the site. `just map check-bag <bag>`
+repeats the check.
+
+A general recording works too: `just bag record` keeps the same LiDAR, IMU and transform
+topics, and `just bag map car_b` runs GLIM on the newest one.
+
+!!! warning "Robin-W clock"
+
+    The Robin-W stamps its clouds with a clock the car serves over PTP. When the `phc2sys`
+    service is down, every cloud is 37 s in the past and GLIM aborts. Check
+    `systemctl is-active ptp4l phc2sys` before recording: the stamps are in the bag and
+    cannot be repaired.
+
+### Point Cloud Building with GLIM
+
+The `glim` setup step installs GLIM (`./setup.sh --run --only glim`): the build for the
+machine's CUDA toolkit, or the CPU build where there is no NVIDIA GPU.
 
 ```bash
-ros2 bag record -o mapping_run \
-  /sensing/lidar/concatenated/pointcloud \
-  /sensing/imu/imu_data \
-  /sensing/gnss/ublox/nav_sat_fix \
-  /tf /tf_static
+just map glim rosbags/map_20261221_101500
 ```
 
-`just bag record` is **not** the shortcut for this one. It records the fixed
-list in `scripts/rosbag/outdoor_topics.txt`, which is aimed at replaying a drive
-through the stack: raw `velodyne_points` and the ZED's IMU, not the concatenated
-cloud and not `/sensing/imu/imu_data`. Record mapping data explicitly.
-
-How you drive decides how good the map can be, and no amount of later processing
-recovers it:
-
-- **Slowly** — 5–10 km/h. Fast motion exposes every timing and calibration error.
-- **Return to where you started**, from a similar viewpoint, so loop closure has
-  overlap to work with. A route that never revisits itself cannot be corrected.
-- **Cover each area from more than one direction**, with overlap between passes.
-- **Stay still for a few seconds at the start** so the IMU settles.
-- **Avoid crowds, traffic and foliage** where you can. Moving objects become
-  smeared ghosts in the cloud, and they have to be deleted later by hand.
-- **Check the recording before leaving the site** with `ros2 bag info
-  mapping_run` — message counts and duration should be plausible. A bag that
-  dropped point clouds cannot be repaired.
-
-### Build the cloud with GLIM
-
-GLIM does LiDAR-inertial graph SLAM, and what makes it the mapper to use here is
-that its result stays **editable**. It keeps a dump directory — the factor graph,
-the submaps, the trajectories, the configuration it used — and ships an offline
-viewer that lets you add a loop closure by hand, re-optimize, delete moving
-objects, and only then export. A flattened point cloud can only be re-run from
-the bag; a dump can be repaired.
-
-The topics it reads are AutoSDV's:
-
-| GLIM configuration key | AutoSDV topic |
+| Written to `<bag>_glim/` | What |
 |---|---|
-| `points_topic` | `/sensing/lidar/concatenated/pointcloud` |
-| `imu_topic` | `/sensing/imu/imu_data` |
+| `raw_map.pcd` | the map with intensity, in GLIM's frame |
+| `glim_report.yaml` | the inputs, the LiDAR to IMU transform and its source, timings, size |
+| `glim_config/`, `glim_run.log` | the configuration that ran, and GLIM's output |
 
-!!! note "Not run on an AutoSDV vehicle yet"
+Options: `--cpu` uses GLIM's CPU modules, `-o DIR` writes elsewhere, `--keep-dump` keeps
+GLIM's own result in `glim_dump/`, and `--T-lidar-imu "x y z qx qy qz qw"` replaces a wrong
+or missing transform.
 
-    GLIM is the mapper the sibling golf-cart project uses, and this workflow
-    comes from its tutorials. GLIM is not installed by `setup.sh` and is not
-    referenced anywhere in this tree, so you install it yourself and the
-    commands below are GLIM's own — only the topic names are AutoSDV's.
+Read the `T_lidar_imu` line it prints. `WARNING: T_lidar_imu is identity` means that the
+recording had no path from the LiDAR to the IMU, and the map is wrong. Then look at the
+cloud in a viewer:
 
-Run it offline against the bag, with a copy of GLIM's `config` directory whose
-`config_ros.json` names `/sensing/lidar/concatenated/pointcloud` and
-`/sensing/imu/imu_data`, and whose `config_sensors.json` carries the real
-LiDAR-to-IMU transform:
+| You see | Cause |
+|---|---|
+| doubled walls | the loop did not close: drive again, ending where you started |
+| a tilted or bent floor | the LiDAR to IMU transform is wrong: check the camera's position in the car's `sensor_kit_calibration.yaml` |
+| smeared surfaces | the drive was too fast, or its turns too sharp |
 
-```bash
-ros2 run glim_ros glim_rosbag ./mapping_run \
-  --ros-args -p config_path:=$(realpath ./config)
-```
-
-On a clean exit it writes its dump to `/tmp/dump`. Move it somewhere durable
-immediately — `/tmp` gets cleaned:
+To repair a map by hand instead of driving again, keep the dump and open it in GLIM's
+viewer, which can add loop closures, optimize again and export a `.ply`:
 
 ```bash
-mkdir -p ~/glim-results
-mv /tmp/dump ~/glim-results/my_site_raw
+just map glim <bag> --keep-dump
+ros2 run glim_ros offline_viewer --map_path <bag>_glim/glim_dump
 ```
 
-Then inspect and correct it before exporting anything:
+`just map downsample` reads that `.ply` as well.
+
+### Recording and Mapper Output Retention
+
+Keep the bag, not only the map. It is the only artefact that can be processed again with
+other settings. GLIM's dump can still be corrected and optimized again. The `.pcd` cannot:
+it is a flat list of points, and a seam found in it months later means another trip to the
+site.
+
+### Map Directory Assembly
 
 ```bash
-ros2 run glim_ros offline_viewer   # open the dump, check alignment, add loop closures
-ros2 run glim_ros map_editor       # delete parked cars and other ghosts, after the poses are right
+just map downsample <bag>_glim/raw_map.pcd data/my_site --voxel 0.1
 ```
 
-The order matters: correct the trajectory first, delete points second. The map
-editor freezes submap poses, so anything removed before the graph is right has
-to be removed again.
+This keeps one averaged point per 0.1 m cube and writes `pointcloud_map.pcd`, plus
+`map_projector_info.yaml` with `projector_type: Local` if there is none. It fails when the
+result is over 50 MB (`--max-mb`). A larger voxel loads faster but averages away the detail
+NDT matches against.
 
-GLIM exports binary PLY, not PCD. Convert only if you must, and keep the PLY:
+`map_projector_info.yaml` declares the frame of every file in the directory:
 
-```bash
-pcl_ply2pcd ~/glim-results/my_site_final.ply data/my_site/pointcloud_map.pcd
-```
+- `Local`: metres from the map's own origin, for an indoor site. The lanelet2 map's nodes
+  must then carry `local_x` and `local_y` tags, which `just map check` verifies, and GNSS
+  cannot initialize the pose.
+- Georeferenced, as the COSS map is:
 
-Check the point count, the units (metres) and the fields after conversion.
-Converters silently drop scalar fields, intensity in particular.
+    ```yaml
+    projector_type: TransverseMercator
+    vertical_datum: WGS84
+    map_origin:
+      latitude: 25.0201
+      longitude: 121.5423
+      altitude: 25.0
+    ```
 
-### Keep the recording and the mapper's own output
-
-Keep three things, not one:
-
-1. **The bag.** It is the only artefact that can be re-processed with a different
-   mapper or different parameters.
-2. **The mapper's own output** — GLIM's dump directory, or another mapper's saved
-   keyframes and graph. This is what can still be loop-closed, merged with a
-   later session, or re-optimized.
-3. **The exported cloud**, the `.ply` or `.pcd`.
-
-Only the third one is in the map directory, and it is the one that cannot be
-repaired. A PCD is a flattened bag of points with no graph behind it: a seam
-found in it six months later is not fixable in place, and without the first two
-artefacts the answer is another trip to the site. Record the configuration, the
-calibration and the capture date alongside them.
-
-### Assemble the map directory
-
-Autoware's map loader wants specific filenames, so the cloud is copied in under
-the name it expects, with a metadata file that says which file covers which tile:
-
-```bash
-mkdir -p data/my_site
-cp ~/glim-results/my_site_final.pcd data/my_site/pointcloud_map.pcd
-```
-
-For a single undivided cloud, `pointcloud_map_metadata.yaml` is one cell wide
-enough to contain it. The COSS map's is 300 m square with its lower corner at
-(−150, −150):
+`pointcloud_map_metadata.yaml` says which file covers which tile. `just map check` requires
+it. For a single cloud, write one cell large enough to contain it. The COSS map's is 300 m
+square, with its lower corner at (−150, −150):
 
 ```yaml
 x_resolution: 300.0
@@ -206,37 +196,16 @@ y_resolution: 300.0
 pointcloud_map.pcd: [-150, -150]
 ```
 
-`map_projector_info.yaml` declares the frame. Georeferenced, as COSS is:
+The lanes are drawn by hand over the point cloud in
+[Vector Map Builder](../tutorial/vector-map-builder.md). For a closed loop, check them and
+adjust their speed limits with:
 
-```yaml
-projector_type: TransverseMercator
-vertical_datum: WGS84
-map_origin:
-  latitude: 25.0201
-  longitude: 121.5423
-  altitude: 25.0
+```bash
+just map check-lanelet data/my_site                          # one closed loop, limits of 10 km/h or less
+just map lanelet-speed data/my_site --corners 4 --straights 8   # km/h; restart the stack to load them
 ```
 
-or, for an indoor site with no geodetic anchor:
-
-```yaml
-projector_type: Local
-vertical_datum: WGS84
-```
-
-`Local` is the one case where the lanelet2 map's own nodes must carry
-`local_x` / `local_y` tags rather than latitude and longitude — `just map check`
-says so explicitly if they are missing, and GNSS-based pose initialization is
-unavailable with it.
-
-The lanelet2 map is the remaining piece, and it is authored rather than
-computed: someone draws lanes and stop lines over the point cloud in a vector
-map editor. That work happens outside this repository, in a tool this page
-cannot speak for.
-
-Then check what you have built, which is the next section.
-
-## Check a map before you trust it
+## Map Validation
 
 ```bash
 just map check <map_dir> [pose_source]
@@ -244,8 +213,8 @@ just map check data/COSS-map-planning cuda_ndt
 just map check data/COSS-map-planning mcl
 ```
 
-This verifies that the artefacts the given method needs are present, and — the
-reason the tool exists — **that the occupancy grid is in the lanelet2 map's
+This verifies that the artefacts the given method needs are present, and (the
+reason the tool exists) **that the occupancy grid is in the lanelet2 map's
 frame**. A grid built in the wrong frame produces a system that starts cleanly,
 localizes confidently, and is wrong by a constant offset. That failure class has
 cost days; the check takes a second.
@@ -253,18 +222,35 @@ cost days; the check takes a second.
 Extra flags pass through, for example `--grid-yaml NAME` to check a grid variant
 other than `occupancy_grid.yaml`.
 
-## Building an occupancy grid
+### Recording Replay
+
+The best test of a map is to localize on it. Without the car:
+
+```bash
+just map replay car_b data/my_site rosbags/map_20261221_101500
+```
+
+The recipe starts the logging simulation on the map with the
+indoor localization preset and `pose_source:=ndt`, sets the initial pose, plays the
+recording, and prints a report of how much of the drive was localized and how well. `KEY:=VALUE` arguments at the end go to the launch, for example
+`pose_source:=cuda_ndt`.
+
+The initial pose is the map's origin, which is right for the mapping recording itself. For
+a drive that starts elsewhere, give its start: `SEED_POSE="x y yaw" just map replay ...`, in
+metres and radians.
+
+## Occupancy Grid Generation
 
 MCL needs a grid, and most sites only have a PCD. Two ways to get one.
 
-### From an existing PCD map
+### From an Existing PCD Map
 
 ```bash
 just map grid-from-pcd data/COSS-map-planning
 ```
 
 Run it **without flags first**. It prints the height distribution of the point
-cloud, an estimated ground level and a suggested band — and then refuses to
+cloud, an estimated ground level and a suggested band, and then refuses to
 guess, because the z band is the one judgement that matters and it is not
 forgiving. A wrong band yields a valid-looking grid that localizes badly rather
 than an error.
@@ -282,7 +268,7 @@ was built in `autosdv_map.yaml`, and validates the result for
 Other flags: `--resolution` (default 0.05 m/px) and `--min-points`, the number
 of points that must fall in the band before a cell counts as occupied.
 
-### From a recorded drive, for a site with no PCD
+### From a Recorded Drive
 
 ```bash
 just map grid-from-bag <bag> <map_dir>
@@ -295,12 +281,12 @@ the *scan plane* rather than to site ground level, so the defaults
 Provenance is recorded in `autosdv_map.yaml` either way, so a grid can always be
 traced back to how it was made.
 
-## Choosing the z band
+## Z Band Selection
 
 The band is a horizontal slice through the point cloud. You want it:
 
 - **above the ground**, or every cell is occupied
-- **below the overhangs** — tree canopy, awnings, ceilings — or you map things
+- **below the overhangs** (tree canopy, awnings, ceilings), or you map things
   the LiDAR will not see from the vehicle
 - **at roughly the height the scan plane will be**, since that is what the
   particle filter will compare against
@@ -309,7 +295,7 @@ A 0.3 m band starting a little above the estimated ground level is a reasonable
 first attempt. Then look at the `.pgm`: walls and building faces should be
 continuous lines, and open ground should be empty.
 
-## The default map
+## Default Map
 
 `data/COSS-map-planning`, the COSS Park map, is the default for `map_path` and
 is what the [simulation guides](../tutorial/02-planning-simulation.md) use.
@@ -317,51 +303,6 @@ is what the [simulation guides](../tutorial/02-planning-simulation.md) use.
 ## Related
 
 - [Localization Methods](./localization-methods.md)
-- [NDT Tuning](./ndt-tuning.md) — once the map exists and NDT is running on it
+- [Command Reference](../reference/commands.md#map-map-construction-and-validation): every `just map` recipe
+- [NDT Tuning](./ndt-tuning.md): once the map exists and NDT is running on it
 - `docs/design/map-handling-per-localization-method.md` in the repository
-
-<!--
-RECONCILE (phase 2 requests from W5 -- Maps):
-
-- nav: no new page; `guides/maps.md` keeps its existing nav entry. No
-  mkdocs.yml change is needed from this unit.
-
-- cross-links INTO this page:
-  - guides/localization-methods.md, in the `cuda_ndt` / `ndt` section: link to
-    guides/maps.md#where-the-point-cloud-map-comes-from for "where the PCD
-    comes from".
-  - guides/localization-methods.md, in the `mcl` section (it already mentions
-    building a grid with `just map grid-from-pcd`): link to
-    guides/maps.md#building-an-occupancy-grid rather than restating it, and to
-    guides/maps.md#how-the-three-artefacts-relate for why the grid is derived
-    from the PCD.
-  - guides/ndt-tuning.md (W3): a map that is wrong cannot be tuned out; link
-    back to guides/maps.md#check-a-map-before-you-trust-it early on that page.
-  - reference/commands.md (W6): `just map check`, `just map grid-from-pcd`,
-    `just map grid-from-bag` -- three recipes, verified 2026-09-21 against
-    `just map`; link the reference rows here.
-
-- cross-link OUT of this page, once the target exists:
-  - the [NDT Tuning](./ndt-tuning.md) link in Related is written on the
-    assumption W3 creates `src/guides/ndt-tuning.md`. If that page lands under
-    another name, fix this link.
-
-- glossary (concepts/glossary.md): PCD, occupancy grid, lanelet2, SLAM, loop
-  closure, GLIM, factor graph, deskewing, map projector / projector
-  type (TransverseMercator vs Local).
-
-- de-duplication note for 2.5: the map-artefact table at the top of this page
-  and the "Map artefact needed" column in localization-methods.md overlap
-  deliberately. Keep the table here as the detailed one and leave the other as
-  a one-line pointer.
-
-- honesty flags carried into this page, for the phase 3 audit:
-  - the whole "Where the point cloud map comes from" section is unverified --
-    it needs a vehicle and a drive. It says so in an admonition.
-  - GLIM is adapted from `2026-golf-cart/docs/guides/glim/` and has never been
-    run on AutoSDV. Marked in place.
-  - verified by running, 2026-09-21: `just map` lists exactly the three
-    recipes named here; `just map check data/COSS-map-planning cuda_ndt`
-    reports READY. The map directory listing and all YAML contents quoted
-    above were read from `data/COSS-map-planning/`.
--->

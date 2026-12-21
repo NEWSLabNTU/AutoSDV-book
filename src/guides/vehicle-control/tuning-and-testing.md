@@ -1,567 +1,170 @@
 # Tuning & Testing
 
-Practical guide to test, tune, and calibrate the vehicle control system.
+The tools that test the vehicle interface, what to plot, and what to check when the car
+does not respond. For the procedures, from the first PWM measurement to a tuned speed
+controller, follow
+[Vehicle Actuation and Speed Control](../../tutorial/09-drive-the-vehicle.md).
 
-## Quick Test Procedure
+## Test Tools
 
-### Prerequisites
+!!! danger "Tools that drive the motor"
 
-- Vehicle powered on
-- PCA9685 PWM board connected (I2C interface)
-- ROS 2 environment sourced (`source install/setup.bash`)
+    Run only one program that drives the motor at a time, and stop `just launch` before
+    using a tool marked "directly". A second person must hold the transmitter.
 
-### 1. Launch Basic Control
+| Tool | Drives the motor | Does |
+|---|---|---|
+| `just control basic vehicle_id:=car_b` | on command | starts the vehicle interface and the ZED camera's IMU, without Autoware |
+| `just tool controller` | on command | a keyboard window that publishes speed, tire angle and gear |
+| `just control straight` | yes | replays about 10 m straight at 0.8 m/s, then stops |
+| `just control circle` | yes | replays about one circle at 0.6 m/s with a 15° tire angle, then stops |
+| `scripts/control/keyboard_pwm_control.py` | directly | sets raw motor and steering PWM from the keyboard, without ROS |
+| `scripts/testing/speed_control/run_trial.sh` | directly | runs a guarded speed step test and records it |
+| `just waypoint steer-hold` | yes | holds the steering at a fixed offset while the car drives slowly |
+| `just waypoint steer-fit` | no | computes the steering ratio from measured circles |
+| `just calibration vehicle car_b` | on command | starts the vehicle stack without a planner, for the speed steps |
+| `just calibration speed-steps` | after `just waypoint engage` | commands speed steps (0, 0.3, 0.6, 0 m/s) through the normal command path |
+| `just calibration record` | no | records what the motor fit reads, to `rosbags/calibration_<time>` |
+| `just calibration fit-motor` | no | fits the motor's dead band, gain and time constant to that recording |
+| `scripts/testing/speed_control/hall_edges.py` | no | counts the hall sensor's edges and measures their widths |
+| `scripts/control/gpio_read.py` | no | shows the hall sensor pin's level and edges live |
+| `scripts/control/gpio_speed.py` | no | shows the wheel speed without ROS |
+| `just tool plotjuggler` | no | starts PlotJuggler for live topics and CSV files |
+| `just tool preflight` | no | checks a running stack and names what stops it from engaging or moving |
+| `just tool tui` | on command | a terminal monitor that shows pose and speed, sets routes, and engages |
 
-```bash
-# Launch minimal control system (no planning, no localization)
-just control basic
-```
+### Vehicle Interface Alone
 
-This starts:
-- Vehicle interface (PCA9685 PWM communication via I2C)
-- Control nodes (lateral + longitudinal control)
-- Basic subscribers/publishers
+`just control basic` loads the same parameter files as the full stack, including the car's
+`speed_controller.param.yaml`. It has no `vehicle_cmd_gate` and no planning, so the
+[speed limit](./overview.md#speed-limits) does not apply.
 
-**Expected output**:
-```
-[vehicle_interface_node]: Connected to PCA9685 on I2C bus
-[trajectory_follower_node]: Lateral controller started
-[longitudinal_controller_node]: Longitudinal controller started
-```
+### Keyboard Window
 
-### 2. Launch PlotJuggler
+`just tool controller` needs a display. Click the window to focus it.
 
-In a new terminal:
-```bash
-# Launch PlotJuggler for real-time visualization
-just tool plotjuggler
-```
+| Key | Does |
+|---|---|
+| Up, Down | target speed by 0.1 m/s, at most 1.0 m/s |
+| Left, Right | tire angle by 1°, at most 22.5° |
+| Enter | steering centred |
+| Space | target speed 0 |
+| `x`, `c`, `v` | gear DRIVE, REVERSE, PARK |
+| `z` | gate mode AUTO or EXTERNAL |
 
-**Topics to monitor**:
-- `/vehicle/status/control_mode` - Control mode (manual/auto)
-- `/vehicle/status/velocity_status` - Current velocity
-- `/control/command/control_cmd` - Control commands (throttle, brake, steering)
-- `/control/current_gate_mode` - Control gate mode
+The steps and limits are in `src/vehicle/control_test/config/keyboard_control.yaml`. The
+target speed **stays set when you release the key**: press Space to stop. The window has two
+output presets:
 
-**PlotJuggler setup**:
-1. Window opens automatically
-2. Select topics from left panel
-3. Drag topics to plot area
-4. Observe real-time data
+| Preset | Publishes to | Use with |
+|---|---|---|
+| External (Standard), the default | `/external/selected/control_cmd` and `gear_cmd` | the full stack; press `z` for EXTERNAL |
+| Direct (Bypass) | `/control/command/control_cmd` and `gear_cmd` | `just control basic` |
 
-### 3. Verify System Status
+### Trajectory Replay
 
-```bash
-# Check control mode
-ros2 topic echo /vehicle/status/control_mode
-# Should show: mode: AUTO
+`just control straight` and `just control circle` publish a timed profile from
+`src/vehicle/control_test/trajectories/`. Start `just control basic` first. The replay has
+no distance, overspeed or stall guard, and the profile's own speeds are the only limit. It
+prints the mean squared speed error at the end.
 
-# Verify control commands
-ros2 topic echo /control/command/control_cmd
-# Should show incoming commands
+### Raw PWM Keyboard
 
-# Check PCA9685 connection
-sudo i2cdetect -y 1
-# Should show device at address 0x40 (default PCA9685 address)
+`keyboard_pwm_control.py --vehicle-id car_b` reads the car's neutral, limits and centre from
+its `actuator.param.yaml`. Options such as `--stop`, `--motor-max` and `--centre` override
+them for one run, and `--motor-step` sets the count per key press. It applies none of the
+actuator's safety stops.
 
-# Verify vehicle interface node running
-ros2 node list | grep vehicle_interface
-```
+### Speed Step Test
 
-## Manual Control Testing
+`run_trial.sh <vehicle_id> <name>` runs `velocity_report` and the actuator alone, publishes
+a speed profile, and aborts on overspeed, stall, distance, a lost speed report or run time.
+It writes `tmp/speed_control/<vehicle_id>/<name>.csv` and prints the steady error, standard
+deviation, rise time and peak of each step.
 
-Test manual control with controller GUI (safe method).
+- Arguments before `--` are actuator parameters, for example `-p kp_speed:=8.0`.
+- Arguments after `--` go to `step_test.py`, for example `--profile 0:1,0.3:2,0:2`.
+- `-p dry_run:=true` writes no PWM.
 
-### Launch Controller GUI
+The guards and their defaults are in
+[Step Test](../../tutorial/09-drive-the-vehicle.md#step-test).
 
-```bash
-# Launch controller GUI
-just tool controller
+## Plot Topics
 
-# Controls:
-# W - Forward
-# S - Backward
-# A - Left
-# D - Right
-# Space - Brake/Stop
-# Q - Quit
-```
+| Plot | Topic |
+|---|---|
+| target speed | `/control/command/control_cmd/longitudinal/velocity` |
+| measured speed | `/vehicle/status/velocity_status/longitudinal_velocity` |
+| commanded tire angle | `/control/command/control_cmd/lateral/steering_tire_angle` |
+| motor and steering PWM | `/autosdv/actuator_node/debug/pwm_values/data[0]`, `data[1]` |
+| P, I and D terms | `/autosdv/actuator_node/debug/pid_values/data[4]`, `data[5]`, `data[6]` |
 
-**Why use the controller GUI?**
-- Safe: Commands stop when you release keys
-- Prevents runaway: Vehicle stops when GUI closes
-- Visual feedback: See current control state
+`mode` and `esc_state`, next to `pwm_values`, are text: read them with `ros2 topic echo`. To
+turn a curve into a parameter change, see
+[Response Curves](../../tutorial/09-drive-the-vehicle.md#response-curves).
 
-**Verify**:
-- Vehicle responds to commands immediately
-- Steering centers when A/D released
-- Brake (Space) stops vehicle smoothly
-- No unexpected movements
-
-**⚠️ Warning**: Do NOT use `ros2 topic pub` to send control commands directly. The actuator remembers the last command and the vehicle will keep moving. Always use the controller GUI.
-
-## Automated Test Scenarios
-
-The `control_test` package provides automated test scenarios that safely verify control system performance.
-
-### Test 1: Velocity Tracking
-
-**Objective**: Verify velocity controller tracks target velocity.
+To record the same signals:
 
 ```bash
-# Terminal 1: Launch basic control
-just control basic
-
-# Terminal 2: Launch PlotJuggler
-just tool plotjuggler
-
-# Terminal 3: Run velocity tracking test
-ros2 launch control_test velocity_tracking.launch.py
+ros2 bag record -o tmp/control_test \
+  /control/command/control_cmd /vehicle/status/velocity_status \
+  /autosdv/actuator_node/debug/pwm_values /autosdv/actuator_node/debug/pid_values \
+  /autosdv/actuator_node/debug/mode /autosdv/actuator_node/debug/esc_state
 ```
-
-This test automatically:
-- Ramps velocity from 0 to 2 m/s
-- Holds at 2 m/s for 5 seconds
-- Ramps down to 0
-
-**Expected in PlotJuggler**: Smooth velocity curve matching commanded trajectory, settling within ±0.2 m/s.
-
-### Test 2: Steering Response
-
-**Objective**: Verify steering servo responds to commands.
-
-```bash
-# Terminal 1: Basic control running
-# Terminal 2: PlotJuggler running
-
-# Terminal 3: Run steering response test
-ros2 launch control_test steering_response.launch.py
-```
-
-This test cycles through:
-- Center (0°) → Left (15°) → Center → Right (15°) → Center
-
-**Expected in PlotJuggler**: Steering angle tracking commanded angles within 100ms.
-
-### Test 3: Emergency Stop
-
-**Objective**: Verify brake response and safety.
-
-```bash
-# Use controller GUI for this test
-just tool controller
-
-# Steps:
-# 1. Press W to accelerate to ~1 m/s
-# 2. Press Space (brake) to stop
-# 3. Observe stopping distance
-```
-
-**Expected**: Vehicle stops smoothly within 1 meter.
-
-**Monitor in PlotJuggler**: Deceleration should be smooth, no jerking.
-
-## PID Tuning
-
-### Longitudinal Controller (Speed Control)
-
-**Test procedure**:
-1. Launch basic control: `just control basic`
-2. Launch PlotJuggler: `just tool plotjuggler`
-3. Run step response test: `ros2 launch control_test step_response.launch.py`
-4. Observe velocity response in PlotJuggler
-
-**⚠️ Safety**: Use the `control_test` package for PID tuning, not manual `ros2 topic pub` commands. The test package includes safety timeouts and watchdogs.
-
-**Tuning effects**:
-
-**Kp (Proportional)**:
-- **Too high**: Overshooting, oscillation
-- **Too low**: Slow response, large steady-state error
-- **Typical range**: 30-70 (default: 50.0)
-
-**Ki (Integral)**:
-- **Purpose**: Eliminates steady-state error
-- **Too high**: Integral windup, overshooting
-- **Too low**: Permanent offset from target
-- **Typical range**: 2-10 (default: 5.0)
-
-**Kd (Derivative)**:
-- **Purpose**: Reduces overshooting, dampens oscillations
-- **Too high**: Amplifies noise, jerky motion
-- **Too low**: Overshooting
-- **Typical range**: 0.5-5 (default: 2.0)
-
-**Tuning process**:
-1. Start with Kp only (Ki=0, Kd=0)
-2. Increase Kp until response is fast but oscillates slightly
-3. Add Ki to eliminate steady-state error
-4. Add Kd to reduce overshooting
-
-### Lateral Controller (Steering Control)
-
-**Parameters to tune**:
-- `kp_steer`: Proportional gain for yaw rate control
-- `ki_steer`: Integral gain
-- `kd_steer`: Derivative gain
-
-**Effects are similar** to longitudinal controller:
-- Higher Kp → faster steering response, but may oscillate
-- Ki → eliminates steady-state yaw rate error
-- Kd → dampens oscillations
-
-**Default values**:
-- `kp_steer: 10.0`
-- `ki_steer: 1.0`
-- `kd_steer: 0.5`
-
-### How to Edit Parameters
-
-```bash
-# Edit PID gains for longitudinal control
-vi src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml
-# Update: kp_speed, ki_speed, kd_speed
-
-# Edit PID gains for lateral control
-vi src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml
-# Update: kp_steer, ki_steer, kd_steer
-
-# Rebuild
-just build
-
-# Test
-just control basic
-```
-
-## Calibration Procedures
-
-### Calibrate PWM Values
-
-**Objective**: Determine PWM-to-velocity mapping for your specific motor/ESC.
-
-**⚠️ Safety Warning**: PWM calibration requires careful testing. The actuator remembers the last command, so always have an emergency stop method ready.
-
-**Recommended approach**: Use the `control_test` package calibration mode:
-
-```bash
-# Launch PWM calibration tool (with safety features)
-ros2 launch control_test pwm_calibration.launch.py
-```
-
-This tool:
-- Incrementally tests PWM values with confirmation
-- Includes automatic timeout/watchdog
-- Records velocity at each PWM value
-- Generates calibration parameters
-
-**Alternative (Advanced)**: Use controller GUI with monitoring:
-
-```bash
-# Terminal 1: Launch vehicle interface
-ros2 run autosdv_vehicle_interface vehicle_interface_node
-
-# Terminal 2: Monitor velocity
-ros2 topic echo /vehicle/status/velocity_status
-
-# Terminal 3: Use controller GUI
-just tool controller
-# Gradually increase throttle, record velocity at each level
-```
-
-**Update parameters**:
-```yaml
-# File: params/actuator.yaml
-min_pwm: 280           # Minimum PWM (maximum reverse)
-init_pwm: 370          # Neutral/dead zone
-max_pwm: 460           # Maximum PWM (maximum forward)
-brake_pwm: 340         # Emergency brake PWM
-```
-
-### Calibrate Steering
-
-**Objective**: Measure steering angle vs PWM.
-
-Measure steering angle vs PWM using controller GUI:
-
-```bash
-# Terminal 1: Launch vehicle interface
-ros2 run autosdv_vehicle_interface vehicle_interface_node
-
-# Terminal 2: Launch controller GUI
-just tool controller
-
-# Terminal 3: Monitor steering commands
-ros2 topic echo /vehicle/command/actuation_cmd
-```
-
-**Procedure**:
-1. Press A (left) gradually → Observe steering PWM and measure wheel angle
-2. Center steering → Verify PWM returns to ~400, wheel at 0°
-3. Press D (right) gradually → Observe steering PWM and measure wheel angle
-4. Record max left angle (PWM ~350) and max right angle (PWM ~450)
-5. Calculate: `angle_per_pwm = (max_angle - min_angle) / (450 - 350)`
-
-**Safety**: Controller GUI automatically centers steering when key is released.
-
-### Calibrate Hall Effect Sensor
-
-**Objective**: Verify velocity measurement accuracy.
-
-Measure sensor accuracy using controller GUI:
-
-```bash
-# Terminal 1: Launch vehicle interface
-ros2 run autosdv_vehicle_interface velocity_report_node
-
-# Terminal 2: Monitor velocity feedback
-ros2 topic echo /vehicle/status/velocity_status
-
-# Terminal 3: Controller GUI
-just tool controller
-```
-
-**Procedure**:
-1. Mark start position on ground
-2. Use controller GUI (press W) to drive vehicle forward slowly
-3. Stop at exactly 1 meter mark (press Space to brake)
-4. Record total pulses (if monitoring raw sensor) or verify velocity matches expected
-5. Calculate: `pulses_per_meter = total_pulses / 1.0`
-
-**Update**:
-```yaml
-# File: params/velocity_report.yaml
-wheel_diameter: 0.1            # Measured in meters
-markers_per_rotation: 4        # Number of magnets on wheel
-gpio_pin: 17                   # GPIO pin number
-```
-
-## Understanding the Plots
-
-### Velocity Plot
-
-```
-Target velocity (commanded)   ----
-Actual velocity (measured)    ____
-
-Good tracking:
-  Target and actual overlap closely
-
-Poor tracking:
-  Large gap between target and actual
-  Oscillations around target
-```
-
-**What to look for**:
-- **Rise time**: How quickly velocity reaches target (should be < 2 seconds)
-- **Overshoot**: Velocity should not exceed target by >10%
-- **Steady-state error**: Final error should be < 0.1 m/s
-- **Oscillation**: Should settle within 1-2 cycles
-
-### Control Command Plot
-
-```
-Throttle (positive)    - Acceleration command
-Brake (negative)       - Deceleration command
-Steering (±rad)        - Steering angle command
-
-Good response:
-  Commands change smoothly
-  No sudden jumps
-
-Poor response:
-  Oscillating commands
-  Saturated commands (stuck at limits)
-```
-
-**What to look for**:
-- **Smooth transitions**: Commands should ramp, not jump
-- **No saturation**: Commands should stay within limits (not constantly at MAX/MIN)
-- **Correlation**: Velocity error should correlate with throttle/brake commands
 
 ## Troubleshooting
 
-### No response from vehicle
-
-**Symptoms**: Commands published but vehicle doesn't move.
-
-**Diagnosis**:
-```bash
-# 1. Check PCA9685 connection
-sudo i2cdetect -y 1
-# Should show device at address 0x40
-
-# 2. Check control mode
-ros2 topic echo /vehicle/status/control_mode
-# Should show: mode: AUTO (1)
-
-# 3. Check PWM commands
-ros2 topic echo /vehicle/command/actuation_cmd
-# Should show motor_pwm != 370
-
-# 4. Check vehicle interface node
-ros2 node info /vehicle_interface_node
-
-# 5. Check I2C permissions
-groups $USER | grep i2c
-# Should show i2c group
-```
-
-**Solutions**:
-- Check I2C wiring to PCA9685 (SDA, SCL, VCC, GND)
-- Add user to i2c group: `sudo usermod -a -G i2c $USER`
-- Switch to AUTO mode: `ros2 service call /vehicle/set_control_mode autoware_auto_vehicle_msgs/srv/ControlModeCommand "{mode: 1}"`
-- Restart vehicle interface: `ros2 run autosdv_vehicle_interface vehicle_interface_node`
-
-### Velocity oscillates
-
-**Symptoms**: Vehicle speed oscillates around target.
-
-**Diagnosis**:
-- Plot velocity in PlotJuggler
-- Check control commands for oscillation
-- Monitor hall effect sensor for noise
-
-**Solutions**:
-1. **Reduce PID Kp**: Decrease proportional gain
-2. **Increase PID Kd**: Add damping
-3. **Filter sensor**: Increase `velocity_measurement_filter_alpha` (0.3 → 0.5)
-4. **Check mechanical**: Loose sensor mount causes noise
-
-### Steering lag or jitter
-
-**Symptoms**: Steering response delayed or erratic.
-
-**Diagnosis**:
-```bash
-# Monitor steering commands and servo response
-ros2 topic echo /control/command/control_cmd
-ros2 topic echo /vehicle/command/actuation_cmd
-```
-
-**Solutions**:
-1. **Power supply**: Check servo gets clean 5V with sufficient current (>1A)
-2. **PWM range**: Verify PWM values 350-450
-3. **Mechanical binding**: Check steering linkage moves freely
-4. **PCA9685 test**: Use `control_test` calibration mode to test servo independently
-
-### Hall effect sensor not working
-
-**Symptoms**: Velocity always reads 0.
-
-**Diagnosis**:
-```bash
-# Monitor velocity feedback
-ros2 topic echo /vehicle/status/velocity_status
-
-# Check if velocity updates when vehicle moves
-# (Use controller GUI to drive vehicle slowly)
-
-# Check velocity_report node is running
-ros2 node list | grep velocity_report
-```
-
-**Solutions**:
-1. **Wiring**: Check sensor power (VCC, GND) and signal connections
-2. **Magnet alignment**: Ensure magnets on wheel pass close to sensor (< 5mm gap)
-3. **GPIO pin**: Verify correct GPIO pin configured in `velocity_report.yaml`
-4. **Pull-up resistor**: KY-003 may need pull-up on signal pin
-5. **LED indicator**: KY-003 has LED that blinks when detecting magnets - check if blinking when wheel rotates
-
-## Quick Reference
-
-### Launch commands
-```bash
-just control basic        # Launch control system
-just tool plotjuggler                 # Launch PlotJuggler
-just tool controller            # Controller GUI (safe manual control)
-```
-
-### Monitor topics
-```bash
-ros2 topic echo /vehicle/status/control_mode
-ros2 topic echo /vehicle/status/velocity_status
-ros2 topic echo /control/command/control_cmd
-ros2 topic echo /vehicle/command/actuation_cmd
-ros2 topic hz /vehicle/status/velocity_status
-```
-
-### PCA9685 connection
-```bash
-sudo i2cdetect -y 1            # Check I2C device at 0x40
-groups $USER | grep i2c        # Verify I2C permissions
-```
-
-### Control mode
-```bash
-# AUTO mode
-ros2 service call /vehicle/set_control_mode autoware_auto_vehicle_msgs/srv/ControlModeCommand "{mode: 1}"
-
-# MANUAL mode
-ros2 service call /vehicle/set_control_mode autoware_auto_vehicle_msgs/srv/ControlModeCommand "{mode: 0}"
-```
-
-### Parameter files
-```
-Actuator control:    src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml
-Velocity reporting:  src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/velocity_report.yaml
-Vehicle info:        src/param/autoware_individual_params/.../vehicle_info.param.yaml
-```
-
-### Common test commands
+Start with the actuator's mode, which says why the motor gets the PWM it gets:
 
 ```bash
-# Record test session
-ros2 bag record -o control_test_session /vehicle/status/velocity_status /control/command/control_cmd /vehicle/command/actuation_cmd
-
-# Playback and analyze
-ros2 bag play control_test_session.db3
-
-# Check topics publishing rate
-ros2 topic hz /vehicle/status/velocity_status
-ros2 topic hz /control/command/control_cmd
+ros2 topic echo --qos-durability transient_local /autosdv/actuator_node/debug/mode
 ```
 
-## Advanced Testing
+### Motor Without Response
 
-### Record Data for Analysis
+| Observation | Cause or remedy |
+|---|---|
+| The actuator exits at start | read its message: it names a missing `vehicle_id` or the refused parameter |
+| The log says `Failed to initialize PCA9685` | check the board with `sudo i2cdetect -y 7`, the `i2c` group, and the [wiring](../../reference/hardware/wiring-diagrams.md#pca9685-pwm-driver) |
+| Mode `waiting` | no control command or no speed report has arrived yet |
+| Mode `override_neutral:command_timeout` | the command source stopped, or its stamps are stale; the log says which |
+| Mode `override_neutral:emergency` | Autoware asked for the stop; see [Minimum Risk Manoeuvre](../mrm.md) |
+| Mode `override_neutral:wheel_speed` | the motor was driven with no wheel speed; check the sensor, below |
+| Mode `active`, PWM changes, no motion | the selector switch is on the transmitter, the drive battery is off, or the PWM is below `forward_start_pwm` |
+| Full stack: the car does not engage | `just tool preflight` |
 
-```bash
-# Record test session
-ros2 bag record -o control_test_session \
-  /vehicle/status/velocity_status \
-  /control/command/control_cmd \
-  /vehicle/command/actuation_cmd
+### Zero Wheel Speed
 
-# Playback and analyze
-ros2 bag play control_test_session.db3
-```
+1. Push the car on the floor, not on a stand, and watch the module's LED. If it stays off,
+   check the 5 V supply and the gap to the magnets.
+2. If the LED flashes, run `hall_edges.py`. If it counts nothing, the signal does not reach
+   pin 16.
+3. If it counts about 36 rising edges per metre, check that `velocity_report_node` runs and
+   that `pin` in `velocity_report.yaml` matches.
 
-### Profile Control Performance
+Stop the vehicle interface before running `hall_edges.py`, `gpio_read.py` or
+`gpio_speed.py`: only one program can hold the pin.
 
-```bash
-# Use control_test package for metrics
-ros2 run control_test performance_analysis
+### Speed Oscillation
 
-# Outputs:
-# - Rise time (0-90% of target velocity)
-# - Settling time (within ±5% of target)
-# - Overshoot percentage
-# - Steady-state error
-```
+| Observation | Cause or remedy |
+|---|---|
+| Lurch, coast, lurch, at low speed | the ESC dead band; see [ESC Dead-Band Compensation](./control-details.md#esc-dead-band-compensation) |
+| Steady swing around the target | lower `kp_speed` or `ki_speed` |
+| Spikes in the measured speed only | a loose sensor or uneven magnet spacing |
 
-### Custom Test Trajectories
+### Steering Faults
 
-**Note**: For safety, custom trajectory tests should be implemented in the `control_test` package rather than ad-hoc scripts.
+| Observation | Cause or remedy |
+|---|---|
+| Left turns the car right | the sign of `tire_angle_to_steer_ratio` |
+| Any command goes to full lock | the default ratio is loaded; [measure the car's](../../tutorial/09-drive-the-vehicle.md#step-3-steering-calibration) |
+| Small commands do nothing | the servo's dead band; set `steer_deadband` |
+| The car pulls to one side | `init_steer` is off centre |
+| Jitter, or no response to PWM changes | the servo's 6 V supply from the ESC, or a binding linkage |
 
-The `control_test` package includes:
-- `velocity_tracking.launch.py` - Ramp velocity profiles
-- `steering_response.launch.py` - Steering angle sweeps
-- `step_response.launch.py` - Step input tests for PID tuning
+## Related
 
-**To add custom tests**: Modify the `control_test` package and use proper safety checks (watchdog timers, velocity limits, etc.).
-
-## Next Steps
-
-- **Understand control details**: [Control Details](./control-details.md)
-- **Review hardware**: [Hardware](./hardware.md)
-- **Back to overview**: [Overview](./overview.md)
+- [Control Details](./control-details.md): every parameter and debug topic
+- [Hardware](./hardware.md): the measured values of each car
+- [Command Reference](../../reference/commands.md): all recipes

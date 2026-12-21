@@ -12,7 +12,7 @@ git submodule status
 > 
 > The official Autoware adopts a different version control strategy from ours. Do not confuse them.
 
-## Download a Repository with Submodules
+## Cloning with Submodules
 
 Always add the `--recursive` option when downloading a repository containing submodules.
 
@@ -27,7 +27,7 @@ cd AutoSDV/
 git submodule update --init --recursive
 ```
 
-## Inspect a Submodule
+## Submodule Inspection
 
 Let's check the `src/sensor_kit/autosdv_sensor_kit_launch` submodule for example. Open the `.gitmodules` and you can see the section below. It tells the directory location to the submodule and also the upstream URL.
 
@@ -45,7 +45,7 @@ $ git submodule status src/sensor_kit/autosdv_sensor_kit_launch
  a1b2c3d4e5f6... src/sensor_kit/autosdv_sensor_kit_launch (heads/main)
 ```
 
-## Save Changes within a Submodule
+## Submodule Commits
 
 To save the changes within a submodule, you must commit the changes both in the submodule repo and in the mother repo in a two-step fashion.
 

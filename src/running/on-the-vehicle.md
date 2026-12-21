@@ -1,358 +1,178 @@
-# Operating the Vehicle
+# On the Vehicle
 
-This page teaches you to launch AutoSDV yourself, rather than to run one command
-that launches it for you. The difference matters: everything you will want to
-change — which LiDAR, which localization method, whether perception runs at all
-— is a **launch argument**, and arguments are something you pass, not something
-a wrapper passes for you.
+The command that starts AutoSDV on a car, and every argument it takes. For a guided
+first start on a car, follow [Sensor Bring-up](../tutorial/08-bring-up-sensors.md) and
+[Vehicle Actuation and Speed Control](../tutorial/09-drive-the-vehicle.md).
 
-Before starting, complete [Software Installation](../getting-started/installation/overview.md)
-and build the workspace.
-
-## The launch command
+## Launch Command
 
 ```bash
-source install/setup.bash
-play_launch launch autosdv_launch autosdv.launch.yaml
+just launch vehicle_id:=car_b
+just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
 ```
 
-Three positions, and it is worth naming them:
+`vehicle_id` is required and has no default: it names the car, and the cars differ in
+their stop PWM. Several arguments go in **one quoted string**, without an `ARGS=` prefix;
+the recipe refuses that spelling.
 
-| Position | Value | Meaning |
-|----------|-------|---------|
-| the tool | `play_launch launch` | the launch orchestrator |
-| the package | `autosdv_launch` | an installed ROS 2 package |
-| the launch file | `autosdv.launch.yaml` | a file inside that package's `launch/` directory |
-
-`autosdv.launch.yaml` declares the whole driving system: the vehicle interface,
-sensing, localization, perception, planning, control, and the arguments that
-select between their variants.
-
-## Passing arguments
-
-Arguments follow the launch file, as `name:=value` — note the colon-equals, not
-a plain `=`:
-
-```bash
-play_launch launch autosdv_launch autosdv.launch.yaml pose_source:=ndt
-```
-
-Several at once, in any order:
-
-```bash
-play_launch launch autosdv_launch autosdv.launch.yaml \
-  sensor_suite:=robin_zed \
-  pose_source:=ndt \
-  launch_perception:=false
-```
-
-Four rules cover nearly every mistake:
-
-- **Every value is a string.** There are no typed arguments; `launch_perception`
-  takes the *text* `true` or `false`.
-- **Booleans are lowercase** `true` / `false`. `True` and `1` are not accepted.
-- **An empty value is meaningful.** Several sensor arguments default to `""`,
-  which means "take whatever the sensor suite chose". Passing
-  `lidar_model:=""` explicitly is the same as not passing it.
-- **Quote anything with spaces or shell metacharacters**, because your shell
-  parses the line before ROS does.
-
-### Seeing what your arguments actually did
-
-An argument you spelled wrong is not always an error — it may simply be a
-different argument that nothing reads. To see the launch as it resolves, with
-every node and parameter it will start:
-
-```bash
-play_launch resolve autosdv_launch autosdv.launch.yaml \
-  pose_source:=mcl -o ./tmp/resolved.yaml
-```
-
-This answers "did my argument take effect" definitively, and it costs nothing —
-it starts no nodes.
-
-## Why `play_launch` and not `ros2 launch`
-
-`play_launch launch` is a drop-in replacement for `ros2 launch`, taking the same
-package, file and arguments. Use it. What it adds:
-
-- **It shuts the system down properly.** AutoSDV runs most of its nodes as
-  composable nodes inside container processes. Killing `ros2 launch` kills the
-  parent and leaves those containers running as orphans, still holding the
-  GPU, still publishing. `play_launch` escalates SIGINT → SIGTERM → SIGKILL
-  across the whole process group.
-- **A web UI**, by default at `http://127.0.0.1:8080`, listing every node with
-  its state and its logs.
-- **Resource monitoring** — per-process CPU, memory, I/O and GPU — and the
-  `/diagnostics` topic.
-- **A resolve/replay workflow**: `play_launch dump launch …` writes a resolved
-  system model once, and `play_launch up system_model.yaml` starts it as often
-  as you like without re-resolving.
-
-It installs from PyPI, and the setup program installs it for you:
-
-```bash
-pip install play_launch
-play_launch setcap      # optional: per-process I/O monitoring, non-root RT scheduling
-```
-
-### If you only have `ros2 launch`
-
-The same line works:
-
-```bash
-ros2 launch autosdv_launch autosdv.launch.yaml pose_source:=ndt
-```
-
-But **do not kill it with `Ctrl-C` alone and assume the system is gone**, and
-never `kill -9` its PID — that is exactly what orphans the containers. Kill the
-process group:
-
-```bash
-ros2 launch autosdv_launch autosdv.launch.yaml &
-LAUNCH_PID=$!
-# ... testing ...
-kill -- -$(ps -o pgid= -p $LAUNCH_PID | tr -d ' ')
-```
-
-To check for orphans afterwards, `ros2 node list` should be empty.
-
-### The `just launch` shortcut
-
-The repository provides a convenience recipe:
-
-```bash
-just launch
-just launch "pose_source:=ndt launch_perception:=false"
-```
-
-It is a thin wrapper, and it is worth knowing exactly what it adds, because the
-additions are invisible from the command line:
+The recipe sources the environment and runs:
 
 ```bash
 play_launch launch --web-addr 0.0.0.0:8081 autosdv_launch autosdv.launch.yaml [ARGS]
-# and, when $DISPLAY is unset, also: rviz:=false
 ```
 
-Three consequences:
+It adds `rviz:=false` when `$DISPLAY` is unset. The web UI is on port 8081 and reachable
+from other machines on the network.
 
-- the web UI is on **port 8081**, not play_launch's own default of 8080
-- it binds `0.0.0.0`, so the UI is reachable from other machines on the network
-- over SSH without X forwarding, RViz is disabled for you — convenient, but it
-  means the same command behaves differently depending on your environment
+### `play_launch` vs `ros2 launch`
 
-All arguments go inside **one quoted string**, as the example above shows. Do
-not write `just launch ARGS="…"`: after a recipe name, `just` reads that as a
-positional value, so the recipe receives the literal text `ARGS=…`, hands it to
-`play_launch`, and the system launches with **defaults** instead. The recipe now
-refuses that spelling rather than launching the wrong thing silently.
+`play_launch` takes the same package, file and arguments as `ros2 launch`, and stops the
+whole process group on Ctrl-C. What it adds, its options, and how to fall back to
+`ros2 launch` are in [play_launch](../tutorial/06-play-launch.md).
 
-## The arguments
+## Argument Syntax
 
-Defaults are from `autosdv.launch.yaml`. This is the full set; the ones you will
-actually reach for are in the first three tables.
+- Arguments are written `name:=value`, in any order.
+- Booleans are lowercase `true` and `false`.
+- An empty default (`""`) means "use the sensor suite's value".
+- A misspelled argument is accepted silently, and the default is used.
 
-### Choosing sensors
+To see what a set of arguments resolves to, without starting any node:
 
-| Argument | Default | Meaning |
-|----------|---------|---------|
-| `sensor_suite` | `vlp32c_zed_imu` | Predefined combination: `robin_zed`, `vlp32c_zed`, `vlp32c_zed_imu`, `cube1_usb`, `custom` |
-| `lidar_model` | *(suite)* | `cube1`, `robin-w`, `vlp32c` |
-| `camera_model` | *(suite)* | `zedxm`, `usb`, `none` |
-| `imu_source` | *(suite)* | `zed` |
-| `gnss_receiver` | *(suite)* | `ublox`, `septentrio`, `garmin` |
-| `use_gnss` | *(suite)* | GNSS for outdoor operation |
-| `use_ntrip` | `true` | NTRIP client for RTK corrections (u-blox only) |
-| `enable_zed_object_detection` | *(suite)* | ZED camera object detection |
+```bash
+play_launch resolve autosdv_launch autosdv.launch.yaml \
+  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
+```
 
-*(suite)* means the argument defaults to `""` and the sensor suite supplies the
-value. Set one explicitly to override just that sensor.
+Where a setting comes from when several files define it is described in
+[Setting Resolution](../guides/customizing/settings.md).
 
-### Choosing localization
+## Launch Arguments
+
+Defaults are those of `src/launcher/autosdv_launch/launch/autosdv.launch.yaml`.
+
+### Vehicle Selection
 
 | Argument | Default | Meaning |
 |----------|---------|---------|
-| `pose_source` | `cuda_ndt` | `cuda_ndt`, `ndt`, `mcl` — see [Localization Methods](../guides/localization-methods.md) |
-| `pose_source_package` | `auto` | Derived from `pose_source`. Set explicitly only to plug in a third-party estimator |
-| `localization_preset` | `default` | `default` (gyro odometry) or `eagleye` (GNSS odometry) |
-| `use_mapless_mode` | `false` | Indoor operation with no localization at all |
+| `vehicle_id` | *(required)* | The car: `car_a`, `car_b` or `car_c`, a folder in `src/param/autoware_individual_params/individual_params/config/` with its calibration, actuator values and preset |
+| `vehicle_model` | `autosdv_vehicle` | Vehicle description package prefix. It also selects the planning values: `autosdv_vehicle` carries the small-car ones |
+| `sensor_model` | `autosdv_sensor_kit` | Sensor kit description package prefix |
+
+The car's `autosdv.preset.yaml` sets the defaults of `sensor_model`, `vehicle_model`,
+`sensor_suite` and `use_gnss`. The command line overrides the preset.
+
+### Sensor Selection
+
+| Argument | Default | Values |
+|----------|---------|--------|
+| `sensor_suite` | the car's preset | see [Sensor Suites](../guides/sensor-integration/using-sensors.md#sensor-suites) |
+| `lidar_model` | `""` (suite) | `robin-w`, `vlp16`, `vlp32c`, `cube1` |
+| `camera_model` | `""` (suite) | `zedxm`, `usb`, `none` |
+| `imu_source` | `""` (suite) | `zed`; see [IMU Sensors](../guides/sensor-integration/imu.md) |
+| `gnss_receiver` | `""` (suite) | `ublox`, `septentrio`, `garmin` |
+| `use_gnss` | the car's preset (`false` on all three cars) | `true`, `false` |
+| `use_ntrip` | `true` | NTRIP client for RTK corrections; runs only with GNSS on and `ublox` |
+| `enable_zed_object_detection` | `""` (suite) | `true`, `false` |
+
+### Localization Selection
+
+| Argument | Default | Meaning |
+|----------|---------|---------|
+| `pose_source` | `cuda_ndt` | `cuda_ndt`, `ndt` or `mcl`; see [Localization Methods](../guides/localization-methods.md) |
+| `pose_source_package` | `auto` | Derived from `pose_source`. Set it only to plug in a third-party estimator |
+| `ndt_param_file` | `config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml` | Parameters of `pose_source:=ndt` |
+| `cuda_ndt_param_file` | `""` (the matcher's `cuda_scan_matcher.param.yaml`) | Parameters of `pose_source:=cuda_ndt`; an Autoware-format NDT file works |
+| `localization_preset` | `default` | `default`, `eagleye` or `indoor`; see [Presets](../guides/presets.md#localization-presets) |
+| `use_mapless_mode` | `false` | Operation without a map or localization |
 | `map_path` | `./data/COSS-map-planning` | Map directory |
-| `occupancy_grid_file` | `occupancy_grid.yaml` | Grid metadata filename inside `map_path` (`pose_source:=mcl` only) |
-| `mcl_random_seed` | `-1` | Particle filter RNG seed; `-1` is nondeterministic (`mcl` only) |
+| `occupancy_grid_file` | `occupancy_grid.yaml` | Grid file name in `map_path` (`mcl` only) |
+| `mcl_random_seed` | `-1` | Particle filter seed; `-1` is nondeterministic (`mcl` only) |
+| `input_pointcloud` | `/sensing/lidar/concatenated/pointcloud` | Cloud feeding `ndt` and `cuda_ndt` |
+| `adapi_initialize_by_board` | `false` | RViz's *Initialize with GNSS* button runs the board pose initializer, which you launch separately |
 
-### Choosing perception
-
-| Argument | Default | Meaning |
-|----------|---------|---------|
-| `perception_preset` | `lidar_only` | `lidar_only`, `camera_lidar_fusion`, `minimal` — see [Presets](../guides/presets.md) |
-| `launch_perception` | `true` | When `false`, empty object lists are published and no model is loaded |
-| `perception_input_pointcloud` | `/sensing/lidar/concatenated/pointcloud` | Cloud feeding ground/obstacle segmentation |
-
-### Point cloud backends
+### Perception Selection
 
 | Argument | Default | Meaning |
 |----------|---------|---------|
-| `pointcloud_backend` | `cpu` | `cpu` or `cuda`: sensing-side preprocessing (crop-self, deskew, ring outlier) |
-| `localization_pointcloud_backend` | `cpu` | `cpu` or `cuda`: the NDT input chain (crop box, voxel grid, random downsample) |
-| `input_pointcloud` | `/sensing/lidar/concatenated/pointcloud` | Cloud feeding the localization chain |
+| `perception_preset` | `lidar_only` | `lidar_only`, `camera_lidar_fusion` or `minimal`; see [Presets](../guides/presets.md#perception-presets) for the arguments it sets |
+| `launch_perception` | `true` | `false` loads no model and publishes empty object lists |
+| `perception_input_pointcloud` | `/sensing/lidar/concatenated/pointcloud` | Cloud feeding ground and obstacle segmentation |
+| `data_path` | `$AUTOSDV_DATA_PATH`, else `./data/autoware_data` | Autoware model directory. Must be writable, or TensorRT cannot cache its engines |
 
-Both backends are whole-stage switches and neither can be half-applied. See
-[the CUDA pipeline](../guides/cuda-pipeline.md).
+### Planning and Control Selection
 
-### Turning modules off
+| Argument | Default | Meaning |
+|----------|---------|---------|
+| `use_speed_limit` | `true` | Cap the speed at `speed_limit_config`'s value |
+| `speed_limit_config` | `autosdv_speed_limit`'s `config/speed_limit.yaml` | YAML with `max_speed_kmh`: 3 km/h as shipped, at most 10. Re-read within a second of saving |
 
-Each defaults to `true`. Useful for isolating a problem, and for running on a
-machine that cannot support everything.
+`use_speed_limit:=false` leaves only the map's own lanelet limits.
 
-| Argument | Turns off |
-|----------|-----------|
-| `launch_vehicle` | the vehicle interface |
+No argument selects the planning and control values. The planning files come from
+`autosdv_vehicle_description/config/planning/`, the rest from `autosdv_launch/config/`; see
+[Launch Files and Configuration](../concepts/launch-files.md#component-launch-files).
+
+### Point Cloud Backends
+
+| Argument | Default | Meaning |
+|----------|---------|---------|
+| `pointcloud_backend` | `cpu` | `cpu` or `cuda`: sensing preprocessing |
+| `localization_pointcloud_backend` | `cpu` | `cpu` or `cuda`: the NDT input chain |
+
+See [CUDA Point Cloud Pipeline](../guides/cuda-pipeline.md).
+
+### Module Toggles
+
+Each defaults to `true`; `false` turns the module off.
+
+| Argument | Module |
+|----------|--------|
+| `launch_vehicle` | the vehicle interface and the robot description (`/tf_static`) |
 | `launch_system` | system monitoring and MRM |
 | `launch_map` | map loading |
 | `launch_sensing` | sensing |
 | `launch_sensing_driver` | the sensor drivers alone, keeping the rest of sensing |
 | `launch_localization` | localization |
+| `launch_perception` | perception |
 | `launch_planning` | planning |
 | `launch_control` | control |
-| `launch_perception` | perception |
+| `launch_api` | the Autoware AD API adapters |
+| `launch_shared_pointcloud_container` | the shared `pointcloud_container` |
+| `launch_empty_objects_publisher` | the empty object lists published when perception is off |
 | `launch_system_monitor` | the AutoSDV system monitor (up to 25 % of a core on Jetson) |
 
-### Everything else
+### Other Arguments
 
 | Argument | Default | Meaning |
 |----------|---------|---------|
-| `is_simulation` | `false` | Simulation mode: disables PWM output to the hardware |
+| `is_simulation` | `false` | Disables PWM output to the hardware |
 | `use_sim_time` | `false` | Use the simulated clock |
-| `data_path` | `$AUTOSDV_DATA_PATH`, else `./data/autoware_data` | Autoware model directory. **Must be writable**, or TensorRT cannot cache its engines |
-| `vehicle_model` | `autosdv_vehicle` | Vehicle description package prefix |
-| `sensor_model` | `autosdv_sensor_kit` | Sensor kit description package prefix |
-| `rviz_config` | the AutoSDV layout | RViz layout to load |
+| `rviz` | `true` | Start RViz |
+| `rviz_config` | AutoSDV's `rviz/autosdv.rviz` | RViz layout to load |
+| `diagnostic_graph_aggregator_graph_path` | `""` (from `pose_source`) | Diagnostic graph that gates autonomous mode |
+| `component_state_monitor_topic_path` | `""` (from `pose_source`) | Topic list of the component state monitor |
 
+## Example Launches
 
-### Worked examples
+| Purpose | Arguments, after `vehicle_id:=car_b` |
+|---------|--------------------------------------|
+| Outdoors with GNSS and RTK | `use_gnss:=true` |
+| Indoors on a map made with GLIM | `map_path:=<map_dir> localization_preset:=indoor pose_source:=ndt use_ntrip:=false` |
+| No map and no localization | `use_mapless_mode:=true` |
+| CUDA point cloud pipeline end to end | `pointcloud_backend:=cuda localization_pointcloud_backend:=cuda` |
+| Camera-LiDAR fusion with traffic lights | `perception_preset:=camera_lidar_fusion` |
+| Localization only | `launch_perception:=false launch_planning:=false launch_control:=false` |
 
-Indoor, no GNSS, no map:
+## Shutdown
 
-```bash
-play_launch launch autosdv_launch autosdv.launch.yaml \
-  use_gnss:=false use_mapless_mode:=true
-```
+Press Ctrl-C in the launch terminal. `ros2 node list` should then print nothing. If nodes
+remain, see [the fallback ladder](../tutorial/06-play-launch.md#fallback-ladder) for
+stopping a process group. Logs are in `play_log/latest/`.
 
-Robin-W with the CUDA pipeline end to end:
+## Related
 
-```bash
-play_launch launch autosdv_launch autosdv.launch.yaml \
-  sensor_suite:=robin_zed \
-  pointcloud_backend:=cuda \
-  localization_pointcloud_backend:=cuda \
-  pose_source:=cuda_ndt
-```
-
-Camera-LiDAR fusion with traffic lights:
-
-```bash
-play_launch launch autosdv_launch autosdv.launch.yaml \
-  sensor_suite:=robin_zed \
-  perception_preset:=camera_lidar_fusion
-```
-
-Localization only, to debug a pose problem without perception in the way:
-
-```bash
-play_launch launch autosdv_launch autosdv.launch.yaml \
-  launch_perception:=false launch_planning:=false launch_control:=false
-```
-
-## Editing the launch file instead
-
-You can also change defaults at the source:
-
-```
-src/launcher/autosdv_launch/launch/autosdv.launch.yaml
-```
-
-Because the workspace is built with `--symlink-install`, edits to `.yaml`,
-`.xml` and `.py` files take effect on the next launch with no rebuild. **New**
-files still need `just build`, to create their symlinks.
-
-Prefer arguments for anything you might want to change back.
-
-## Everyday commands
-
-The repository's `just` recipes are grouped into modules. `just` on its own
-lists everything; `just <module>` lists one module.
-
-```bash
-just              # every recipe
-just tool         # just this module's recipes
-```
-
-Both spellings work: `just tool rviz` and `just tool::rviz`.
-
-### Tools
-
-```bash
-just tool rviz          # RViz with the AutoSDV layout
-just tool plotjuggler   # PlotJuggler
-just tool tui           # drive monitor TUI: pose, speed, component states
-just tool controller    # keyboard manual control
-just tool zed           # the ZED camera node alone, for camera testing
-```
-
-### Control testing
-
-```bash
-just control basic      # the vehicle control test
-just control straight   # a 10 m straight trajectory
-just control circle     # a circular trajectory
-```
-
-### Recording and playback
-
-```bash
-just bag record         # record the outdoor sensor topics
-just bag play           # play the most recent recording
-just coss download-rosbag       # fetch the test rosbag (~2.8 GB)
-```
-
-### Simulation
-
-```bash
-just coss planning-sim       # planning simulator, no sensors needed
-just coss logging-sim        # rosbag replay
-just sim coss-park      # the full COSS Park scenario
-```
-
-See the [Simulation Guide](../tutorial/02-planning-simulation.md).
-
-### Maps
-
-```bash
-just map check <map_dir> [pose_source]
-just map grid-from-pcd <map_dir>
-just map grid-from-bag <bag> <map_dir>
-```
-
-See [Maps](../guides/maps.md).
-
-## Stopping the system
-
-`Ctrl-C` in the `play_launch` terminal. It escalates through the process group,
-so composable nodes go down with it.
-
-If something is left behind:
-
-```bash
-ros2 node list      # should be empty
-```
-
-Logs are written to `play_log/latest/`.
-
-## Next steps
-
-- [Planning Simulation](../tutorial/02-planning-simulation.md) — the first thing
-  to run, and it needs no sensors
-- [Localization Methods](../guides/localization-methods.md) — what `pose_source`
-  selects between
-- [Presets](../guides/presets.md) — how `perception_preset` and
-  `localization_preset` work, and how to add one
+- [Command Reference](../reference/commands.md): every `just` recipe
+- [Using Sensors](../guides/sensor-integration/using-sensors.md): suites, topics and frames
+- [Engage and Drive Debugging](../guides/customizing/debugging.md): when the car does not
+  engage or move

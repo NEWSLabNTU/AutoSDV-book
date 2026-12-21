@@ -4,7 +4,7 @@
 
 # AutoSDV Documentation
 
-Welcome to the AutoSDV (Autonomous Software-Defined Vehicle) documentation.
+Welcome to the AutoSDV documentation.
 
 The AutoSDV project, namely the *Autoware Software-Defined Vehicle*, features an affordable autonomous driving platform with practical vehicle equipment for educational and research institutes. This project allows you to build a self-driving platform at home and use it in real outdoor road environments. Driven by Autoware, the leading open-source software project for autonomous driving, it gives you great flexibility and extensibility with the vehicle software.
 
@@ -36,49 +36,46 @@ AutoSDV provides a complete stack from hardware specifications to software imple
   </tr>
 </table>
 
-## Two ways in
+## Getting Started Paths
 
-### Try it in simulation — no vehicle needed
+### Simulation without a Vehicle
 
 You need a machine running Ubuntu 22.04 and nothing else. The planning
 simulation runs without sensors, without a GPU and without a rosbag.
 
-1. **[Software Installation](getting-started/installation/overview.md)** — set up
+1. **[Software Installation](getting-started/installation/overview.md)**: set up
    the environment on Ubuntu or Jetson
-2. **[Verify it](getting-started/installation/verify.md)** — four checks, in
+2. **[Verify it](getting-started/installation/verify.md)**: four checks, in
    order of what they prove
-3. **[Start the tutorial](tutorial/00-what-you-will-build.md)** — drive in
+3. **[Start the tutorial](tutorial/00-what-you-will-build.md)**: drive in
    simulation twice, and understand what each one teaches
-4. **[Then the concepts](concepts/environment.md)** — the environment, launch
+4. **[Understanding AutoSDV](concepts/environment.md)**: the environment, launch
    files and the Autoware pipeline, read against the files you just ran
 
-### Build and drive a vehicle
+### Vehicle Build and Driving
 
-1. **[Hardware Setup](getting-started/hardware-assembly.md)** — assemble the
+1. **[Vehicle Assembly](getting-started/hardware-assembly.md)**: assemble the
    vehicle platform
-2. **[Software Installation](getting-started/installation/overview.md)** — with
+2. **[Software Installation](getting-started/installation/overview.md)**: with
    the `vehicle` profile
-3. **[ZED SDK Installation](getting-started/installation/zed-sdk.md)** — if you
+3. **[ZED SDK Installation](getting-started/installation/zed-sdk.md)**: if you
    have a ZED camera
-4. **[Operating the Vehicle](./running/on-the-vehicle.md)** — launch the system,
+4. **[On the Vehicle](./running/on-the-vehicle.md)**: launch the system,
    monitor, and record data
 
-## Explore
+## Documentation Sections
 
-- [**Concepts**](concepts/environment.md) — the environment, launch files, and
-  the Autoware pipeline, explained against files you now have. Deliberately
-  *after* the tutorial: each page asks you to open a path or run a command, which
-  needs a checkout rather than an imagination
-- [**Platform Models**](platform-models.md) — hardware configurations and build
-  variants
-- [**Localization Methods**](guides/localization-methods.md) — what
-  `pose_source` selects between
-- [**Sensor Integration**](guides/sensor-integration/using-sensors.md) —
-  configure LiDAR, camera, IMU, GNSS
-- [**Vehicle Control**](guides/vehicle-control/overview.md) — motor, steering,
-  and PID tuning
-- [**Technical Reference**](reference/overview.md) — specifications and wiring
-  diagrams
+- [**Understanding AutoSDV**](concepts/environment.md): how the software is put
+  together: the environment, launch files, the Autoware pipeline. Each page asks you to
+  open a path or run a command, so read it with a checkout at hand.
+- [**Tutorial**](tutorial/00-what-you-will-build.md): learn the system in the order a
+  vehicle is brought up, from two simulations at a desk to an autonomous lap and an
+  obstacle stop on the car.
+- [**User Manual**](running/on-the-vehicle.md): the reference, by subsystem: running,
+  the vehicle, sensing, localization, planning, control and safety. Look things up
+  here.
+- [**Developer Guide**](guides/development.md): changing AutoSDV for a project of your
+  own: source layout, settings, debugging, adding sensors and estimators.
 
 ## Citation
 

@@ -1,92 +1,69 @@
 # Integration Walkthrough: Robin-W LiDAR
 
-This guide walks you through how a sensor is integrated into AutoSDV, using the **Seyond Robin-W LiDAR** as a concrete example. By the end, you'll understand how any sensor is integrated from hardware to software.
+This page follows the **Seyond Robin-W LiDAR** through every file that makes it part of
+AutoSDV. Every other sensor uses the same places; to add your own, continue with
+[Adding a New Sensor](./adding-sensor.md).
 
-## The Physical Sensor
+In the paths below, `<kit>` is `src/sensor_kit/autosdv_sensor_kit_launch` and `<car>` is
+`src/param/autoware_individual_params/individual_params/config/<vehicle_id>`.
 
-**Seyond Robin-W** is a solid-state LiDAR sensor:
-- Forward-facing (120° × 25° field of view)
-- Range: up to 200m
-- Mounted on the front dock of the vehicle
-- Connects via Ethernet (IP: 172.168.1.10)
-- Powered by 12-24V DC from vehicle power supply
+| what | where |
+|---|---|
+| driver | `src/sensor_component/external/seyond_ros_driver/` |
+| mounting position, per car | `<car>/autosdv_sensor_kit/sensor_kit_calibration.yaml` |
+| coordinate frame | `<kit>/autosdv_sensor_kit_description/urdf/sensor_kit.xacro` |
+| driver start | `<kit>/autosdv_sensor_kit_launch/launch/lidar.launch.xml` |
+| raw topic to Autoware | `<kit>/autosdv_sensor_kit_launch/launch/pointcloud_preprocessor.launch.py` |
 
-When the sensor is running, it streams 3D point cloud data over the network at ~10 Hz.
+## Physical Sensor
 
-## The Driver Package
+The Robin-W is a solid-state LiDAR facing forward, with a 120° horizontal field of view.
+It sends its data over Ethernet from `172.168.1.10`. Network setup and settings are in
+[LiDAR Sensors](./lidar.md).
 
-The driver converts the sensor's raw data into ROS 2 messages.
+## Driver Package
 
-**Location**: `src/sensor_component/external/seyond_ros_driver/`
+The driver is a Git submodule. It connects to the sensor and publishes
+`sensor_msgs/PointCloud2` in the `PointXYZIRCAEDT` layout, which carries a time offset for
+each point. That offset is what lets the CUDA pipeline correct for the car's motion during
+a scan.
 
-This is a git submodule (external package) that:
-1. Connects to Robin-W over network (172.168.1.10)
-2. Receives point cloud data
-3. Publishes to ROS topic: `/sensing/lidar/iv_points`
+## Mounting Position
 
-The driver outputs **PointXYZIRC** format (compatible with Autoware):
-- `x, y, z` - 3D position
-- `intensity` - Reflection strength
-- `return_type` - First/last return
-- `ring` - Laser channel ID
-
-## How It's Configured
-
-To integrate Robin-W into the vehicle, we need to tell AutoSDV:
-1. Where the sensor is physically mounted
-2. How to start the driver
-3. What network settings to use
-
-### Physical Position
-
-**File**: `src/sensor_kit/autosdv_sensor_kit_description/config/sensor_kit_calibration.yaml`
+Each car has its own file. The Robin-W's entry in car B's:
 
 ```yaml
 sensor_kit_base_link:
   robin_w:
-    x: 0.0        # Position: at front center
+    x: 0.0
     y: 0.0
-    z: 0.15       # 15cm above sensor kit base
-    roll: 3.14159   # 180° rotation (see explanation below)
-    pitch: -1.5708  # -90° rotation
+    z: 0.0
+    roll: 3.14159
+    pitch: -1.5708
     yaw: 0.0
 ```
 
-This defines a **coordinate frame** called `robin_w` that represents the sensor's position and orientation on the vehicle.
+The position is still zero because it has not been measured on that car.
 
-#### Why the Strange Rotation?
+### Mounting Rotation
 
-Robin-W uses different coordinate axes than ROS standard:
+The rotation is there because the Robin-W's axes are not the ones ROS uses:
 
-**Robin-W native**:
-```
-  X = Up
-  Y = Right
-  Z = Forward
-```
+| axis | Robin-W | ROS (REP-103) |
+|---|---|---|
+| X | up | forward |
+| Y | right | left |
+| Z | forward | up |
 
-**ROS standard (REP-103)**:
-```
-  X = Forward
-  Y = Left
-  Z = Up
-```
+A roll of 180° and a pitch of -90° turn one into the other. Without them the cloud stands
+on end in RViz.
 
-To convert Robin-W coordinates → ROS standard:
-1. **Roll 180°**: Flip the sensor upside down
-2. **Pitch -90°**: Rotate so forward axis aligns
+## Coordinate Frame
 
-Without this transformation, the point cloud would appear upside down and rotated in RViz!
-
-### Robot Description (URDF)
-
-**File**: `src/sensor_kit/autosdv_sensor_kit_description/urdf/sensor_kit.xacro`
+`sensor_kit.xacro` creates the frame `robin_w` from those six numbers:
 
 ```xml
-<!-- Robin-W LiDAR -->
-<link name="robin_w"/>
-
-<joint name="robin_lidar_joint" type="fixed">
+<joint name="robin_w_joint" type="fixed">
   <origin
     xyz="${calibration['sensor_kit_base_link']['robin_w']['x']} ..."
     rpy="${calibration['sensor_kit_base_link']['robin_w']['roll']} ..."
@@ -96,145 +73,54 @@ Without this transformation, the point cloud would appear upside down and rotate
 </joint>
 ```
 
-This creates the `robin_w` frame in the robot's TF tree using the calibration values above.
+## Driver Start
 
-### Driver Launch Configuration
-
-**File**: `src/sensor_kit/autosdv_sensor_kit_launch/launch/lidar.launch.xml`
+`lidar.launch.xml` starts the driver of the selected `lidar_model`:
 
 ```xml
-<group if="$(eval &quot;'$(var lidar_model)' == 'robin-w'&quot;)">
-
-  <!-- Launch Robin-W driver -->
-  <include file="$(find-pkg-share seyond_ros_driver)/launch/robin_w.launch.py">
-    <arg name="config" value="$(var sensor_model_param_path)/robin_lidar.param.yaml"/>
+<push-ros-namespace namespace="lidar"/>
+...
+<group if="$(eval &quot;'$(var lidar_model)'=='robin-w'&quot;)">
+  <include file="$(find-pkg-share autosdv_sensor_kit_launch)/launch/seyond_robin_w.launch.xml"
+           if="$(var launch_driver)">
+    <arg name="device_ip" value="$(var robin_w_device_ip)"/>
+    <arg name="frame_id" value="robin_w"/>
   </include>
-
-  <!-- Remap topic to Autoware standard -->
-  <remap from="/sensing/lidar/iv_points"
-         to="/sensing/lidar/sensing/lidar/iv_points"/>
-
 </group>
 ```
 
-This says: "When user selects `lidar_model:=robin-w`, start the Robin-W driver and remap its topic to the standard Autoware namespace."
+- `frame_id` names the frame created above. The two must match.
+- The driver publishes `iv_points`. The namespace makes it `/sensing/lidar/iv_points`.
+- `lidar_model` comes from the car's `sensor_suite`, for example `robin_zed`.
 
-### Driver Parameters
+## Preprocessing
 
-**File**: `src/param/autoware_individual_params/.../robin_lidar.param.yaml`
+Autoware does not read the raw topic. `pointcloud_preprocessor.launch.py` looks it up by
+model and publishes one cloud, in `base_link`, whatever the LiDAR:
 
-```yaml
-/**:
-  ros__parameters:
-    ip_address: "172.168.1.10"    # Robin-W network address
-    port: 2368                     # UDP port
-    frame_id: "robin_w"   # TF frame name
-    min_range: 0.5                 # Filter points closer than 0.5m
-    max_range: 200.0               # Filter points farther than 200m
+```python
+LIDAR_TOPICS = {
+    "vlp32c": "/sensing/lidar/velodyne_points",
+    "vlp16": "/sensing/lidar/velodyne_points",
+    "cube1": "/sensing/lidar/bf_lidar/points_raw",
+    "robin-w": "/sensing/lidar/iv_points",
+}
 ```
 
-These are runtime parameters passed to the driver when it starts.
+The Robin-W's data therefore takes this path:
 
-## How Data Flows
+1. The sensor sends packets over Ethernet.
+2. The driver publishes `/sensing/lidar/iv_points`, in the frame `robin_w`.
+3. The preprocessor transforms it to `base_link` and publishes
+   `/sensing/lidar/concatenated/pointcloud`.
+4. Localization and perception read that topic.
 
-When you launch AutoSDV with `lidar_model:=robin-w`:
+## Verification
 
-```
-1. Robin-W Hardware
-   │ Streams point cloud over UDP
-   ▼
-2. seyond_ros_driver Node
-   │ Converts to ROS PointCloud2 message
-   │ Publishes to /sensing/lidar/iv_points
-   ▼
-3. Topic Remapping
-   │ Remaps to /sensing/lidar/sensing/lidar/iv_points
-   ▼
-4. TF Transform
-   │ Applies rotation (roll=180°, pitch=-90°)
-   │ Transforms points: Robin-W coords → ROS coords
-   ▼
-5. Autoware Localization/Perception
-   │ Uses point cloud for NDT localization
-   │ Detects obstacles with CenterPoint
-   ▼
-6. Visualization (RViz)
-   │ Shows correctly oriented point cloud
-```
-
-## How It Appears in the System
-
-### Topic Namespace
+With the stack running:
 
 ```bash
-$ ros2 topic list | grep lidar
-/sensing/lidar/sensing/lidar/iv_points
-```
-
-All sensor data follows the pattern: `/sensing/[type]/[name]/[data]`
-
-### TF Tree
-
-```bash
-$ ros2 run tf2_tools view_frames
-```
-
-This generates a PDF showing:
-```
-base_link
-  └─ sensor_kit_base_link
-       └─ robin_w  ← Robin-W sensor frame
-```
-
-The transform from `sensor_kit_base_link` → `robin_w` uses the calibration values (position + rotation).
-
-### Verification
-
-Check that Robin-W is working:
-
-```bash
-# Topic publishing at ~10 Hz?
-ros2 topic hz /sensing/lidar/sensing/lidar/iv_points
-
-# Point cloud has data?
-ros2 topic echo /sensing/lidar/sensing/lidar/iv_points --once
-
-# Transform exists?
+ros2 topic hz /sensing/lidar/iv_points
+ros2 topic hz /sensing/lidar/concatenated/pointcloud
 ros2 run tf2_ros tf2_echo sensor_kit_base_link robin_w
 ```
-
-## The Big Picture
-
-Every sensor integration follows this pattern:
-
-1. **Physical Layer**
-   - Mount sensor on vehicle
-   - Connect power and communication (USB/Ethernet/etc.)
-
-2. **Driver Layer** (`src/sensor_component/`)
-   - ROS 2 package that talks to sensor hardware
-   - Publishes raw sensor data to topics
-
-3. **Sensor Kit Layer** (`src/sensor_kit/`)
-   - Calibration: Where is the sensor? (position + rotation)
-   - URDF: Add sensor to robot description
-   - Launch: When to start the driver
-   - Parameters: Runtime configuration
-
-4. **Data Flow**
-   - Driver publishes → Topics remapped → TF transforms applied → Autoware uses data
-
-## Key Takeaways
-
-- **Coordinate transformation matters**: Robin-W's non-standard coordinates require roll=180°, pitch=-90°
-- **Everything is a coordinate frame**: `robin_w` represents the sensor in 3D space
-- **Topic remapping standardizes naming**: Driver outputs → `/sensing/` namespace
-- **Two-layer system**: Drivers (sensor component) + Integration (sensor kit)
-
-## Next Steps
-
-Now that you understand how Robin-W is integrated:
-
-- **Try other sensors**: [LiDAR](./lidar.md), [Camera](./camera.md), [IMU](./imu.md), [GNSS](./gnss.md)
-- **Add a new sensor**: [Adding Sensors Guide](./adding-sensor.md)
-- **Troubleshoot issues**: Check network connectivity, verify TF transforms, monitor topics

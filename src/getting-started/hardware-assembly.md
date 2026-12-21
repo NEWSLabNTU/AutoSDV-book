@@ -1,52 +1,65 @@
-# Building the Vehicle
+# Vehicle Assembly
 
-The recommended vehicle build is based on a 16×11×5 inch chassis plus additional sensor and communication mounts, which can be divided into several parts listed below.
+How the vehicle is built up on its 16 × 11 × 5 inch chassis, and how to install and switch on
+its batteries. Get the parts from
+[Core Components](../reference/hardware/core-components.md), and connect them as in
+[Wiring Diagrams](../reference/hardware/wiring-diagrams.md).
 
-The **core components** include the necessary components to run Autoware.
+## Vehicle Layers
 
-- Onboard computer
-- Navigation system
-- Power supply system
-- Powertrain system
-- Chassis
+The vehicle has three layers, from top to bottom:
 
-The vehicle can be equipped with **additional mounts** depending on your choice.
-
-- LiDAR sensors
-- 5G/LTE communication module
-
-
-## Core Components
-
-The vehicle has three major layers shown in the Figure 1 from top to bottom.
-
-- <span style="color: Yellow">Yellow</span>: The onboard computer, navigation sensors and additional mounts.
-- <span style="color: Red">Red</span>: Power supply system for the onboard computer and sensors in the yellow layer.
-- <span style="color: DodgerBlue">Blue</span>: Powertrain system and power supply for the powertrain.
-
-By using this vehicle, additional sensors and 5G mounts go to the <span style="color: Yellow">yellow</span> layer, which power supply comes from the <span style="color: Red">red</span> layer. The motors have a separate battery and power supply in the <span style="color: DodgerBlue">blue</span> layer due to distinct voltage requirements.
+- <span style="color: Yellow">Yellow</span>: the onboard computer, the sensors and the
+  additional mounts.
+- <span style="color: Red">Red</span>: the power supply of the yellow layer.
+- <span style="color: DodgerBlue">Blue</span>: the powertrain with its own battery, because it
+  needs a different voltage.
 
 <figure style="width: 80%; text-align: center;">
 	<img src="../../figures/vehicle_parts.jpg" alt="Vehicle parts.">
-	<figcaption>Figure 1. Vehicle components from top to bottom: onboard computer, power supply and powertrain.</figcaption>
+	<figcaption>Figure 1. Vehicle layers from top to bottom: onboard computer, power supply and powertrain.</figcaption>
 </figure>
 
-### Power Supply System
+## Steering Servo
 
-#### Batteries
+1. Secure the servo to the chassis.
+2. Centre the servo before you connect the linkage: send it the car's `init_steer` count
+   (see [Steering Servo](../guides/vehicle-control/hardware.md#steering-servo)).
+3. Connect the servo horn to the steering linkage with the front wheels straight.
+4. Check that the wheels reach both ends without binding.
 
-There are two batteries for the respective two power supplies, namely the *upper power* and *lower power*. The batteries are shown in Figure 2. The upper power provides electricity to the on-board computer and sensors from a 22.2V 6S battery (1), while the lower power provides electricity to the DC motor and powertrain from a 7.4V 2S battery (2).
+Then [calibrate the steering](../tutorial/09-drive-the-vehicle.md#step-3-steering-calibration).
 
-Both batteries have a yellow XT60 power plug and a white JST-XH connector as shown in Figure 3. The JST-XH connector is plugged to a voltage monitor in Figure 4. It beeps when the voltage becomes low.
+## Hall Sensor and Magnets
+
+1. Clean the rim of the rear wheel.
+2. Glue the 12 magnets around it, evenly spaced (one every 30°), all with the same pole
+   facing the sensor.
+3. Fix the KY-003 module to the chassis, less than 5 mm from the path of the magnets. It must
+   not touch the wheel.
+4. With the sensor powered, turn the wheel by hand. The module's LED must blink once per
+   magnet. If it does not, adjust the position or the gap.
+
+Then [check the wheel speed](../tutorial/09-drive-the-vehicle.md#step-1-wheel-speed-sensor-check)
+with the car on the floor.
+
+## Batteries
+
+The *upper* battery (1 in Figure 2) powers the computer and the sensors. The *lower* battery
+(2) powers the motor and the steering. Voltages and loads are in
+[Power](../reference/hardware/wiring-diagrams.md#power).
 
 <figure style="width: 80%; text-align: center; margin: auto;">
 	<img src="../../figures/lipo_batteries.webp" alt="Lithium polymer battery examples.">
-	<figcaption>Figure 2. Lithium polymer battery examples.</figcaption>
+	<figcaption>Figure 2. Battery examples. The lower battery in the photo is a 2S pack; the vehicle now uses 3S.</figcaption>
 </figure>
+
+Each battery has a yellow XT60 power plug and a white JST-XH balance plug (Figure 3). Plug the
+JST-XH into a voltage monitor (Figure 4). It beeps when the voltage is low.
 
 <figure style="width: 50%; text-align: center; margin: auto;">
 	<img src="../../figures/battery_connectors.webp" alt="Battery connectors.">
-	<figcaption>Figure 3. Battery XT60 and JST-XH connector.</figcaption>
+	<figcaption>Figure 3. XT60 and JST-XH connectors.</figcaption>
 </figure>
 
 <figure style="width: 40%; text-align: center; margin: auto;">
@@ -54,36 +67,40 @@ Both batteries have a yellow XT60 power plug and a white JST-XH connector as sho
 	<figcaption>Figure 4. Battery voltage monitor.</figcaption>
 </figure>
 
-#### The Upper Power Supply
+### Upper Power
 
-The upper power start up process is shown in Figure 4. First, install the battery on the battery dock. Second, connect battery to the cable. Last, switch on the power supply demonstrated in Figure 5.
+!!! warning "Switch the power off before you install or remove the battery"
 
-Please be cautious that the power switch must be turned off before installing or removing the battery. It's necessary to protect the system from voltage spikes.
+    This protects the computer and the sensors from voltage spikes.
+
+1. Put the battery in its dock (1 in Figure 5).
+2. Connect the battery to the cable (2).
+3. Turn on the power switch (3, and Figure 6).
 
 <figure style="width: 80%; text-align: center; margin: auto;">
 	<img src="../../figures/battery_installation_steps.jpg" alt="Upper power start up procedure.">
-	<figcaption>Figure 4. Upper power start up procedure.</figcaption>
+	<figcaption>Figure 5. Upper power: dock (1), cable (2) and switch (3).</figcaption>
 </figure>
-
 
 <figure style="width: 80%; text-align: center; margin: auto;">
 	<img src="../../figures/upper_power_switch_with_arrow.jpg" alt="Turn on power switch">
-	<figcaption>Figure 5. Turn on upper power switch.</figcaption>
+	<figcaption>Figure 6. Upper power switch.</figcaption>
 </figure>
 
-#### The Lower Power Supply
+### Lower Power
 
-The lower power start up process is shown in Figure 6. The battery is installed in the dock in the bottom layer of the vehicle (1). Then, switch on the power (2).
+1. Put the battery in its dock in the bottom layer (1 in Figure 7).
+2. Turn on the switch (2).
 
 <figure style="width: 60%; text-align: center; margin: auto;">
 	<img src="../../figures/lower_power_installation.webp" alt="Lower power start up procedure">
-	<figcaption>Figure 6. Lower power start up procedure</figcaption>
+	<figcaption>Figure 7. Lower power: dock (1) and switch (2).</figcaption>
 </figure>
-
 
 ## Docks
 
-The vehicle has three docks to mount your favorite sensors. The figure below shows two kinds of builds with three docks marked on the figure: (1) the front dock, (2) the top dock and (3) the rear dock.
+The vehicle has three docks for sensors and communication equipment: the front dock (1), the
+top dock (2) and the rear dock (3). The figure shows two builds.
 
 <table align="center" border="0">
   <tbody>
@@ -98,7 +115,7 @@ The vehicle has three docks to mount your favorite sensors. The figure below sho
   </tbody>
 </table>
 
-The details of two builds are described in the table below.
+What each build carries:
 
 <table align="center" border="0">
   <thead>
@@ -147,6 +164,4 @@ The details of two builds are described in the table below.
   </tbody>
 </table>
 
-## Components and Wiring
-
-The vehicle incorporates essential components such as the chassis, body, onboard computer, among others, along with additional LiDARs and a 5G communication module. For detailed information on these elements and their wiring, please refer to the comprehensive guide in [Wiring Diagrams](../reference/hardware/wiring-diagrams.md).
+The usual combinations are in [Vehicle Build Variants](../platform-models.md).

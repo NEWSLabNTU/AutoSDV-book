@@ -1,13 +1,17 @@
-# Platform Models
+# Vehicle Build Variants
 
-| Feature              | Base        | 360° LiDAR | Solid-State        | Connected          |
-|----------------------|-------------|------------|--------------------|--------------------|
-| **LiDAR Model**      | -           | VLP-32C    | Robin-W            | Robin-W            |
-| **LiDAR FOV**        | -           | 360° × 40° | 120° × ?°[^1]         | 120° × ?°[^1]         |
-| **LiDAR Range**      | -           | 100m       | 150m               | 150m               |
-| **Localization**     | Vision only | NDT ready  | Development needed | Development needed |
-| **Remote Operation** | Manual      | No         | No                 | Yes (5G)           |
-| **Battery Life**     | 40 min      | 40 min     | 40 min             | 40 min             |
+Four builds share the same chassis, computer, camera and powertrain. They differ in the
+LiDAR and the 5G router.
+
+| | Base | 360° LiDAR | Solid-State | Connected |
+|---|---|---|---|---|
+| **LiDAR** | none | Velodyne VLP-32C or VLP-16 | Seyond Robin-W | Seyond Robin-W |
+| **5G router** | no | no | no | yes |
+| **Top dock** | free | LiDAR | free | 5G router |
+| **Front dock** | free | free | LiDAR | LiDAR |
+| **`sensor_suite`** | none shipped | `vlp32c_zed`, `vlp16_zed` | `robin_zed` | `robin_zed` |
+| **NDT localization** | no | yes | yes, with a narrower view | yes, with a narrower view |
+| **Battery life** | 40 min | 40 min | 40 min | 40 min |
 
 <table align="center" border="0" style="margin: 2em 0;">
   <tr>
@@ -40,151 +44,64 @@
   </tr>
 </table>
 
-- [Base Model](#base-model) - Core platform for customization
-- [360° LiDAR Model](#360-lidar-model) - Production-ready with Velodyne VLP-32C
-- [Solid-State Model](#solid-state-model) - Modern LiDAR with Seyond Robin-W
-- [Connected Model](#connected-model) - 5G-enabled with a solid-state LiDAR
-
----
+The parts are listed in [Core Components](reference/hardware/core-components.md). Fields of
+view, ranges and driver support are in the
+[Sensor Capability Matrix](reference/hardware/sensor-capability-matrix.md).
 
 ## Base Model
 
 <figure style="width: 50%; text-align: center; margin: auto;">
 	<img src="../figures/vehicle_side_1.png" alt="Base Model">
-	<figcaption>AutoSDV base platform ready for customization</figcaption>
+	<figcaption>The base vehicle, without a LiDAR</figcaption>
 </figure>
 
-The core AutoSDV platform with compute, vision, and control capabilities. Ideal for vendors integrating their own sensors.
-
-### Core Components
-
-| Component           | Specification                |
-|---------------------|------------------------------|
-| **Chassis**         | Tekno TKR9500 16×11×5" truck |
-| **Computer**        | NVIDIA Jetson AGX Orin 64GB  |
-| **Storage**         | 1TB NVMe SSD                 |
-| **Camera**          | ZED X Mini Stereo            |
-| **ZED Link**        | Capture Card for ZED         |
-| **IMU**             | ZED X Mini built-in          |
-| **Hall Sensor**     | KY-003 wheel encoder         |
-| **Upper Battery**   | 22.2V 6S 5000mAh LiPo        |
-| **Lower Battery**   | 11.1V 3S LiPo (ESC)          |
-| **Motor**           | Brushless 4274/1500kv        |
-| **ESC**             | 60A Brushless controller     |
-| **Servo**           | High-torque digital          |
-| **PWM Driver**      | PCA9685 16-channel           |
-| **DC-DC Converter** | 24V→12V 10A                  |
-| **Circuit Breaker** | 30A safety switch            |
-
-### Available Interfaces
-
-- **Ethernet**: 10GbE port for high-speed LiDAR connection
-- **USB**: 4x USB 3.2 Type-A, 2x USB Type-C with USB 3.2
-- **GPIO**: 40-pin header with I2C, SPI, UART, PWM
-- **PCIe**: M.2 Key M and Key E slots for expansion
-- **Display**: DisplayPort
-
----
+The vehicle with its computer, camera and powertrain, ready for your own sensors. The shipped
+[localization methods](guides/localization-methods.md) all need a LiDAR, so this build does
+not localize until you add one. To connect a sensor of your own, see
+[Adding a Sensor](guides/sensor-integration/adding-sensor.md).
 
 ## 360° LiDAR Model
 
-<figure style="width: 50%; text-align: center; margin: auto;">
-	<img src="../figures/model_velodyne_32c.webp" alt="360° LiDAR Model">
-	<figcaption>AutoSDV with Velodyne VLP-32C 360° LiDAR</figcaption>
-</figure>
+A spinning Velodyne on the top dock. It sees all around the car, which suits mapping and NDT
+localization.
 
-Production-ready configuration with proven Autoware integration. Features full NDT localization support.
+<div class="grid" markdown style="grid-template-columns: repeat(3, 1fr);">
 
-### Additional Components
+![car A, side](figures/vehicles/car-a/side.webp)
 
-| Component       | Specification      |
-|-----------------|--------------------|
-| **LiDAR**       | Velodyne VLP-32C   |
-| **LiDAR Mount** | Top center bracket |
+![car A, front-three-quarter](figures/vehicles/car-a/front-three-quarter.webp)
 
-### LiDAR Specifications
-- **Field of View**: 360° × 40°
-- **Range**: 100m
-- **Points/Second**: 600,000
-- **Channels**: 32
-- **Connection**: Ethernet
+![car A, rear-three-quarter](figures/vehicles/car-a/rear-three-quarter.webp)
 
+![car A, front](figures/vehicles/car-a/front.webp)
 
----
+![car A, rear](figures/vehicles/car-a/rear.webp)
+
+![car A, top](figures/vehicles/car-a/top.webp)
+
+</div>
+
+*A car with a Velodyne VLP-16 on the top bracket, the ZED X Mini at the front, and the Jetson
+AGX Orin under the LiDAR (instance `car_a`). Click a photo to enlarge it.*
 
 ## Solid-State Model
 
-<figure style="width: 50%; text-align: center; margin: auto;">
-	<img src="../figures/model_robin-w.webp" alt="Solid-State Model">
-	<figcaption>AutoSDV with Seyond Robin-W solid-state LiDAR</figcaption>
-</figure>
-
-Modern solid-state LiDAR platform with high point density. Localization features require development.
-
-### Additional Components
-
-| Component       | Specification        |
-|-----------------|----------------------|
-| **LiDAR**       | Seyond Robin-W       |
-| **LiDAR Mount** | Front-facing bracket |
-
-
-### LiDAR Specifications
-
-- **Field of View**: 120° × ?°[^1]
-- **Range**: 150m
-- **Points/Second**: 750,000
-- **Technology**: Solid-state (no moving parts)
-- **Connection**: Ethernet
-
-
----
+A Seyond Robin-W on the front dock (instances `car_b` and `car_c`). It has no moving parts
+and a high point density, but it sees only 120° ahead. NDT localization works, and indoors it
+needs denser input than the default; see
+[Route Planning and Autonomous Driving](tutorial/13-ndt-lap.md).
 
 ## Connected Model
 
-<figure style="width: 50%; text-align: center; margin: auto;">
-	<img src="../figures/model_cube1_moxa-5g.webp" alt="Connected Model">
-	<figcaption>AutoSDV with a solid-state LiDAR and a 5G gateway</figcaption>
-</figure>
+The solid-state build with a 5G router on the top dock, for a remote connection to the car.
+The router takes the place of a top-mounted LiDAR.
 
-Connected platform enabling remote operation and fleet management. Note: 5G module occupies top mount position.
+- The build weighs 11.3 kg, 33% more than without the 5G kit.
+- It needs a 5G/LTE data plan or a private 5G network. See
+  [5G/LTE Deployment](reference/networking/5g-deployment.md).
+- The photo at the top shows it with a Blickfeld Cube1, which is end of life.
 
-### Additional Components
+## Related
 
-| Component       | Specification      |
-|-----------------|--------------------|
-| **LiDAR**       | Seyond Robin-W     |
-| **5G Module**   | MOXA OnCell G4302  |
-| **LiDAR Mount** | Front bracket      |
-| **5G Mount**    | Top center bracket |
-
-### LiDAR Specifications
-- **Field of View**: 120° × ?°[^1]
-- **Range**: 150m
-- **Points/Second**: 750,000
-- **Technology**: Solid-state (no moving parts)
-- **Connection**: Ethernet
-
-### 5G Specifications
-
-*Note: The MOXA OnCell G4302 is shown as an example 5G gateway. The actual 5G module selection is vendor-specific and can be customized based on deployment requirements.*
-
-- **Network**: 5G/LTE with fallback
-- **SIM Slots**: Dual SIM for carrier redundancy
-- **Features**: Remote operation, telemetry streaming, OTA updates
-
-### System Specifications
-- **Weight**: 11.3 kg (33% heavier due to 5G kit)
-- **Battery Life**: 40 minutes (upper), 2+ hours (lower)
-- **Connectivity**: Requires 5G/LTE data plan
-
-## Next Steps
-
-- [Hardware Assembly Guide](./getting-started/hardware-assembly.md) - Build instructions
-- [Software Installation](./getting-started/installation/overview.md) - Software setup
-
-[^1]: The Robin-W's vertical field of view is not settled — this book
-    has said 25°, the repository's research note says 70°, and nothing in
-    the tree resolves it. See
-    [Sensor Capability Matrix](reference/hardware/sensor-capability-matrix.md)
-    for what would settle it.
+- [Vehicle Assembly](getting-started/hardware-assembly.md): build instructions
+- [Software Installation](getting-started/installation/overview.md): software setup

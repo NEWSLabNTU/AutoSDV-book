@@ -1,169 +1,157 @@
 # Adding a New Sensor
 
-Quick checklist for integrating a new sensor into AutoSDV.
+A checklist for giving AutoSDV a sensor it does not support yet. The
+[Integration Walkthrough](./integration-walkthrough.md) follows one sensor, the Robin-W,
+through the same files; read it first.
 
-## Before You Start
+In the paths below, `<kit>` is `src/sensor_kit/autosdv_sensor_kit_launch` and `<car>` is
+`src/param/autoware_individual_params/individual_params/config/<vehicle_id>`.
 
-**Understand the system first**: Read [Integration Walkthrough](./integration-walkthrough.md) to see how Robin-W LiDAR is integrated. This gives you the complete picture of how sensors work in AutoSDV.
+## Requirements
 
-**Prerequisites**:
-- Physical sensor hardware
-- Sensor specs (power, interface, data format)
-- ROS 2 driver package (vendor-provided or custom)
+- the sensor, with its power, interface and data format known
+- a ROS 2 driver package, from the vendor or your own
 
 ## Integration Checklist
 
-### 1. Get the Driver Working
+### 1. Driver
+
+Add the driver as a submodule and run it alone before touching AutoSDV:
 
 ```bash
-# Add driver package to src/sensor_component/external/
-cd src/sensor_component/external/
-git submodule add <driver_repository_url>
-
-# Build standalone
-colcon build --packages-select <driver_package>
+cd ~/AutoSDV
+git submodule add <driver_repository_url> src/sensor_component/external/<driver>
+colcon build --base-paths src --symlink-install \
+    --cmake-args -DCMAKE_BUILD_TYPE=Release --packages-select <driver_package>
 source install/setup.bash
-
-# Test independently
 ros2 launch <driver_package> <launch_file>
-
-# Verify topic publishes data
-ros2 topic hz /<sensor_topic>
-ros2 topic echo /<sensor_topic> --once
 ```
 
-✅ **Checkpoint**: Driver runs and publishes data
+In a second terminal, check the rate and one message:
 
-### 2. Measure Physical Position
+```bash
+ros2 topic hz /<driver_topic>
+ros2 topic echo /<driver_topic> --once
+```
 
-Measure sensor position relative to `sensor_kit_base_link`:
-- X: forward/backward (meters)
-- Y: left/right (meters)
-- Z: up/down (meters)
+### 2. Mounting Position
 
-Check if sensor uses non-standard coordinates (like Robin-W):
-- Calculate rotation: roll, pitch, yaw (radians)
-- See [Integration Walkthrough](./integration-walkthrough.md#why-the-strange-rotation) for example
+Measure the sensor's position from `sensor_kit_base_link`: `x` forward, `y` left, `z` up,
+in metres. If its axes differ from x forward, y left, z up, work out the rotation too;
+see [Mounting Rotation](./integration-walkthrough.md#mounting-rotation).
 
-### 3. Add to Calibration
+### 3. Calibration Entry
 
-**File**: `src/sensor_kit/autosdv_sensor_kit_description/config/sensor_kit_calibration.yaml`
+Each car has its own calibration file. Add the sensor to **every** car's file and to
+`config/default`: the robot description is shared, so a car without the entry fails to
+start.
+
+**File**: `<car>/autosdv_sensor_kit/sensor_kit_calibration.yaml`
 
 ```yaml
 sensor_kit_base_link:
-  your_sensor_link:
-    x: 0.15       # Your measured values
+  your_sensor:
+    x: 0.15
     y: 0.0
     z: 0.20
-    roll: 0.0     # Rotation if needed
+    roll: 0.0     # radians
     pitch: 0.0
     yaw: 0.0
 ```
 
-### 4. Add to URDF
+### 4. Robot Description
 
-**File**: `src/sensor_kit/autosdv_sensor_kit_description/urdf/sensor_kit.xacro`
+**File**: `<kit>/autosdv_sensor_kit_description/urdf/sensor_kit.xacro`
 
 ```xml
-<!-- Your Sensor -->
-<link name="your_sensor_link"/>
-
 <joint name="your_sensor_joint" type="fixed">
   <origin
-    xyz="${calibration['sensor_kit_base_link']['your_sensor_link']['x']} ..."
-    rpy="${calibration['sensor_kit_base_link']['your_sensor_link']['roll']} ..."
+    xyz="${calibration['sensor_kit_base_link']['your_sensor']['x']}
+         ${calibration['sensor_kit_base_link']['your_sensor']['y']}
+         ${calibration['sensor_kit_base_link']['your_sensor']['z']}"
+    rpy="${calibration['sensor_kit_base_link']['your_sensor']['roll']}
+         ${calibration['sensor_kit_base_link']['your_sensor']['pitch']}
+         ${calibration['sensor_kit_base_link']['your_sensor']['yaw']}"
   />
   <parent link="sensor_kit_base_link"/>
-  <child link="your_sensor_link"/>
+  <child link="your_sensor"/>
 </joint>
+<link name="your_sensor"/>
 ```
 
-### 5. Add to Launch File
+!!! warning "Comments in this file"
 
-**File**: `src/sensor_kit/autosdv_sensor_kit_launch/launch/<sensor_type>.launch.xml`
+    Do not write a colon followed by a space inside an XML comment here. The comment
+    ends up in a launch parameter, and the stack then never starts.
+
+### 5. Launch Entry
+
+**File**: `<kit>/autosdv_sensor_kit_launch/launch/<type>.launch.xml`, where `<type>` is
+`lidar`, `camera`, `imu` or `gnss`. For a LiDAR:
 
 ```xml
-<group if="$(eval &quot;'$(var sensor_model)' == 'your_sensor'&quot;)">
-
-  <!-- Launch driver -->
-  <include file="$(find-pkg-share your_driver)/launch/your_sensor.launch.py">
-    <arg name="config" value="$(var sensor_model_param_path)/your_sensor.param.yaml"/>
+<group if="$(eval &quot;'$(var lidar_model)'=='your_sensor'&quot;)">
+  <include file="$(find-pkg-share your_driver)/launch/your_sensor.launch.xml"
+           if="$(var launch_driver)">
+    <arg name="frame_id" value="your_sensor"/>
   </include>
-
-  <!-- Remap to Autoware standard -->
-  <remap from="/<driver_topic>" to="/sensing/<type>/<name>/<data>"/>
-
 </group>
 ```
 
-### 6. Create Parameter File
+The driver's `frame_id` must be the link name from step 4. The file runs inside the
+`/sensing/lidar` namespace, so a driver that publishes a relative topic `points` ends up
+on `/sensing/lidar/points`. Put the driver's own parameters in
+`<kit>/autosdv_sensor_kit_launch/config/`.
 
-**File**: `src/param/autoware_individual_params/.../your_sensor.param.yaml`
+### 6. Point Cloud Preprocessor
 
-```yaml
-/**:
-  ros__parameters:
-    frame_id: "your_sensor_link"
-    # Add sensor-specific parameters
-```
+LiDARs only. Autoware reads `/sensing/lidar/concatenated/pointcloud`, which the
+preprocessor makes from the raw topic, so it has to know that topic.
 
-### 7. Add Launch Argument
-
-**File**: `src/launcher/autosdv_launch/launch/autosdv.launch.yaml`
+**File**: `<kit>/autosdv_sensor_kit_launch/launch/pointcloud_preprocessor.launch.py`
 
 ```python
-sensor_model_param = DeclareLaunchArgument(
-    'sensor_model',
-    choices=['existing', 'models', 'your_sensor'],  # Add your sensor
-)
+LIDAR_TOPICS = {
+    ...
+    "your_sensor": "/sensing/lidar/points",
+}
 ```
 
-### 8. Test Integration
+Add the model to `DESKEWABLE` as well only if its points carry a time offset
+(`PointXYZIRCAEDT`); `pointcloud_backend:=cuda` needs that.
+
+### 7. Sensor Suite
+
+Optional. `lidar_model:=your_sensor` already works. To select the whole sensor set by one
+name, add a suite: a block of `suite_*` values in
+`<kit>/autosdv_sensor_kit_launch/launch/sensing.launch.xml`, copied from an existing one.
+Then make it a car's default in `<car>/autosdv.preset.yaml`.
+
+### 8. Integration Test
 
 ```bash
-# Rebuild
 just build
-
-# Launch with your sensor
-just launch "sensor_model:=your_sensor"
-
-# Verify topic in Autoware namespace
-ros2 topic list | grep /sensing
-ros2 topic hz /sensing/<type>/<name>/<data>
-
-# Verify TF transform
-ros2 run tf2_tools view_frames
-evince frames.pdf  # Check your_sensor_link exists
-
-# Check transform values
-ros2 run tf2_ros tf2_echo sensor_kit_base_link your_sensor_link
+just launch vehicle_id:=<car> lidar_model:=your_sensor
 ```
 
-✅ **Checkpoint**: Sensor works in full AutoSDV system, data flows correctly
+```bash
+ros2 topic hz /sensing/lidar/points                      # the driver
+ros2 topic hz /sensing/lidar/concatenated/pointcloud     # what Autoware reads
+ros2 run tf2_ros tf2_echo sensor_kit_base_link your_sensor
+```
 
-## Common Issues
+In RViz, set the fixed frame to `base_link`: the floor must be flat and below the car, and
+a person standing in front must appear in front.
 
-**Wrong orientation in RViz**:
-- Verify calibration rotation values (roll, pitch, yaw)
-- Check sensor coordinate system vs ROS standard
-- See Robin-W example for coordinate transformation
+## Troubleshooting
 
-**Topic not found**:
-- Check `<remap>` in launch file
-- Verify driver topic name matches
-- Use absolute paths: `/sensing/...`
+| symptom | check |
+|---|---|
+| the cloud is rotated or upside down | the calibration rotation, and the sensor's own axes |
+| the raw topic is missing | the driver alone (step 1), then the network or USB connection |
+| the raw topic works, `concatenated/pointcloud` does not | the `LIDAR_TOPICS` entry (step 6) |
+| no transform to the sensor | the link name against the driver's `frame_id` |
+| the stack does not start after a URDF change | a missing calibration key in this car's file, or a colon and space in a comment |
 
-**TF transform missing**:
-- Rebuild after URDF changes: `just build`
-- Check URDF syntax: `check_urdf sensor_kit.urdf`
-
-**No data published**:
-- Test driver standalone first
-- Check network/USB connection
-- Verify driver parameters
-
-## Next Steps
-
-- **Sensor-specific guides**: [LiDAR](./lidar.md), [Camera](./camera.md), [IMU](./imu.md), [GNSS](./gnss.md)
-- **Troubleshooting**: Check logs in `play_log/latest/`, enable debug logging
-- **Documentation**: Document your sensor configuration for future reference
+The logs are in `play_log/latest/`. Settings of the supported sensors:
+[LiDAR](./lidar.md), [Camera](./camera.md), [IMU](./imu.md), [GNSS](./gnss.md).

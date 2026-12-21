@@ -1,7 +1,7 @@
 # 3. Logging Simulation
 
 The same stack as the last page, with sensing, localization and perception put
-back — fed from a recording of a real drive instead of from hardware.
+back, fed from a recording of a real drive instead of from hardware.
 
 One thing changes, and it changes everything: **the vehicle is no longer told
 where it is.** It has to work that out, ten times a second, by matching LiDAR
@@ -14,10 +14,10 @@ This is what [step 1](./01-first-run.md) ran for you.
   <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 8px;">
     <source src="../../figures/logging_sim_video/logging-sim.webm" type="video/webm">
   </video>
-  <figcaption>Two terminals, then the moment that matters: the stack launches, the recording starts, a pose is clicked in RViz — and the scattered live scan snaps onto the map and stays there as the vehicle drives.</figcaption>
+  <figcaption>Two terminals, then the moment that matters: the stack launches, the recording starts, a pose is clicked in RViz, and the scattered live scan snaps onto the map and stays there as the vehicle drives.</figcaption>
 </figure>
 
-## What you need
+## Requirements
 
 **The map is already there.** `data/COSS-map-planning` is committed to the
 repository, so cloning it gave you the point cloud, the lanelet2 map and the
@@ -33,13 +33,13 @@ What that does, so none of it is a surprise:
 
 | | |
 |---|---|
-| needs | `synology-dl`, which it installs with `cargo install` if missing — so [Rust](https://rustup.rs/) must be present, or it stops and says so |
+| needs | `synology-dl`, which it installs with `cargo install` if missing, so [Rust](https://rustup.rs/) must be present, or it stops and says so |
 | downloads | a 1.6 GiB zip from the lab's Synology Drive |
 | leaves | `data/rosbags/outdoor_20251226_153115`, 2.8 GiB, zip deleted |
 | needs free | about 4.4 GiB while it works, 2.8 GiB after |
 | verifies | the SHA-256 of the `.db3`, and deletes the download if it fails |
 
-Run it twice and the second run checks the checksum and exits — so it is safe in
+Run it twice and the second run checks the checksum and exits, so it is safe in
 a script, and safe to re-run if a download was interrupted.
 
 `just demo run` fetches it automatically, so you may already have it.
@@ -51,39 +51,32 @@ a script, and safe to re-run if a download was interrupted.
     directory to each machine beforehand, or hand out a USB drive; the checksum
     check then makes `just coss download-rosbag` a no-op rather than a download.
 
-## Launch it — two terminals
+## Launch
 
 Both terminals need [the environment](../concepts/environment.md).
 
-**Terminal 1 — the stack:**
+**Terminal 1, the stack:**
 
 ```bash
 source install/setup.bash
 
-play_launch launch autosdv_launch logging_simulation.launch.yaml \
+play_launch launch autosdv_launch logging_simulator.launch.yaml \
   pose_source:=ndt \
   launch_perception:=false
 ```
 
 `pose_source:=ndt` picks the CPU scan matcher over the CUDA one, and
-`launch_perception:=false` leaves the object-detection models unstarted — between
+`launch_perception:=false` leaves the object-detection models unstarted. Between
 them, that is what makes this run on any machine. The next section says why.
 
-??? note "The `just` shortcuts"
-
-    ```bash
-    just coss logging-sim      # terminal 1: this stack
-    just coss play-rosbag      # terminal 2: the recording, below
-    ```
-
-    The same commands, with the web UI address added. Use them once you are past
-    this tutorial.
+Mind the `.yaml`: a `logging_simulator.launch.xml` sits beside it. That one is Autoware's
+version, and does not know AutoSDV's sensors.
 
 Wait for it. The point cloud map is 4.9 million points and takes tens of seconds
 to load; the scan matcher cannot do anything until it has finished. Starting the
 recording early simply wastes the beginning of it.
 
-**Terminal 2 — the data:**
+**Terminal 2, the data:**
 
 ```bash
 source install/setup.bash
@@ -93,10 +86,10 @@ ros2 bag play data/rosbags/outdoor_20251226_153115 --clock
 
 !!! danger "`--clock` is not optional"
 
-    `logging_simulation.launch.yaml` sets `use_sim_time:=true`, so the entire
+    `logging_simulator.launch.yaml` sets `use_sim_time:=true`, so the entire
     stack runs on simulated time taken from the `/clock` topic. Without
     `--clock`, nothing publishes that topic, the clock never advances, and the
-    system sits there doing nothing at all — with no error.
+    system sits there doing nothing at all, with no error.
 
     This is the single most common failure on this page. If nothing happens,
     check this first:
@@ -113,14 +106,14 @@ ros2 bag play data/rosbags/outdoor_20251226_153115 --clock
     just coss logging-sim gpu  # cuda_ndt and perception, if you have a GPU
     ```
 
-## If you have no NVIDIA GPU — or a very new one
+## Running without a Supported GPU
 
 
 The defaults assume one: `pose_source:=cuda_ndt` needs CUDA, and perception
 loads TensorRT models. Two arguments remove both requirements:
 
 ```bash
-play_launch launch autosdv_launch logging_simulation.launch.yaml \
+play_launch launch autosdv_launch logging_simulator.launch.yaml \
   pose_source:=ndt \
   launch_perception:=false
 ```
@@ -149,11 +142,11 @@ running out of budget looks like.
     ```
 
     The launcher reports every node ready either way, and **nothing** downstream
-    publishes — not the matcher, not even the EKF — so the symptom is a stack
+    publishes (not the matcher, not even the EKF), so the symptom is a stack
     that starts perfectly and localizes not at all.
 
     No rebuild fixes this, because nothing is compiled in advance. Point the
-    workspace at a toolkit new enough for the card — sm_120 needs CUDA 12.8 —
+    workspace at a toolkit new enough for the card (sm_120 needs CUDA 12.8)
     and it works unchanged:
 
     ```bash
@@ -162,7 +155,7 @@ running out of budget looks like.
     ```
 
     `.envrc` resolves `CUDA_HOME`, then `CUDA_PATH`, then `/usr/local/cuda`, and
-    puts that toolkit's `lib64` on `LD_LIBRARY_PATH` — which is what selects the
+    puts that toolkit's `lib64` on `LD_LIBRARY_PATH`, which is what selects the
     NVRTC that runs. With CUDA 12.8 selected, the same replay publishes poses at
     the sensor's full rate.
 
@@ -170,14 +163,14 @@ running out of budget looks like.
     through. The Jetson Orin the vehicle runs on is compute capability 8.7 and
     unaffected either way.
 
-## Seeding the initial pose
+## Initial Pose
 
 NDT needs somewhere to start. It refines an estimate; it does not search the
 whole map.
 
-- **In RViz** — `2D Pose Estimate`, as in the planning simulation, clicked near
+- **In RViz**: `2D Pose Estimate`, as in the planning simulation, clicked near
   where the recording starts.
-- **Automatically** — `just coss demo` publishes a known pose 8 seconds into
+- **Automatically**: `just coss demo` publishes a known pose 8 seconds into
   playback, which is what makes its results reproducible. Without that seed, two
   runs of the same recording can differ.
 
@@ -192,7 +185,7 @@ does nothing.
     | the drive's start | −1.84 | −8.28 | ≈ 175° |
 
     Metres in the `map` frame. NDT refines whatever you give it, so clicking
-    within a couple of metres and roughly along the road is enough — it is the
+    within a couple of metres and roughly along the road is enough; it is the
     *heading* that matters most, because a pose facing the wrong way down the
     road will not converge.
 
@@ -201,7 +194,7 @@ with about 20 m of scatter and disagrees with the direction of travel, so
 letting it seed localization puts the vehicle somewhere different every time.
 That is a realistic problem, not a quirk of this dataset.
 
-## Watch it
+## Replay Monitoring
 
 !!! warning "The vehicle is parked for the first 116 seconds"
 
@@ -210,7 +203,7 @@ That is a realistic problem, not a quirk of this dataset.
     of a stationary vehicle is the recording.
 
 **In RViz**, the thing to look at is the live point cloud against the map. If
-localization is working, the cloud sits *on* the map — walls line up with walls.
+localization is working, the cloud sits *on* the map: walls line up with walls.
 If it is failing, the cloud slides relative to the map, or sits beside it at a
 constant offset. That visual is more reliable than any node's self-reported
 state.
@@ -233,9 +226,9 @@ python3 scripts/testing/localization/ndt_quality_report.py
 python3 scripts/testing/localization/ndt_alignment_report.py
 ```
 
-## Reading the result
+## Results Report
 
-The metrics `just demo run` prints — and that these scripts produce — are worth
+The metrics `just demo run` prints (and that these scripts produce) are worth
 understanding once.
 
 | Metric | Meaning | Healthy |
@@ -265,7 +258,7 @@ understanding once.
 The most informative split is **`init` versus `track`**: while parked, matching
 is easy, because each scan resembles the last. Once the vehicle moves, the same
 work costs roughly twice as much. If a machine is marginal, that is where it
-fails — not at startup.
+fails, not at startup.
 
 ## Troubleshooting
 
@@ -275,7 +268,7 @@ fails — not at startup.
 it was set too far from the truth for NDT to converge. Set it again, closer.
 
 **The cloud drifts away from the map partway through.** The match was lost.
-Watch NVTL — it will have collapsed before the visual drift was obvious.
+Watch NVTL: it will have collapsed before the visual drift was obvious.
 
 **Topics exist but nothing subscribes.** Compare QoS on both ends:
 
@@ -284,28 +277,28 @@ ros2 topic info -v /sensing/lidar/concatenated/pointcloud
 ```
 
 A `RELIABLE` subscriber will not receive from a `BEST_EFFORT` publisher. See
-[Inspecting a Running System](../concepts/inspecting.md).
+[Runtime Inspection](../concepts/inspecting.md).
 
 **Perception takes minutes to start.** TensorRT compiling engines. Run
-`just setup-autoware-data` then `just build-engines` once — without the first,
+`just setup-autoware-data` then `just build-engines` once; without the first,
 the engines cannot be cached and it happens on *every* launch.
 
-## Compare the localization methods
+## Localization Method Comparison
 
 The replay is the right place to compare them, because the input is byte for
 byte identical every run:
 
 ```bash
-play_launch launch autosdv_launch logging_simulation.launch.yaml pose_source:=cuda_ndt
-play_launch launch autosdv_launch logging_simulation.launch.yaml pose_source:=ndt
-play_launch launch autosdv_launch logging_simulation.launch.yaml pose_source:=mcl
+play_launch launch autosdv_launch logging_simulator.launch.yaml pose_source:=cuda_ndt
+play_launch launch autosdv_launch logging_simulator.launch.yaml pose_source:=ndt
+play_launch launch autosdv_launch logging_simulator.launch.yaml pose_source:=mcl
 ```
 
 `mcl` needs an occupancy grid rather than a point cloud map, and a 2-D
 `LaserScan` rather than a 3-D cloud. See
 [Localization Methods](../guides/localization-methods.md).
 
-## What you have now seen
+## Summary
 
 | | Planning simulation | Logging simulation |
 |---|---|---|
@@ -314,5 +307,5 @@ play_launch launch autosdv_launch logging_simulation.launch.yaml pose_source:=mc
 | Sensor data | none | a real recording |
 | Hardest part | choosing a good goal | staying localized |
 
-**Next:** [4. Behind the Recipe](./04-behind-the-recipe.md) — what `just demo run`
+**Next:** [4. Launch Layers](./04-behind-the-recipe.md), what `just demo run`
 was actually doing all along.

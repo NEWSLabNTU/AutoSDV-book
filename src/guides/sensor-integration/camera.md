@@ -1,205 +1,105 @@
 # Camera Sensors
 
-Configuration details for supported camera models.
+Configuration of the ZED X Mini (`camera_model:=zedxm`) and of USB cameras
+(`camera_model:=usb`). `camera_model:=none` starts no camera; with `imu_source:=zed` the
+ZED then runs for its IMU alone.
 
-## Supported Models
-
-| Model | Type | Resolution | Frame Rate | Features | Config |
-|-------|------|------------|------------|----------|--------|
-| **ZED X Mini** | Stereo | 1920×1200 | 15-60 FPS | Depth, IMU, AI Detection | `camera_model:=zedxm` |
-| **USB Camera** | Monocular | Varies | 30 FPS | Basic imaging | `camera_model:=usb` |
+Files named here are in
+`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/` unless a path says
+otherwise.
 
 ## ZED X Mini
 
-### Prerequisites
+| | |
+|---|---|
+| Connection | GMSL to a ZED Link Duo capture card in the Jetson |
+| Software | ZED SDK 5.4.1; see [ZED SDK Installation](../../getting-started/installation/zed-sdk.md) |
+| Driver | `zed_components`, in the submodule `src/sensor_component/external/zed-ros2-wrapper/` |
+| Launch file | `launch/zed_with_object_detection.launch.xml` |
+| Mount frame | `zedxm_camera_link`, from the car's `sensor_kit_calibration.yaml` |
 
-**Hardware**: NVIDIA Jetson with ZED Link Duo capture card (GMSL connection)
-**Software**: ZED SDK 5.1.2 (see Installation Guide)
+### ZED Topics
 
-### Connection
+| Topic | Content |
+|---|---|
+| `/sensing/camera/zedxm/rgb/color/rect/image` | rectified color image; `/compressed` is appended for the compressed one |
+| `/sensing/camera/zedxm/rgb/color/rect/camera_info` | its camera info |
+| `/sensing/camera/zedxm/point_cloud/cloud_registered` | colored point cloud |
+| `/sensing/camera/zedxm/imu/data` | IMU; see [IMU Sensors](./imu.md) |
+| `/sensing/camera/zedxm/obj_det/objects` | detected objects, ZED message type |
+| `/perception/object_recognition/detection/camera_objects` | the same objects as Autoware messages |
 
-```
-ZED X Mini → GMSL Cable → ZED Link Duo → PCIe → Jetson
-```
+Images and clouds are published only while something subscribes to them.
 
-Verify detection:
-```bash
-lspci | grep NVIDIA        # Check ZED Link card
-ZED_Explorer               # Test camera with GUI
-```
+### ZED Parameters
 
-### Driver Package
+The driver loads these files in order, and a later file overrides an earlier one:
 
-**Location**: `src/sensor_component/external/zed-ros2-wrapper/`
-**Package**: `zed_components` (composable node architecture)
-**Plugin**: `stereolabs::ZedCamera`
+| File | Loaded | Content |
+|---|---|---|
+| `zed_wrapper/config/common_stereo.yaml` | always | settings common to all ZED models |
+| `zed_wrapper/config/zedxm.yaml` | always | resolution, frame rate, exposure |
+| `config/zed_object_detection.yaml` | with object detection | AutoSDV's detection settings |
+| `config/zed_imu_qos.yaml` | always | makes the IMU topic Reliable, as `imu_corrector` requires |
 
-### Special: Namespace Workaround
+| Parameter | Value | Options |
+|---|---|---|
+| `general.grab_resolution` | `HD1200` | `HD1200`, `HD1080`, `SVGA`, `AUTO` |
+| `general.grab_frame_rate` | 30 | HD1200 and HD1080: 15, 30, 60. SVGA: up to 120 |
+| `general.pub_frame_rate` | 0 (the grab rate); 15 with object detection | at most the grab rate |
+| `depth.depth_mode` | `NEURAL_LIGHT` | `NONE`, `NEURAL_LIGHT`, `NEURAL`, `NEURAL_PLUS` |
+| `depth.point_cloud_freq` | 10; 15 with object detection | at most the grab rate |
 
-ZED Python launch file doesn't respect XML namespaces. **Solution**: Load composable node directly in XML.
-
-**Correct configuration**:
-```xml
-<!-- Container with ABSOLUTE namespace -->
-<node_container
-  pkg="rclcpp_components"
-  exec="component_container_isolated"
-  name="zed_container"
-  namespace="/sensing/camera/zedxm">  <!-- Starts with / -->
-</node_container>
-
-<!-- Load composable node -->
-<load_composable_node target="/sensing/camera/zedxm/zed_container">
-  <composable_node pkg="zed_components" plugin="stereolabs::ZedCamera" ...>
-</load_composable_node>
-```
-
-This creates topics at `/sensing/camera/zedxm/*` correctly.
-
-### Built-in IMU
-
-ZED has integrated 6-axis IMU (400 Hz, factory-calibrated).
-
-**Enable in ZED config**:
-```yaml
-sensors.sensors_image_sync: true
-sensors.publish_imu_tf: true
-```
-
-**IMU relay pattern**:
-```
-ZED Driver → /sensing/camera/zedxm/imu/data
-               ↓ (relay node)
-          /sensing/imu/zed/imu_raw → Autoware EKF
-```
-
-Relay configuration:
-```xml
-<node pkg="topic_tools" exec="relay" name="zed_imu_relay">
-  <remap from="/sensing/camera/zedxm/imu/data" to="/sensing/imu/zed/imu_raw"/>
-</node>
-```
+`depth_mode: NONE` also turns off positional tracking and object detection.
 
 ### Object Detection
 
-ZED SDK includes AI-based object detection (persons, vehicles, animals).
+`enable_zed_object_detection:=true` or `false` overrides the suite: `robin_zed` and
+`vlp32c_zed` turn it on, `vlp16_zed` leaves it off. The settings in
+`config/zed_object_detection.yaml`:
 
-**Enable**:
-```xml
-<param name="object_detection.od_enabled" value="true"/>
-<param name="object_detection.model" value="MULTI_CLASS_BOX_MEDIUM"/>
-<param name="object_detection.confidence_threshold" value="50.0"/>
-```
+| Parameter | Value |
+|---|---|
+| `object_detection.detection_model` | `MULTI_CLASS_BOX_ACCURATE` (also `_MEDIUM`, `_FAST`) |
+| `object_detection.max_range` | 20 m |
+| `object_detection.class.<class>.enabled` | people, vehicle, animal |
+| `object_detection.class.<class>.confidence_threshold` | 40 for those three |
 
-**Output**: `/sensing/camera/zedxm/obj_det/objects` (ZED format)
+The SDK 4 parameter names (`model`, `mc_people`, a single `confidence_threshold`) no
+longer exist.
 
-**Disable for performance**:
-```bash
-just launch "enable_zed_object_detection:=false"
-```
+### Namespace Workaround
 
-### Configuration Options
+The wrapper's own `zed_camera.launch.py` ignores the namespace of an XML launch file that
+includes it. The sensor kit therefore loads the component `stereolabs::ZedCamera` itself,
+into the container `/sensing/camera/zedxm/zed_container`. Do the same in a launch file of
+your own.
 
-**Depth Mode**:
-```yaml
-depth.depth_mode:
-  NEURAL        # Best quality (GPU-intensive)
-  ULTRA         # High quality
-  QUALITY       # Standard
-  PERFORMANCE   # Fast
-```
+The container is started without `DISPLAY` and `LD_PRELOAD`, because the ZED's capture
+library fails to open the camera with a VNC display or VirtualGL loaded.
 
-**Frame Rate**:
-```yaml
-general.grab_frame_rate: 15  # or 30, 60
-```
-
-**Resolution**:
-```yaml
-general.grab_resolution:
-  HD2K    # 2208×1242 (highest)
-  HD1080  # 1920×1080
-  HD720   # 1280×720
-  VGA     # 672×376 (lowest latency)
-```
-
-### Test Standalone
+### ZED Tools
 
 ```bash
-# ZED SDK test
-ZED_Explorer
-
-# ROS 2 wrapper test
-ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedxm
-
-# Verify topics
-ros2 topic list | grep zedxm
-ros2 topic hz /zedxm/zed_node/rgb/image_rect_color  # ~15-30 Hz
+just tool zed        # the ZED node alone, under the topic prefix /zedxm/zed_node
+ZED_Explorer         # live view, from the SDK
+ZED_Calibration      # calibration tool, from the SDK
 ```
-
-### Troubleshooting
-
-**Camera not detected**:
-- Check `lspci | grep NVIDIA` shows ZED Link
-- Check `/usr/local/zed/settings/version.txt` shows 5.1.2
-- Power cycle camera and Jetson
-
-**Wrong namespace**:
-- Use composable node loading (not Python launch file)
-- Use ABSOLUTE namespace `/sensing/camera/zedxm`
-
-**VNC issues**:
-- Use TurboVNC + VirtualGL for hardware acceleration
-- Standard VNC doesn't support GPU
 
 ## USB Cameras
 
-### Hardware
+`camera_model:=usb` starts four `gscam` nodes, one per camera:
 
-- Standard USB webcams (UVC-compatible)
-- Connected via USB to Jetson
-- Detected as `/dev/video*`
+| Camera | Device | Image topic | Settings |
+|---|---|---|---|
+| front | `/dev/video0` | `/sensing/camera/front/image_raw` | `config/usb_camera_front.yaml` |
+| rear | `/dev/video1` | `/sensing/camera/rear/image_raw` | `config/usb_camera_rear.yaml` |
+| left | `/dev/video2` | `/sensing/camera/left/image_raw` | `config/usb_camera_left.yaml` |
+| right | `/dev/video3` | `/sensing/camera/right/image_raw` | `config/usb_camera_right.yaml` |
 
-### Driver
+`camera_info` is beside each image. The front camera's settings are 1920x1080 at 30 Hz,
+decoded by the Jetson's hardware decoder. The device is part of each file's
+`gscam_config` pipeline: change it there. `v4l2-ctl --list-devices` lists the cameras.
 
-**Package**: `v4l2_camera`
-**Installation**: `sudo apt install ros-humble-v4l2-camera`
-
-### Configuration
-
-```xml
-<node pkg="v4l2_camera" exec="v4l2_camera_node" name="usb_camera">
-  <param name="video_device" value="/dev/video0"/>
-  <param name="image_size" value="[640, 480]"/>
-  <param name="pixel_format" value="YUYV"/>
-  <param name="camera_frame_id" value="usb_camera_link"/>
-</node>
-```
-
-### Test Standalone
-
-```bash
-# List available cameras
-v4l2-ctl --list-devices
-
-# Test camera
-ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video0
-```
-
-## Quick Reference
-
-```bash
-# ZED SDK tools
-ZED_Explorer                                      # Live view
-ZED_Calibration                                   # Calibration tool
-cat /usr/local/zed/settings/version.txt           # Check SDK version
-
-# Topic verification
-ros2 topic list | grep /sensing/camera
-ros2 topic hz /sensing/camera/zedxm/rgb/image_rect_color
-ros2 topic echo /sensing/camera/zedxm/imu/data --once
-
-# USB camera
-v4l2-ctl --list-devices
-ros2 topic echo /image_raw --once
-```
+The poses are the `usb_camera_*` entries of `sensor_kit_calibration.yaml`, which are
+nominal values.

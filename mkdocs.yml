@@ -5,12 +5,15 @@ repo_name: NEWSLabNTU/AutoSDV-book
 edit_uri: edit/main/src/
 docs_dir: src
 site_dir: site
-copyright: Copyright &copy; 2024-2026 AutoSDV Project
+copyright: >-
+  Copyright &copy; 2024-2026 AutoSDV Project.
+  Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  Code: <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.
 
 theme:
   name: material
   language: en
-  favicon: assets/images/autosdv-logo.png
+  favicon: figures/logo/logo_gray.png
   icon:
     logo: fontawesome/solid/car
     repo: fontawesome/brands/github
@@ -84,6 +87,9 @@ plugins:
       j2_variable_start_string: '[['
       j2_variable_end_string: ']]'
   - mkdocs-video
+  - glightbox:
+      skip_classes:
+        - skip-lightbox
   - same-dir
   - search:
       separator: '[\s\u200b\-_,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
@@ -116,16 +122,24 @@ plugins:
             Control and Safety: 控制與安全
             Localization: 定位
             Sensing: 感測
-            Appendix: 附錄
             Developer Guide: 開發者指南
-            Building the Stack: 建構系統堆疊
-            Running the System: 執行系統
+            User Manual: 使用手冊
+            Understanding AutoSDV: 認識 AutoSDV
+            Desktop Container: 桌面容器
+            Vehicle Assembly: 車輛組裝
+            AutoSDV Architecture: AutoSDV 架構
+            Environment Setup: 環境設定
+            Runtime Inspection: 執行時檢視
+            Autoware Pipeline and Topic Names: Autoware 管線與主題名稱
+            Tutorial Overview: 教學總覽
+            4. Launch Layers: 4. 啟動層次
+            5. Map and Rosbag Data: 5. 地圖與 Rosbag 資料
+            Other Ways to Install: 其他安裝方式
+            Running: 執行
+            RC Simulator: RC 模擬器
+            Planning: 規劃
             The Vehicle: 車輛
-            Concepts: 基本概念
-            The Environment: 環境與相依套件
-            Launch Files: 啟動檔
-            Inspecting a Running System: 檢視執行中的系統
-            The Autoware Pipeline: Autoware 管線
+            Launch Files and Configuration: 啟動檔與設定
             Glossary: 詞彙表
             Verifying the Installation: 驗證安裝
             Docker Setup (Unmaintained): Docker 設定（已停止維護）
@@ -133,18 +147,32 @@ plugins:
             What You Will Build: 你將建立什麼
             1. First Run: 1. 第一次執行
             2. Planning Simulation: 2. 路徑規劃模擬
-            3. Logging Simulation: 3. 記錄回放模擬
-            4. Behind the Recipe: 4. 拆解那條指令
-            5. The Map and the Rosbag: 5. 地圖與 Rosbag
+            3. Logging Simulation: 3. 記錄重播模擬
             6. play_launch: 6. play_launch
+            7. ROS 2 Nodes, Topics and Launch: 7. ROS 2 節點、主題與啟動檔
+            8. Sensor Bring-up: 8. 感測器啟動
+            9. Vehicle Actuation and Speed Control: 9. 車輛致動與速度控制
+            10. LiDAR-Camera Calibration: 10. LiDAR 與相機校正
+            11. Point-Cloud and Lanelet Maps: 11. 點雲地圖與 Lanelet 地圖
+            12. NDT Localization: 12. NDT 定位
+            13. Route Planning and Autonomous Driving: 13. 路線規劃與自動駕駛
+            14. Obstacle Detection and Stopping: 14. 障礙物偵測與停車
+            Add-on Feature: 附加功能
+            15. ArUco Localization and Waypoint Pursuit: 15. ArUco 定位與路徑點追蹤
+            Vector Map Builder Reference: Vector Map Builder 參考
+            Planning Recipes for Small Lanes: 窄車道規劃秘訣
+            Customizing AutoSDV: 客製化 AutoSDV
+            Setting Resolution: 設定的解析順序
+            Engage and Drive Debugging: 啟動與行駛除錯
+            Extending Perception and Localization: 擴充感知與定位
+            Manual Environment Setup: 手動環境設定
             Presets: 預設組態
             Localization Methods: 定位方法
             Maps: 地圖
             CUDA Point Cloud Pipeline: CUDA 點雲管線
             Software: 軟體
-            Vehicle Interface: 車輛介面
             Vehicle Build Variants: 車輛組裝變體
-            What Machine You Need: 你需要什麼樣的機器
+            Machine Requirements: 機器需求
             Hardware Setup: 硬體設定
             Software Installation: 軟體安裝
             Run It in a Container: 以容器執行
@@ -176,7 +204,6 @@ plugins:
             Hardware: 硬體
             Control Details: 控制細節
             Tuning & Testing: 調校與測試
-            Technical Reference: 技術參考
             Networking: 網路
             Core Components: 核心組件
             Wiring Diagrams: 配線圖
@@ -233,7 +260,9 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.betterem:
-      smart_enable: all
+      # Not `all`: smart asterisks need a space or punctuation around them, so
+      # emphasis touching Chinese characters was printed as literal asterisks.
+      smart_enable: underscore
   - pymdownx.caret
   - pymdownx.critic
   - pymdownx.details
@@ -263,73 +292,86 @@ markdown_extensions:
 nav:
   - Get Started:
     - index.md
-    - What Machine You Need: getting-started/requirements.md
+    - Machine Requirements: getting-started/requirements.md
     - Software Installation:
       - Overview: getting-started/installation/overview.md
       - Recommended Installation: getting-started/installation/recommended.md
       - Verifying the Installation: getting-started/installation/verify.md
+      - Other Ways to Install:
+        - ZED SDK Installation: getting-started/installation/zed-sdk.md
+        - Manual Environment Setup: getting-started/installation/manual-environment.md
+        - Docker Setup (Unmaintained): getting-started/installation/docker.md
+  - Understanding AutoSDV:
+    - AutoSDV Architecture: concepts/overview.md
+    - Environment Setup: concepts/environment.md
+    - Launch Files and Configuration: concepts/launch-files.md
+    - Runtime Inspection: concepts/inspecting.md
+    - Autoware Pipeline and Topic Names: concepts/autoware-conventions.md
+    - Glossary: concepts/glossary.md
   - Tutorial:
-    - What You Will Build: tutorial/00-what-you-will-build.md
+    - Tutorial Overview: tutorial/00-what-you-will-build.md
     - 1. First Run: tutorial/01-first-run.md
     - 2. Planning Simulation: tutorial/02-planning-simulation.md
     - 3. Logging Simulation: tutorial/03-logging-simulation.md
-    - 4. Behind the Recipe: tutorial/04-behind-the-recipe.md
-    - 5. The Map and the Rosbag: tutorial/05-map-and-rosbag.md
+    - 4. Launch Layers: tutorial/04-behind-the-recipe.md
+    - 5. Map and Rosbag Data: tutorial/05-map-and-rosbag.md
     - 6. play_launch: tutorial/06-play-launch.md
-  - Running the System:
-    - Run It in a Container: running/container.md
-    - On the Vehicle: running/on-the-vehicle.md
-    - In Simulation:
+    - "7. ROS 2 Nodes, Topics and Launch": tutorial/07-ros2-instrumenting-a-drive.md
+    - "8. Sensor Bring-up": tutorial/08-bring-up-sensors.md
+    - "9. Vehicle Actuation and Speed Control": tutorial/09-drive-the-vehicle.md
+    - "10. LiDAR-Camera Calibration": tutorial/10-lidar-camera-calibration.md
+    - "11. Point-Cloud and Lanelet Maps": tutorial/11-build-the-map.md
+    - "12. NDT Localization": tutorial/12-localize-on-the-map.md
+    - "13. Route Planning and Autonomous Driving": tutorial/13-ndt-lap.md
+    - "14. Obstacle Detection and Stopping": tutorial/14-stop-for-an-obstacle.md
+    - Add-on Feature:
+      - "15. ArUco Localization and Waypoint Pursuit": tutorial/15-aruco-waypoint-pursuit.md
+    - Vector Map Builder Reference: tutorial/vector-map-builder.md
+  - User Manual:
+    - Running:
+      - On the Vehicle: running/on-the-vehicle.md
+      - Presets: guides/presets.md
+      - Desktop Container: running/container.md
+      - Command Reference: reference/commands.md
       - COSS Park Scenario: running/coss-park-scenario.md
       - Datasets and Rosbags: running/datasets.md
-  - Building the Stack:
-    - Presets: guides/presets.md
+      - RC Simulator: guides/rc-simulator.md
+    - The Vehicle:
+      - Vehicle Build Variants: platform-models.md
+      - Vehicle Assembly: getting-started/hardware-assembly.md
+      - Core Components: reference/hardware/core-components.md
+      - Wiring Diagrams: reference/hardware/wiring-diagrams.md
+      - 5G/LTE Deployment: reference/networking/5g-deployment.md
     - Sensing:
       - Using Sensors: guides/sensor-integration/using-sensors.md
       - LiDAR Sensors: guides/sensor-integration/lidar.md
       - Camera Sensors: guides/sensor-integration/camera.md
       - IMU Sensors: guides/sensor-integration/imu.md
       - GNSS Sensors: guides/sensor-integration/gnss.md
-      - Sensor Troubleshooting: guides/sensor-integration/troubleshooting.md
+      - Sensor Capability Matrix: reference/hardware/sensor-capability-matrix.md
       - CUDA Point Cloud Pipeline: guides/cuda-pipeline.md
+      - Sensor Troubleshooting: guides/sensor-integration/troubleshooting.md
     - Localization:
       - Localization Methods: guides/localization-methods.md
-      - NDT Tuning: guides/ndt-tuning.md
       - Maps: guides/maps.md
+      - NDT Tuning: guides/ndt-tuning.md
       - Localization Diagnostics: guides/localization-diagnostics.md
+    - Planning:
+      - Planning Recipes for Small Lanes: guides/customizing/planning-recipes.md
     - Control and Safety:
       - Overview: guides/vehicle-control/overview.md
       - Hardware: guides/vehicle-control/hardware.md
       - Control Details: guides/vehicle-control/control-details.md
       - Tuning & Testing: guides/vehicle-control/tuning-and-testing.md
       - Minimum Risk Manoeuvre: guides/mrm.md
-  - Concepts:
-    - The Environment: concepts/environment.md
-    - Launch Files: concepts/launch-files.md
-    - Inspecting a Running System: concepts/inspecting.md
-    - The Autoware Pipeline: concepts/autoware-conventions.md
-    - Glossary: concepts/glossary.md
-  - The Vehicle:
-    - Vehicle Build Variants: platform-models.md
-    - Hardware Setup: getting-started/hardware-assembly.md
   - Developer Guide:
     - Development Guide: guides/development.md
     - Source Code Walkthrough: guides/source-code.md
     - Version Control: guides/version-control.md
+    - Customizing AutoSDV:
+      - guides/customizing/index.md
+      - Setting Resolution: guides/customizing/settings.md
+      - Engage and Drive Debugging: guides/customizing/debugging.md
+      - Extending Perception and Localization: guides/customizing/extending.md
     - Adding a Sensor: guides/sensor-integration/adding-sensor.md
     - Integration Walkthrough: guides/sensor-integration/integration-walkthrough.md
-  - Technical Reference:
-    - Overview: reference/overview.md
-    - Command Reference: reference/commands.md
-    - Hardware:
-      - Core Components: reference/hardware/core-components.md
-      - Sensor Capability Matrix: reference/hardware/sensor-capability-matrix.md
-      - Wiring Diagrams: reference/hardware/wiring-diagrams.md
-    - Software:
-      - Vehicle Interface: reference/software/vehicle-interface.md
-    - Networking:
-      - 5G/LTE Deployment: reference/networking/5g-deployment.md
-  - Appendix:
-    - ZED SDK Installation: getting-started/installation/zed-sdk.md
-    - Manual Environment Setup: getting-started/installation/manual-environment.md
-    - Docker Setup (Unmaintained): getting-started/installation/docker.md

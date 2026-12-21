@@ -6,7 +6,7 @@ repository; the only official artifact is a self-extracting installer that asks
 you to accept a proprietary licence, so `setup.sh` checks for it and tells you
 what to download rather than answering that question on your behalf.
 
-## When Do You Need This?
+## Use Cases
 
 Install the ZED SDK if you are using:
 
@@ -18,7 +18,7 @@ Skip it if you run LiDAR only (Velodyne, Blickfeld, Robin-W). Nothing else
 breaks without it: `zed_components` reports that it is skipping itself, and the
 rest of the workspace builds.
 
-## The version is not a preference
+## Required Version
 
 | Component | Version |
 |-----------|---------|
@@ -34,7 +34,7 @@ pair is recorded in `versions.yaml` under `zed:`; bump both or neither.
 - Ubuntu 22.04 with an NVIDIA driver and CUDA 12 (the version Autoware pins), or
 - a Jetson at this project's floor, **JetPack 6.2.2 or newer**, which is L4T 36.5
 
-## Step 1 — Ask setup.sh what this machine needs
+## Step 1: Machine Requirements
 
 ```bash
 ./setup.sh --run --only zed-sdk --yes
@@ -44,27 +44,27 @@ It prints the installed version if there is one, and otherwise the exact
 download for this machine. The same advice is repeated, highlighted, at the end
 of any setup run that leaves it unsatisfied.
 
-## Step 2 — Download
+## Step 2: Download
 
 | Machine | Installer |
 |---------|-----------|
 | amd64, Ubuntu 22.04, CUDA 12 | <https://download.stereolabs.com/zedsdk/5.4/cu12/ubuntu22> |
-| Jetson, L4T 36.5 — JetPack 6.2.2+, the version this project pins | <https://download.stereolabs.com/zedsdk/5.4/l4t36.5/jetsons> |
-| Jetson, L4T 36.4 — JetPack 6.2 or 6.2.1, below the floor | <https://download.stereolabs.com/zedsdk/5.4/l4t36.4/jetsons> |
+| Jetson, L4T 36.5 (JetPack 6.2.2+, the version this project pins) | <https://download.stereolabs.com/zedsdk/5.4/l4t36.5/jetsons> |
+| Jetson, L4T 36.4 (JetPack 6.2 or 6.2.1, below the floor) | <https://download.stereolabs.com/zedsdk/5.4/l4t36.4/jetsons> |
 
 These are redirects Stereolabs keeps stable. Each resolves to a CDN file whose
 name carries the patch version (for amd64, today,
 `ZED_SDK_Ubuntu22_cuda12.8_tensorrt10.9_v5.4.1.zstd.run`), so bookmark the
 redirect and not the file it lands on.
 
-Check which L4T a Jetson is running before you choose — the JetPack version on
+Check which L4T a Jetson is running before you choose: the JetPack version on
 the box is not enough, because 6.2.1 is L4T 36.4 and 6.2.2 is L4T 36.5:
 
 ```bash
 head -1 /etc/nv_tegra_release     # "# R36 (release), REVISION: 5.0" -> L4T 36.5
 ```
 
-## Step 3 — Install
+## Step 3: Installation
 
 ```bash
 curl -fsSL -o zed_sdk.run 'https://download.stereolabs.com/zedsdk/5.4/cu12/ubuntu22'
@@ -74,20 +74,20 @@ chmod +x zed_sdk.run
 
 Answer the prompts: accept the licence, install the tools and the Python API,
 and allow the AI model download if you intend to use object detection. It takes
-10–20 minutes, mostly download.
+10-20 minutes, mostly download.
 
-## Step 4 — Confirm
+## Step 4: Confirmation
 
 ```bash
 ./setup.sh --rerun zed-sdk     # "ZED SDK 5.4.1 is installed at /usr/local/zed."
 just build                     # now builds zed_components
 ```
 
-`./setup.sh --status` reads the SDK's own cmake version file — the same file
-`find_package(ZED)` reads during the build — so it reports a version mismatch as
+`./setup.sh --status` reads the SDK's own cmake version file (the same file
+`find_package(ZED)` reads during the build), so it reports a version mismatch as
 not-installed, which is the honest answer.
 
-## On amd64, the installer also brings TensorRT 10.9
+## TensorRT 10.9 in the amd64 Installer
 
 The amd64 package ships TensorRT 10.9, while Autoware's perception engines
 require 10.8 **exactly**: a cached engine records the TensorRT that built it, and
@@ -96,7 +96,7 @@ every launch.
 
 Both can coexist, and AutoSDV arranges that for you. The `tensorrt-runtime`
 setup step installs Autoware's TensorRT into a private prefix, and
-`scripts/env.sh` puts it ahead of the system one for AutoSDV processes only —
+`scripts/env.sh` puts it ahead of the system one for AutoSDV processes only,
 which is exactly why that step does not downgrade the system libraries: doing so
 would break the ZED SDK.
 
@@ -108,13 +108,13 @@ would break the ZED SDK.
 
 If you're using ZED Link capture cards for multi-camera setups, install the appropriate driver:
 
-### Identify Your ZED Link Model
+### ZED Link Model Identification
 
 - **ZED Link Mono**: Single camera input
 - **ZED Link Dual**: Two camera inputs
 - **ZED Link Quad**: Four camera inputs
 
-### Download and Install
+### Download and Installation
 
 1. Visit [Stereolabs Download Center](https://www.stereolabs.com/developers/release)
 2. Download the ZED Link driver for your model and Ubuntu version
@@ -154,7 +154,7 @@ nvidia-smi
 
 CUDA 12 is what Autoware pins (`nvidia_amd64.cuda` in `versions.yaml`), so match
 that rather than a specific patch. On a Jetson it comes from JetPack; on a
-workstation it comes from the host image or NVIDIA's apt repository —
+workstation it comes from the host image or NVIDIA's apt repository;
 `setup.sh` deliberately does not install a CUDA toolkit, because doing so
 repoints `/usr/local/cuda` for every other user of the machine.
 

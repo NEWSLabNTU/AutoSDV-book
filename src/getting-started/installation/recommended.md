@@ -1,9 +1,9 @@
 # Recommended Installation
 
 This guide installs AutoSDV with the automated setup program. Make sure you have
-[prepared your operating system](./overview.md#prepare-operating-system) first.
+[prepared your operating system](./overview.md#operating-system-preparation) first.
 
-## Clone the Repository
+## Repository Clone
 
 The workspace is mostly submodules, so clone recursively:
 
@@ -19,7 +19,7 @@ If you already cloned without `--recursive`:
 just checkout    # git submodule update --init --recursive --checkout
 ```
 
-## Run the Setup Program
+## Setup Program
 
 ```bash
 ./setup.sh
@@ -31,7 +31,7 @@ Pick a profile, confirm, and let it run. Nothing is installed until you confirm.
 |---------|-----|
 | `dev` | a development workstation: everything needed to build, simulate and run |
 | `vehicle` | a vehicle computer: `dev`, plus the u-blox GNSS udev rules |
-| `ci` | build-only automation. **No Autoware** — not what you want on a laptop |
+| `ci` | build-only automation. **No Autoware**, so not what you want on a laptop |
 
 Unattended, same thing:
 
@@ -42,10 +42,10 @@ Unattended, same thing:
 The menu lists every step with a one-line reason, so read it there rather than
 here. Two of them ask you to choose, and both have a sensible default:
 
-- **TensorRT engines** — download the set published for this machine (about 30
+- **TensorRT engines**: download the set published for this machine (about 30
   seconds) or build them here (about an hour on an Orin). The download is the
   default; it falls back to building when nothing matches your hardware.
-- **ZED SDK** — checked, not installed, because Stereolabs ships no apt package.
+- **ZED SDK**: checked, not installed, because Stereolabs ships no apt package.
   If you have a ZED camera the run ends by telling you what to download; see
   [ZED SDK Installation](./zed-sdk.md). Without a camera, ignore it.
 
@@ -67,7 +67,7 @@ Four flags, each load-bearing:
 | `--base-paths src` | build the packages under `src/`, not whatever else is in the directory |
 | `--symlink-install` | install by symlink, so edits to YAML, XML and Python take effect without rebuilding |
 | `--cmake-args -DCMAKE_BUILD_TYPE=Release` | optimised C++ |
-| `--cargo-args --release` | optimised Rust — `CMAKE_BUILD_TYPE` does not reach cargo, and an unoptimised `cuda_ndt_matcher` runs roughly 15x slower |
+| `--cargo-args --release` | optimised Rust; `CMAKE_BUILD_TYPE` does not reach cargo, and an unoptimised `cuda_ndt_matcher` runs roughly 15x slower |
 
 **Shortcut:** `just build` runs exactly that, sourcing included.
 
@@ -78,13 +78,13 @@ just build
 Expect a few minutes and a `Summary:` line with no failed packages; warnings on
 stderr are normal.
 
-## Check it worked
+## Installation Check
 
 ```bash
 ./setup.sh --status
 ```
 
-Then [Verifying the Installation](./verify.md) — a handful of checks that take a
+Then [Verifying the Installation](./verify.md), a handful of checks that take a
 minute.
 
 ## Next
@@ -95,11 +95,11 @@ worked.
 
 ---
 
-## Going further
+## Optional Setup
 
 Nothing below is needed for a working install.
 
-### Enter the environment automatically with direnv
+### Automatic Environment with direnv
 
 AutoSDV ships an `.envrc` that activates the environment when you enter the
 directory:
@@ -120,10 +120,10 @@ source /opt/autoware/1.5.0/setup.bash   # includes ROS 2
 source install/setup.bash               # after the first build
 ```
 
-Those two lines are where package dependencies are resolved — see
-[The Environment](../../concepts/environment.md).
+Those two lines are where package dependencies are resolved; see
+[Environment Setup](../../concepts/environment.md).
 
-### Driving setup.sh from the command line
+### `setup.sh` on the Command Line
 
 ```bash
 ./setup.sh --status                      # what is installed, checked against the machine
@@ -135,12 +135,12 @@ Those two lines are where package dependencies are resolved — see
 ```
 
 `--status` is not a log of what you ran. Where a step can be checked on the
-machine, **the machine's answer wins** — so a step can read as not installed
+machine, **the machine's answer wins**, so a step can read as not installed
 although you installed it, and be right: a reboot drops the loopback
 `MULTICAST` flag, a JetPack OTA replaces the OpenCV headers, an Autoware upgrade
 invalidates the mirrored model tree.
 
-### TensorRT engines, afterwards
+### TensorRT Engines
 
 If you skipped the engine step, or want to change your mind:
 
@@ -158,7 +158,7 @@ upgrade.
 
 ## Troubleshooting
 
-### The build fails on a missing package
+### Build Failure on a Missing Package
 
 Usually rosdep has not resolved something:
 
@@ -167,7 +167,7 @@ rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-### The build succeeds but `cuda_ndt_matcher` is absent
+### Missing `cuda_ndt_matcher` after a Successful Build
 
 The Rust toolchain or `colcon-cargo-ros2` is missing, and colcon skipped the
 package without saying so:
@@ -178,15 +178,15 @@ package without saying so:
 just build
 ```
 
-### No ROS 2 node starts at all
+### ROS 2 Node Startup Failure
 
-Kernel socket buffers. This is not subtle — nothing starts:
+Kernel socket buffers. This is not subtle, because nothing starts:
 
 ```bash
 ./setup.sh --rerun cyclonedds-sysctl
 ```
 
-### Nodes cannot see each other on one machine after a reboot
+### Node Discovery Failure after a Reboot
 
 The loopback interface lost its `MULTICAST` flag:
 
@@ -195,7 +195,7 @@ The loopback interface lost its `MULTICAST` flag:
 ./setup.sh --rerun multicast-lo
 ```
 
-### Perception recompiles its models on every launch
+### Perception Model Recompilation on Every Launch
 
 The writable data tree step was skipped, or an Autoware upgrade invalidated the
 mirror:
@@ -204,7 +204,7 @@ mirror:
 just setup-autoware-data
 ```
 
-### CUDA or TensorRT problems
+### CUDA or TensorRT Problems
 
 Check what your Autoware installation actually requires, rather than what you
 think you installed:
@@ -215,7 +215,7 @@ ldd /opt/autoware/1.5.0/lib/libtensorrt_ops.so | grep nvinfer
 nvidia-smi
 ```
 
-### A step reports as not installed although you installed it
+### Installed Step Reported as Not Installed
 
 That is `--status` reading the machine rather than its own records, and it is
 usually right.

@@ -1,231 +1,69 @@
 # GNSS Sensors
 
-Configuration details for supported GNSS receivers.
+Configuration of the GNSS receivers. GNSS is off on every car by default; turn it on with
+`use_gnss:=true`. Without it you give the initial pose in RViz.
 
-## Supported Receivers
+| `gnss_receiver` | Receiver | RTK | Fix topic |
+|---|---|---|---|
+| `ublox` | u-blox ZED-F9R (SimpleRTK2B Fusion) | yes, about 2 cm | `/sensing/gnss/ublox/nav_sat_fix` |
+| `septentrio` | Septentrio mosaic-X5 | yes, about 2 cm | `/sensing/gnss/septentrio/nav_sat_fix` |
+| `garmin` | Garmin GPS 18x | no, about 3-5 m | `/sensing/gnss/garmin/fix` |
 
-| Model | Type | Accuracy | RTK Support | Interface | Config |
-|-------|------|----------|-------------|-----------|--------|
-| **u-blox ZED-F9R** | Multi-band GNSS | ~2cm (RTK) | Yes | USB | `gnss_receiver:=ublox` |
-| **Garmin GPS 18x** | Standard GPS | ~3-5m | No | USB (FTDI) | `gnss_receiver:=garmin` |
-| **Septentrio** | Multi-band GNSS | ~2cm (RTK) | Yes | USB/Serial | `gnss_receiver:=septentrio` |
+`autoware_gnss_poser` turns the fix into a pose in the map frame, on
+`/sensing/gnss/pose` and `/sensing/gnss/pose_with_covariance`.
 
-**Recommendation**: Use u-blox ZED-F9R for outdoor precision positioning with RTK.
+The launch files are `gnss.launch.xml` and `ntrip.launch.xml` in
+`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/`.
 
-## u-blox ZED-F9R (RTK)
+## u-blox ZED-F9R
 
-### Hardware
+| | |
+|---|---|
+| Connection | USB, as `/dev/ublox-gps` |
+| Device rule | `./setup.sh --run --only ublox-udev`; log out and in again afterwards |
+| Driver | `ublox_gps` |
+| Settings | `config/zed_f9r_rover.yaml` in the same package: 10 Hz, rover mode, frame `gnss_base_link` |
+| Antenna | on the highest point, with a clear view of the sky |
 
-**Board**: SimpleRTK2B Fusion (u-blox ZED-F9R module)
-**Antenna**: Must have clear sky view (mount on roof/highest point)
-**Connection**: USB to Jetson
+### RTK Corrections
 
-### USB Device Setup
+The NTRIP client receives RTCM corrections over the internet and passes them to the
+receiver. It starts with `gnss_receiver:=ublox` and GNSS on, unless `use_ntrip:=false`.
 
-Create udev rule for consistent device naming:
+| `ntrip.launch.xml` argument | Default |
+|---|---|
+| `host`, `port` | `210.241.63.193`, `81` (e-GNSS Taiwan VRS) |
+| `mountpoint` | `Taiwan` |
+| `username`, `password` | `FIXME`: set your own account here, and do not commit it |
 
-**File**: `/etc/udev/rules.d/99-ublox-gps.rules`
-```bash
-SUBSYSTEM=="tty", ATTRS{idVendor}=="1546", ATTRS{idProduct}=="01a9", SYMLINK+="ublox-gps", MODE="0666"
-```
+| Topic | Content |
+|---|---|
+| `/sensing/gnss/ublox/nmea_sentence` | the receiver's position, sent to the service |
+| `/sensing/gnss/ntrip/rtcm` | corrections, about 1 Hz |
+| `/sensing/gnss/ublox/rxmrtcm` | whether the receiver accepts them |
 
-Apply rules:
-```bash
-sudo udevadm control --reload-rules
-sudo udevadm trigger
+### Fix Status
 
-# Verify
-ls -l /dev/ublox-gps  # Should link to /dev/ttyACMx
-```
+`status.status` in `nav_sat_fix`, as the u-blox driver sets it:
 
-### Driver Package
-
-**Package**: `ublox_gps` (ROS 2 Humble)
-**Installation**: `sudo apt install ros-humble-ublox-gps`
-
-### RTK with NTRIP
-
-RTK (Real-Time Kinematic) achieves ~2cm accuracy using correction data from a base station.
-
-**NTRIP** streams corrections over internet:
-```
-Internet → NTRIP Client → RTCM Corrections → u-blox Driver → Receiver
-```
-
-**Default NTRIP Service**: e-GNSS Taiwan VRS
-- Server: 210.241.63.193:81
-- Mountpoint: Taiwan
-- Coverage: Taiwan region
-
-**Configuration**: `ntrip.launch.xml`
-```xml
-<node pkg="ntrip_client" exec="ntrip_client_node">
-  <param name="host" value="210.241.63.193"/>
-  <param name="port" value="81"/>
-  <param name="mountpoint" value="Taiwan"/>
-  <param name="username" value="[username]"/>
-  <param name="password" value="[password]"/>
-  <remap from="/ntrip/rtcm" to="/sensing/gnss/ntrip/rtcm"/>
-</node>
-```
-
-### Enable RTK
-
-```bash
-# Launch with NTRIP corrections
-just launch "gnss_receiver:=ublox use_ntrip:=true"
-```
-
-### Monitor RTK Status
-
-**Check RTCM corrections**:
-```bash
-ros2 topic hz /sensing/gnss/ntrip/rtcm  # ~1 Hz
-```
-
-**Check fix quality**:
-```bash
-ros2 topic echo /sensing/gnss/ublox/nav_sat_fix
-# Look for status.status: 2 (RTK fix) or 1 (GNSS fix)
-```
-
-**Fix status values**:
-- `-1`: No fix
-- `0`: GPS fix
-- `1`: DGPS fix
-- `2`: RTK fix (best, ~2cm accuracy)
-
-### Troubleshooting
-
-**No GNSS fix**:
-- Ensure clear sky view (outdoor, no obstructions)
-- Wait 1-5 minutes for satellite acquisition
-- Check antenna connection
-
-**No RTK fix**:
-- Verify RTCM topic: `ros2 topic hz /sensing/gnss/ntrip/rtcm`
-- Check internet connection (NTRIP requires network)
-- Verify NTRIP credentials in `ntrip.launch.xml`
-- Wait 1-10 minutes for RTK convergence
-
-**Poor accuracy**:
-- Improve antenna placement (higher, less obstruction)
-- Reduce multipath (avoid reflective surfaces)
-- Test in open area (NTU COSS courtyard recommended)
+| Value | Meaning |
+|---|---|
+| `-1` | no fix |
+| `0` | fix, without a fixed RTK solution |
+| `2` | RTK fixed |
 
 ## Garmin GPS 18x
 
-### Hardware
+| | |
+|---|---|
+| Connection | USB serial (FTDI), read from `/dev/ttyUSB0` at 9600 baud |
+| Driver | `nmea_reader` and `nmea_navsat_driver` |
+| Frame | `gps` |
+| Settings | the node parameters in `gnss.launch.xml` |
 
-**Receiver**: Garmin GPS 18x (standard GPS, ~3-5m accuracy)
-**Update Rate**: 5 Hz
-**Interface**: USB (FTDI serial converter)
-**Output**: NMEA 0183 sentences
+`gpsd` is not used. If it runs on the machine, stop it: only one program can read the port.
 
-### USB Detection
+## Septentrio
 
-```bash
-# Check device detected
-sudo dmesg | grep tty
-# Should show: FTDI USB Serial Device converter attached to ttyUSB0
-```
-
-### Driver: gpsd
-
-**Installation**:
-```bash
-sudo apt install gpsd gpsd-clients
-```
-
-**Start daemon**:
-```bash
-sudo /usr/sbin/gpsd -n -G -b /dev/ttyUSB0
-```
-
-**Verify signal**:
-```bash
-# Terminal GPS viewer
-cgps
-
-# Graphical GPS viewer
-xgps
-
-# Wait for "3D Fix" (takes 1-5 minutes on cold start)
-```
-
-### ROS 2 Integration
-
-**Configuration**: `gnss.launch.xml`
-```xml
-<include file="$(find-pkg-share gpsd_client)/launch/gpsd_client-launch.py">
-  <arg name="config_file" value="$(find-pkg-share gpsd_client)/config/gpsd_client.yaml"/>
-</include>
-```
-
-**gpsd client config**:
-```yaml
-/**:
-  ros__parameters:
-    host: "localhost"
-    port: 2947
-    frame_id: "gnss_link"
-```
-
-### Test
-
-```bash
-# Start gpsd
-sudo /usr/sbin/gpsd -n -G -b /dev/ttyUSB0
-
-# Launch ROS 2 client
-ros2 launch gpsd_client gpsd_client-launch.py
-
-# Verify
-ros2 topic echo /fix
-ros2 topic hz /fix  # ~5 Hz
-```
-
-### Troubleshooting
-
-**No GPS signal**:
-- Move to open area (clear sky view)
-- Wait 5-10 minutes for cold start
-- Check antenna cable connection
-
-**Device not found**:
-- Check `/dev/ttyUSB0` exists
-- Try different USB port
-- Verify USB cable provides power
-
-## Indoor Operation (No GNSS)
-
-For indoor environments without satellite signal:
-
-```bash
-# Disable GNSS, use NDT localization only
-just launch "use_gnss:=false"
-```
-
-Use RViz "2D Pose Estimate" tool to manually set initial position.
-
-## Quick Reference
-
-```bash
-# Launch commands
-just launch "gnss_receiver:=ublox use_ntrip:=true"   # u-blox RTK
-just launch "gnss_receiver:=garmin"                  # Garmin
-just launch "use_gnss:=false"                        # Indoor (no GNSS)
-
-# u-blox verification
-ls -l /dev/ublox-gps
-ros2 topic hz /sensing/gnss/ublox/nav_sat_fix
-ros2 topic hz /sensing/gnss/ntrip/rtcm  # RTK corrections
-
-# Garmin verification
-cgps                                     # Check GPS signal
-ros2 topic hz /fix
-
-# Check fix quality
-ros2 topic echo /sensing/gnss/ublox/nav_sat_fix --once
-# status.status: -1=no fix, 0=GPS, 1=DGPS, 2=RTK
-```
+The driver is `septentrio_gnss_driver`, started with its own
+`mosaic_x5_rover.launch.xml` and settings.

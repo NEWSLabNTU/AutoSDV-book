@@ -2,7 +2,7 @@
 
 This guide covers advanced configuration options and alternatives to the automated installation. **Most users should use the [automated setup](./overview.md)** instead.
 
-## When to Use Manual Setup
+## Manual Setup Use Cases
 
 Use manual setup if you need:
 - **Custom Autoware**: Build Autoware from source to modify core components
@@ -11,11 +11,11 @@ Use manual setup if you need:
 - **Development tools**: Additional debugging and profiling utilities
 - **Non-standard installation paths**: Custom directory structures
 
-## What the Automated Setup Does
+## Automated Setup Contents
 
 Before proceeding, understand what `./setup.sh` already installs. The
-authoritative list is the step registry itself — `setup/autosdv_setup/registry.py`
-— and `./setup.sh --list` prints it, each step with its reason. In summary:
+authoritative list is the step registry itself, `setup/autosdv_setup/registry.py`,
+and `./setup.sh --list` prints it, each step with its reason. In summary:
 
 - ROS 2 Humble (`ros-humble-desktop`) and the development tools (colcon, rosdep,
   vcstool)
@@ -23,7 +23,7 @@ authoritative list is the step registry itself — `setup/autosdv_setup/registry
 - The Rust toolchain and `colcon-cargo-ros2`, without which the Rust packages
   are skipped silently
 - `play_launch`, the launch orchestrator
-- Workspace ROS dependencies via rosdep — which is why there are no per-driver
+- Workspace ROS dependencies via rosdep, which is why there are no per-driver
   apt steps: the Velodyne, NMEA and serial drivers all resolve from the package
   manifests under `src/`
 - Development tools: git-lfs, pre-commit, clang-format, PlotJuggler
@@ -39,10 +39,10 @@ The manual steps below provide alternatives or additions to this automated setup
 
 ## Prerequisites
 
-1. **Operating system prepared** (see [What you install it on](./overview.md#what-you-install-it-on))
+1. **Operating system prepared** (see [Target Machines](./overview.md#target-machines))
 2. **ZED SDK installed** if using a ZED camera (see [ZED SDK Installation](./zed-sdk.md))
 
-## Building Autoware from Source
+## Autoware Build from Source
 
 The automated setup installs Autoware Debian packages, which land under
 `/opt/autoware/1.5.0`. To modify Autoware core components, build from source
@@ -57,7 +57,7 @@ instead.
     ```
 
     `1.5.0` is a **tag** on `autowarefoundation/autoware`, not a `release/`
-    branch — the dated `release/*` branches (`release/2025.02` and earlier)
+    branch; the dated `release/*` branches (`release/2025.02` and earlier)
     are the older naming, and `-b release/1.5.0` will not resolve.
 
     The number is also the version of `autoware_core`, which that tag's
@@ -70,10 +70,7 @@ instead.
     A source build at a different version will compile and then fail at run
     time on changed message definitions and launch arguments.
 
-    A source build at a different core version will compile and then fail at
-    run time on changed message definitions and launch arguments.
-
-### Step 1: Clone Autoware Repository
+### Step 1: Autoware Repository Clone
 
 ```bash
 mkdir -p ~/autoware_ws/src
@@ -81,7 +78,7 @@ cd ~/autoware_ws
 git clone https://github.com/autowarefoundation/autoware.git -b 1.5.0
 ```
 
-### Step 2: Install Dependencies
+### Step 2: Dependency Installation
 
 ```bash
 cd autoware
@@ -93,14 +90,14 @@ This script installs:
 - ROS 2 Humble and development tools
 - GeographicLib and other Autoware dependencies
 
-### Step 3: Import Repositories
+### Step 3: Repository Import
 
 ```bash
 mkdir -p src
 vcs import src < autoware.repos
 ```
 
-### Step 4: Install ROS Dependencies
+### Step 4: ROS Dependency Installation
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -108,7 +105,7 @@ rosdep update
 rosdep install -y --from-paths src --ignore-src --rosdistro humble
 ```
 
-### Step 5: Build Autoware
+### Step 5: Autoware Build
 
 ```bash
 colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
@@ -116,14 +113,14 @@ colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 Build time: 30-60 minutes depending on CPU cores and whether you're building perception packages.
 
-### Step 6: Source the Workspace
+### Step 6: Workspace Sourcing
 
 ```bash
 echo "source ~/autoware_ws/install/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### Using Custom Autoware Path
+### Custom Autoware Path
 
 If you build Autoware in a custom location, AutoSDV will automatically detect it if you source the Autoware workspace before building AutoSDV.
 

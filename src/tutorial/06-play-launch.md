@@ -1,10 +1,10 @@
 # 6. play_launch
 
 Every launch command in this book has been `play_launch launch`. This page says
-what it is, why it is used here, and — the part that matters when something goes
-wrong — **that it is our own software, and how to step around it.**
+what it is, why it is used here, and (the part that matters when something goes
+wrong) **that it is our own software, and how to step around it.**
 
-## What it is
+## Overview
 
 A launch runner that replaces `ros2 launch`:
 
@@ -20,11 +20,11 @@ pip install play_launch
 play_launch setcap      # optional: per-process I/O monitoring, non-root RT scheduling
 ```
 
-## Why this project uses it
+## Motivation
 
 **It shuts the system down properly.** This is the main reason. AutoSDV runs
 most nodes as composable nodes inside container processes. Killing `ros2 launch`
-kills the launcher and leaves those containers running — still publishing, still
+kills the launcher and leaves those containers running, still publishing, still
 holding memory and the GPU, surviving the terminal that started them.
 `play_launch` escalates SIGINT → SIGTERM → SIGKILL across the whole process
 group.
@@ -33,7 +33,7 @@ group.
 state and streaming its logs. Faster than reading a merged console when 34 nodes
 start at once.
 
-**Monitoring** — per-process CPU, memory, I/O and GPU, plus `/diagnostics`.
+**Monitoring**: per-process CPU, memory, I/O and GPU, plus `/diagnostics`.
 
 **A resolve/replay workflow:**
 
@@ -46,16 +46,16 @@ play_launch up system_model.yaml              # spawn from that model, repeatedl
 `resolve` is the one you will use most. It answers "did my argument take effect"
 without launching anything.
 
-## It is our software, and `ros2 launch` is the reference
+## Relation to `ros2 launch`
 
 `ros2 launch` is part of ROS 2. Every launch file in the ecosystem is written
 and tested against it. `play_launch` is maintained by this project, so when a
 launch file misbehaves under it, the first question is not *what is wrong with
-the launch file* — it is **is this us?**
+the launch file* but **is this us?**
 
 The tool's own options tell you where it can differ.
 
-### The parser
+### Parser
 
 `play_launch` reimplements the launch-file language in Rust for speed, and ships
 the original Python implementation as a fallback:
@@ -69,7 +69,7 @@ admission that the fast path is a reimplementation and can disagree with the
 reference on unusual files. If a launch file fails to parse, or parses into
 something you did not expect, try this before anything else.
 
-### The container mode
+### Container Mode
 
 By default `play_launch` overrides how composable nodes are containerised, to
 get process isolation:
@@ -81,10 +81,10 @@ play_launch launch <pkg> <file> --container-mode stock        # no override at a
 ```
 
 `stock` uses the container the launch file asked for and changes nothing. If
-composable nodes behave oddly — a node that will not load, or one that works
-under `ros2 launch` and not here — this is the setting to try.
+composable nodes behave oddly (a node that will not load, or one that works
+under `ros2 launch` and not here), this is the setting to try.
 
-## The fallback ladder
+## Fallback Ladder
 
 In order. Each step gives up one of `play_launch`'s behaviours:
 
@@ -103,7 +103,7 @@ kill -- -$(ps -o pgid= -p <pid> | tr -d ' ')
 ros2 node list    # confirm it is empty
 ```
 
-## Which one is at fault
+## Fault Isolation
 
 A simple rule:
 
@@ -112,7 +112,7 @@ A simple rule:
 
 Report it to [play_launch](https://github.com/NEWSLabNTU/play_launch), not as an
 AutoSDV issue. Include the launch file, the arguments, and which rung of the
-ladder made it work — that last detail usually identifies the component
+ladder made it work; that last detail usually identifies the component
 responsible.
 
 Conversely, if it fails under both, the launch file or the configuration is at
@@ -121,7 +121,7 @@ fault and `play_launch` is an innocent bystander.
 This test costs one command and saves a great deal of misdirected debugging,
 which is the only reason this page exists.
 
-## The port confusion
+## Web UI Ports
 
 Worth knowing because it looks like a failure:
 
@@ -136,15 +136,15 @@ nothing, and looks exactly like a system that failed to start.
 `0.0.0.0` also means the UI is reachable from other machines on your network,
 which is convenient on a vehicle and worth knowing about on a shared one.
 
-## Upgrading
+## Upgrades
 
-`play_launch` has had breaking changes — `replay` became `up` in 0.9.0, among
-others, and its changelog notes that some of them change behaviour rather than
+`play_launch` has had breaking changes (`replay` became `up` in 0.9.0, among
+others), and its changelog notes that some of them change behaviour rather than
 erroring. The setup program installs a version known to work with this
 repository. If you upgrade it independently and launches start behaving oddly,
 that is a likely cause.
 
-## You have finished the tutorial
+## Next Steps
 
 You can now:
 
@@ -156,9 +156,9 @@ You can now:
 
 Where to go next:
 
-- **[Localization Methods](../guides/localization-methods.md)** — what else
+- **[Localization Methods](../guides/localization-methods.md)**: what else
   `pose_source` can be
-- **[Presets](../guides/presets.md)** — configuring perception and localization
-- **[Operating the Vehicle](../running/on-the-vehicle.md)** — the full argument
+- **[Presets](../guides/presets.md)**: configuring perception and localization
+- **[On the Vehicle](../running/on-the-vehicle.md)**: the full argument
   reference
-- **[Maps](../guides/maps.md)** — building a map for your own site
+- **[Maps](../guides/maps.md)**: building a map for your own site

@@ -1,96 +1,40 @@
 # IMU Sensors
 
-Configuration details for the vehicle's IMU source.
+The cars use the IMU built into the ZED X Mini (`imu_source:=zed`): accelerometer and
+gyroscope, published at 100 Hz.
 
-## Supported IMU
-
-The vehicle's IMU is the one built into the ZED X Mini camera: a 6-axis
-(accelerometer and gyroscope) sensor, camera-synced, publishing at 400 Hz.
-It is selected with `imu_source:=zed`, which every sensor suite does.
-
-## ZED Built-in IMU
-
-### Hardware
-
-**Integrated** in ZED X Mini camera
-**Specifications**: BMI088 (or similar), 400 Hz, ±16g accelerometer, ±2000°/s gyroscope
-
-### How It Works
+## Data Flow
 
 ```
-ZED Camera Driver → /sensing/camera/zedxm/imu/data
-                    ↓ (relay node)
-                 /sensing/imu/zed/imu_raw → Autoware EKF
+ZED driver            /sensing/camera/zedxm/imu/data
+  -> imu_corrector    /sensing/imu/imu_data
+  -> gyro_odometer    twist for the EKF
 ```
 
-### Enable in ZED Config
+`imu_corrector` subtracts the car's gyro bias. The point cloud deskewing of
+`pointcloud_backend:=cuda` reads `/sensing/imu/imu_data` too.
 
-```yaml
-sensors.sensors_image_sync: true    # Sync with camera frames
-sensors.publish_imu_tf: true         # Publish TF transform
-```
+## Parameters
 
-### IMU Relay Configuration
+| Setting | File |
+|---|---|
+| publishing rate, `sensors.sensors_pub_rate: 100.` (at most 400) | `zed_wrapper/config/common_stereo.yaml` |
+| gyro bias and standard deviation | the car's `autosdv_sensor_kit/imu_corrector.param.yaml` |
+| Reliable QoS for the IMU topic | `autosdv_sensor_kit_launch/config/zed_imu_qos.yaml` |
+| camera streams off, for `camera_model:=none` | `autosdv_sensor_kit_launch/config/zed_imu_minimal.yaml` |
 
-```xml
-<node pkg="topic_tools" exec="relay" name="zed_imu_relay">
-  <remap from="/sensing/camera/zedxm/imu/data" to="/sensing/imu/zed/imu_raw"/>
-</node>
-```
+The car's `imu_corrector.param.yaml` is in
+`src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`. Its header
+comment says whether the bias was measured on that car.
 
-### Advantages
+## Frame
 
-- **Factory-calibrated**: No manual calibration needed
-- **Synchronized**: Hardware-synced with camera frames (precise timestamps)
-- **High rate**: 400 Hz
-- **Stable**: Professional-grade sensor, low drift
+The messages are in the frame `zedxm_imu_link`. The ZED driver publishes the transform to
+it (`sensors.publish_imu_tf`), on `/tf`, or on `/tf_static` when the camera runs for its IMU
+alone. It is not in `sensor_kit_calibration.yaml`. Without that transform `imu_corrector`
+drops every message.
 
-### Test
+`gyro_bias_estimator` also runs, and reports a gyro bias diagnostic.
 
-```bash
-# Launch ZED camera
-ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedxm
-
-# Verify IMU topic
-ros2 topic list | grep imu
-# Expected: /zedxm/zed_node/imu/data
-
-# Check rate
-ros2 topic hz /zedxm/zed_node/imu/data  # ~400 Hz
-```
-
-### Troubleshooting
-
-**No IMU data**:
-- Check `sensors.sensors_image_sync: true` in ZED config
-- Verify ZED SDK version supports IMU (5.1.2+)
-- Not all ZED models have built-in IMU
-
-**Relay not working**:
-- Check relay node running: `ros2 node list | grep relay`
-- Verify topic exists: `ros2 topic list | grep imu`
-
-## IMU Data Format
-
-The IMU publishes standard `sensor_msgs/Imu`:
-
-```yaml
-header:
-  stamp: {sec, nanosec}
-  frame_id: "zed_imu_link"
-
-orientation: {x, y, z, w}           # Quaternion
-angular_velocity: {x, y, z}         # rad/s
-linear_acceleration: {x, y, z}      # m/s²
-```
-
-## Quick Reference
-
-```bash
-# ZED IMU
-ros2 topic hz /sensing/imu/zed/imu_raw
-ros2 topic echo /sensing/camera/zedxm/imu/data --once
-
-# Verify relay
-ros2 node list | grep relay
-```
+When the raw topic runs and `/sensing/imu/imu_data` does not, see
+[Sensor Troubleshooting](./troubleshooting.md#imu).

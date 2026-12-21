@@ -1,4 +1,4 @@
-# The Autoware Pipeline, and What Topic Names Tell You
+# Autoware Pipeline and Topic Names
 
 Autoware is organised as a pipeline of components, and **its topic names follow
 that organisation**. Once you see that, the output of `ros2 topic list` stops
@@ -12,28 +12,14 @@ just coss planning-sim     # then, in a second terminal with the environment sou
 ros2 topic list | sort     # the pipeline below, as names
 ```
 
-## The pipeline
+## Components
 
-```mermaid
-flowchart LR
-    S[Sensing] --> L[Localization]
-    S --> P[Perception]
-    M[(Map)] --> L
-    M --> P
-    M --> PL
-    L --> P
-    L --> PL[Planning]
-    P --> PL
-    PL --> C[Control]
-    C --> V[Vehicle Interface]
-    V -->|status| L
-    V -->|status| C
-```
+![The Autoware pipeline as AutoSDV runs it](../figures/diagrams/pipeline.webp)
 
 | Component | Consumes | Produces | In AutoSDV |
 |---|---|---|---|
 | **Sensing** | raw sensor data | cleaned, deskewed point clouds; IMU; GNSS | drivers plus the preprocessing chain |
-| **Localization** | point cloud, IMU, wheel odometry, map | the vehicle's pose | NDT, MCL, or visual — see [Localization Methods](../guides/localization-methods.md) |
+| **Localization** | point cloud, IMU, wheel odometry, map | the vehicle's pose | NDT, MCL, or visual; see [Localization Methods](../guides/localization-methods.md) |
 | **Perception** | point cloud, pose, map, optionally camera | detected and tracked objects | CenterPoint, optionally camera fusion |
 | **Planning** | pose, objects, map | a trajectory | Autoware's planning stack |
 | **Control** | trajectory, pose, velocity | steering and acceleration commands | MPC lateral, PID longitudinal |
@@ -43,14 +29,14 @@ Two things are worth noticing in that diagram.
 
 **The map feeds three components, not one.** Localization matches against it,
 perception uses it to filter, and planning routes on it. This is why a single
-map directory contains several different artefacts — see
+map directory contains several different artefacts; see
 [Maps](../guides/maps.md).
 
 **The vehicle interface closes the loop.** It does not only receive commands; it
 reports status back, and localization and control both consume that. When
 velocity reporting is wrong, the symptom appears in localization.
 
-## Topic names are the pipeline
+## Topic Namespaces
 
 The first segment of a topic name is the component that owns it:
 
@@ -67,11 +53,11 @@ So a topic name tells you which component to look at before you know anything
 else about the problem. `ros2 topic list | grep ^/localization` shows you the
 localization component's entire interface.
 
-### The namespaces you will meet
+### Common Namespaces
 
 | Prefix | Contains |
 |---|---|
-| `/sensing/` | sensor drivers and preprocessing — `/sensing/lidar/`, `/sensing/imu/`, `/sensing/gnss/`, `/sensing/camera/` |
+| `/sensing/` | sensor drivers and preprocessing: `/sensing/lidar/`, `/sensing/imu/`, `/sensing/gnss/`, `/sensing/camera/` |
 | `/localization/` | pose estimation and fusion |
 | `/perception/` | detection, tracking, prediction |
 | `/planning/` | mission, behavior and motion planning |
@@ -79,7 +65,7 @@ localization component's entire interface.
 | `/vehicle/` | the vehicle interface; `/vehicle/status/` is what the vehicle reports |
 | `/map/` | loaded map data |
 | `/system/` | monitoring, diagnostics, emergency handling |
-| `/api/` | the external interface — operation mode, routing, engage |
+| `/api/` | the external interface: operation mode, routing, engage |
 
 And outside Autoware's own tree, the ROS 2 standards:
 
@@ -89,7 +75,7 @@ And outside Autoware's own tree, the ROS 2 standards:
 | `/clock` | simulated time, when `use_sim_time` is true |
 | `/diagnostics` | node health |
 
-### Reading a name in full
+### Full Topic Names
 
 ```
 /localization/pose_estimator/pose_with_covariance
@@ -121,12 +107,12 @@ calibration provides the rest, and that last part is static.
 A useful consequence: if a sensor is mounted 0.5 m forward of `base_link`, that
 offset lives in TF, and anything that reasons about the vehicle's position must
 account for it. Components that quietly assume the sensor *is* the vehicle
-produce a constant offset — which is exactly the failure mode the MCL scan
+produce a constant offset, which is exactly the failure mode the MCL scan
 normalizer exists to prevent.
 
-## Message types
+## Message Types
 
-The types follow the same pattern — `autoware_*` for Autoware's own, standard
+The types follow the same pattern: `autoware_*` for Autoware's own, standard
 ROS types elsewhere:
 
 | Type | Used for |
@@ -143,9 +129,9 @@ ROS types elsewhere:
     Older Autoware used `autoware_auto_msgs`. Autoware 1.5.0 does not define
     those types at all, so a rosbag recorded against them will replay without
     error and satisfy no subscriber. The Leo Drive dataset needs migrating for
-    exactly this reason — see [Datasets](../running/datasets.md).
+    exactly this reason; see [Datasets](../running/datasets.md).
 
-## Using this to debug
+## Debugging by Namespace
 
 The naming turns a vague failure into a bisection. Work along the pipeline and
 find the first component whose output is missing or wrong:
@@ -163,7 +149,7 @@ question only if planning is producing a trajectory.
 
 ## Next
 
-- [Inspecting a Running System](./inspecting.md) — the commands above, in detail
-- [Localization Methods](../guides/localization-methods.md) — what plugs into the
+- [Runtime Inspection](./inspecting.md): the commands above, in detail
+- [Localization Methods](../guides/localization-methods.md): what plugs into the
   `pose_estimator` role
 - [Glossary](./glossary.md)

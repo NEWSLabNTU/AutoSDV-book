@@ -5,7 +5,7 @@ The planning component, on its own.
 There are no sensors here, no localization and no perception. You tell the
 vehicle where it is and where to go; it works out a route, turns that into a
 trajectory, and follows it. Because the pose is *given*, nothing about position
-can be wrong — so anything that goes wrong is a planning decision, which is
+can be wrong, so anything that goes wrong is a planning decision, which is
 exactly what makes this the right place to learn planning.
 
 It needs no GPU, no rosbag and no sensors.
@@ -14,16 +14,16 @@ It needs no GPU, no rosbag and no sensors.
   <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 8px;">
     <source src="../../figures/planning_sim_video/planning-sim.webm" type="video/webm">
   </video>
-  <figcaption>The whole page, end to end: launch it from the repository root, place the vehicle, give it a goal, engage — and watch it drive there.</figcaption>
+  <figcaption>The whole page, end to end: launch it from the repository root, place the vehicle, give it a goal, engage, and watch it drive there.</figcaption>
 </figure>
 
-## Launch it
+## Launch
 
 ```bash
 source /opt/autoware/1.5.0/setup.bash
 source install/setup.bash
 
-play_launch launch autoware_launch planning_simulator.launch.xml \
+play_launch launch autosdv_launch planning_simulator.launch.xml \
   map_path:=$PWD/data/COSS-map-planning \
   vehicle_model:=autosdv_vehicle \
   sensor_model:=autosdv_sensor_kit
@@ -39,17 +39,18 @@ play_launch launch   <package>         <launch file>                  <arg>:=<va
 ```
 
 `play_launch launch` takes a package name and a launch file in it, then any
-number of `name:=value` arguments — the same grammar as `ros2 launch`, which you
+number of `name:=value` arguments, the same grammar as `ros2 launch`, which you
 can substitute here if you prefer ([why this book uses
-`play_launch`](../running/on-the-vehicle.md)).
+`play_launch`](./06-play-launch.md)).
 
 The three arguments are the whole configuration: which map, which vehicle
 description, which sensor kit description.
 
-Note the package is `autoware_launch` — this launch file comes from Autoware
-itself. What makes it an *AutoSDV* simulation is `vehicle_model:=autosdv_vehicle`,
-which supplies the real vehicle's dimensions, wheelbase and steering limits, so
-the trajectories you see are ones this vehicle could actually follow.
+The package is `autosdv_launch`, AutoSDV's copy of Autoware's `autoware_launch`.
+What makes this a simulation of the *AutoSDV car* is `vehicle_model:=autosdv_vehicle`,
+which supplies the real vehicle's dimensions, wheelbase, steering limits and
+planning settings, so the trajectories you see are ones this vehicle could
+actually follow.
 
 ??? note "The `just` shortcut"
 
@@ -60,11 +61,11 @@ the trajectories you see are ones this vehicle could actually follow.
     The same command with `--web-addr 0.0.0.0:8081` added. Once you are past
     this tutorial, use it.
 
-On a desktop machine the launcher reports all nodes ready in a second or two —
-34 nodes, 15 containers, 70 composable nodes — and the RViz window is usable
+On a desktop machine the launcher reports all nodes ready in a second or two
+(34 nodes, 15 containers, 70 composable nodes), and the RViz window is usable
 within about a minute.
 
-## What you are looking at
+## RViz Layout
 
 ![RViz at startup, with the COSS Park map loaded and no vehicle placed](../figures/simulation/planning-01-startup.png)
 
@@ -81,7 +82,7 @@ startup it reads:
 | Field | At startup |
 |---|---|
 | Autoware Control | on |
-| *(mode buttons)* | `Auto` `Local` `Remote` `Stop` — `Stop` selected |
+| *(mode buttons)* | `Auto` `Local` `Remote` `Stop`, with `Stop` selected |
 | Routing | **Unknown** |
 | Localization | **Uninitialized** |
 | Motion | Moving |
@@ -91,11 +92,11 @@ startup it reads:
 The white lines are lane boundaries. There is no vehicle yet, because
 localization is uninitialized.
 
-**The Displays panel**, on the right, with one group per pipeline component —
+**The Displays panel**, on the right, with one group per pipeline component:
 System, Map, Sensing, Localization, Perception, Planning, Control. Those are
 [the same component names the topics use](../concepts/autoware-conventions.md).
 
-## Step 1 — Place the vehicle
+## Step 1: Initial Pose
 
 Click **`2D Pose Estimate`** in the toolbar, then **click and drag** on the map:
 the click sets the position, and the direction you drag sets the heading. Release.
@@ -122,29 +123,31 @@ expected to change did not.
     Next to the Localization row. It is for a real vehicle outdoors with a fix.
     In simulation there is no GNSS, so place the pose by hand.
 
-## Step 2 — Give it a goal
+## Step 2: Goal Pose
 
-Click **`2D Goal Pose`**, then click and drag somewhere else on the road — again,
+Click **`2D Goal Pose`**, then click and drag somewhere else on the road. Again,
 drag sets which way the vehicle should be facing when it arrives.
 
 Two things appear, and the difference between them is the heart of planning:
 
-- **The route** — the sequence of lanes from here to there, computed once from
+- **The route**: the sequence of lanes from here to there, computed once from
   the lanelet map. It does not change unless you change the goal.
-- **The trajectory** — the actual path with speeds along it, recomputed
+- **The trajectory**: the actual path with speeds along it, recomputed
   continuously. This is what the controller follows.
 
 `Routing` in the panel becomes **Set**.
 
-### When nothing appears
+![A goal set: the route drawn along the lanes, Routing Set](../figures/simulation/planning-03-goal-set.webp)
 
-A goal that is refused says nothing at all — no message, no marker, `Routing`
+### Missing Route
+
+A goal that is refused says nothing at all: no message, no marker, and `Routing`
 simply stays `Unset`. There are two reasons, and they need different responses.
 
 **The goal was not inside a lanelet.** Being on something that looks like road
 is not enough: the goal has to fall within a lane the map defines, and on this
-map that is a narrower target than it appears. Heading is forgiving — roughly
-±45° of the lane direction is accepted — so it is nearly always position that
+map that is a narrower target than it appears. Heading is forgiving (roughly
+±45° of the lane direction is accepted), so it is nearly always position that
 failed. Click closer to the middle of a lane, not on the line that bounds it.
 
 **The stack was not ready yet.** The mission planner needs about a minute after
@@ -164,47 +167,49 @@ take.
     | goal | −27.9 | −4.4 | ≈ 135° |
 
     The coordinates are metres in the `map` frame, whose origin is fixed by
-    `map_projector_info.yaml` — see [The Map and the
+    `map_projector_info.yaml`; see [The Map and the
     Rosbag](./05-map-and-rosbag.md). You are placing these by eye in RViz, so
     getting within a metre or so is enough.
 
-## Step 3 — Drive
+## Step 3: Autonomous Driving
 
 Click **`Auto`** in the AutowareStatePanel.
 
 The vehicle follows the trajectory. Watch the speedometer at the top of the view
 and the `Motion` field, which becomes `Moving`.
 
+![Driving in Auto: Motion Moving, the speedometer reading 13 km/h](../figures/simulation/planning-04-driving.webp)
+
 **If the first click does nothing, click it again.** Engaging is refused while
-the operation mode is still changing — which it is for a second or two after the
-route is set — and the refusal is silent. A second click a moment later takes.
+the operation mode is still changing (which it is for a second or two after the
+route is set), and the refusal is silent. A second click a moment later takes.
 
 If it still will not move, the answer is in the panel. `Routing | Unset` means no
 goal took. `Localization | Uninitialized` means step 1 did not take. Both are
 more common than a real planning failure.
 
-## Now experiment
+## Experiments
 
 This is the part worth your time. The planner is the only thing running, so
 everything you see is the planner.
 
-### Put an obstacle in the way
+### Dummy Obstacles
 
 Select **`2D Dummy Car`** and click on the road ahead of the vehicle.
 
-Watch what happens: the **route does not change** — the lanes are still the
-lanes — but the **trajectory** does. Depending on how much room there is, the
+Watch what happens: the **route does not change** (the lanes are still the
+lanes), but the **trajectory** does. Depending on how much room there is, the
 vehicle slows, stops, or steers around it. That is the distinction from step 2,
 made visible.
 
 `2D Dummy Pedestrian` and `2D Dummy Bus` do the same with different footprints
 and different behaviour rules.
 
-### Move the goal while it is driving
+### Goal Changes While Driving
 
 Set a new `2D Goal Pose` mid-drive. The route replans from the current position.
 
-### Watch the pipeline in a second terminal
+### Pipeline Topics
 
 ```bash
 source /opt/autoware/1.5.0/setup.bash && source install/setup.bash
@@ -217,11 +222,11 @@ ros2 topic hz /control/command/control_cmd
 The trajectory is the planner's output; the control command is what the
 controller derived from it. In a real vehicle that command reaches the actuators.
 
-This is also the moment the naming convention pays off — `/planning/…` and
+This is also the moment the naming convention pays off: `/planning/…` and
 `/control/…` tell you which component produced what, without knowing anything
-else. See [Autoware Conventions](../concepts/autoware-conventions.md).
+else. See [Autoware Pipeline and Topic Names](../concepts/autoware-conventions.md).
 
-## Stop
+## Stopping
 
 `Ctrl-C` in the `play_launch` terminal, then confirm nothing is left:
 
@@ -229,13 +234,13 @@ else. See [Autoware Conventions](../concepts/autoware-conventions.md).
 ros2 node list    # should be empty
 ```
 
-## What this did not test
+## Limits of the Planning Simulation
 
 Everything to do with the real world:
 
-- **Localization** — you asserted the pose; no sensor had to find it
-- **Perception** — obstacles appeared because you clicked, perfectly known
-- **Sensing** — no driver ran, no point cloud existed
+- **Localization**: you asserted the pose; no sensor had to find it
+- **Perception**: obstacles appeared because you clicked, perfectly known
+- **Sensing**: no driver ran, no point cloud existed
 
 Which is the point of the next page: the same stack, with those three put back,
 and a recording of a real drive to feed them.

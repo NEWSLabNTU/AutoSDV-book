@@ -1,108 +1,63 @@
-# The CUDA Point Cloud Pipeline
+# CUDA Point Cloud Pipeline
 
-Point cloud preprocessing can run on the GPU instead of the CPU. Two
-whole-stage switches, both defaulting to `cpu`, plus the scan matcher:
+Point cloud preprocessing can run on the GPU. Three independent arguments select the
+backend of each stage:
+
+| Argument | Default | Stage |
+|--------|-----|--------------------|
+| `pointcloud_backend` | `cpu` | sensing. `cuda` crops the car itself out, deskews, and filters ring outliers |
+| `localization_pointcloud_backend` | `cpu` | the NDT input chain: crop box, voxel grid, random downsample |
+| `pose_source` | `cuda_ndt` | the scan matcher |
 
 ```bash
-play_launch launch autosdv_launch autosdv.launch.yaml \
-  pointcloud_backend:=cuda \
-  localization_pointcloud_backend:=cuda \
-  pose_source:=cuda_ndt
+just launch "vehicle_id:=car_b pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"
 ```
 
-| Switch | Selects the backend for |
-|--------|-------------------------|
-| `pointcloud_backend` | sensing: crop-self, deskew, ring outlier filter |
-| `localization_pointcloud_backend` | the NDT input chain: crop box, voxel grid, random downsample |
-| `pose_source` | the scan matcher itself |
+`pointcloud_backend:=cpu` does no deskewing and no outlier filtering: it only transforms
+the cloud to `base_link`.
 
-They are independent. You can move sensing to the GPU and leave localization on
-the CPU, or the reverse.
+## Supported LiDARs
 
-## Which LiDARs qualify
+`pointcloud_backend:=cuda` works with `robin-w`, `vlp16` and `vlp32c`. With `cube1` the
+launch stops with an error, because the Blickfeld driver publishes no per-point time and
+its cloud cannot be deskewed.
 
-**`pointcloud_backend:=cuda` works with `vlp32c` and `robin-w`, not `cube1`.**
+The Robin-W driver must be built with its default `POINT_TYPE`; see
+[Robin-W Driver](sensor-integration/lidar.md#robin-w-driver).
 
-The reason is deskewing. Removing motion distortion from a scan needs a
-**per-point time offset**, and not every driver provides one:
+## Single-Container Requirement
 
-| LiDAR | Driver | Per-point time | CUDA sensing |
-|-------|--------|----------------|--------------|
-| `vlp32c` | Nebula | yes — `PointXYZIRCAEDT` | supported |
-| `robin-w` | `seyond_ros_driver`, from `autosdv-1.5.0` | yes | supported |
-| `cube1` | Blickfeld | **no** | refused, with an error naming the reason |
+Every CUDA stage must load into the same component container, `pointcloud_container`.
+`cuda_blackboard` passes an id, not data: the id names a device pointer inside one
+process, and a stage in another process finds nothing behind it. This is why each switch
+covers a whole stage.
 
-For the Robin-W there is a build-time condition worth knowing: the driver must
-be built with the default `POINT_TYPE`. A driver built as `PointXYZIRC`
-publishes a cloud that the CUDA preprocessor rejects, and the failure is at run
-time rather than at build time.
+## Data Copies
 
-`cube1` is refused explicitly rather than silently producing a wrong result.
+With both backends on `cuda`, the cloud still crosses between host and GPU three times:
 
-## Everything must load into one container
+1. to the GPU at the sensing preprocessor's input, since the drivers run on the CPU
+2. to the host at the passthrough node that transforms the cloud to `base_link`
+3. to the host at the matcher's input: `cuda_ndt_matcher` is a separate process
 
-This is the constraint that surprises people.
+## Added Filters
 
-`cuda_blackboard` is **not a transport**. It is a process-local map from an id
-to a device pointer. A stage passes the *id* downstream, and the next stage
-looks that id up in its own process. If that next stage is in a different
-process, it receives the id and finds nothing behind it.
+Autoware 1.5.0 has no standalone CUDA crop box and no CUDA random downsample. AutoSDV adds
+both in the submodule `src/sensing/cuda_pointcloud_filters`, which skips itself when no
+CUDA toolkit is found.
 
-So every CUDA stage must load into the same component container. That is why the
-switches are whole-stage: a half-applied backend is not a slower configuration,
-it is a broken one.
+They are submitted upstream as
+[autoware_universe#13301](https://github.com/autowarefoundation/autoware_universe/pull/13301),
+and the submodule goes away once AutoSDV ships an Autoware release that contains them. Fix
+a bug in the upstream branch first, then mirror it here.
 
-## What AutoSDV had to supply, and is giving back
+## Measurements
 
-Autoware shipped CUDA implementations of most of the chain, but not all of it.
-Two filters were missing:
+| Switch | Result |
+|---|---|
+| `pose_source:=cuda_ndt` | 1.3-1.6 times as fast as the CPU matcher, 57 % less CPU on Jetson |
+| `localization_pointcloud_backend:=cuda` | same pose quality as the CPU chain, at 10 Hz. Speed not measured |
+| `pointcloud_backend:=cuda` | not measured on AutoSDV |
 
-- a standalone CUDA crop box
-- a CUDA random downsample
-
-They live in `src/sensing/cuda_pointcloud_filters`, a submodule. The package
-skips itself when no CUDA toolkit is found, so a machine without CUDA still
-builds the workspace.
-
-!!! note "This submodule is temporary, and has a stated end"
-
-    Both filters are now upstream as
-    [autoware_universe#13301](https://github.com/autowarefoundation/autoware_universe/pull/13301),
-    inside `autoware_cuda_pointcloud_preprocessor` rather than in a package of
-    their own.
-
-    The submodule stays only because the installed `/opt/autoware/1.5.0` ships
-    neither filter, so it remains the only provider until a rebuilt Debian lands
-    on a board. Retirement is gated on that, in four steps recorded in
-    `docs/design/cuda-pipeline-data-flow.md`: the PR merges; an Autoware release
-    carrying it arrives; the two `<composable_node>` entries and the
-    `cuda_filters_package` default are repointed at the upstream namespace; and
-    then the submodule is dropped.
-
-    The namespaces differ — `cuda_pointcloud_filters::` here,
-    `autoware::cuda_pointcloud_preprocessor::` upstream — which is why the third
-    step is a launch edit and not a drop-in swap.
-
-    **If you find a bug in either filter, fix it upstream**, not in this
-    submodule. Patching here produces a fix that disappears the moment the
-    submodule is retired.
-
-## Is it faster?
-
-- `pointcloud_backend:=cuda` — the measurements are in
-  `docs/design/cuda-pipeline-data-flow.md` in the repository.
-- `localization_pointcloud_backend:=cuda` — correctness is verified; **speed has
-  not been measured**. It is honest to treat this one as unproven rather than as
-  an optimisation.
-- `pose_source:=cuda_ndt` — 1.3–1.6× faster than CPU NDT, and 57 % less CPU on
-  Jetson. This is the one with the clearest benefit, and it is already the
-  default.
-
-On a vehicle the CPU saving often matters more than the latency: the same CPU is
-running perception, planning and control.
-
-## Related
-
-- [Localization Methods](./localization-methods.md)
-- [Operating the Vehicle](../running/on-the-vehicle.md)
-- `docs/design/cuda-pipeline-data-flow.md` in the repository
+The full data flow and the measurements are in `docs/design/cuda-pipeline-data-flow.md` in
+the AutoSDV repository.

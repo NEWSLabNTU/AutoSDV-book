@@ -6,7 +6,7 @@ real map using real recorded LiDAR, replays a drive, and prints how well it did.
 Run it before you understand it. Seeing the finished thing work is worth more
 than reading about it, and everything after this page takes it apart.
 
-## Check first
+## Prerequisites
 
 ```bash
 cd ~/AutoSDV
@@ -24,7 +24,7 @@ COSS NDT demo prerequisites:
   ok   play_launch
 ```
 
-A `warn no DISPLAY; RViz disabled (headless is fine)` line is not a problem —
+A `warn no DISPLAY; RViz disabled (headless is fine)` line is not a problem:
 it means you are on a machine without a graphical session and the run will
 proceed without the visualisation.
 
@@ -32,7 +32,7 @@ If the rosbag is missing, the next command downloads it (about 2.8 GB). If the
 workspace is not built, go back to
 [the installation](../getting-started/installation/overview.md).
 
-## Run it
+## Running the Demo
 
 ```bash
 just demo run
@@ -42,7 +42,7 @@ This takes a few minutes, most of it the 157-second replay. What it does, in
 order:
 
 1. fetches the rosbag if missing
-2. stops any stack left from a previous run — two would fight over the same
+2. stops any stack left from a previous run, since two would fight over the same
    topics
 3. launches the logging simulation with `pose_source:=cuda_ndt` and
    `use_gnss:=false`
@@ -53,7 +53,7 @@ order:
 7. replays the bag, seeding a known starting pose 8 seconds in
 8. prints the metrics and **leaves the stack running** so you can look at it
 
-## What you will see
+## Expected Output
 
 First the setup lines:
 
@@ -104,7 +104,7 @@ fast (mean 7.8 ms). Once it moves, the same work takes twice as long (16.7 ms),
 because the scan no longer resembles the last one. That split is the single most
 informative thing in the report.
 
-## Stop it
+## Stopping
 
 The stack is still running so you can inspect it. When you are done:
 
@@ -112,7 +112,7 @@ The stack is still running so you can inspect it. When you are done:
 just demo stop
 ```
 
-Use this rather than `Ctrl-C` or `kill`. It kills the whole **process group** —
+Use this rather than `Ctrl-C` or `kill`. It kills the whole **process group**:
 the launcher, the containers, and the composable nodes inside them. Killing the
 launcher alone leaves orphans running, still holding memory and the GPU. You can
 confirm afterwards:
@@ -121,7 +121,7 @@ confirm afterwards:
 ros2 node list    # should be empty
 ```
 
-## Look at the run afterwards
+## Run Records
 
 ```bash
 just demo report        # the metrics again, for the most recent run
@@ -132,9 +132,9 @@ Each run writes to `tmp/demo-runs/<label>_<timestamp>/`, containing the recorded
 diagnostics bag, the matcher metrics as CSV, the launch log and the node list.
 They are several gigabytes each; `just demo clean` removes them.
 
-## If it did not work
+## Troubleshooting
 
-**Nothing started at all.** Kernel socket buffers — this stops every ROS 2 node,
+**Nothing started at all.** Kernel socket buffers: this stops every ROS 2 node,
 not just this demo:
 
 ```bash
@@ -142,10 +142,10 @@ not just this demo:
 ```
 
 **`command not found`.** Your terminal has no environment. See
-[The Environment](../concepts/environment.md).
+[Environment Setup](../concepts/environment.md).
 
 **Perception spent minutes starting.** TensorRT compiling engines inside node
-constructors. It caches, so it happens once — unless the model directory is not
+constructors. It caches, so it happens once, unless the model directory is not
 writable, in which case it happens every single launch:
 
 ```bash
@@ -156,7 +156,7 @@ just build-engines
 **It ran but NVTL was low and the pose wandered.** The seeded pose did not
 converge. `just demo run-manual-init` lets you set it yourself in RViz.
 
-## What just happened
+## Summary
 
 You ran the **logging simulation**: the real Autoware stack, fed recorded sensor
 data instead of live hardware, estimating its own position the whole way.
@@ -165,5 +165,5 @@ data instead of live hardware, estimating its own position the whole way.
 second terminal for the rosbag, and the pose seeding. The rest of this tutorial
 un-hides them, starting with the simpler simulation.
 
-**Next:** [2. Planning Simulation](./02-planning-simulation.md) — the same stack
+**Next:** [2. Planning Simulation](./02-planning-simulation.md), the same stack
 with sensing and localization removed, so you can see the planner on its own.
