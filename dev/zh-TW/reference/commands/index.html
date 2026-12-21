@@ -1,7 +1,4 @@
-
-<!doctype html>
-<html lang="zh-TW" class="no-js">
-  <head>
+<!DOCTYPE html><html lang="zh-TW" class="no-js"><head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,10 +8,10 @@
         <link rel="canonical" href="https://NEWSLabNTU.github.io/AutoSDV-book/dev/zh-TW/reference/commands/">
       
       
-        <link rel="prev" href="../overview/">
+        <link rel="prev" href="../../running/container/">
       
       
-        <link rel="next" href="../hardware/core-components/">
+        <link rel="next" href="../../running/coss-park-scenario/">
       
       
         
@@ -24,8 +21,8 @@
         
       
       
-      <link rel="icon" href="../../../assets/images/autosdv-logo.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.0">
+      <link rel="icon" href="../../../figures/logo/logo_gray.png">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -49,8 +46,8 @@
       
         
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
@@ -59,13 +56,23 @@
     
       <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.1.0/css/all.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
-  </head>
+  <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
   
   
     
@@ -93,7 +100,7 @@
       
     </div>
     
-      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden="">
         
       </div>
     
@@ -107,12 +114,12 @@
     <a href="../../" title="AutoSDV Documentation" class="md-header__button md-logo" aria-label="AutoSDV Documentation" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M135.2 117.4 109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H96v32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 304a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M135.2 117.4 109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H96v32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 304a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"></path></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -137,20 +144,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="grey" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="grey" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
       </label>
     
   
@@ -165,7 +172,7 @@
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="選擇語言">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"></path></svg>
     </button>
     <div class="md-select__inner">
       <ul class="md-select__list">
@@ -192,29 +199,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
         </label>
         <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
       <label class="md-search__icon md-icon" for="__search">
         
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
         
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
       </label>
       <nav class="md-search__options" aria-label="搜尋">
         
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard="" data-clipboard-text="" data-md-component="search-share" tabindex="-1">
             
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
           </a>
         
         <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
         </button>
       </nav>
       
@@ -222,7 +229,7 @@
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             正在初始化搜尋引擎
@@ -240,7 +247,7 @@
         <a href="https://github.com/NEWSLabNTU/AutoSDV-book" title="前往倉庫" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
   </div>
   <div class="md-source__repository">
     NEWSLabNTU/AutoSDV-book
@@ -286,6 +293,28 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../concepts/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  認識 AutoSDV
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../tutorial/00-what-you-will-build/" class="md-tabs__link">
           
   
@@ -304,86 +333,34 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
-        <a href="../../running/container/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  執行系統
-
-        </a>
-      </li>
-    
-  
-
       
-        
-  
   
   
   
     
+  
+  
     
-      <li class="md-tabs__item">
-        <a href="../../guides/presets/" class="md-tabs__link">
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../running/on-the-vehicle/" class="md-tabs__link">
           
   
   
     
   
-  建構系統堆疊
+  使用手冊
 
         </a>
       </li>
     
   
 
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../concepts/environment/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  基本概念
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../platform-models/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  車輛
-
-        </a>
-      </li>
     
   
 
@@ -410,52 +387,6 @@
   
 
       
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../overview/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  技術參考
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../getting-started/installation/zed-sdk/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  附錄
-
-        </a>
-      </li>
-    
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -473,7 +404,7 @@
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -487,7 +418,7 @@
     <a href="../../" title="AutoSDV Documentation" class="md-nav__button md-logo" aria-label="AutoSDV Documentation" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M135.2 117.4 109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H96v32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 304a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M135.2 117.4 109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H96v32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 304a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"></path></svg>
 
     </a>
     AutoSDV Documentation
@@ -497,7 +428,7 @@
       <a href="https://github.com/NEWSLabNTU/AutoSDV-book" title="前往倉庫" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
   </div>
   <div class="md-source__repository">
     NEWSLabNTU/AutoSDV-book
@@ -505,7 +436,7 @@
 </a>
     </div>
   
-  <ul class="md-nav__list" data-md-scrollfix>
+  <ul class="md-nav__list" data-md-scrollfix="">
     
       
       
@@ -537,7 +468,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1">
         
           
           <div class="md-nav__link md-nav__container">
@@ -574,7 +505,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
             
@@ -592,7 +523,7 @@
   <span class="md-ellipsis">
     
   
-    你需要什麼樣的機器
+    機器需求
   
 
     
@@ -621,6 +552,8 @@
       
         
       
+        
+      
     
     
     
@@ -634,7 +567,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3">
         
           
           <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
@@ -664,7 +597,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -750,6 +683,158 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3_4">
+        
+          
+          <label class="md-nav__link" for="__nav_1_3_4" id="__nav_1_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    其他安裝方式
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    其他安裝方式
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/zed-sdk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ZED SDK 安裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/manual-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手動環境設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker 設定（已停止維護）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -773,6 +858,267 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    認識 AutoSDV
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    認識 AutoSDV
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoSDV 架構
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/launch-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    啟動檔與設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/inspecting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行時檢視
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/autoware-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autoware 管線與主題名稱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    詞彙表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
       
         
       
@@ -801,10 +1147,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -822,8 +1168,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -831,7 +1177,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -847,7 +1193,7 @@
   <span class="md-ellipsis">
     
   
-    你將建立什麼
+    教學總覽
   
 
     
@@ -931,7 +1277,7 @@
   <span class="md-ellipsis">
     
   
-    3. 記錄回放模擬
+    3. 記錄重播模擬
   
 
     
@@ -959,7 +1305,7 @@
   <span class="md-ellipsis">
     
   
-    4. 拆解那條指令
+    4. 啟動層次
   
 
     
@@ -987,7 +1333,7 @@
   <span class="md-ellipsis">
     
   
-    5. 地圖與 Rosbag
+    5. 地圖與 Rosbag 資料
   
 
     
@@ -1029,25 +1375,238 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/07-ros2-instrumenting-a-drive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. ROS 2 節點、主題與啟動檔
   
 
     
-      
-      
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/08-bring-up-sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 感測器啟動
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/09-drive-the-vehicle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 車輛致動與速度控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/10-lidar-camera-calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. LiDAR 與相機校正
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/11-build-the-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 點雲地圖與 Lanelet 地圖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/12-localize-on-the-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. NDT 定位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/13-ndt-lap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 路線規劃與自動駕駛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/14-stop-for-an-obstacle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 障礙物偵測與停車
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
   
   
   
   
     
     
-      
-        
-      
-        
       
         
       
@@ -1064,17 +1623,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    執行系統
+    附加功能
   
 
     
@@ -1085,16 +1644,16 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_16">
             <span class="md-nav__icon md-icon"></span>
             
   
-    執行系統
+    附加功能
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -1103,14 +1662,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../running/container/" class="md-nav__link">
+      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    以容器執行
+    15. ArUco 定位與路徑點追蹤
   
 
     
@@ -1123,6 +1682,193 @@
   
 
               
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/vector-map-builder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Map Builder 參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用手冊
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用手冊
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    執行
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -1158,37 +1904,15 @@
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../../guides/presets/" class="md-nav__link">
         
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    在模擬中執行
+    預設組態
   
 
     
@@ -1196,19 +1920,313 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    在模擬中執行
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../running/container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    桌面容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令參考
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#根層級-recipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        根層級 recipe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="根層級 recipe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#just-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        just build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#just-launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        just launch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tensorrt-引擎" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TensorRT 引擎
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arbiterrc-覆寫韌體" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        arbiter：RC 覆寫韌體
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aruco-map標記地圖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aruco-map：標記地圖
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bag錄製與播放" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bag：錄製與播放
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibration現場校正" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calibration：現場校正
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control控制系統測試" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        control：控制系統測試
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cosscoss-park-場景" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coss：COSS Park 場景
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demo端到端執行的場景" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        demo：端到端執行的場景
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map地圖建立與驗證" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map：地圖建立與驗證
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sim模擬" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sim：模擬
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sim：模擬">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#已棄用的名稱" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已棄用的名稱
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool開發與監控" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tool：開發與監控
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#twinisaac-sim-數位分身" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        twin：Isaac Sim 數位分身
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#waypoint路徑點追蹤" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        waypoint：路徑點追蹤
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
             
               
                 
@@ -1266,9 +2284,29 @@
 
               
             
-          </ul>
-        </nav>
-      
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/rc-simulator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RC 模擬器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1280,9 +2318,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1298,30 +2337,35 @@
       
         
       
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+      
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2">
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    建構系統堆疊
+    車輛
   
 
     
@@ -1332,16 +2376,16 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    建構系統堆疊
+    車輛
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -1350,14 +2394,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/presets/" class="md-nav__link">
+      <a href="../../platform-models/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    預設組態
+    車輛組裝變體
   
 
     
@@ -1377,6 +2421,126 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../getting-started/hardware-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    車輛組裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/core-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心組件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/wiring-diagrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配線圖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/5g-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5G/LTE 部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1394,23 +2558,28 @@
       
         
       
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+      
         
           
-          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3">
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
             
   
   
@@ -1428,8 +2597,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1437,7 +2606,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -1586,14 +2755,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/troubleshooting/" class="md-nav__link">
+      <a href="../hardware/sensor-capability-matrix/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    感測器疑難排解
+    感測器能力對照表
   
 
     
@@ -1622,6 +2791,34 @@
     
   
     CUDA 點雲管線
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/sensor-integration/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    感測器疑難排解
   
 
     
@@ -1666,17 +2863,20 @@
       
       
         
+          
+          
+        
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4">
         
           
-          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
             
   
   
@@ -1694,8 +2894,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1703,7 +2903,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -1740,14 +2940,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/ndt-tuning/" class="md-nav__link">
+      <a href="../../guides/maps/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    NDT 調校
+    地圖
   
 
     
@@ -1768,14 +2968,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/maps/" class="md-nav__link">
+      <a href="../../guides/ndt-tuning/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    地圖
+    NDT 調校
   
 
     
@@ -1836,31 +3036,129 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
       
       
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5">
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    規劃
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    規劃
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/customizing/planning-recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    窄車道規劃秘訣
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6">
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="">
             
   
   
@@ -1878,8 +3176,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1887,7 +3185,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -2063,6 +3361,8 @@
       
         
       
+        
+      
     
     
     
@@ -2076,7 +3376,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
         
           
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
@@ -2086,7 +3386,7 @@
   <span class="md-ellipsis">
     
   
-    基本概念
+    開發者指南
   
 
     
@@ -2102,343 +3402,11 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    基本概念
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/environment/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    環境與相依套件
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/launch-files/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    啟動檔
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/inspecting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    檢視執行中的系統
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/autoware-conventions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Autoware 管線
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    詞彙表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    車輛
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    車輛
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../platform-models/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    車輛組裝變體
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../getting-started/hardware-assembly/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    硬體設定
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    開發者指南
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
     開發者指南
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -2530,6 +3498,171 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/customizing/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    客製化 AutoSDV
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    客製化 AutoSDV
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/customizing/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定的解析順序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/customizing/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    啟動與行駛除錯
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/customizing/extending/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    擴充感知與定位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../guides/sensor-integration/adding-sensor/" class="md-nav__link">
         
@@ -2587,891 +3720,6 @@
   
 
     
-      
-      
-  
-  
-    
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    技術參考
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    技術參考
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../overview/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    總覽
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    指令參考
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    指令參考
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目錄">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目錄
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#各項-recipe-如何組織" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        各項 recipe 如何組織
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="各項 recipe 如何組織">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#兩個值得知道的機制" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        兩個值得知道的機制
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#根層級-recipes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        根層級 recipes
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="根層級 recipes">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#just-build" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just build
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-test" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just test
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-clean" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just clean
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-launch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just launch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-checkout" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just checkout
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-setup-與-just-setup-autoware-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just setup 與 just setup-autoware-data
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tensorrt-引擎" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TensorRT 引擎
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bag--錄製與播放" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        bag — 錄製與播放
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#control--控制系統測試" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        control — 控制系統測試
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#coss--coss-park-場景" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        coss — COSS Park 場景
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#demo--端到端執行的場景" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        demo — 端到端執行的場景
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#map--驗證與網格建構" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        map — 驗證與網格建構
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#sim--模擬" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        sim — 模擬
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tool--開發與監控" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tool — 開發與監控
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    硬體
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    硬體
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hardware/core-components/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    核心組件
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hardware/sensor-capability-matrix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hardware/wiring-diagrams/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    配線圖
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    軟體
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    軟體
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../software/vehicle-interface/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    車輛介面
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    網路
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    網路
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../networking/5g-deployment/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5G/LTE 部署
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    附錄
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    附錄
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../getting-started/installation/zed-sdk/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ZED SDK 安裝
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../getting-started/installation/manual-environment/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Manual Environment Setup
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../getting-started/installation/docker/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Docker 設定（已停止維護）
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -3480,7 +3728,7 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -3496,46 +3744,18 @@
       <span class="md-nav__icon md-icon"></span>
       目錄
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#各項-recipe-如何組織" class="md-nav__link">
+  <a href="#根層級-recipe" class="md-nav__link">
     <span class="md-ellipsis">
       
-        各項 recipe 如何組織
+        根層級 recipe
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="各項 recipe 如何組織">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#兩個值得知道的機制" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        兩個值得知道的機制
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#根層級-recipes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        根層級 recipes
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="根層級 recipes">
+    <nav class="md-nav" aria-label="根層級 recipe">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3550,54 +3770,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#just-test" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just test
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-clean" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just clean
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#just-launch" class="md-nav__link">
     <span class="md-ellipsis">
       
         just launch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-checkout" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just checkout
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-setup-與-just-setup-autoware-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just setup 與 just setup-autoware-data
       
     </span>
   </a>
@@ -3621,10 +3797,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bag--錄製與播放" class="md-nav__link">
+  <a href="#arbiterrc-覆寫韌體" class="md-nav__link">
     <span class="md-ellipsis">
       
-        bag — 錄製與播放
+        arbiter：RC 覆寫韌體
       
     </span>
   </a>
@@ -3632,10 +3808,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#control--控制系統測試" class="md-nav__link">
+  <a href="#aruco-map標記地圖" class="md-nav__link">
     <span class="md-ellipsis">
       
-        control — 控制系統測試
+        aruco-map：標記地圖
       
     </span>
   </a>
@@ -3643,10 +3819,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#coss--coss-park-場景" class="md-nav__link">
+  <a href="#bag錄製與播放" class="md-nav__link">
     <span class="md-ellipsis">
       
-        coss — COSS Park 場景
+        bag：錄製與播放
       
     </span>
   </a>
@@ -3654,10 +3830,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#demo--端到端執行的場景" class="md-nav__link">
+  <a href="#calibration現場校正" class="md-nav__link">
     <span class="md-ellipsis">
       
-        demo — 端到端執行的場景
+        calibration：現場校正
       
     </span>
   </a>
@@ -3665,10 +3841,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#map--驗證與網格建構" class="md-nav__link">
+  <a href="#control控制系統測試" class="md-nav__link">
     <span class="md-ellipsis">
       
-        map — 驗證與網格建構
+        control：控制系統測試
       
     </span>
   </a>
@@ -3676,10 +3852,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sim--模擬" class="md-nav__link">
+  <a href="#cosscoss-park-場景" class="md-nav__link">
     <span class="md-ellipsis">
       
-        sim — 模擬
+        coss：COSS Park 場景
       
     </span>
   </a>
@@ -3687,10 +3863,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tool--開發與監控" class="md-nav__link">
+  <a href="#demo端到端執行的場景" class="md-nav__link">
     <span class="md-ellipsis">
       
-        tool — 開發與監控
+        demo：端到端執行的場景
       
     </span>
   </a>
@@ -3698,10 +3874,71 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
+  <a href="#map地圖建立與驗證" class="md-nav__link">
     <span class="md-ellipsis">
       
-        相關頁面
+        map：地圖建立與驗證
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sim模擬" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sim：模擬
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sim：模擬">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#已棄用的名稱" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已棄用的名稱
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool開發與監控" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tool：開發與監控
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#twinisaac-sim-數位分身" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        twin：Isaac Sim 數位分身
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#waypoint路徑點追蹤" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        waypoint：路徑點追蹤
       
     </span>
   </a>
@@ -3726,7 +3963,7 @@
   
 
 
-  <nav class="md-path" aria-label="導覽列" >
+  <nav class="md-path" aria-label="導覽列">
     <ol class="md-path__list">
       
         
@@ -3750,11 +3987,37 @@
   
     
     
+      
+  
+  
+    
+    
       <li class="md-path__item">
-        <a href="../overview/" class="md-path__link">
+        <a href="../../running/on-the-vehicle/" class="md-path__link">
           
   <span class="md-ellipsis">
-    技術參考
+    使用手冊
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../running/on-the-vehicle/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    執行
   </span>
 
         </a>
@@ -3775,7 +4038,7 @@
   
     <a href="https://github.com/NEWSLabNTU/AutoSDV-book/edit/main/src/reference/commands.zh-TW.md" title="編輯此頁" class="md-content__button md-icon" rel="edit">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
     </a>
   
   
@@ -3784,24 +4047,18 @@
     
     <a href="https://github.com/NEWSLabNTU/AutoSDV-book/raw/main/src/reference/commands.zh-TW.md" title="查看此頁原始碼" class="md-content__button md-icon">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"></path></svg>
     </a>
   
 
 
 <div><h1 id="指令參考">指令參考<a class="headerlink" href="#%E6%8C%87%E4%BB%A4%E5%8F%83%E8%80%83" title="Permanent link">#</a></h1>
-<p>本書幾乎每一頁遲早都會用到某個 <code>just</code> recipe。這一頁就是那份清單：儲存庫提供了
-哪些指令、每個 recipe 實際執行什麼，以及哪些寫法已經被取代。</p>
-<p>這些 recipe 位於儲存庫根目錄的 <code>justfile</code>、<code>just/</code> 底下的模組檔案，以及
-<code>demo/justfile</code>。單獨執行 <code>just</code> 會把全部印出來：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w">              </span><span class="c1"># every recipe, modules expanded</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>--list<span class="w">       </span><span class="c1"># the same list</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>tool<span class="w">         </span><span class="c1"># just one module's recipes</span>
+<p>AutoSDV 儲存庫的每一個 <code>just</code> recipe。請從儲存庫根目錄執行它們。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w">              </span><span class="c1"># 每個 recipe，模組會展開</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>bag<span class="w">          </span><span class="c1"># 單一模組的 recipe</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>bag<span class="w"> </span>play<span class="w">     </span><span class="c1"># 模組中的 recipe；`just bag::play` 相同</span>
 </span></code></pre></div>
-<p>本頁一律先寫底層指令、後寫 recipe。這是刻意的：recipe 只是讓你不必把同一行指令
-打四十次，而不是取代對那行指令的理解。出問題的時候，你要除錯的是那行指令。</p>
-<h2 id="各項-recipe-如何組織">各項 recipe 如何組織<a class="headerlink" href="#%E5%90%84%E9%A0%85-recipe-%E5%A6%82%E4%BD%95%E7%B5%84%E7%B9%94" title="Permanent link">#</a></h2>
-<p>每天都會用到的六個動詞留在根層級。其餘刻意進入的主題都歸到模組裡。</p>
+<p>大多數 recipe 會載入環境並包裝一道指令。它們位於 <code>justfile</code>、<code>just/*.just</code> 與 <code>demo/justfile</code>。寫成 <code>KEY:=VALUE</code> 的參數會傳給啟動檔。如何新增模組，見 <code>justfile</code> 開頭的註解。</p>
 <table>
 <thead>
 <tr>
@@ -3811,50 +4068,56 @@
 </thead>
 <tbody>
 <tr>
-<td><code>bag</code></td>
-<td>rosbag 錄製與播放</td>
+<td><a href="#arbiterrc-%E8%A6%86%E5%AF%AB%E9%9F%8C%E9%AB%94"><code>arbiter</code></a></td>
+<td>RC 覆寫仲裁板的韌體</td>
 </tr>
 <tr>
-<td><code>control</code></td>
-<td>控制系統測試啟動與預錄軌跡</td>
+<td><a href="#aruco-map%E6%A8%99%E8%A8%98%E5%9C%B0%E5%9C%96"><code>aruco-map</code></a></td>
+<td>把 ArUco 板測繪成地圖</td>
 </tr>
 <tr>
-<td><code>coss</code></td>
-<td>COSS Park 場景：它的資料與兩種模擬</td>
+<td><a href="#bag%E9%8C%84%E8%A3%BD%E8%88%87%E6%92%AD%E6%94%BE"><code>bag</code></a></td>
+<td>rosbag 錄製、播放與建圖</td>
 </tr>
 <tr>
-<td><code>demo</code></td>
-<td>端到端場景、執行報告、定位基準測試</td>
+<td><a href="#calibration%E7%8F%BE%E5%A0%B4%E6%A0%A1%E6%AD%A3"><code>calibration</code></a></td>
+<td>速度階梯、馬達擬合、煞車與偵測器報告</td>
 </tr>
 <tr>
-<td><code>map</code></td>
-<td>地圖驗證與佔據網格建構</td>
+<td><a href="#control%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%E6%B8%AC%E8%A9%A6"><code>control</code></a></td>
+<td>控制測試啟動與預錄軌跡</td>
 </tr>
 <tr>
-<td><code>sim</code></td>
-<td>完整的 COSS Park 場景，以及兩個已棄用的寫法</td>
+<td><a href="#cosscoss-park-%E5%A0%B4%E6%99%AF"><code>coss</code></a></td>
+<td>COSS Park 錄製資料與它的兩種模擬</td>
 </tr>
 <tr>
-<td><code>tool</code></td>
-<td>RViz、PlotJuggler、駕駛 TUI、手動控制、ZED</td>
+<td><a href="#demo%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%9F%B7%E8%A1%8C%E7%9A%84%E5%A0%B4%E6%99%AF"><code>demo</code></a></td>
+<td>端到端重播、報告、定位基準測試</td>
+</tr>
+<tr>
+<td><a href="#map%E5%9C%B0%E5%9C%96%E5%BB%BA%E7%AB%8B%E8%88%87%E9%A9%97%E8%AD%89"><code>map</code></a></td>
+<td>建圖行駛、點雲、lanelet 與網格地圖、對地圖重播</td>
+</tr>
+<tr>
+<td><a href="#sim%E6%A8%A1%E6%93%AC"><code>sim</code></a></td>
+<td>路徑規劃模擬器與 RC 模擬器</td>
+</tr>
+<tr>
+<td><a href="#tool%E9%96%8B%E7%99%BC%E8%88%87%E7%9B%A3%E6%8E%A7"><code>tool</code></a></td>
+<td>RViz、PlotJuggler、行駛監控器、手動控制</td>
+</tr>
+<tr>
+<td><a href="#twinisaac-sim-%E6%95%B8%E4%BD%8D%E5%88%86%E8%BA%AB"><code>twin</code></a></td>
+<td>車 A 在 Isaac Sim 中的數位分身</td>
+</tr>
+<tr>
+<td><a href="#waypoint%E8%B7%AF%E5%BE%91%E9%BB%9E%E8%BF%BD%E8%B9%A4"><code>waypoint</code></a></td>
+<td>以 ArUco 定位跟隨路線</td>
 </tr>
 </tbody>
 </table>
-<p>兩種寫法都可以，意思相同：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>bag<span class="w"> </span>play
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>just<span class="w"> </span>bag::play
-</span></code></pre></div>
-<h3 id="兩個值得知道的機制">兩個值得知道的機制<a class="headerlink" href="#%E5%85%A9%E5%80%8B%E5%80%BC%E5%BE%97%E7%9F%A5%E9%81%93%E7%9A%84%E6%A9%9F%E5%88%B6" title="Permanent link">#</a></h3>
-<p>當你自己新增模組時，這兩點會咬你一口；它們也解釋了這些 justfile 為什麼長成
-這樣。</p>
-<p><strong>模組不能和 recipe 同名。</strong> <code>mod launch</code> 與 <code>launch:</code> recipe 並存並不是一個
-遮蔽警告——它是一個直接讓整個 justfile 失效的硬錯誤，於是所有 recipe 都跑不了。
-這是日常動詞留在根層級、沒有搬進模組的原因之一。</p>
-<p><em><em><code>just &lt;module&gt;</code> 會執行該模組的*第一個</em> recipe。</em>* 它並不是「列出模組」；列出
-只是第一個 recipe 碰巧做的事。因此這裡每個模組檔案都以一個 private 的 <code>default</code>
-開頭，它只執行 <code>just --list &lt;module&gt;</code>，不做別的。少了它，<code>just bag</code> 會直接開始
-錄製。</p>
-<h2 id="根層級-recipes">根層級 recipes<a class="headerlink" href="#%E6%A0%B9%E5%B1%A4%E7%B4%9A-recipes" title="Permanent link">#</a></h2>
+<h2 id="根層級-recipe">根層級 recipe<a class="headerlink" href="#%E6%A0%B9%E5%B1%A4%E7%B4%9A-recipe" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -3876,28 +4139,28 @@
 <td>詢問後刪除 <code>build/</code>、<code>install/</code> 與 <code>log/</code></td>
 </tr>
 <tr>
-<td><code>just launch ARGS</code></td>
-<td>啟動完整系統，Web UI 在 8081 埠</td>
+<td><code>just launch "ARGS"</code></td>
+<td>啟動完整系統；<code>vehicle_id:=&lt;car&gt;</code> 是必填的</td>
 </tr>
 <tr>
 <td><code>just checkout</code></td>
-<td>初始化並更新每個 git 子模組</td>
+<td>把每個子模組設為它記錄的提交，並移動不相符的那些</td>
 </tr>
 <tr>
 <td><code>just setup</code></td>
-<td>執行互動式安裝程式</td>
+<td>執行互動式安裝程式 <code>./setup.sh</code></td>
 </tr>
 <tr>
 <td><code>just setup-autoware-data</code></td>
-<td>把 Autoware 模型樹鏡射到可寫入的位置</td>
+<td>把 Autoware 的模型樹鏡射到可寫入的 <code>data/autoware_data</code></td>
 </tr>
 <tr>
 <td><code>just engines</code></td>
-<td>若有相符的 TensorRT 引擎集就取回，否則建置</td>
+<td>取回為這塊板子發佈的 TensorRT 引擎，沒有就建置</td>
 </tr>
 <tr>
 <td><code>just build-engines</code></td>
-<td>在首次啟動前先編譯 TensorRT 引擎</td>
+<td>在本機建置 TensorRT 引擎</td>
 </tr>
 <tr>
 <td><code>just export-engines</code></td>
@@ -3906,107 +4169,27 @@
 </tbody>
 </table>
 <h3 id="just-build"><code>just build</code><a class="headerlink" href="#just-build" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>--base-paths<span class="w"> </span>src<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span>--symlink-install<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span>--cargo-args<span class="w"> </span>--release
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--symlink-install<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span>--cargo-args<span class="w"> </span>--release
 </span></code></pre></div>
-<p><code>just build</code> 就是這行指令，前面再加上一個檢查：確認 colcon 需要的 Python 環境
-完好。</p>
-<p>如果你要手動建置單一套件，請把這些旗標全部帶上。<code>--base-paths src</code> 讓 colcon
-不會跑進 <code>data/</code> 和 <code>docker/</code>；<code>--symlink-install</code> 則是讓 YAML 或啟動檔的修改
-不必重新建置就生效的關鍵。</p>
-<p><code>--cargo-args --release</code> 是最容易漏掉、而漏掉代價最高的一個。
-<code>CMAKE_BUILD_TYPE=Release</code> 只涵蓋 C++ 套件；少了 cargo 這個旗標，colcon-cargo
-會以未最佳化的方式建置 <code>cuda_ndt_matcher</code>，於是 <code>pose_source:=cuda_ndt</code> 每幀掃描
-大約要 80 ms，而不是 5 ms。</p>
-<h3 id="just-test"><code>just test</code><a class="headerlink" href="#just-test" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>colcon<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--return-code-on-test-failure
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>colcon<span class="w"> </span>test-result<span class="w"> </span>--verbose
-</span></code></pre></div>
-<p>這個 recipe 兩者都跑，並以測試的結果碼結束，因此可以放進腳本裡。</p>
-<h3 id="just-clean"><code>just clean</code><a class="headerlink" href="#just-clean" title="Permanent link">#</a></h3>
-<p>移除 <code>build/</code>、<code>install/</code> 與 <code>log/</code>。它會先要求你輸入字面上的 <code>yes</code>；輸入其他
-任何內容都不會動到工作區。</p>
+<p>在那之前，這個 recipe 會檢查 Python 環境、選擇驅動程式能執行且認得這顆 GPU 的 CUDA 工具鏈（<code>CUDA_HOME</code> 可覆寫這項選擇），並清除以另一套工具鏈設定的套件的建置結果。</p>
+<p>若要手動建置單一套件，請保留所有這些旗標，並加上 <code>--packages-select &lt;package&gt;</code>。少了 <code>--cargo-args --release</code>，CUDA NDT 匹配器會以未最佳化的方式建置，每次掃描約需 80 ms，而不是 5 ms。</p>
 <h3 id="just-launch"><code>just launch</code><a class="headerlink" href="#just-launch" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>--web-addr<span class="w"> </span><span class="m">0</span>.0.0.0:8081<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># and, when $DISPLAY is unset, also: rviz:=false</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b use_gnss:=true"</span>
 </span></code></pre></div>
-<p>參數以單一個加引號的位置字串傳入：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>just<span class="w"> </span>launch
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"pose_source:=ndt launch_perception:=false"</span>
-</span></code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">不要在前面寫 <code>ARGS=</code></p>
-<p><code>just launch ARGS="pose_source:=ndt"</code> 看起來像是在設定 recipe 的參數，但在
-<code>just</code> 裡，recipe 名稱*之後*的 <code>NAME=value</code> 是一個位置值，不是指派。字面上的
-<code>ARGS=pose_source:=ndt</code> 會被交給 <code>play_launch</code>，而它無法使用，於是這次啟動
-會用預設值執行——而且不聲不響。這個 recipe 現在會偵測這種寫法，並以結束碼 2
-拒絕執行，而不是啟動錯誤的東西。</p>
-</div>
-<p>完整的參數清單在<a href="../../running/on-the-vehicle/#%E5%8F%83%E6%95%B8">操作車輛</a>，
-而 <a href="../../tutorial/06-play-launch/"><code>play_launch</code></a> 說明啟動器本身。</p>
-<h3 id="just-checkout"><code>just checkout</code><a class="headerlink" href="#just-checkout" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive<span class="w"> </span>--checkout
-</span></code></pre></div>
-<p><code>--recursive</code> 很重要：有好幾個子模組自己又包含子模組。</p>
-<h3 id="just-setup-與-just-setup-autoware-data"><code>just setup</code> 與 <code>just setup-autoware-data</code><a class="headerlink" href="#just-setup-%E8%88%87-just-setup-autoware-data" title="Permanent link">#</a></h3>
-<p><code>just setup</code> 執行 <code>./setup.sh</code>，也就是互動式安裝程式。參閱
-<a href="../../getting-started/installation/overview/">軟體安裝</a>。</p>
-<p><code>just setup-autoware-data</code> 執行 <code>./scripts/setup_autoware_data.sh</code>，它以符號連結
-把 Autoware 的模型樹鏡射到 <code>data/autoware_data</code>。Autoware 會把編譯好的 <code>.engine</code>
-寫在它所依據的 <code>.onnx</code> 旁邊，而 <code>/opt/autoware/</code> 底下的套件樹屬於 root——因此少了
-這一步，引擎一建好就被丟棄，每次啟動都要重新編譯。</p>
+<p>它執行的指令與所有參數，見<a href="../../running/on-the-vehicle/#%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8">在車上執行</a>。</p>
 <h3 id="tensorrt-引擎">TensorRT 引擎<a class="headerlink" href="#tensorrt-%E5%BC%95%E6%93%8E" title="Permanent link">#</a></h3>
-<p>感知堆疊第一次啟動時，會**在節點的建構子裡**把每個 ONNX 模型編譯成 TensorRT
-引擎；在 Orin 上這是每個模型數分鐘，期間感知完全不可用。下面三個 recipe 把它
-變成一個佈建步驟。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>engines<span class="w">          </span><span class="c1"># try the published cache for this board, then build</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>just<span class="w"> </span>build-engines<span class="w">    </span><span class="c1"># build locally, always</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>just<span class="w"> </span>export-engines<span class="w">   </span><span class="c1"># package what this board built, for a release</span>
-</span></code></pre></div>
-<p><code>just build-engines</code> 會編譯感知 preset 實際解析到的五個模型（CenterPoint tiny、
-YOLOX 相機偵測器，以及 <code>camera_lidar_fusion</code> 額外加入的三個號誌燈模型），然後
-印出實際產生了什麼。</p>
-<p>引擎綁定**特定 GPU 與特定 TensorRT 版本**，所以這必須在目標板子上執行，而且在
-Autoware 或 JetPack 升級之後必須重跑。它們無法被烘焙進別處建置的映像檔。</p>
-<p>在 amd64 工作站上有個值得知道的陷阱：只要引擎記錄的 TensorRT 版本與 Autoware
-自身函式庫編譯時所用的版本不同，Autoware 就會丟棄它；因此載入了不同修補版
-TensorRT 的主機，不論你跑幾次這個 recipe，每次啟動都會重建全部引擎。
-<code>just build-engines</code> 會比對這兩個版本並在結尾說明，而不是讓你稍後才發現。</p>
-<p><code>just engines</code> 是安裝程式所執行的那一個。它會尋找與這塊板子指紋相符的已發佈
-引擎集，存在就下載並驗證，不存在就落到本機建置——因此在任何機器上執行都安全，
-中途被中斷也安全。</p>
-<h2 id="bag--錄製與播放"><code>bag</code> — 錄製與播放<a class="headerlink" href="#bag--%E9%8C%84%E8%A3%BD%E8%88%87%E6%92%AD%E6%94%BE" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>just<span class="w"> </span>bag<span class="w"> </span>record<span class="w">    </span><span class="c1"># record the outdoor sensor topics to rosbags/</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>just<span class="w"> </span>bag<span class="w"> </span>play<span class="w">      </span><span class="c1"># play the most recent outdoor recording</span>
-</span></code></pre></div>
-<p><code>record</code> 執行 <code>./scripts/rosbag/record_outdoor.sh</code>。<code>play</code> 會找出最新的
-<code>rosbags/outdoor_*</code> 目錄並執行：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>&lt;that<span class="w"> </span>directory&gt;<span class="w"> </span>--clock
-</span></code></pre></div>
-<p><code>--clock</code> 不是裝飾。重播期間整個堆疊跑在模擬時間上，沒有時鐘來源就什麼都不會
-前進——而且任何地方都不會有錯誤訊息。</p>
-<p><code>just bag download</code> 已**棄用**；它會印出指引並轉送到
-<code>just coss download-rosbag</code>，後者明確說出它取回的是哪一份錄製。</p>
-<h2 id="control--控制系統測試"><code>control</code> — 控制系統測試<a class="headerlink" href="#control--%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%E6%B8%AC%E8%A9%A6" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>just<span class="w"> </span>control<span class="w"> </span>basic<span class="w">      </span><span class="c1"># launch the vehicle control test</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>just<span class="w"> </span>control<span class="w"> </span>straight<span class="w">   </span><span class="c1"># drive a 10 m straight trajectory</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>just<span class="w"> </span>control<span class="w"> </span>circle<span class="w">     </span><span class="c1"># drive a circular trajectory</span>
-</span></code></pre></div>
-<p>底層是：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>control_test<span class="w"> </span>basic_control.launch.xml
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>control_test<span class="w"> </span>trajectory_player<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>trajectory_file:<span class="o">=</span>straight_10m.yaml
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>ros2<span class="w"> </span>run<span class="w"> </span>control_test<span class="w"> </span>trajectory_player<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>trajectory_file:<span class="o">=</span>circle.yaml
-</span></code></pre></div>
-<p><code>basic</code> 把控制鏈啟動起來；兩個軌跡 recipe 餵給它一條預錄路徑。它們需要車輛，
-至少需要車輛介面在跑。參閱
-<a href="../../guides/vehicle-control/tuning-and-testing/">調校與測試</a>。</p>
-<h2 id="coss--coss-park-場景"><code>coss</code> — COSS Park 場景<a class="headerlink" href="#coss--coss-park-%E5%A0%B4%E6%99%AF" title="Permanent link">#</a></h2>
-<p>教學所建立於其上的場景：一張地圖、一份錄製、兩種模擬。</p>
+<p>感知節點第一次啟動時，會把它的 ONNX 模型編譯成 TensorRT 引擎，每個模型需要數分鐘。引擎相關的 recipe 會在第一次啟動之前先完成這件事。</p>
+<p><code>just build-engines</code> 會建置五個模型：CenterPoint tiny、YOLOX 相機偵測器，以及三個號誌燈模型。<code>just engines</code> 由安裝程式執行，它會先尋找與這塊板子相符的已發佈引擎。</p>
+<ul>
+<li>引擎專屬於特定的 GPU 與 TensorRT 版本。請在目標板子上執行這個 recipe，並在 Autoware 或 JetPack 升級之後再執行一次。</li>
+<li>Autoware 把引擎存放在模型旁邊。如果該目錄不可寫入，每次啟動都會重新編譯。</li>
+<li>在 amd64 上，Autoware 會丟棄以不同修補版本的 TensorRT 建置的引擎。<code>just build-engines</code> 會比較兩個版本並提出警告；安裝步驟 <code>tensorrt-runtime</code> 會安裝相符的版本。</li>
+</ul>
+<h2 id="arbiterrc-覆寫韌體"><code>arbiter</code>：RC 覆寫韌體<a class="headerlink" href="#arbiterrc-%E8%A6%86%E5%AF%AB%E9%9F%8C%E9%AB%94" title="Permanent link">#</a></h2>
+<p>需要 PlatformIO（<code>./setup.sh --run --only platformio</code>）。</p>
 <table>
 <thead>
 <tr>
@@ -4016,141 +4199,366 @@ TensorRT 的主機，不論你跑幾次這個 recipe，每次啟動都會重建�
 </thead>
 <tbody>
 <tr>
-<td><code>just coss download-rosbag</code></td>
-<td>取回行駛錄製（下載約 1.6 GB，解開 2.8 GB）</td>
+<td><code>just arbiter test</code></td>
+<td>主機上的單元測試，不需要板子</td>
 </tr>
 <tr>
-<td><code>just coss planning-sim</code></td>
-<td>只跑規劃元件</td>
+<td><code>just arbiter build</code></td>
+<td>為 XIAO RP2350 交叉編譯</td>
 </tr>
 <tr>
-<td><code>just coss logging-sim [backend]</code></td>
-<td>由錄製餵入的完整堆疊</td>
+<td><code>just arbiter flash</code></td>
+<td>透過 USB 燒錄。第一次請在插上板子時按住 BOOT</td>
 </tr>
 <tr>
-<td><code>just coss play-rosbag [rate]</code></td>
-<td>把錄製播放給執行中的 <code>logging-sim</code></td>
+<td><code>just arbiter monitor</code></td>
+<td>USB 序列日誌，每次模式改變一行</td>
 </tr>
 <tr>
-<td><code>just coss demo</code></td>
-<td>轉送到 <code>just demo run</code></td>
+<td><code>just arbiter clean</code></td>
+<td>移除建置產物</td>
 </tr>
 </tbody>
 </table>
-<p>其中的啟動 recipe 在執行之前，都會以暗色文字回顯它即將執行的 <code>play_launch</code>
-指令。</p>
-<p>**規劃模擬器**不需要感測器、不需要定位、不需要 GPU、也不需要 rosbag：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>--web-addr<span class="w"> </span><span class="m">0</span>.0.0.0:8081<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span>autoware_launch<span class="w"> </span>planning_simulator.launch.xml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span>map_path:<span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/data/COSS-map-planning"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span>vehicle_model:<span class="o">=</span>autosdv_vehicle<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span>sensor_model:<span class="o">=</span>autosdv_sensor_kit
-</span></code></pre></div>
-<p><strong>記錄模擬需要兩個終端機</strong>，而這是重點，不是不便：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># terminal 1 — the stack, waiting on a clock</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>just<span class="w"> </span>coss<span class="w"> </span>logging-sim
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c1"># terminal 2 — the recording, driving that clock</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>just<span class="w"> </span>coss<span class="w"> </span>play-rosbag
-</span></code></pre></div>
-<p>少了第二個，什麼都不會發生，也沒有任何東西會說明原因。</p>
-<p><code>logging-sim</code> 接受一個 backend 參數，預設為 <code>cpu</code>：</p>
+<p>同一套邏輯的第二種建置，使用 Zephyr 與 nano-ros，其 recipe 有 <code>nros-setup</code>（約 1 GB，一次即可）、<code>nros-build</code>、<code>nros-flash</code>、<code>nros-clean</code>、<code>nros-sim</code>（Wokwi）與 <code>nros-qemu</code>。</p>
+<h2 id="aruco-map標記地圖"><code>aruco-map</code>：標記地圖<a class="headerlink" href="#aruco-map%E6%A8%99%E8%A8%98%E5%9C%B0%E5%9C%96" title="Permanent link">#</a></h2>
+<p>以車上的 ZED 測繪 ArUco 板。這裡沒有任何東西會駕駛車輛。</p>
 <table>
 <thead>
 <tr>
-<th>Backend</th>
-<th>額外加上</th>
+<th>Recipe</th>
+<th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>cpu</code>（預設）</td>
-<td><code>pose_source:=ndt launch_perception:=false</code>——任何筆電都跑得動</td>
+<td><code>just aruco-map survey ORIGIN_ID [DIR] [--align]</code></td>
+<td>手動駛過每一塊板；按 Ctrl-C 後以板 <code>ORIGIN_ID</code> 的座標系解出地圖</td>
 </tr>
 <tr>
-<td><code>gpu</code></td>
-<td><code>pose_source:=cuda_ndt</code>，含感知</td>
+<td><code>just aruco-map scan ORIGIN_ID [DIR]</code></td>
+<td>不帶 <code>--align</code> 的測繪</td>
+</tr>
+<tr>
+<td><code>just aruco-map save</code></td>
+<td>不停止進行中的掃描，直接求解並寫出</td>
+</tr>
+<tr>
+<td><code>just aruco-map align [DIR]</code></td>
+<td>選用：把地圖轉到起點框的座標系</td>
+</tr>
+<tr>
+<td><code>just aruco-map solve [DIR] [--origin ID]</code></td>
+<td>重新求解錄製的掃描，不需要車</td>
+</tr>
+<tr>
+<td><code>just aruco-map check [DIR]</code></td>
+<td>手動駕駛並觀察定位</td>
 </tr>
 </tbody>
 </table>
-<p>預設走 CPU 是刻意的：讓一台從未建過 TensorRT 引擎的機器，不必把最初半小時花在
-編譯上。<code>play-rosbag</code> 接受播放倍率，預設 <code>1.0</code>；若錄製不存在，它會拒絕執行並
-指向 <code>download-rosbag</code>。</p>
-<p>參閱 <a href="../../running/coss-park-scenario/">COSS Park 場景</a>與
-<a href="../../tutorial/03-logging-simulation/">記錄模擬</a>。</p>
-<h2 id="demo--端到端執行的場景"><code>demo</code> — 端到端執行的場景<a class="headerlink" href="#demo--%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%9F%B7%E8%A1%8C%E7%9A%84%E5%A0%B4%E6%99%AF" title="Permanent link">#</a></h2>
-<p>每個 demo 自己負責資料準備，所以一台全新的機器除了 <code>just build</code> 與該 recipe
-之外不需要別的。</p>
-<p><strong>執行前後</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check<span class="w">         </span><span class="c1"># are the prerequisites present?</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>just<span class="w"> </span>demo<span class="w"> </span>fetch-data<span class="w">    </span><span class="c1"># download the COSS rosbag if it is missing</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>just<span class="w"> </span>demo<span class="w"> </span>prepare<span class="w">       </span><span class="c1"># fetch-data, then just build</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>just<span class="w"> </span>demo<span class="w"> </span>stop<span class="w">          </span><span class="c1"># stop the stack a run left up</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>just<span class="w"> </span>demo<span class="w"> </span>list-runs<span class="w">     </span><span class="c1"># recorded runs, newest first</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>just<span class="w"> </span>demo<span class="w"> </span>clean<span class="w">         </span><span class="c1"># delete recorded runs (several GB each), after a prompt</span>
-</span></code></pre></div>
-<p><code>just demo check</code> 會檢查 rosbag、地圖、工作區是否已建置、<code>cuda_ndt_matcher</code> 是
-release 建置而非 debug 建置、<code>play_launch</code> 是否在 <code>PATH</code> 上，以及 CUDA 工具鏈是否
-認得這顆 GPU 的架構。任何一項缺失它都會以非零碼結束，因此可以當成腳本裡的閘門。</p>
-<p><strong>執行</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>just<span class="w"> </span>demo<span class="w"> </span>run<span class="w">               </span><span class="c1"># the COSS NDT replay, end to end</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>just<span class="w"> </span>demo<span class="w"> </span>run-headless<span class="w">      </span><span class="c1"># the same, no RViz, stack not left up</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>just<span class="w"> </span>demo<span class="w"> </span>run-manual-init<span class="w">   </span><span class="c1"># no pose seed; set it yourself in RViz</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>just<span class="w"> </span>demo<span class="w"> </span>run-raw-speed<span class="w">     </span><span class="c1"># with the uncorrected wheel speed</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>just<span class="w"> </span>demo<span class="w"> </span>exhibition<span class="w">        </span><span class="c1"># live perception, no map and no localization</span>
-</span></code></pre></div>
-<p><code>run</code> 會在需要時取回資料、啟動堆疊、種入初始位姿、重播錄製、在 <code>tmp/demo-runs/</code>
-底下寫出一個執行目錄、印出摘要，並把堆疊留著讓你檢視——這也是
-<code>just demo stop</code> 存在的原因。每一個都接受一個可選的標籤，用來命名執行目錄。</p>
-<p><code>exhibition</code> 是其中的異類：它以無地圖模式對著即時感測器跑感知堆疊，不做定位、
-不載地圖，用於展示場合——參觀者走過車旁，看著屬於自己的偵測框出現。它接受一個
-模型參數（預設 <code>centerpoint</code>，若 RViz 與偵測器在搶 GPU 則用
-<code>centerpoint_tiny</code>）。它需要車上的感測器。</p>
-<p><strong>判讀一次執行</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>just<span class="w"> </span>demo<span class="w"> </span>report<span class="w"> </span><span class="o">[</span>run_dir<span class="o">]</span><span class="w">        </span><span class="c1"># metrics (default: the most recent run)</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>just<span class="w"> </span>demo<span class="w"> </span>yaw-bias<span class="w"> </span><span class="o">[</span>run_dir<span class="o">]</span><span class="w">      </span><span class="c1"># heading-versus-course yaw bias</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>just<span class="w"> </span>demo<span class="w"> </span>map-quality<span class="w"> </span><span class="o">[</span>run_dir<span class="o">]</span><span class="w">   </span><span class="c1"># does the map cover the scan, and agree with it?</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>just<span class="w"> </span>demo<span class="w"> </span>compare<span class="w"> </span><span class="nv">a</span><span class="o">=</span>&lt;dir&gt;<span class="w"> </span><span class="nv">b</span><span class="o">=</span>&lt;dir&gt;<span class="w"> </span><span class="c1"># runs side by side</span>
-</span></code></pre></div>
-<p><strong>基準測試</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>just<span class="w"> </span>demo<span class="w"> </span>bench<span class="w"> </span><span class="o">[</span>configs<span class="o">]</span><span class="w"> </span><span class="o">[</span>repeats<span class="o">]</span><span class="w">   </span><span class="c1"># cuda_ndt on GPU, the same code on CPU, Autoware's</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-offline<span class="w"> </span><span class="o">[</span>run_dir<span class="o">]</span><span class="w"> </span><span class="o">[</span>frames<span class="o">]</span><span class="w">  </span><span class="c1"># GPU versus CPU on identical recorded input</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-nvtl-probe<span class="w"> </span><span class="o">[</span>frames<span class="o">]</span><span class="w">   </span><span class="c1"># scoring parity between the arms</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-report<span class="w"> </span>&lt;runs.tsv&gt;<span class="w">     </span><span class="c1"># rebuild a report from runs already recorded</span>
-</span></code></pre></div>
-<p><code>bench-offline</code> 是值得信任的那個比較：兩條路徑吃到的是逐位元組相同的錄製輸入，
-而不是看到不同掃描的兩次即時執行。</p>
-<h2 id="map--驗證與網格建構"><code>map</code> — 驗證與網格建構<a class="headerlink" href="#map--%E9%A9%97%E8%AD%89%E8%88%87%E7%B6%B2%E6%A0%BC%E5%BB%BA%E6%A7%8B" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>MAP_DIR<span class="w"> </span><span class="o">[</span>POSE_SOURCE<span class="o">]</span><span class="w"> </span><span class="o">[</span>FLAGS...<span class="o">]</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-pcd<span class="w"> </span>MAP_DIR<span class="w"> </span><span class="o">[</span>FLAGS...<span class="o">]</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-bag<span class="w"> </span>BAG<span class="w"> </span>MAP_DIR<span class="w"> </span><span class="o">[</span>FLAGS...<span class="o">]</span>
-</span></code></pre></div>
-<p>底層是三個 Python 工具：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>python3<span class="w"> </span>./scripts/map/check_map.py<span class="w"> </span>&lt;map_dir&gt;<span class="w"> </span>--pose-source<span class="w"> </span>cuda_ndt
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>python3<span class="w"> </span>./scripts/map/pcd_to_pgm.py<span class="w"> </span>&lt;map_dir&gt;/pointcloud_map.pcd<span class="w"> </span>&lt;map_dir&gt;/occupancy_grid<span class="w"> </span>--sidecar
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>python3<span class="w"> </span>./scripts/2dlidar/scan_accumulate_grid.py<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>&lt;map_dir&gt;/occupancy_grid<span class="w"> </span>--sidecar
-</span></code></pre></div>
-<p><code>check</code> 預設為 <code>cuda_ndt</code>。它會驗證 lanelet2 地圖、投影資訊、PCD、佔據網格——
-以及整件事的重點：網格與 lanelet2 地圖是否位於同一個座標框。這正是「網格建在
-錯誤座標框」所造成的失敗類型：一張看起來有效、卻定位得很差的地圖，而不是一個
-錯誤訊息。</p>
-<p>兩個 <code>grid-from-*</code> recipe 都會寫出 <code>occupancy_grid.pgm</code> 與
-<code>occupancy_grid.yaml</code>，把網格的建構方式記錄在 <code>autosdv_map.yaml</code>，然後對結果
-執行 <code>just map check &lt;map_dir&gt; mcl</code>。</p>
-<p><code>grid-from-pcd</code> 不帶旗標執行時，會印出高度分佈與建議的 z 區間，而不是替你猜：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-pcd<span class="w"> </span>data/COSS-map-planning
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-pcd<span class="w"> </span>data/COSS-map-planning<span class="w"> </span>--z-min<span class="w"> </span><span class="m">9</span>.1<span class="w"> </span>--z-max<span class="w"> </span><span class="m">9</span>.4
-</span></code></pre></div>
-<p>其餘旗標會直接傳遞下去——PCD 路徑的 <code>--resolution</code>、<code>--min-points</code>，以及 bag
-路徑的 <code>--min-hits</code>。參閱<a href="../../guides/maps/">地圖</a>。</p>
-<h2 id="sim--模擬"><code>sim</code> — 模擬<a class="headerlink" href="#sim--%E6%A8%A1%E6%93%AC" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>just<span class="w"> </span>sim<span class="w"> </span>coss-park<span class="w">   </span><span class="c1"># logging sim + rosbag feed + localization recording, in parallel</span>
-</span></code></pre></div>
-<p><code>coss-park</code> 是這個模組裡唯一沒有被棄用的 recipe。它同時執行記錄模擬、rosbag
-播放與一份定位錄製，並錯開啟動時間，好讓每一項在下一項依賴它之前已經起來。
-它需要 COSS 錄製。</p>
-<p>這個模組裡另外兩個 recipe 是**已棄用的寫法**，僅作為指引保留。加上
-<code>just bag download</code>，它們就是整個儲存庫已棄用寫法的完整清單：</p>
+<p><code>DIR</code> 在測繪時是新的 <code>surveys/&lt;date&gt;_&lt;time&gt;</code>，在其他 recipe 中是 <code>surveys/latest</code>。請傳入 <code>vehicle_id:=&lt;car&gt;</code> 以使用該車的校正。</p>
+<h2 id="bag錄製與播放"><code>bag</code>：錄製與播放<a class="headerlink" href="#bag%E9%8C%84%E8%A3%BD%E8%88%87%E6%92%AD%E6%94%BE" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just bag record</code></td>
+<td>把 <code>scripts/rosbag/outdoor_topics.txt</code> 中的主題錄到 <code>rosbags/outdoor_&lt;date&gt;_&lt;time&gt;</code></td>
+</tr>
+<tr>
+<td><code>just bag record-proof [OUT]</code></td>
+<td>以數位分身也會錄製的主題清單錄製一次執行</td>
+</tr>
+<tr>
+<td><code>just bag play</code></td>
+<td>以 <code>--clock</code> 播放最新的 <code>rosbags/outdoor_*</code></td>
+</tr>
+<tr>
+<td><code>just bag map VEHICLE_ID [BAG] [ARGS]</code></td>
+<td>以 GLIM 建立點雲地圖；除非給了 <code>BAG</code>，否則使用最新的錄製</td>
+</tr>
+</tbody>
+</table>
+<p>錄製的內容見<a href="../../running/datasets/#%E4%BD%A0%E7%9A%84%E9%8C%84%E8%A3%BD">資料集與 Rosbag</a>。<code>bag map</code> 適用於搭載 VLP-16 或 Robin-W 的車，並寫出 <code>&lt;BAG&gt;_glim/raw_map.pcd</code>。</p>
+<h2 id="calibration現場校正"><code>calibration</code>：現場校正<a class="headerlink" href="#calibration%E7%8F%BE%E5%A0%B4%E6%A0%A1%E6%AD%A3" title="Permanent link">#</a></h2>
+<p>以沒有規劃器的腳本化行駛，量測車輛的馬達與煞車。使用三個終端機，順序是：<code>vehicle</code>、<code>record</code>、<code>speed-steps</code>。當你執行 <code>just waypoint engage</code> 時，車輛就會起步。</p>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just calibration vehicle VEHICLE_ID [KEY:=VALUE ...]</code></td>
+<td>沒有規劃器的車輛堆疊，以 ArUco 板定位</td>
+</tr>
+<tr>
+<td><code>just calibration record [NAME]</code></td>
+<td>把下方報告所需的內容，連同致動器的參數，錄到 <code>rosbags/calibration_&lt;time&gt;</code></td>
+</tr>
+<tr>
+<td><code>just calibration speed-steps [STEPS] [HOLD] [MAX_DISTANCE]</code></td>
+<td>啟用後<strong>會駕駛車輛</strong>，依序走過各個目標速度；預設是 0、0.3、0.6、0 m/s，每個 4 s，最多 2.5 m</td>
+</tr>
+<tr>
+<td><code>just calibration fit-motor BAG [-o FILE]</code></td>
+<td>以速度階梯的錄製擬合馬達模型</td>
+</tr>
+<tr>
+<td><code>just calibration braking-report BAG</code></td>
+<td>每次停車的反應時間與減速度</td>
+</tr>
+<tr>
+<td><code>just calibration detector-report BAG LIDAR</code></td>
+<td>反光板偵測器的偵測率與耗時（<code>vlp16</code> 或 <code>robin-w</code>）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="control控制系統測試"><code>control</code>：控制系統測試<a class="headerlink" href="#control%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%E6%B8%AC%E8%A9%A6" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just control basic vehicle_id:=car_b</code></td>
+<td>只有車輛介面，使用該車的調校</td>
+</tr>
+<tr>
+<td><code>just control straight</code></td>
+<td>以 0.8 m/s 直行約 10 m，然後停車</td>
+</tr>
+<tr>
+<td><code>just control circle</code></td>
+<td>向左繞約一圈，轉向 15 度，速度 0.6 m/s，然後停車</td>
+</tr>
+</tbody>
+</table>
+<p>請先啟動 <code>basic</code>。這兩條軌跡會直接送到車輛介面：沒有規劃器，也沒有速限會作用於它們。第一次嘗試時請把車輪架空。見<a href="../../guides/vehicle-control/tuning-and-testing/">調校與測試</a>。</p>
+<h2 id="cosscoss-park-場景"><code>coss</code>：COSS Park 場景<a class="headerlink" href="#cosscoss-park-%E5%A0%B4%E6%99%AF" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just coss planning-sim</code></td>
+<td>在 COSS 地圖上執行 <code>just sim planning</code></td>
+</tr>
+<tr>
+<td><code>just coss logging-sim [cpu\|gpu]</code></td>
+<td>由錄製供應資料的堆疊</td>
+</tr>
+<tr>
+<td><code>just coss play-rosbag [RATE]</code></td>
+<td>從第二個終端機，把錄製播放給執行中的 <code>logging-sim</code></td>
+</tr>
+<tr>
+<td><code>just coss download-rosbag</code></td>
+<td>取回錄製資料</td>
+</tr>
+<tr>
+<td><code>just coss demo</code></td>
+<td>與 <code>just demo run</code> 相同</td>
+</tr>
+</tbody>
+</table>
+<p>預設的 <code>logging-sim cpu</code> 會傳入 <code>pose_source:=ndt launch_perception:=false</code>；<code>gpu</code> 則傳入 <code>pose_source:=cuda_ndt</code> 並執行感知。每個啟動 recipe 都會印出它執行的 <code>play_launch</code> 指令。見<a href="../../tutorial/02-planning-simulation/">路徑規劃模擬</a>與<a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>。</p>
+<h2 id="demo端到端執行的場景"><code>demo</code>：端到端執行的場景<a class="headerlink" href="#demo%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%9F%B7%E8%A1%8C%E7%9A%84%E5%A0%B4%E6%99%AF" title="Permanent link">#</a></h2>
+<p>這次執行、它的變體與它的報告做了什麼，見<a href="../../running/coss-park-scenario/">COSS Park 場景</a>。</p>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just demo check</code></td>
+<td>檢查 rosbag、地圖、建置、<code>play_launch</code> 與 CUDA 工具鏈；若缺少任何東西就以非零值結束</td>
+</tr>
+<tr>
+<td><code>just demo fetch-data</code></td>
+<td>若缺少 rosbag 就下載</td>
+</tr>
+<tr>
+<td><code>just demo prepare</code></td>
+<td><code>fetch-data</code>，然後 <code>just build</code></td>
+</tr>
+<tr>
+<td><code>just demo run [LABEL]</code></td>
+<td>COSS 重播，從頭到尾</td>
+</tr>
+<tr>
+<td><code>just demo run-headless</code>、<code>run-manual-init</code>、<code>run-raw-speed</code></td>
+<td>它的變體</td>
+</tr>
+<tr>
+<td><code>just demo stop</code></td>
+<td>停止某次執行留下的堆疊</td>
+</tr>
+<tr>
+<td><code>just demo list-runs</code>、<code>clean</code></td>
+<td>列出或刪除已錄製的執行</td>
+</tr>
+<tr>
+<td><code>just demo report</code>、<code>yaw-bias</code>、<code>map-quality [RUN_DIR]</code></td>
+<td>某次執行的報告，預設是最新的</td>
+</tr>
+<tr>
+<td><code>just demo compare a=DIR b=DIR</code></td>
+<td>並排比較多次執行</td>
+</tr>
+<tr>
+<td><code>just demo bench</code>、<code>bench-offline</code>、<code>bench-nvtl-probe</code>、<code>bench-report</code></td>
+<td>匹配器基準測試</td>
+</tr>
+<tr>
+<td><code>just demo exhibition VEHICLE_ID [MODEL]</code></td>
+<td>車上的即時感知，沒有地圖、定位、規劃或控制</td>
+</tr>
+</tbody>
+</table>
+<p><code>exhibition</code> 會在 RViz 中顯示偵測結果。<code>MODEL</code> 預設是 <code>centerpoint</code>；<code>centerpoint_tiny</code> 需要的 GPU 較少。</p>
+<h2 id="map地圖建立與驗證"><code>map</code>：地圖建立與驗證<a class="headerlink" href="#map%E5%9C%B0%E5%9C%96%E5%BB%BA%E7%AB%8B%E8%88%87%E9%A9%97%E8%AD%89" title="Permanent link">#</a></h2>
+<p>依序從建圖行駛到地圖目錄。<code>BAG</code> 與 <code>MAP_DIR</code> 都是目錄。</p>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just map stack VEHICLE_ID</code></td>
+<td>只有車上的感測器，用於以遙控器進行的建圖行駛</td>
+</tr>
+<tr>
+<td><code>just map record --vehicle-id VEHICLE_ID</code></td>
+<td>把行駛錄到 <code>rosbags/map_&lt;date&gt;_&lt;time&gt;</code>，並在按下 Ctrl-C 時檢查它</td>
+</tr>
+<tr>
+<td><code>just map check-bag BAG</code></td>
+<td>再次檢查 GLIM 能否使用某份錄製</td>
+</tr>
+<tr>
+<td><code>just map glim BAG [--cpu] [--keep-dump]</code></td>
+<td>以 GLIM 建立點雲，寫到 <code>BAG_glim/raw_map.pcd</code></td>
+</tr>
+<tr>
+<td><code>just map downsample CLOUD MAP_DIR --voxel V</code></td>
+<td>把點雲減少為每 <code>V</code> 公尺一個點，存為 <code>MAP_DIR/pointcloud_map.pcd</code></td>
+</tr>
+<tr>
+<td><code>just map check-lanelet MAP_DIR</code></td>
+<td>檢查 lanelet2 地圖是否為帶有速限的封閉迴圈</td>
+</tr>
+<tr>
+<td><code>just map lanelet-speed MAP_DIR</code></td>
+<td>列出速限；<code>--all</code>、<code>--corners</code>、<code>--straights KMH</code> 或 <code>--lanelet ID=KMH</code> 會設定它們</td>
+</tr>
+<tr>
+<td><code>just map replay VEHICLE_ID MAP_DIR BAG [KEY:=VALUE ...]</code></td>
+<td>對地圖重播一份錄製，並給出定位報告</td>
+</tr>
+<tr>
+<td><code>just map check MAP_DIR [POSE_SOURCE]</code></td>
+<td>檢查地圖目錄是否可用，預設針對 <code>cuda_ndt</code></td>
+</tr>
+<tr>
+<td><code>just map grid-from-pcd MAP_DIR [--z-min A --z-max B]</code></td>
+<td>由點雲地圖的一段高度帶建立佔據網格</td>
+</tr>
+<tr>
+<td><code>just map grid-from-bag BAG MAP_DIR</code></td>
+<td>由錄製的行駛建立佔據網格</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>record --kind run --map MAP_DIR</code> 改為錄製在地圖上的行駛，包含定位、規劃與控制的主題。</li>
+<li><code>check-lanelet</code> 接受 <code>--direction cw|ccw</code> 與 <code>--start-boundary [MIN,MAX]</code>，以要求更多條件。</li>
+<li><code>check</code> 也會確認網格與 lanelet2 地圖位於同一個座標系。不帶 z 限制時，<code>grid-from-pcd</code> 會印出高度分佈與建議的高度帶。其他旗標：<code>--resolution</code>、<code>--min-points</code>（PCD）與 <code>--min-hits</code>（bag）。</li>
+</ul>
+<p>每一步需要什麼、寫出什麼，見<a href="../../guides/maps/">地圖</a>。</p>
+<h2 id="sim模擬"><code>sim</code>：模擬<a class="headerlink" href="#sim%E6%A8%A1%E6%93%AC" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just sim planning [map_path:=DIR] [KEY:=VALUE ...]</code></td>
+<td>路徑規劃模擬器：沒有感測器、定位、GPU 或 rosbag。除非給了 <code>map_path</code>，否則使用 COSS Park</td>
+</tr>
+<tr>
+<td><code>just sim rc [KEY:=VALUE ...]</code></td>
+<td>RC 模擬器：Autoware 的規劃，搭配真實的車輛介面與車輛的模型</td>
+</tr>
+<tr>
+<td><code>just sim fit-coastdown CSV</code></td>
+<td>以滑行資料重新擬合模擬器的滾動阻力與空氣阻力</td>
+</tr>
+<tr>
+<td><code>just sim coss-park</code></td>
+<td>記錄重播模擬、rosbag 與定位錄製，以固定的延遲啟動。需要 GNU <code>parallel</code>；建議改用 <code>just demo run</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>just sim rc</code> 的參數：</p>
+<table>
+<thead>
+<tr>
+<th>參數</th>
+<th>預設值</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code> 或 <code>track</code></td>
+<td>一段直線</td>
+<td>地圖目錄</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>nominal</code></td>
+<td>車輛模型的變體</td>
+</tr>
+<tr>
+<td><code>rviz</code></td>
+<td>有顯示器時為 <code>true</code></td>
+<td>啟動 RViz</td>
+</tr>
+<tr>
+<td><code>enable_object_recognition</code></td>
+<td><code>false</code></td>
+<td><code>true</code> 會把在 RViz 中放置的虛擬物件傳給規劃</td>
+</tr>
+</tbody>
+</table>
+<p>其餘的見 <a href="../../guides/rc-simulator/#%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8">RC 模擬器</a>。</p>
+<h3 id="已棄用的名稱">已棄用的名稱<a class="headerlink" href="#%E5%B7%B2%E6%A3%84%E7%94%A8%E7%9A%84%E5%90%8D%E7%A8%B1" title="Permanent link">#</a></h3>
+<p>它們仍可使用，並會印出新的名稱。</p>
 <table>
 <thead>
 <tr>
@@ -4159,10 +4567,6 @@ release 建置而非 debug 建置、<code>play_launch</code> 是否在 <code>PAT
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>just sim planning</code></td>
-<td><code>just coss planning-sim</code></td>
-</tr>
 <tr>
 <td><code>just sim logging</code></td>
 <td><code>just coss logging-sim</code></td>
@@ -4173,43 +4577,143 @@ release 建置而非 debug 建置、<code>play_launch</code> 是否在 <code>PAT
 </tr>
 </tbody>
 </table>
-<p>它們仍然可用，也仍然做對的事；每一個都會先印出新的寫法再轉送。之所以改名，是
-因為舊名說了它是哪一種模擬、卻沒說是哪一個場景，而它們全都是 COSS Park——地圖
-是 COSS，記錄模擬所重播的錄製也是 COSS 的那趟行駛。任何你寫下、而且會活過今天
-的東西，都應該使用右欄。</p>
-<h2 id="tool--開發與監控"><code>tool</code> — 開發與監控<a class="headerlink" href="#tool--%E9%96%8B%E7%99%BC%E8%88%87%E7%9B%A3%E6%8E%A7" title="Permanent link">#</a></h2>
-<p>五個工具；值得知道的是每一個「用來做什麼」，而不只是它存在。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>just<span class="w"> </span>tool<span class="w"> </span>rviz<span class="w">          </span><span class="c1"># rviz2 -d ./src/launcher/autosdv_launch/rviz/autosdv.rviz</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>just<span class="w"> </span>tool<span class="w"> </span>plotjuggler<span class="w">   </span><span class="c1"># ros2 run plotjuggler plotjuggler</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>just<span class="w"> </span>tool<span class="w"> </span>tui<span class="w">           </span><span class="c1"># python3 ./scripts/testing/drive/run.py</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>just<span class="w"> </span>tool<span class="w"> </span>controller<span class="w">    </span><span class="c1"># ros2 run control_test keyboard_control</span>
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>just<span class="w"> </span>tool<span class="w"> </span>zed<span class="w">           </span><span class="c1"># play_launch launch zed_wrapper zed_camera.launch.py camera_model:=zedxm</span>
-</span></code></pre></div>
-<p><strong><code>rviz</code></strong> 以本專案的版面開啟 RViz——地圖、點雲、軌跡與車輛模型都已設定好。當
-堆疊已經在跑、而你啟動時沒有帶 RViz 時使用；透過 SSH 操作時就是這種情況。</p>
-<p><strong><code>plotjuggler</code></strong> 把任何主題對時間作圖。它適合回答「形狀」而非「數值」的問題：
-速度回報是否雜訊很大、轉向命令是否震盪、位姿是否跳動。它同樣能讀即時主題與
-錄製的 bag。</p>
-<p><strong><code>tui</code></strong> 是駕駛監控器，而且不只是監控。它在終端機裡顯示定位狀態、路線狀態、
-操作模式、位置、速度，以及 NDT 除錯統計（分數、點數、迭代次數、執行時間），
-並且用同一個鍵盤驅動系統：在具名位姿上初始化定位、設定到具名目標的路線、啟用
-自動駕駛、停車、限速、回到手動。這些位姿來自
-<code>scripts/testing/drive/poses.json</code>，並且是場地專屬的——隨附的那組是 COSS Park。</p>
-<p>它是不用 RViz、透過 SSH 跑一個情境的方式，也是唯一非圖形化的途徑來完成教學裡
-用滑鼠做的那串「2D Pose Estimate、2D Goal Pose、Engage」。它提供的位姿必須位於
-lanelet2 地圖中相連的車道上，這點和 RViz 的完全一樣。</p>
-<p><strong><code>controller</code></strong> 是鍵盤手動控制：不經規劃直接駕駛車輛。用來在一次執行之前把車
-擺到位，以及確認致動器到底有沒有反應。請注意已知的轉向左右相反問題——參閱
-<a href="../software/vehicle-interface/">車輛介面</a>。</p>
-<p><strong><code>zed</code></strong> 單獨啟動 ZED 相機節點，使用 8081 埠，其餘什麼都不跑。當一個相機問題
-可能出在相機、也可能出在堆疊其餘部分時，用這個把它分開。</p>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../../running/on-the-vehicle/">操作車輛</a>——啟動參數</li>
-<li><a href="../../tutorial/06-play-launch/"><code>play_launch</code></a>——這些 recipe 所包裝的啟動器</li>
-<li><a href="../../guides/maps/">地圖</a>——<code>map</code> 這組 recipe 產生與檢查的東西</li>
-<li><a href="../../running/coss-park-scenario/">COSS Park 場景</a></li>
-</ul></div>
+<h2 id="tool開發與監控"><code>tool</code>：開發與監控<a class="headerlink" href="#tool%E9%96%8B%E7%99%BC%E8%88%87%E7%9B%A3%E6%8E%A7" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just tool rviz</code></td>
+<td>以 AutoSDV 的版面開啟 RViz</td>
+</tr>
+<tr>
+<td><code>just tool plotjuggler</code></td>
+<td>把主題對時間作圖，即時或來自 bag</td>
+</tr>
+<tr>
+<td><code>just tool tui</code></td>
+<td>行駛監控器：在終端機顯示狀態、姿態、速度與 NDT 統計</td>
+</tr>
+<tr>
+<td><code>just tool preflight [--window N]</code></td>
+<td>車輛為什麼無法進入自動駕駛或不移動：唯讀的檢查，依修正的順序排列</td>
+</tr>
+<tr>
+<td><code>just tool controller</code></td>
+<td>鍵盤手動控制，在一個視窗中（需要顯示器）</td>
+</tr>
+<tr>
+<td><code>just tool zed</code></td>
+<td>只有 ZED 節點</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>tui</code></strong> 也能從鍵盤操作系統：它以具名的姿態設定初始姿態與路線、啟用自動駕駛、停車並限制速度，所以不用 RViz 也能透過 SSH 使用。這些姿態位於 <code>scripts/testing/drive/poses.json</code>，是 COSS Park 的。</p>
+<p><strong><code>controller</code></strong> 不經規劃器就移動車輛。它的速度與轉向限制位於 <code>src/vehicle/control_test/config/keyboard_control.yaml</code>（隨附值為 1 m/s）。</p>
+<h2 id="twinisaac-sim-數位分身"><code>twin</code>：Isaac Sim 數位分身<a class="headerlink" href="#twinisaac-sim-%E6%95%B8%E4%BD%8D%E5%88%86%E8%BA%AB" title="Permanent link">#</a></h2>
+<p>Isaac Sim 6.1 中的車 A，由 AutoSDV 的 Autoware 駕駛。需要 Isaac Sim（<code>ISAAC_ROOT</code>）與一份 scenario-world-bridge 的取出（<code>SWB_ROOT</code>）。說明見 AutoSDV 儲存庫中的 <code>docs/guides/isaac-twin.md</code>。</p>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just twin world [STEP]</code></td>
+<td>建立 COSS 世界，可從指定的步驟開始</td>
+</tr>
+<tr>
+<td><code>just twin up [ROUTE] [WORLD]</code></td>
+<td>在 ROS domain 47 上啟動模擬器與 Autoware</td>
+</tr>
+<tr>
+<td><code>just twin drive [ROUTE]</code></td>
+<td>定位、設定目標、啟用自動駕駛並等待抵達</td>
+</tr>
+<tr>
+<td><code>just twin record [NAME]</code></td>
+<td>以 <code>just bag record-proof</code> 的主題錄製這次執行</td>
+</tr>
+<tr>
+<td><code>just twin down</code></td>
+<td>停止 <code>up</code> 所啟動的東西</td>
+</tr>
+<tr>
+<td><code>just twin generate</code>、<code>check</code></td>
+<td>寫出由車輛規格產生的檔案，或檢查它們是否為最新</td>
+</tr>
+<tr>
+<td><code>just twin vehicle-check</code></td>
+<td>在平坦的平面上單獨測試模擬車</td>
+</tr>
+</tbody>
+</table>
+<h2 id="waypoint路徑點追蹤"><code>waypoint</code>：路徑點追蹤<a class="headerlink" href="#waypoint%E8%B7%AF%E5%BE%91%E9%BB%9E%E8%BF%BD%E8%B9%A4" title="Permanent link">#</a></h2>
+<p>以路徑追蹤器（預設為 pure pursuit）與 ArUco 定位跟隨路線，取代 Autoware 的規劃器。路線是一個含有 <code>route.yaml</code>、<code>path.csv</code> 與其標記地圖的目錄；以 <code>route:=NAME</code> 或 <code>route_dir:=DIR</code> 選定。</p>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>just waypoint stack VEHICLE_ID [KEY:=VALUE ...]</code></td>
+<td>車上的堆疊，預設使用路線 <code>hall_demo</code></td>
+</tr>
+<tr>
+<td><code>just waypoint bench [KEY:=VALUE ...]</code></td>
+<td>在工作站上執行同一個堆疊，搭配車輛的模型</td>
+</tr>
+<tr>
+<td><code>just waypoint preflight</code></td>
+<td>啟用之前的檢查</td>
+</tr>
+<tr>
+<td><code>just waypoint engage</code>、<code>disengage</code></td>
+<td>開始與停止行駛</td>
+</tr>
+<tr>
+<td><code>just waypoint restart-run</code></td>
+<td>從車輛目前的位置開始新的一次執行</td>
+</tr>
+<tr>
+<td><code>just waypoint reinit</code></td>
+<td>車輛放回起點框後重新定位</td>
+</tr>
+<tr>
+<td><code>just waypoint health</code></td>
+<td>執行中堆疊的頻率、CPU、記憶體、GPU 與溫度</td>
+</tr>
+<tr>
+<td><code>just waypoint camera-check [ROUTE_DIR] [SECONDS]</code></td>
+<td>在起點框中檢查標記定位的品質</td>
+</tr>
+<tr>
+<td><code>just waypoint loc-check [DIR]</code></td>
+<td>手動沿路線行駛並觀察定位</td>
+</tr>
+<tr>
+<td><code>just waypoint make-uturn RADIUS</code>、<code>make-straight LENGTH</code></td>
+<td>產生路線；不帶 <code>--write</code> 時只是試跑</td>
+</tr>
+<tr>
+<td><code>just waypoint route-map [DIR]</code></td>
+<td>由路線的 <code>route.yaml</code> 重新產生它的標記地圖</td>
+</tr>
+<tr>
+<td><code>just waypoint steer-hold OFFSET</code>、<code>steer-fit OFFSET:RADIUS ...</code></td>
+<td>量測轉向比例。<code>steer-hold</code> <strong>會駕駛車輛</strong>繞圈</td>
+</tr>
+</tbody>
+</table></div>
 
 
 
@@ -4230,9 +4734,9 @@ lanelet2 地圖中相連的車道上，這點和 RViz 的完全一樣。</p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
   回到頂端
 </button>
         
@@ -4242,38 +4746,38 @@ lanelet2 地圖中相連的車道上，這點和 RViz 的完全一樣。</p>
   
     
       
-      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+      <nav class="md-footer__inner md-grid" aria-label="頁腳">
         
           
-          <a href="../overview/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 總覽">
+          <a href="../../running/container/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 桌面容器">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 上一頁
               </span>
               <div class="md-ellipsis">
-                總覽
+                桌面容器
               </div>
             </div>
           </a>
         
         
           
-          <a href="../hardware/core-components/" class="md-footer__link md-footer__link--next" aria-label="下一頁: 核心組件">
+          <a href="../../running/coss-park-scenario/" class="md-footer__link md-footer__link--next" aria-label="下一頁: COSS 公園場景">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一頁
               </span>
               <div class="md-ellipsis">
-                核心組件
+                COSS 公園場景
               </div>
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
             </div>
           </a>
         
@@ -4285,7 +4789,7 @@ lanelet2 地圖中相連的車道上，這點和 RViz 的完全一樣。</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2024-2026 AutoSDV Project
+      Copyright © 2024-2026 AutoSDV Project. Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.
     </div>
   
   
@@ -4302,7 +4806,7 @@ lanelet2 地圖中相連的車道上，這點和 RViz 的完全一樣。</p>
       
     
     <a href="https://github.com/NEWSLabNTU/AutoSDV-book" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
     </a>
   
 </div>
@@ -4323,7 +4827,7 @@ lanelet2 地圖中相連的車道上，這點和 RViz 的完全一樣。</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.path", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.action.edit", "content.action.view", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../assets/js/mathjax.js"></script>
       
@@ -4332,5 +4836,7 @@ lanelet2 地圖中相連的車道上，這點和 RViz 的完全一樣。</p>
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
-  </body>
-</html>
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
