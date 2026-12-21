@@ -240,8 +240,11 @@ src/
 ### Common Issues
 
 **Images missing on Chinese site** (404 errors):
-- **Cause**: Chinese pages served under `/zh-TW/`, need one extra `../` in paths
-- **Fix**: Add one extra `../` to image paths (EN: `../figures/x.png` → ZH: `../../figures/x.png`)
+- **Cause**: a raw HTML `<img>`, `<video>` or `<source>` path. The i18n plugin
+  rewrites Markdown images only, and Chinese pages are served one directory
+  deeper, under `/zh-TW/`
+- **Fix**: one extra `../` in raw HTML paths only; Markdown images keep the
+  English path
 
 **Navigation in English on Chinese site**:
 - **Cause**: Missing entries in `mkdocs.yml` under `nav_translations`
@@ -251,7 +254,7 @@ src/
 
 1. Copy: `cp src/file.md src/file.zh-TW.md`
 2. Translate text (keep code/commands/filenames untranslated)
-3. Fix image paths (add one extra `../`)
+3. Keep Markdown image paths; add one extra `../` to raw HTML `<img>`/`<video>` paths
 4. Add nav translations to `mkdocs.yml` if new page
 5. Build: `just build`
 
@@ -291,7 +294,7 @@ i18n plugin rewrites it for the `/zh-TW/` output directory itself:
 ![alt](../figures/simulation/shot.png)
 ```
 
-**Rule:** do not adjust image paths for translations. An earlier version of this
+**Rule:** do not adjust Markdown image paths for translations. An earlier version of this
 file said to add one extra `../`; that fails `mkdocs build --strict`, which
 resolves the link against the source tree, where the Chinese file sits in the
 same directory as the English one.
@@ -369,43 +372,22 @@ uv sync  # Installs all dependencies including jieba>=0.42
 
 ## Image Path Guidelines
 
-MkDocs creates directory-style URLs with trailing slashes. Image paths must account for the file's depth:
+**Markdown images** (`![alt](path)`) use the path relative to the source file,
+in English and Chinese alike: `../figures/x.webp` from `src/tutorial/`,
+`figures/x.webp` from `src/index.md`. MkDocs rewrites it, and the strict build
+checks it.
 
-**Site index** (`src/index.md`):
-- Served as: `/AutoSDV-book/` (site root)
-- Image path: `figures/image.png` (relative from root)
+**Raw HTML** (`<img src>`, `<video src>`, `<source src>`, `poster`) is not
+rewritten, and the strict build does not check it. Its path is relative to the
+served URL, which has a directory per page:
 
-**Root-level files** (`src/platform-models.md`, etc.):
-- Served as: `/AutoSDV-book/platform-models/`
-- Image path: `../figures/image.png` (one level up)
+| Source file | English | Chinese |
+|---|---|---|
+| `src/index.md` | `figures/x.webm` | `../figures/x.webm` |
+| `src/platform-models.md` | `../figures/x.webm` | `../../figures/x.webm` |
+| `src/tutorial/01-first-run.md` | `../../figures/x.webm` | `../../../figures/x.webm` |
 
-**One-level subdirectory** (`src/getting-started/hardware-assembly.md`):
-- Served as: `/AutoSDV-book/getting-started/hardware-assembly/`
-- Image path: `../../figures/image.png` (two levels up)
-
-**Two-level subdirectory** (`src/reference/networking/5g-deployment.md`):
-- Served as: `/AutoSDV-book/reference/networking/5g-deployment/`
-- Image path: `../../../figures/image.png` (three levels up)
-
-**Example**:
-```markdown
-<!-- In src/index.md (site root - special case) -->
-![Logo](../figures/logo.png)        ❌ Wrong
-![Logo](figures/logo.png)            ✓ Correct
-
-<!-- In src/platform-models.md (root level) -->
-![Logo](figures/logo.png)            ❌ Wrong
-![Logo](../figures/logo.png)         ✓ Correct
-
-<!-- In src/getting-started/hardware-assembly.md -->
-![Vehicle](../figures/vehicle.jpg)   ❌ Wrong
-![Vehicle](../../figures/vehicle.jpg) ✓ Correct
-```
-
-**Chinese Translations:**
-Chinese files need one extra `../` in image paths due to the `/zh-TW/` subdirectory. See the "Image Paths in Chinese Translations" section in the Translation Workflow for details.
-
-All images and videos should be stored in `src/figures/` and use `.png`, `.jpg`, `.jpeg`, `.svg`, `.gif`, `.webp`, or `.webm` formats.
+All images and videos live in `src/figures/`.
 
 ## Video Processing
 

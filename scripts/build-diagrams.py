@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Render the wiring figures to src/figures/wiring/<name>.svg.
+"""Render the book's figures.
+
+Typst diagrams: diagrams/<name>.typ (sharing diagrams/style.typ) to
+src/figures/diagrams/<name>.webp, lossless, at 200 ppi. Needs `typst` on PATH
+(0.12 or newer) and Pillow.
+
+Wiring figures: rendered to src/figures/wiring/<name>.svg.
 
     just diagrams                 # every figure
     just diagrams power           # one, by name
@@ -26,15 +32,45 @@ ROOT = Path(__file__).resolve().parent.parent
 FIG = ROOT / "src" / "figures" / "wiring"
 
 FIGURES = {
-    "overview": wiring_overview.render_svg,
-    "power": wiring_power.render_svg,
+    "overview-data": wiring_overview.render_data,
+    "overview-drive": wiring_overview.render_drive,
+    "power-drive": wiring_power.render_drive,
+    "power-computer": wiring_power.render_computer,
     "orin-header": wiring_orin_header.render,
 }
+
+
+TYPST_SRC = ROOT / "diagrams"
+TYPST_OUT = ROOT / "src" / "figures" / "diagrams"
+
+
+def render_typst(name: str) -> None:
+    import subprocess
+    import tempfile
+
+    from PIL import Image
+
+    TYPST_OUT.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        png = Path(tmp) / f"{name}.png"
+        subprocess.run(
+            ["typst", "compile", "--root", str(TYPST_SRC), "--format", "png",
+             "--ppi", "200", str(TYPST_SRC / f"{name}.typ"), str(png)],
+            check=True,
+        )
+        Image.open(png).save(TYPST_OUT / f"{name}.webp", lossless=True, method=6)
 
 
 def main() -> int:
     wanted = set(sys.argv[1:])
     done = 0
+    for src in sorted(TYPST_SRC.glob("*.typ")):
+        name = src.stem
+        if name == "style" or (wanted and name not in wanted):
+            continue
+        render_typst(name)
+        print(f"{name}.webp")
+        done += 1
     for name, draw in FIGURES.items():
         if wanted and name not in wanted:
             continue

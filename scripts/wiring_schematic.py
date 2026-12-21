@@ -78,11 +78,11 @@ def _card(d: Device) -> str:
     out = [f'<rect x="{d.x}" y="{d.y}" width="{d.w}" height="{d.h}" rx="8" '
            f'fill="#fafafa" stroke="#bdbdbd" stroke-width="1.5"/>',
            f'<g transform="translate({ix} {iy})">{body}</g>']
-    ty = d.y + d.h - (30 if d.sub else 16)
-    out.append(_text(d.x + d.w / 2, ty, d.title, 13, weight="bold" if d.bold else "normal",
+    ty = d.y + d.h - (34 if d.sub else 16)
+    out.append(_text(d.x + d.w / 2, ty, d.title, 15, weight="bold" if d.bold else "normal",
                      halo=False))
     if d.sub:
-        out.append(_text(d.x + d.w / 2, ty + 16, d.sub, 10, color="#616161", halo=False))
+        out.append(_text(d.x + d.w / 2, ty + 18, d.sub, 12, color="#616161", halo=False))
     return "".join(out)
 
 
@@ -143,9 +143,9 @@ def _wire_svg(w: Wire, devices: dict[str, Device]) -> tuple[str, str]:
         (x0, y0), (x1, y1) = segs[i]
         mx, my = (x0 + x1) / 2, (y0 + y1) / 2
         if y0 == y1:
-            label = _text(mx, my + w.label_dy, w.label, 11, color=w.color, weight="bold")
+            label = _text(mx, my + w.label_dy, w.label, 14, color=w.color, weight="bold")
         else:
-            label = _text(mx - 7, my, w.label, 11, color=w.color, weight="bold", rotate=-90)
+            label = _text(mx - 8, my, w.label, 14, color=w.color, weight="bold", rotate=-90)
     return "".join(out), label
 
 
@@ -165,13 +165,13 @@ def render(width: int, height: int, devices: list[Device], wires: list[Wire],
 
 def legend(x: float, y: float, title: str, rows: list[tuple[str, str, bool]]) -> str:
     """A legend box: rows of (label, colour, dashed)."""
-    h = 26 + 20 * len(rows)
+    h = 32 + 24 * len(rows)
     out = [f'<rect x="{x}" y="{y}" width="230" height="{h}" rx="6" fill="white" '
-           f'stroke="#9e9e9e"/>', _text(x + 12, y + 18, title, 12, "start", "bold", halo=False)]
+           f'stroke="#9e9e9e"/>', _text(x + 12, y + 22, title, 15, "start", "bold", halo=False)]
     for i, (label, color, dashed) in enumerate(rows):
-        yy = y + 38 + i * 20
+        yy = y + 46 + i * 24
         dash = ' stroke-dasharray="6 4"' if dashed else ""
         out.append(f'<line x1="{x + 12}" y1="{yy - 4}" x2="{x + 44}" y2="{yy - 4}" '
                    f'stroke="{color}" stroke-width="3"{dash}/>')
-        out.append(_text(x + 52, yy, label, 11, "start", halo=False))
+        out.append(_text(x + 52, yy, label, 14, "start", halo=False))
     return "".join(out)

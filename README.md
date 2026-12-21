@@ -70,3 +70,13 @@ just clean        # Remove build outputs
 - **i18n**: mkdocs-static-i18n (English + Traditional Chinese)
 - **Search**: Built-in with jieba for Chinese
 - **Build**: Just command runner
+
+## License
+
+- **Text and figures**: [Creative Commons Attribution 4.0 International](LICENSE)
+  (CC BY 4.0).
+- **Code** (the code samples in the pages, and the scripts and build files in this
+  repository): [Apache License 2.0](LICENSE-CODE).
+
+Third-party names, logos and screenshots of third-party software remain the property
+of their owners and are not covered by these licenses.
