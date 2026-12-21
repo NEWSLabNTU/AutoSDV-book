@@ -1,0 +1,68 @@
+/* AutoSDV Documentation - Extra CSS
+ * Following Autoware documentation conventions
+ */
+
+/* Set maximum width for content (following Autoware) */
+.md-grid {
+  max-width: 1920px;
+}
+
+/* ---- Figures ------------------------------------------------------------
+ * Diagrams (src/figures/diagrams, src/figures/wiring) carry text, so on a
+ * phone they keep a minimum width and scroll sideways instead of shrinking
+ * the text below legibility; a tap still opens the lightbox. Photos keep
+ * fitting the column.
+ */
+.md-typeset img {
+  height: auto;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset a.glightbox {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .md-typeset img[src*="figures/diagrams/"],
+  .md-typeset img[src*="figures/wiring/"] {
+    max-width: none;
+    width: 640px;
+  }
+  .md-typeset a.glightbox:has(img[src*="figures/diagrams/"])::before,
+  .md-typeset a.glightbox:has(img[src*="figures/wiring/"])::before {
+    content: "Swipe sideways, or tap to enlarge";
+    display: block;
+    position: sticky;
+    left: 0;
+    font-size: 0.6rem;
+    color: var(--md-default-fg-color--light);
+    margin-bottom: 0.2rem;
+  }
+
+  /* Picture grids written with a fixed column count: let them wrap. */
+  .md-typeset .grid[style] {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)) !important;
+  }
+
+  /* Headings and tables a little tighter on a narrow screen. */
+  .md-typeset h1 {
+    font-size: 1.6em;
+  }
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td {
+    padding: 0.6em 0.7em;
+  }
+}
+
+/* Tablets: diagrams fit the column, which is wide enough to read them. */
+@media screen and (min-width: 45em) {
+  .md-typeset img[src*="figures/wiring/"] {
+    max-width: 100%;
+  }
+}
+
+/* Videos never overflow the column. */
+.md-typeset video {
+  max-width: 100%;
+  height: auto;
+}

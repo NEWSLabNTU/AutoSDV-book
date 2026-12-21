@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/platform-models/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/platform-models/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/platform-models/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/autoware-conventions/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/autoware-conventions/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/concepts/autoware-conventions/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/environment/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/environment/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/concepts/environment/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/glossary/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/glossary/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/concepts/glossary/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/inspecting/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/inspecting/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/concepts/inspecting/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/launch-files/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/launch-files/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/concepts/launch-files/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/overview/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/concepts/overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/concepts/overview/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/hardware-assembly/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/hardware-assembly/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/getting-started/hardware-assembly/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/requirements/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/requirements/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/getting-started/requirements/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/docker/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/docker/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/getting-started/installation/docker/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/manual-environment/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/manual-environment/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/getting-started/installation/manual-environment/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/overview/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/getting-started/installation/overview/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/recommended/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/recommended/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/getting-started/installation/recommended/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/verify/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/verify/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/getting-started/installation/verify/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/zed-sdk/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/getting-started/installation/zed-sdk/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/getting-started/installation/zed-sdk/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/cuda-pipeline/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/cuda-pipeline/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/cuda-pipeline/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/development/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/development/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/development/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/localization-diagnostics/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/localization-diagnostics/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/localization-diagnostics/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/localization-methods/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/localization-methods/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/localization-methods/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/maps/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/maps/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/maps/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/mrm/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/mrm/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/mrm/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/ndt-tuning/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/ndt-tuning/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/ndt-tuning/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/presets/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/presets/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/presets/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/rc-simulator/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/rc-simulator/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/rc-simulator/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/source-code/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/source-code/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/source-code/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/version-control/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/version-control/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/version-control/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/customizing/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/debugging/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/debugging/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/customizing/debugging/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/extending/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/extending/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/customizing/extending/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/planning-recipes/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/planning-recipes/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/customizing/planning-recipes/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/settings/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/customizing/settings/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/customizing/settings/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/adding-sensor/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/adding-sensor/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/sensor-integration/adding-sensor/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/camera/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/camera/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/sensor-integration/camera/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/gnss/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/gnss/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/sensor-integration/gnss/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/imu/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/imu/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/sensor-integration/imu/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/integration-walkthrough/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/integration-walkthrough/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/sensor-integration/integration-walkthrough/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/lidar/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/lidar/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/sensor-integration/lidar/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/troubleshooting/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/sensor-integration/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/using-sensors/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/sensor-integration/using-sensors/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/sensor-integration/using-sensors/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/vehicle-control/control-details/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/vehicle-control/control-details/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/vehicle-control/control-details/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/vehicle-control/hardware/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/vehicle-control/hardware/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/vehicle-control/hardware/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/vehicle-control/overview/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/vehicle-control/overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/vehicle-control/overview/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/vehicle-control/tuning-and-testing/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/guides/vehicle-control/tuning-and-testing/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/guides/vehicle-control/tuning-and-testing/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/commands/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/commands/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/reference/commands/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/hardware/core-components/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/hardware/core-components/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/reference/hardware/core-components/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/hardware/sensor-capability-matrix/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/hardware/sensor-capability-matrix/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/reference/hardware/sensor-capability-matrix/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/hardware/wiring-diagrams/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/hardware/wiring-diagrams/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/reference/hardware/wiring-diagrams/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/networking/5g-deployment/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/reference/networking/5g-deployment/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/reference/networking/5g-deployment/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/running/container/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/running/container/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/running/container/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/running/coss-park-scenario/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/running/coss-park-scenario/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/running/coss-park-scenario/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/running/datasets/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/running/datasets/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/running/datasets/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/running/on-the-vehicle/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/running/on-the-vehicle/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/running/on-the-vehicle/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/00-what-you-will-build/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/00-what-you-will-build/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/00-what-you-will-build/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/01-first-run/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/01-first-run/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/01-first-run/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/02-planning-simulation/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/02-planning-simulation/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/02-planning-simulation/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/03-logging-simulation/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/03-logging-simulation/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/03-logging-simulation/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/04-behind-the-recipe/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/04-behind-the-recipe/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/04-behind-the-recipe/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/05-map-and-rosbag/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/05-map-and-rosbag/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/05-map-and-rosbag/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/06-play-launch/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/06-play-launch/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/06-play-launch/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/07-ros2-instrumenting-a-drive/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/07-ros2-instrumenting-a-drive/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/07-ros2-instrumenting-a-drive/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/08-bring-up-sensors/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/08-bring-up-sensors/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/08-bring-up-sensors/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/09-drive-the-vehicle/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/09-drive-the-vehicle/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/09-drive-the-vehicle/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/10-lidar-camera-calibration/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/10-lidar-camera-calibration/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/10-lidar-camera-calibration/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/11-build-the-map/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/11-build-the-map/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/11-build-the-map/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/12-localize-on-the-map/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/12-localize-on-the-map/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/12-localize-on-the-map/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/13-ndt-lap/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/13-ndt-lap/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/13-ndt-lap/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/14-stop-for-an-obstacle/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/14-stop-for-an-obstacle/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/14-stop-for-an-obstacle/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/15-aruco-waypoint-pursuit/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/15-aruco-waypoint-pursuit/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/15-aruco-waypoint-pursuit/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/vector-map-builder/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/tutorial/vector-map-builder/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2zh-TW/tutorial/vector-map-builder/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/platform-models/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/platform-models/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2platform-models/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/autoware-conventions/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/autoware-conventions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2concepts/autoware-conventions/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/environment/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/environment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2concepts/environment/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/glossary/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/glossary/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2concepts/glossary/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/inspecting/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/inspecting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2concepts/inspecting/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/launch-files/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/launch-files/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2concepts/launch-files/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/overview/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/concepts/overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2concepts/overview/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/hardware-assembly/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/hardware-assembly/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2getting-started/hardware-assembly/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/requirements/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/requirements/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2getting-started/requirements/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/docker/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/docker/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2getting-started/installation/docker/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/manual-environment/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/manual-environment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2getting-started/installation/manual-environment/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/overview/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2getting-started/installation/overview/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/recommended/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/recommended/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2getting-started/installation/recommended/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/verify/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/verify/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2getting-started/installation/verify/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/zed-sdk/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/getting-started/installation/zed-sdk/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2getting-started/installation/zed-sdk/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/cuda-pipeline/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/cuda-pipeline/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/cuda-pipeline/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/development/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/development/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/development/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/localization-diagnostics/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/localization-diagnostics/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/localization-diagnostics/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/localization-methods/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/localization-methods/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/localization-methods/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/maps/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/maps/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/maps/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/mrm/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/mrm/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/mrm/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/ndt-tuning/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/ndt-tuning/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/ndt-tuning/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/presets/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/presets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/presets/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/rc-simulator/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/rc-simulator/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/rc-simulator/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/source-code/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/source-code/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/source-code/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/version-control/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/version-control/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/version-control/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/customizing/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/debugging/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/debugging/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/customizing/debugging/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/extending/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/extending/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/customizing/extending/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/planning-recipes/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/planning-recipes/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/customizing/planning-recipes/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/settings/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/customizing/settings/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/customizing/settings/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/adding-sensor/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/adding-sensor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/sensor-integration/adding-sensor/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/camera/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/camera/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/sensor-integration/camera/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/gnss/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/gnss/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/sensor-integration/gnss/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/imu/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/imu/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/sensor-integration/imu/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/integration-walkthrough/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/integration-walkthrough/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/sensor-integration/integration-walkthrough/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/lidar/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/lidar/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/sensor-integration/lidar/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/troubleshooting/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/sensor-integration/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/using-sensors/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/sensor-integration/using-sensors/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/sensor-integration/using-sensors/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/vehicle-control/control-details/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/vehicle-control/control-details/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/vehicle-control/control-details/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/vehicle-control/hardware/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/vehicle-control/hardware/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/vehicle-control/hardware/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/vehicle-control/overview/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/vehicle-control/overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/vehicle-control/overview/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/vehicle-control/tuning-and-testing/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/guides/vehicle-control/tuning-and-testing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2guides/vehicle-control/tuning-and-testing/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/commands/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/commands/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2reference/commands/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/hardware/core-components/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/hardware/core-components/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2reference/hardware/core-components/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/hardware/sensor-capability-matrix/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/hardware/sensor-capability-matrix/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2reference/hardware/sensor-capability-matrix/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/hardware/wiring-diagrams/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/hardware/wiring-diagrams/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2reference/hardware/wiring-diagrams/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/networking/5g-deployment/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/reference/networking/5g-deployment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2reference/networking/5g-deployment/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/running/container/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/running/container/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2running/container/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/running/coss-park-scenario/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/running/coss-park-scenario/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2running/coss-park-scenario/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/running/datasets/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/running/datasets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2running/datasets/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/running/on-the-vehicle/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/running/on-the-vehicle/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2running/on-the-vehicle/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/00-what-you-will-build/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/00-what-you-will-build/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/00-what-you-will-build/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/01-first-run/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/01-first-run/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/01-first-run/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/02-planning-simulation/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/02-planning-simulation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/02-planning-simulation/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/03-logging-simulation/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/03-logging-simulation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/03-logging-simulation/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/04-behind-the-recipe/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/04-behind-the-recipe/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/04-behind-the-recipe/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/05-map-and-rosbag/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/05-map-and-rosbag/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/05-map-and-rosbag/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/06-play-launch/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/06-play-launch/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/06-play-launch/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/07-ros2-instrumenting-a-drive/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/07-ros2-instrumenting-a-drive/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/07-ros2-instrumenting-a-drive/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/08-bring-up-sensors/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/08-bring-up-sensors/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/08-bring-up-sensors/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/09-drive-the-vehicle/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/09-drive-the-vehicle/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/09-drive-the-vehicle/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/10-lidar-camera-calibration/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/10-lidar-camera-calibration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/10-lidar-camera-calibration/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/11-build-the-map/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/11-build-the-map/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/11-build-the-map/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/12-localize-on-the-map/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/12-localize-on-the-map/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/12-localize-on-the-map/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/13-ndt-lap/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/13-ndt-lap/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/13-ndt-lap/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/14-stop-for-an-obstacle/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/14-stop-for-an-obstacle/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/14-stop-for-an-obstacle/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/15-aruco-waypoint-pursuit/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/15-aruco-waypoint-pursuit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/15-aruco-waypoint-pursuit/"/>
+    </url>
+    <url>
+        <loc>https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/vector-map-builder/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2/zh-TW/tutorial/vector-map-builder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://NEWSLabNTU.github.io/AutoSDV-book/0.2tutorial/vector-map-builder/"/>
+    </url>
+</urlset>
