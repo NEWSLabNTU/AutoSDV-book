@@ -1,575 +1,154 @@
 <!--
 Translation Metadata:
 - Source file: tuning-and-testing.md
-- Last synced: 2026-01-09
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 調校與測試
 
-測試、調校與校正車輛控制系統的實用指南。
+測試車輛介面的工具、該繪製哪些曲線，以及車子沒有回應時該檢查什麼。從第一次 PWM 量測到調校完成的速度控制器，操作程序請依照[車輛致動與速度控制](../../tutorial/09-drive-the-vehicle.md)進行。
 
-## 快速測試程序
+## 測試工具
 
-### 先決條件
+!!! danger "會驅動馬達的工具"
 
-- 車輛已上電
-- PCA9685 PWM 板已連接（I2C 介面）
-- ROS 2 環境已來源（`source install/setup.bash`）
+    同一時間只能執行一支驅動馬達的程式，並在使用標示為「直接」的工具之前停止 `just launch`。必須有第二個人拿著遙控器。
 
-### 1. 啟動基本控制
+| 工具 | 驅動馬達 | 作用 |
+|---|---|---|
+| `just control basic vehicle_id:=car_b` | 收到命令時 | 啟動車輛介面與 ZED 相機的 IMU，不含 Autoware |
+| `just tool controller` | 收到命令時 | 發佈速度、輪胎角度與檔位的鍵盤視窗 |
+| `just control straight` | 是 | 以 0.8 m/s 重播約 10 m 的直線，然後停止 |
+| `just control circle` | 是 | 以 0.6 m/s 與 15° 輪胎角度重播約一圈，然後停止 |
+| `scripts/control/keyboard_pwm_control.py` | 直接 | 用鍵盤設定原始的馬達與轉向 PWM，不需要 ROS |
+| `scripts/testing/speed_control/run_trial.sh` | 直接 | 執行有防護的速度步階測試並記錄 |
+| `just waypoint steer-hold` | 是 | 車子緩慢行駛時，把轉向保持在固定的偏移量 |
+| `just waypoint steer-fit` | 否 | 由量測到的圓計算轉向比例 |
+| `just calibration vehicle car_b` | 收到命令時 | 啟動不含規劃器的車輛堆疊，供速度步階使用 |
+| `just calibration speed-steps` | 執行 `just waypoint engage` 之後 | 經由正常的命令路徑下達速度步階（0、0.3、0.6、0 m/s） |
+| `just calibration record` | 否 | 把馬達擬合所需的資料錄到 `rosbags/calibration_<time>` |
+| `just calibration fit-motor` | 否 | 由該錄製檔擬合馬達的死區、增益與時間常數 |
+| `scripts/testing/speed_control/hall_edges.py` | 否 | 計算霍爾感測器的邊緣數並量測其寬度 |
+| `scripts/control/gpio_read.py` | 否 | 即時顯示霍爾感測器腳位的電位與邊緣 |
+| `scripts/control/gpio_speed.py` | 否 | 不需要 ROS 即可顯示輪速 |
+| `just tool plotjuggler` | 否 | 啟動 PlotJuggler，用於即時主題與 CSV 檔案 |
+| `just tool preflight` | 否 | 檢查執行中的堆疊，並指出是什麼讓它無法接合自動駕駛或移動 |
+| `just tool tui` | 收到命令時 | 終端機監控程式，可顯示姿態與速度、設定路線並接合自動駕駛 |
 
-```bash
-# Launch minimal control system (no planning, no localization)
-just control basic
-```
+### 單獨執行車輛介面
 
-這會啟動：
-- 車輛介面（透過 I2C 的 PCA9685 PWM 通訊）
-- 控制節點（橫向 + 縱向控制）
-- 基本訂閱者/發布者
+`just control basic` 載入的參數檔與完整堆疊相同，包括該車的 `speed_controller.param.yaml`。它沒有 `vehicle_cmd_gate`，也沒有規劃，所以[速度限制](./overview.md#速度限制)不適用。
 
-**預期輸出**：
-```
-[vehicle_interface_node]: Connected to PCA9685 on I2C bus
-[trajectory_follower_node]: Lateral controller started
-[longitudinal_controller_node]: Longitudinal controller started
-```
+### 鍵盤視窗
 
-### 2. 啟動 PlotJuggler
+`just tool controller` 需要顯示器。點一下視窗讓它取得焦點。
 
-在新終端機中：
-```bash
-# Launch PlotJuggler for real-time visualization
-just tool plotjuggler
-```
+| 按鍵 | 作用 |
+|---|---|
+| Up、Down | 目標速度，每次 0.1 m/s，最高 1.0 m/s |
+| Left、Right | 輪胎角度，每次 1°，最大 22.5° |
+| Enter | 轉向置中 |
+| Space | 目標速度為 0 |
+| `x`、`c`、`v` | 檔位 DRIVE、REVERSE、PARK |
+| `z` | 閘門模式 AUTO 或 EXTERNAL |
 
-**要監控的主題**：
-- `/vehicle/status/control_mode` - 控制模式（手動/自動）
-- `/vehicle/status/velocity_status` - 當前速度
-- `/control/command/control_cmd` - 控制指令（油門、煞車、轉向）
-- `/control/current_gate_mode` - 控制閘門模式
+步進量與上限位於 `src/vehicle/control_test/config/keyboard_control.yaml`。目標速度 **在你放開按鍵後仍會保持**：請按 Space 停止。這個視窗有兩種輸出預設：
 
-**PlotJuggler 設定**：
-1. 視窗自動開啟
-2. 從左側面板選擇主題
-3. 拖曳主題至繪圖區域
-4. 觀察即時資料
+| 預設 | 發佈到 | 搭配使用 |
+|---|---|---|
+| External (Standard)，預設值 | `/external/selected/control_cmd` 與 `gear_cmd` | 完整堆疊；按 `z` 切換到 EXTERNAL |
+| Direct (Bypass) | `/control/command/control_cmd` 與 `gear_cmd` | `just control basic` |
 
-### 3. 驗證系統狀態
+### 軌跡重播
 
-```bash
-# Check control mode
-ros2 topic echo /vehicle/status/control_mode
-# Should show: mode: AUTO
+`just control straight` 與 `just control circle` 會發佈 `src/vehicle/control_test/trajectories/` 中依時間排定的曲線。請先啟動 `just control basic`。重播沒有距離、超速或失速的防護，唯一的限制就是曲線自己的速度。結束時會印出速度誤差的均方值。
 
-# Verify control commands
-ros2 topic echo /control/command/control_cmd
-# Should show incoming commands
+### 原始 PWM 鍵盤工具
 
-# Check PCA9685 connection
-sudo i2cdetect -y 1
-# Should show device at address 0x40 (default PCA9685 address)
+`keyboard_pwm_control.py --vehicle-id car_b` 會從該車的 `actuator.param.yaml` 讀取空檔、極限與中心。`--stop`、`--motor-max` 與 `--centre` 等選項可在單次執行中覆寫它們，`--motor-step` 則設定每次按鍵的計數。它不會套用致動器的任何安全停車。
 
-# Verify vehicle interface node running
-ros2 node list | grep vehicle_interface
-```
+### 速度步階測試
 
-## 手動控制測試
+`run_trial.sh <vehicle_id> <name>` 只執行 `velocity_report` 與致動器，發佈一段速度曲線，並在超速、失速、超出距離、失去速度回報或超過執行時間時中止。它會寫入 `tmp/speed_control/<vehicle_id>/<name>.csv`，並印出每個步階的穩態誤差、標準差、上升時間與峰值。
 
-使用控制器 GUI 測試手動控制（安全方法）。
+- `--` 之前的引數是致動器參數，例如 `-p kp_speed:=8.0`。
+- `--` 之後的引數會交給 `step_test.py`，例如 `--profile 0:1,0.3:2,0:2`。
+- `-p dry_run:=true` 不會寫出 PWM。
 
-### 啟動控制器 GUI
+各項防護及其預設值在[步階測試](../../tutorial/09-drive-the-vehicle.md#步階測試)。
 
-```bash
-# Launch controller GUI
-just tool controller
+## 繪圖主題
 
-# Controls:
-# W - Forward
-# S - Backward
-# A - Left
-# D - Right
-# Space - Brake/Stop
-# Q - Quit
-```
+| 曲線 | 主題 |
+|---|---|
+| 目標速度 | `/control/command/control_cmd/longitudinal/velocity` |
+| 量測速度 | `/vehicle/status/velocity_status/longitudinal_velocity` |
+| 命令的輪胎角度 | `/control/command/control_cmd/lateral/steering_tire_angle` |
+| 馬達與轉向 PWM | `/autosdv/actuator_node/debug/pwm_values/data[0]`、`data[1]` |
+| P、I 與 D 項 | `/autosdv/actuator_node/debug/pid_values/data[4]`、`data[5]`、`data[6]` |
 
-**為什麼要使用控制器 GUI？**
-- 安全：放開按鍵時指令停止
-- 防止失控：GUI 關閉時車輛停止
-- 視覺回饋：查看當前控制狀態
+與 `pwm_values` 並列的 `mode` 和 `esc_state` 是文字：請用 `ros2 topic echo` 讀取。如何由曲線決定參數的調整，參閱[響應曲線](../../tutorial/09-drive-the-vehicle.md#響應曲線)。
 
-**驗證**：
-- 車輛立即回應指令
-- 放開 A/D 時轉向回中
-- 煞車（Space）平順停止車輛
-- 無意外移動
-
-**⚠️ 警告**：請勿使用 `ros2 topic pub` 直接發送控制指令。Actuator 會記住最後的指令，車輛會持續移動。務必使用控制器 GUI。
-
-## 自動化測試情境
-
-`control_test` 套件提供自動化測試情境，可安全驗證控制系統效能。
-
-### 測試 1：速度追蹤
-
-**目標**：驗證速度控制器追蹤目標速度。
+錄製相同的訊號：
 
 ```bash
-# Terminal 1: Launch basic control
-just control basic
-
-# Terminal 2: Launch PlotJuggler
-just tool plotjuggler
-
-# Terminal 3: Run velocity tracking test
-ros2 launch control_test velocity_tracking.launch.py
+ros2 bag record -o tmp/control_test \
+  /control/command/control_cmd /vehicle/status/velocity_status \
+  /autosdv/actuator_node/debug/pwm_values /autosdv/actuator_node/debug/pid_values \
+  /autosdv/actuator_node/debug/mode /autosdv/actuator_node/debug/esc_state
 ```
-
-此測試會自動：
-- 將速度從 0 斜升至 2 m/s
-- 保持在 2 m/s 五秒
-- 斜降至 0
-
-**PlotJuggler 中的預期結果**：平順的速度曲線匹配指令軌跡，穩定在 ±0.2 m/s 內。
-
-### 測試 2：轉向回應
-
-**目標**：驗證轉向伺服馬達回應指令。
-
-```bash
-# Terminal 1: Basic control running
-# Terminal 2: PlotJuggler running
-
-# Terminal 3: Run steering response test
-ros2 launch control_test steering_response.launch.py
-```
-
-此測試循環執行：
-- 中心（0°）→ 左轉（15°）→ 中心 → 右轉（15°）→ 中心
-
-**PlotJuggler 中的預期結果**：轉向角在 100ms 內追蹤指令角度。
-
-### 測試 3：緊急停止
-
-**目標**：驗證煞車回應與安全性。
-
-```bash
-# Use controller GUI for this test
-just tool controller
-
-# Steps:
-# 1. Press W to accelerate to ~1 m/s
-# 2. Press Space (brake) to stop
-# 3. Observe stopping distance
-```
-
-**預期**：車輛在 1 公尺內平順停止。
-
-**在 PlotJuggler 中監控**：減速應平順，無抖動。
-
-## PID 調校
-
-### 縱向控制器（速度控制）
-
-**測試程序**：
-1. 啟動基本控制：`just control basic`
-2. 啟動 PlotJuggler：`just tool plotjuggler`
-3. 執行階躍回應測試：`ros2 launch control_test step_response.launch.py`
-4. 在 PlotJuggler 中觀察速度回應
-
-**⚠️ 安全**：使用 `control_test` 套件進行 PID 調校，不要使用手動 `ros2 topic pub` 指令。測試套件包含安全逾時與看門狗機制。
-
-**調校效果**：
-
-**Kp（比例）**：
-- **過高**：超調、震盪
-- **過低**：回應慢、穩態誤差大
-- **典型範圍**：30-70（預設：50.0）
-
-**Ki（積分）**：
-- **目的**：消除穩態誤差
-- **過高**：積分飽和、超調
-- **過低**：與目標永久偏移
-- **典型範圍**：2-10（預設：5.0）
-
-**Kd（微分）**：
-- **目的**：減少超調、阻尼震盪
-- **過高**：放大雜訊、運動抖動
-- **過低**：超調
-- **典型範圍**：0.5-5（預設：2.0）
-
-**調校過程**：
-1. 僅從 Kp 開始（Ki=0、Kd=0）
-2. 增加 Kp 直到回應快速但略微震盪
-3. 加入 Ki 以消除穩態誤差
-4. 加入 Kd 以減少超調
-
-### 橫向控制器（轉向控制）
-
-**要調校的參數**：
-- `kp_steer`：偏航率控制的比例增益
-- `ki_steer`：積分增益
-- `kd_steer`：微分增益
-
-**效果與縱向控制器類似**：
-- 較高的 Kp → 更快的轉向回應，但可能震盪
-- Ki → 消除穩態偏航率誤差
-- Kd → 阻尼震盪
-
-**預設值**：
-- `kp_steer: 10.0`
-- `ki_steer: 1.0`
-- `kd_steer: 0.5`
-
-### 如何編輯參數
-
-```bash
-# Edit PID gains for longitudinal control
-vi src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml
-# Update: kp_speed, ki_speed, kd_speed
-
-# Edit PID gains for lateral control
-vi src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml
-# Update: kp_steer, ki_steer, kd_steer
-
-# Rebuild
-just build
-
-# Test
-just control basic
-```
-
-## 校正程序
-
-### 校正 PWM 值
-
-**目標**：為您的特定電機/ESC 確定 PWM 到速度的映射。
-
-**⚠️ 安全警告**：PWM 校正需要仔細測試。Actuator 會記住最後的指令，因此務必準備好緊急停止方法。
-
-**建議方法**：使用 `control_test` 套件的校正模式：
-
-```bash
-# Launch PWM calibration tool (with safety features)
-ros2 launch control_test pwm_calibration.launch.py
-```
-
-此工具：
-- 逐步測試 PWM 值並確認
-- 包含自動逾時/看門狗
-- 記錄每個 PWM 值的速度
-- 產生校正參數
-
-**替代方案（進階）**：使用控制器 GUI 並監控：
-
-```bash
-# Terminal 1: Launch vehicle interface
-ros2 run autosdv_vehicle_interface vehicle_interface_node
-
-# Terminal 2: Monitor velocity
-ros2 topic echo /vehicle/status/velocity_status
-
-# Terminal 3: Use controller GUI
-just tool controller
-# Gradually increase throttle, record velocity at each level
-```
-
-**更新參數**：
-```yaml
-# File: params/actuator.yaml
-min_pwm: 280           # Minimum PWM (maximum reverse)
-init_pwm: 370          # Neutral/dead zone
-max_pwm: 460           # Maximum PWM (maximum forward)
-brake_pwm: 340         # Emergency brake PWM
-```
-
-### 校正轉向
-
-**目標**：測量轉向角與 PWM 的關係。
-
-使用控制器 GUI 測量轉向角與 PWM：
-
-```bash
-# Terminal 1: Launch vehicle interface
-ros2 run autosdv_vehicle_interface vehicle_interface_node
-
-# Terminal 2: Launch controller GUI
-just tool controller
-
-# Terminal 3: Monitor steering commands
-ros2 topic echo /vehicle/command/actuation_cmd
-```
-
-**程序**：
-1. 逐漸按下 A（左轉）→ 觀察轉向 PWM 並測量輪胎角度
-2. 轉向回中 → 驗證 PWM 回到約 400，輪胎在 0°
-3. 逐漸按下 D（右轉）→ 觀察轉向 PWM 並測量輪胎角度
-4. 記錄最大左轉角度（PWM 約 350）與最大右轉角度（PWM 約 450）
-5. 計算：`angle_per_pwm = (max_angle - min_angle) / (450 - 350)`
-
-**安全**：控制器 GUI 會在放開按鍵時自動將轉向回中。
-
-### 校正霍爾效應感測器
-
-**目標**：驗證速度測量準確度。
-
-使用控制器 GUI 測量感測器準確度：
-
-```bash
-# Terminal 1: Launch vehicle interface
-ros2 run autosdv_vehicle_interface velocity_report_node
-
-# Terminal 2: Monitor velocity feedback
-ros2 topic echo /vehicle/status/velocity_status
-
-# Terminal 3: Controller GUI
-just tool controller
-```
-
-**程序**：
-1. 在地面標記起始位置
-2. 使用控制器 GUI（按 W）讓車輛慢慢前進
-3. 在正好 1 公尺標記處停止（按 Space 煞車）
-4. 記錄總脈衝數（若監控原始感測器）或驗證速度符合預期
-5. 計算：`pulses_per_meter = total_pulses / 1.0`
-
-**更新**：
-```yaml
-# File: params/velocity_report.yaml
-wheel_diameter: 0.1            # Measured in meters
-markers_per_rotation: 4        # Number of magnets on wheel
-gpio_pin: 17                   # GPIO pin number
-```
-
-## 理解圖表
-
-### 速度圖
-
-```
-Target velocity (commanded)   ----
-Actual velocity (measured)    ____
-
-Good tracking:
-  Target and actual overlap closely
-
-Poor tracking:
-  Large gap between target and actual
-  Oscillations around target
-```
-
-**要注意的事項**：
-- **上升時間**：速度達到目標的速度（應 < 2 秒）
-- **超調**：速度不應超過目標 >10%
-- **穩態誤差**：最終誤差應 < 0.1 m/s
-- **震盪**：應在 1-2 個週期內穩定
-
-### 控制指令圖
-
-```
-Throttle (positive)    - Acceleration command
-Brake (negative)       - Deceleration command
-Steering (±rad)        - Steering angle command
-
-Good response:
-  Commands change smoothly
-  No sudden jumps
-
-Poor response:
-  Oscillating commands
-  Saturated commands (stuck at limits)
-```
-
-**要注意的事項**：
-- **平順轉換**：指令應斜升，不應跳躍
-- **無飽和**：指令應保持在限制內（不會持續在 MAX/MIN）
-- **相關性**：速度誤差應與油門/煞車指令相關
 
 ## 疑難排解
 
-### 車輛無回應
-
-**症狀**：指令已發布但車輛不移動。
-
-**診斷**：
-```bash
-# 1. Check PCA9685 connection
-sudo i2cdetect -y 1
-# Should show device at address 0x40
-
-# 2. Check control mode
-ros2 topic echo /vehicle/status/control_mode
-# Should show: mode: AUTO (1)
-
-# 3. Check PWM commands
-ros2 topic echo /vehicle/command/actuation_cmd
-# Should show motor_pwm != 370
-
-# 4. Check vehicle interface node
-ros2 node info /vehicle_interface_node
-
-# 5. Check I2C permissions
-groups $USER | grep i2c
-# Should show i2c group
-```
-
-**解決方案**：
-- 檢查 PCA9685 的 I2C 配線（SDA、SCL、VCC、GND）
-- 將使用者加入 i2c 群組：`sudo usermod -a -G i2c $USER`
-- 切換至 AUTO 模式：`ros2 service call /vehicle/set_control_mode autoware_auto_vehicle_msgs/srv/ControlModeCommand "{mode: 1}"`
-- 重新啟動車輛介面：`ros2 run autosdv_vehicle_interface vehicle_interface_node`
-
-### 速度震盪
-
-**症狀**：車輛速度在目標值附近震盪。
-
-**診斷**：
-- 在 PlotJuggler 中繪製速度圖
-- 檢查控制指令是否震盪
-- 監控霍爾效應感測器是否有雜訊
-
-**解決方案**：
-1. **降低 PID Kp**：減少比例增益
-2. **增加 PID Kd**：加入阻尼
-3. **濾波感測器**：增加 `velocity_measurement_filter_alpha`（0.3 → 0.5）
-4. **檢查機械**：鬆動的感測器固定座會造成雜訊
-
-### 轉向延遲或抖動
-
-**症狀**：轉向回應延遲或不穩定。
-
-**診斷**：
-```bash
-# Monitor steering commands and servo response
-ros2 topic echo /control/command/control_cmd
-ros2 topic echo /vehicle/command/actuation_cmd
-```
-
-**解決方案**：
-1. **電源供應**：檢查伺服馬達獲得乾淨的 5V 且電流充足（>1A）
-2. **PWM 範圍**：驗證 PWM 值為 350-450
-3. **機械卡住**：檢查轉向連桿移動順暢
-4. **PCA9685 測試**：使用 `control_test` 校正模式獨立測試伺服馬達
-
-### 霍爾效應感測器無作用
-
-**症狀**：速度總是讀取為 0。
-
-**診斷**：
-```bash
-# Monitor velocity feedback
-ros2 topic echo /vehicle/status/velocity_status
-
-# Check if velocity updates when vehicle moves
-# (Use controller GUI to drive vehicle slowly)
-
-# Check velocity_report node is running
-ros2 node list | grep velocity_report
-```
-
-**解決方案**：
-1. **配線**：檢查感測器電源（VCC、GND）與訊號連接
-2. **磁鐵對齊**：確保輪胎上的磁鐵靠近感測器（< 5mm 間隙）
-3. **GPIO 腳位**：驗證 `velocity_report.yaml` 中配置的 GPIO 腳位正確
-4. **上拉電阻**：KY-003 可能需要在訊號腳位上使用上拉電阻
-5. **LED 指示燈**：KY-003 有 LED 在偵測到磁鐵時會閃爍 - 檢查輪胎旋轉時是否閃爍
-
-## 快速參考
-
-### 啟動指令
-```bash
-just control basic        # Launch control system
-just tool plotjuggler                 # Launch PlotJuggler
-just tool controller            # Controller GUI (safe manual control)
-```
-
-### 監控主題
-```bash
-ros2 topic echo /vehicle/status/control_mode
-ros2 topic echo /vehicle/status/velocity_status
-ros2 topic echo /control/command/control_cmd
-ros2 topic echo /vehicle/command/actuation_cmd
-ros2 topic hz /vehicle/status/velocity_status
-```
-
-### PCA9685 連接
-```bash
-sudo i2cdetect -y 1            # Check I2C device at 0x40
-groups $USER | grep i2c        # Verify I2C permissions
-```
-
-### 控制模式
-```bash
-# AUTO mode
-ros2 service call /vehicle/set_control_mode autoware_auto_vehicle_msgs/srv/ControlModeCommand "{mode: 1}"
-
-# MANUAL mode
-ros2 service call /vehicle/set_control_mode autoware_auto_vehicle_msgs/srv/ControlModeCommand "{mode: 0}"
-```
-
-### 參數檔案
-```
-Actuator control:    src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml
-Velocity reporting:  src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/velocity_report.yaml
-Vehicle info:        src/param/autoware_individual_params/.../vehicle_info.param.yaml
-```
-
-### 常見測試指令
+從致動器的模式開始，它說明馬達為什麼得到目前的 PWM：
 
 ```bash
-# Record test session
-ros2 bag record -o control_test_session /vehicle/status/velocity_status /control/command/control_cmd /vehicle/command/actuation_cmd
-
-# Playback and analyze
-ros2 bag play control_test_session.db3
-
-# Check topics publishing rate
-ros2 topic hz /vehicle/status/velocity_status
-ros2 topic hz /control/command/control_cmd
+ros2 topic echo --qos-durability transient_local /autosdv/actuator_node/debug/mode
 ```
 
-## 進階測試
+### 馬達沒有回應
 
-### 記錄資料以供分析
+| 觀察 | 原因或處理方式 |
+|---|---|
+| 致動器在啟動時就結束 | 讀它的訊息：它會指出缺少 `vehicle_id` 或被拒絕的參數 |
+| 日誌顯示 `Failed to initialize PCA9685` | 用 `sudo i2cdetect -y 7` 檢查板子，並檢查 `i2c` 群組與[配線](../../reference/hardware/wiring-diagrams.md#pca9685-pwm-驅動器) |
+| 模式為 `waiting` | 尚未收到控制命令或速度回報 |
+| 模式為 `override_neutral:command_timeout` | 命令來源停止了，或它的時間戳記過時；日誌會說明是哪一種 |
+| 模式為 `override_neutral:emergency` | Autoware 要求停車；參閱[最小風險操作](../mrm.md) |
+| 模式為 `override_neutral:wheel_speed` | 馬達受到驅動卻沒有輪速；檢查感測器，見下文 |
+| 模式為 `active`，PWM 有變化，但沒有動作 | 切換開關在遙控器那一側、動力電池未開啟，或 PWM 低於 `forward_start_pwm` |
+| 完整堆疊：車子無法接合自動駕駛 | `just tool preflight` |
 
-```bash
-# Record test session
-ros2 bag record -o control_test_session \
-  /vehicle/status/velocity_status \
-  /control/command/control_cmd \
-  /vehicle/command/actuation_cmd
+### 輪速為零
 
-# Playback and analyze
-ros2 bag play control_test_session.db3
-```
+1. 在地面上推動車子，不要放在支架上，並觀察模組的 LED。如果它一直不亮，請檢查 5 V 供電與磁鐵的間隙。
+2. 如果 LED 會閃爍，執行 `hall_edges.py`。如果它什麼都沒計到，表示訊號沒有到達腳位 16。
+3. 如果它每公尺計到約 36 個上升緣，請檢查 `velocity_report_node` 是否在執行，以及 `velocity_report.yaml` 中的 `pin` 是否相符。
 
-### 分析控制效能
+執行 `hall_edges.py`、`gpio_read.py` 或 `gpio_speed.py` 之前，請先停止車輛介面：只有一支程式能佔用該腳位。
 
-```bash
-# Use control_test package for metrics
-ros2 run control_test performance_analysis
+### 速度振盪
 
-# Outputs:
-# - Rise time (0-90% of target velocity)
-# - Settling time (within ±5% of target)
-# - Overshoot percentage
-# - Steady-state error
-```
+| 觀察 | 原因或處理方式 |
+|---|---|
+| 低速時前衝、滑行、再前衝 | ESC 的死區；參閱 [ESC 死區補償](./control-details.md#esc-死區補償) |
+| 在目標附近持續擺盪 | 降低 `kp_speed` 或 `ki_speed` |
+| 只有量測速度出現尖峰 | 感測器鬆動，或磁鐵間距不均 |
 
-### 自訂測試軌跡
+### 轉向故障
 
-**注意**：為了安全，自訂軌跡測試應在 `control_test` 套件中實作，而非臨時腳本。
+| 觀察 | 原因或處理方式 |
+|---|---|
+| Left 讓車子右轉 | `tire_angle_to_steer_ratio` 的正負號 |
+| 任何命令都會打到底 | 載入的是預設比例；[請量測該車的比例](../../tutorial/09-drive-the-vehicle.md#步驟-3轉向校正) |
+| 小的命令沒有作用 | 伺服的死區；設定 `steer_deadband` |
+| 車子偏向一側 | `init_steer` 偏離了中心 |
+| 抖動，或對 PWM 變化沒有回應 | 來自 ESC 的伺服 6 V 供電，或連桿卡住 |
 
-`control_test` 套件包含：
-- `velocity_tracking.launch.py` - 斜升速度剖面
-- `steering_response.launch.py` - 轉向角掃描
-- `step_response.launch.py` - PID 調校的階躍輸入測試
+## 相關頁面
 
-**加入自訂測試**：修改 `control_test` 套件並使用適當的安全檢查（看門狗計時器、速度限制等）。
-
-## 下一步
-
-- **了解控制詳情**：[控制詳情](./control-details.md)
-- **檢視硬體**：[硬體](./hardware.md)
-- **返回總覽**：[總覽](./overview.md)
+- [控制細節](./control-details.md)：每個參數與除錯主題
+- [硬體細節](./hardware.md)：各車的量測值
+- [指令參考](../../reference/commands.md)：所有 recipe

@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: index.md
-- Last synced: 2026-09-14
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -12,9 +12,9 @@ Translation Metadata:
 
 # AutoSDV 文件
 
-歡迎來到 AutoSDV（自動駕駛軟體定義車輛）文件。
+歡迎來到 AutoSDV 文件。
 
-AutoSDV 專案，即 *Autoware 軟體定義車輛*，提供了一個經濟實惠的自動駕駛平台，配備實用的車輛設備，專為教育和研究機構設計。本專案讓您能夠在家中建置自動駕駛平台，並在真實的戶外道路環境中使用。採用領先的開源自動駕駛軟體專案 Autoware 驅動，為車輛軟體提供極大的靈活性和可擴展性。
+AutoSDV 專案，即 *Autoware 軟體定義車輛*，提供了一個經濟實惠的自動駕駛平台，配備實用的車輛設備，專為教育和研究機構設計。本專案讓你能夠在家中建置自動駕駛平台，並在真實的戶外道路環境中使用。採用領先的開源自動駕駛軟體專案 Autoware 驅動，為車輛軟體提供極大的靈活性和可擴展性。
 
 AutoSDV 提供從硬體規格到軟體實作的完整堆疊，使用業界標準工具和實踐，為真實世界的自動駕駛系統提供易於接觸的切入點。
 
@@ -44,46 +44,45 @@ AutoSDV 提供從硬體規格到軟體實作的完整堆疊，使用業界標準
   </tr>
 </table>
 
-## 開始使用
+## 入門路徑
 
-### 先在模擬中試玩 —— 不需要車輛
+### 不需要車輛的模擬
 
-你只需要一台跑 Ubuntu 22.04 的機器，其餘什麼都不用。路徑規劃模擬不需要感測器、
+你只需要一台執行 Ubuntu 22.04 的機器，其餘什麼都不用。路徑規劃模擬不需要感測器、
 不需要 GPU，也不需要 rosbag。
 
-1. **[軟體安裝](getting-started/installation/overview.md)** —— 在 Ubuntu 或
-   Jetson 上建立開發環境
-2. **[驗證安裝](getting-started/installation/verify.md)** —— 四項檢查，依它們
-   能證明多少事情排序
-3. **[開始教學](tutorial/00-what-you-will-build.md)** —— 在模擬中駕駛兩次，
-   並理解每一種各自教你什麼
-4. **[然後讀基本概念](concepts/environment.md)** —— 環境、啟動檔與 Autoware
-   管線，對照你剛剛跑過的那些檔案來讀
+1. **[軟體安裝](getting-started/installation/overview.md)**：在 Ubuntu 或 Jetson
+   上設定環境
+2. **[驗證安裝](getting-started/installation/verify.md)**：四項檢查，依它們能證明
+   的事情排序
+3. **[開始教學](tutorial/00-what-you-will-build.md)**：在模擬中駕駛兩次，並理解
+   每一次各自教你什麼
+4. **[認識 AutoSDV](concepts/environment.md)**：環境、啟動檔與 Autoware 管線，
+   對照你剛剛執行過的檔案來讀
 
-### 組裝並駕駛一台車
+### 組裝與駕駛車輛
 
-1. **[硬體設定](getting-started/hardware-assembly.md)** —— 組裝車輛平台
-2. **[軟體安裝](getting-started/installation/overview.md)** —— 使用 `vehicle`
+1. **[車輛組裝](getting-started/hardware-assembly.md)**：組裝車輛平台
+2. **[軟體安裝](getting-started/installation/overview.md)**：使用 `vehicle`
    設定檔
-3. **[ZED SDK 安裝](getting-started/installation/zed-sdk.md)** —— 如果你有
-   ZED 相機
-4. **[操作車輛](./running/on-the-vehicle.md)** —— 啟動系統、監看與錄製資料
+3. **[ZED SDK 安裝](getting-started/installation/zed-sdk.md)**：如果你有 ZED 相機
+4. **[在車上執行](./running/on-the-vehicle.md)**：啟動系統、監看與錄製資料
 
-## 探索更多
+## 文件章節
 
-- [**基本概念**](concepts/environment.md) —— 環境、啟動檔與 Autoware 管線，
-  對照你手上已有的檔案來解釋。刻意排在教學**之後**：每一頁都要你打開某個路徑或
-  執行某道指令，那需要一份原始碼，而不是想像力
-- [**平台型號**](platform-models.md) —— 硬體配置與組裝變體
-- [**定位方法**](guides/localization-methods.md) —— `pose_source` 在選擇什麼
-- [**感測器整合**](guides/sensor-integration/using-sensors.md) —— 設定 LiDAR、
-  相機、IMU、GNSS
-- [**車輛控制**](guides/vehicle-control/overview.md) —— 馬達、轉向與 PID 調校
-- [**技術參考**](reference/overview.md) —— 規格與配線圖
+- [**認識 AutoSDV**](concepts/environment.md)：軟體如何組成，包括環境、啟動檔與
+  Autoware 管線。每一頁都會請你打開某個路徑或執行某道指令，所以閱讀時手邊要有一份
+  儲存庫。
+- [**教學**](tutorial/00-what-you-will-build.md)：依照車輛啟用的順序學習這套系統，
+  從在桌前執行兩種模擬，到在車上完成自動駕駛繞圈與遇障礙物停車。
+- [**使用手冊**](running/on-the-vehicle.md)：依子系統編排的參考資料，涵蓋執行、
+  車輛、感測、定位、規劃、控制與安全。需要查詢時請看這裡。
+- [**開發者指南**](guides/development.md)：為你自己的專案修改 AutoSDV，涵蓋原始碼
+  結構、設定、除錯，以及新增感測器與估測器。
 
 ## 引用
 
-如果您在研究或教育專案中使用 AutoSDV，請使用以下 BibTeX 條目引用我們的工作：
+如果你在研究或教育專案中使用 AutoSDV，請使用以下 BibTeX 條目引用我們的工作：
 
 ```latex
 @misc{autosdv2025,
@@ -98,7 +97,7 @@ AutoSDV 提供從硬體規格到軟體實作的完整堆疊，使用業界標準
 
 ## 取得協助
 
-- **文件**：您正在閱讀！
+- **文件**：你正在閱讀！
 - **問題回報**：[GitHub Issues](https://github.com/NEWSLabNTU/AutoSDV/issues)
 - **原始碼**：[GitHub Repository](https://github.com/NEWSLabNTU/AutoSDV)
 

@@ -1,77 +1,84 @@
 <!--
 Translation Metadata:
 - Source file: core-components.md
-- Last synced: 2026-01-09
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
-# 硬體組件與配線
+# 核心組件
 
-## 硬體組件
+車輛的零件清單。零件如何組合參閱[車輛組裝變體](../../platform-models.md)，如何安裝參閱[車輛組裝](../../getting-started/hardware-assembly.md)，如何連接則參閱[配線圖](./wiring-diagrams.md)。
 
-車輛使用核心組件與選配的補充組件組裝而成。核心組件包括底盤與其他必要零件。補充組件，例如光達與 5G/LTE 模組，為選配項目，可根據您的特定需求選擇。
+## 基礎車輛
 
-### 核心組件
+每一種組裝都使用這些零件。
 
-| 項目                                                               |
-|--------------------------------------------------------------------|
-| **# 底盤**                                                         |
-| Tekno TKR9500 Truck Kit 16×11×5 inch                               |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# 動力系統**                                                     |
-| Brushless Motor4274 / 1500kv                                       |
-| PCA9685 PWM Driver                                                 |
-| DC-DC Converter IN 24V OUT 12V10A                                  |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# 電腦**                                                         |
-| NVIDIA Jetson AGX ORIN Dev. kit 64GB / 32GB                        |
-| Micron P3 PLUS 1000GB SSD                                          |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# 相機**                                                         |
-| ZED X Mini Stereo Camera (Lens Focal Length 2.2mm, with polarizer) |
-| ZED Link Capture Card                                              |
-| GMSL2 Fakra Cable F-F(0.3m)                                        |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# 導航感測器**                                                   |
-| KY-003 Hall Effect Sensor                                          |
-| ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯                           |
-| **# 電池與電源供應**                                               |
-| Battery Gens ACE-5000mAh-45C-22.2V-6S1P-XT60                       |
-| Battery 3S 11.1V LiPo for the ESC (model to be recorded)           |
-| Breaker 4230-T110-K0BE-8AB8                                        |
+| 類別 | 零件 | 型號 |
+|---|---|---|
+| 底盤 | RC 卡車套件，16 × 11 × 5 英吋 | Tekno TKR9500 |
+| 動力系統 | 無刷馬達 | 4274，1500 kV |
+| | 電子調速器（ESC） | Dynamite Fuze 無刷 |
+| | 轉向伺服 | 型號待記錄 |
+| | PWM 驅動器 | PCA9685，16 通道 |
+| | RC 遙控器與接收器 | 型號待記錄 |
+| | 切換開關，選擇 Orin 或遙控器 | 型號待記錄 |
+| 電腦 | 車載電腦 | NVIDIA Jetson AGX Orin Developer Kit，64 GB 或 32 GB |
+| | 儲存裝置 | Micron P3 Plus 1000 GB SSD |
+| 相機 | 內建 IMU 的立體相機 | ZED X Mini，2.2 mm 鏡頭，附偏光鏡 |
+| | 擷取卡 | ZED Link |
+| | 相機線 | GMSL2 Fakra，母對母，0.3 m |
+| 速度感測器 | 霍爾效應模組 | KY-003 |
+| | 車輪磁鐵 | 12 顆小型釹磁鐵 |
+| 電源 | 上層電池，供電給電腦與感測器 | Gens ACE 5000 mAh 45C 22.2 V 6S1P，XT60 |
+| | 下層電池，供電給動力 | 11.1 V 3S LiPo，型號待記錄 |
+| | DC-DC 轉換器 | 24 V 輸入，12 V 10 A 輸出 |
+| | 斷路器 | 4230-T110-K0BE-8AB8 |
+| | 電池電壓監視器，每顆電池一個 | 型號待記錄 |
 
-*表 1. 車輛的核心材料。*
+*表 1. 車輛的核心零件。*
 
-### 補充：光達感測器
+車輛的 IMU 就是 ZED X Mini 內的那一個。沒有獨立的 IMU。
 
-選擇光達感測器時，取決於特定的定位方法與期望的視覺品質。如果使用基於點雲的 NDT 定位，通常會選擇 Velodyne VLP-32C 光達，因其具有全景視野。相較之下，固態光達提供更高的點密度，使其更適合用於詳細的場景與物體特徵提取，以及與相機協作的視覺定位。
+### Jetson 介面
 
-| 光達感測器            |                                           |
-|-----------------------|-------------------------------------------|
-| （從以下選擇一項）    |                                           |
-| Seyond Robin-W        | Solid-State LiDAR with 120° FOV           |
-| Blickfeld Cube 1      | Solid-State LiDAR with 70° FOV. (EOL)     |
-| Velodyne VLP-32C      | Mechanical spinning LiDAR with 360° (EOL) |
+| 介面 | 連接埠 |
+|---|---|
+| Ethernet | 一個 RJ45，最高 10 GbE；由 LiDAR 使用 |
+| USB | 4 × USB 3.2 Type-A、2 × USB 3.2 Type-C |
+| GPIO | [40 針腳排針](./wiring-diagrams.md#jetson-agx-orin-40-針腳排針)，具備 I2C、SPI、UART 與 PWM |
+| PCIe | M.2 Key M 與 Key E 插槽 |
+| 顯示 | DisplayPort |
 
-*表 2. 車輛的建議光達感測器。*
+## LiDAR 感測器
 
-### 補充：5G/LTE 通訊
+LiDAR 是選配，車輛一次搭載一個。
 
-Ataya 5G Harmony 套件已成功部署在車輛上，並經過國立台灣大學 NEWSLab 的檢驗。下表列出 5G 套件的關鍵組件。有關更詳細的規格與報價，請造訪 [Ataya 的網站](https://www.ataya.io/)。此外，請諮詢 [Spectrum Monitoring](https://www.spectrummonitoring.com/frequencies.php/) 的全球行動頻率資料庫以了解您所在地區的可用頻段。
+| 型號 | 類型 |
+|---|---|
+| Seyond Robin-W | 固態，水平視野 120° |
+| Velodyne VLP-32C | 旋轉式，360°（已停產） |
+| Velodyne VLP-16 | 旋轉式，360° |
+| Blickfeld Cube1 | 固態，水平視野 70°（已停產） |
 
-| 5G/LTE 套件                       |                                                                |
-|-----------------------------------|----------------------------------------------------------------|
-| **# 5G/LTE**                      |                                                                |
-| Ataya Harmony 5G Core Network Kit | Included within a 28-inch suitcase containing the core router. |
-| Askey 5G Sub-6 Indoor Small Cell  | The base station connected to the core network.                |
-| MOXA CCG-1500 Gateway             | Installed on the vehicle as the connector to 5G.               |
+*表 2. 支援的 LiDAR 感測器。*
 
-*表 3. 車輛的建議 5G/LTE 組件。*
+旋轉式 LiDAR 能看見四周，適合點雲定位（NDT）。固態 LiDAR 只能看見前方，但點密度較高。各型號支援的功能，參閱[感測器能力對照表](./sensor-capability-matrix.md)。
 
+## 5G/LTE 通訊
 
-## 採購資訊
+Ataya Harmony 套件已在國立臺灣大學 NEWSLab 部署於車輛上。
 
-車輛可透過 Hennes Co. 訂購，包括可客製化的選項以加購額外零件。請注意，由於運送限制，電池不包含在組裝中，應在本地採購。您可以透過他們的 [Robot Kingdom](https://robotkingdom.com.tw/contact/) 網站索取報價。
+| 零件 | 角色 |
+|---|---|
+| Ataya Harmony 5G Core Network Kit | 核心網路，裝在 28 英吋行李箱中 |
+| Askey 5G Sub-6 Indoor Small Cell | 基地台，連接到核心網路 |
+| MOXA CCG-1500 系列閘道器 | 車上的 5G 路由器 |
 
-選配的補充零件，例如光達與 5G 模組，取決於您的特定需求。建議諮詢您當地的代理商以獲得採購協助。
+*表 3. 5G/LTE 零件。*
+
+規格與報價在 [Ataya 的網站](https://www.ataya.io/)。要查詢你所在地區可用的頻段，請搜尋 [Spectrum Monitoring 資料庫](https://www.spectrummonitoring.com/frequencies.php)。安裝方式在 [5G/LTE 部署](../networking/5g-deployment.md)說明。
+
+## 採購
+
+你可以向 Hennes Co. 訂購車輛，並加購選配零件。請在他們的 [Robot Kingdom](https://robotkingdom.com.tw/contact/) 網站索取報價。由於運送限制，電池不包含在內：請在當地購買。LiDAR 與 5G 零件請洽詢你當地的代理商。

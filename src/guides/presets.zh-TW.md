@@ -1,146 +1,61 @@
 <!--
 Translation Metadata:
 - Source file: presets.md
-- Last synced: 2026-09-12
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 預設組態
 
-預設組態（preset）是一組具名的啟動參數預設值。AutoSDV 沿用 Autoware 的做法：
-把總是一起變動的設定歸成一組，讓你選擇一個情境，而不必記住六個參數。
+預設組態是一次設定多個參數預設值的啟動檔。以名稱選取它；命令列上的參數仍會覆寫它。
 
 ```bash
-play_launch launch autosdv_launch autosdv.launch.yaml \
-  perception_preset:=camera_lidar_fusion
+# 融合預設組態，但不含交通號誌
+just launch "vehicle_id:=car_b perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"
 ```
 
-## 運作方式
+| 預設組態參數 | 預設值 | 檔案 |
+|---|---|---|
+| `perception_preset` | `lidar_only` | `config/perception/preset/<name>_preset.yaml` |
+| `localization_preset` | `default` | `config/localization/preset/<name>_preset.yaml` |
+| `vehicle_id` | *（必填）* | 該車的 `autosdv.preset.yaml`；參閱[各車預設值](sensor-integration/using-sensors.md#各車預設值) |
 
-預設組態檔就是一個只宣告參數與其預設值的啟動檔：
-
-```yaml
-# config/perception/preset/lidar_only_preset.yaml
-launch:
-  - arg:
-      name: perception_mode
-      default: "lidar"
-  - arg:
-      name: use_traffic_light_recognition
-      default: "false"
-  - arg:
-      name: use_detection_by_tracker
-      default: "false"
-  - arg:
-      name: use_image_segmentation_based_filter
-      default: "false"
-  - arg:
-      name: use_pointcloud_map
-      default: "true"
-```
-
-主啟動檔以名稱包含其中一個：
-
-```yaml
-- arg:
-    name: perception_preset
-    default: "lidar_only"
-
-- include:
-    file: "$(find-pkg-share autosdv_launch)/config/perception/preset/$(var perception_preset)_preset.yaml"
-```
-
-其機制在於：預設組態提供的是**預設值**，而預設值只在沒有其他來源提供該值時才
-生效。因此你在命令列上傳的參數會勝過預設組態：
-
-```bash
-# 使用融合預設組態，但關閉交通號誌辨識
-play_launch launch autosdv_launch autosdv.launch.yaml \
-  perception_preset:=camera_lidar_fusion \
-  use_traffic_light_recognition:=false
-```
-
-整個設計就是這樣：預設組態求方便，個別參數供實驗。
+`config/` 位於 `src/launcher/autosdv_launch/` 中。
 
 ## 感知預設組態
 
-`config/perception/preset/`
+| 參數 | `lidar_only` *（預設）* | `camera_lidar_fusion` | `minimal` |
+|---|---|---|---|
+| `perception_mode` | `lidar` | `camera_lidar_fusion` | `lidar` |
+| `use_traffic_light_recognition` | `false` | `true` | `false` |
+| `use_detection_by_tracker` | `false` | `true` | `false` |
+| `use_image_segmentation_based_filter` | `false` | `true` | `false` |
+| `use_pointcloud_map` | `true` | `true` | `false` |
+| `use_multi_channel_tracker_merger` | `false` | 未設定 | 未設定 |
 
-| 預設組態 | `perception_mode` | 交通號誌 | 追蹤器輔助偵測 | 影像分割濾除 |
-|---------|-------------------|---------|---------------|-------------|
-| `lidar_only`（預設） | `lidar` | 關 | 關 | 關 |
-| `camera_lidar_fusion` | `camera_lidar_fusion` | 開 | 開 | 開 |
-| `minimal` | — | 關 | 關 | 關 |
+- **`lidar_only`** 會把分群後的 LiDAR 點以 `UNKNOWN` 物件的形式送到追蹤器。這就是 `use_multi_channel_tracker_merger: false` 的作用，而且只有這個預設組態設定了它。
+- **`camera_lidar_fusion`** 需要一台可正常運作的相機。
+- **`minimal`** 供開發與除錯使用。
+- 使用 `pose_source:=mcl` 時以及在無地圖模式下，`use_pointcloud_map` 會被強制設為 `false`。
 
-- **`lidar_only`** —— 預設值。不含任何相機功能，所以沒有相機也不會缺少相依項。
-- **`camera_lidar_fusion`** —— 需要可運作的相機。它也會替 TensorRT 必須編譯的
-  模型集合再加上三個交通號誌模型，這點值得在一台全新機器首次啟動前先知道。
-- **`minimal`** —— 用於開發與除錯，當你要讓堆疊跑起來、但不想讓感知模組礙事時。
-
-若要完全停用感知，別用預設組態——請用參數：
-
-```bash
-play_launch launch autosdv_launch autosdv.launch.yaml launch_perception:=false
-```
-
-這會發佈空的物件清單，且完全不載入任何模型。
+若要完全關閉感知，請使用 `launch_perception:=false`，而不是預設組態。
 
 ## 定位預設組態
 
-`config/localization/preset/`
-
 | 預設組態 | `twist_source` | 需要 |
-|---------|----------------|------|
-| `default` | `gyro_odom` | 無額外需求 |
-| `eagleye` | `eagleye` | GNSS |
+|--------|----------------|-------|
+| `default` | `gyro_odom` | IMU 與輪速 |
+| `eagleye` | `eagleye` | 具有可用定位解的 GNSS，所以在各車上還需要 `use_gnss:=true` |
+| `indoor` | `gyro_odom` | 房間或走廊的地圖；請同時加上 `pose_source:=ndt` |
 
-這些選擇的是**twist**（速度）估測器，與 `pose_source` 是兩個不同的問題。
-`default` 融合陀螺儀與輪速里程計；`eagleye` 由 GNSS 推導里程計，需要一台能取得
-可用定位的接收器。
-
-```bash
-play_launch launch autosdv_launch autosdv.launch.yaml localization_preset:=eagleye
-```
+這些選擇的是 **twist**（速度）估測器。`indoor` 另外會從 `config/localization/indoor/` 載入適合小型場地的 NDT 與輸入濾波器設定。姿態估測器是 `pose_source`；參閱[定位方法](localization-methods.md)。
 
 ## 自訂預設組態
 
-1. 複製一個既有的預設組態：
+1. 在同一個目錄中複製一個預設組態，例如複製成 `custom_preset.yaml`。`_preset.yaml` 後綴是查找規則的一部分。
+2. 在副本中更改預設值。
+3. 執行一次 `just build`，它會安裝這個新檔案。之後的編輯不需要建置。
+4. 以 `perception_preset:=custom` 選取它。
 
-   ```bash
-   cd src/launcher/autosdv_launch/config/perception/preset
-   cp lidar_only_preset.yaml custom_preset.yaml
-   ```
-
-2. 在新檔案中修改預設值。
-
-3. 使用它：
-
-   ```bash
-   play_launch launch autosdv_launch autosdv.launch.yaml perception_preset:=custom
-   ```
-
-兩個要求：
-
-- **檔名必須是 `<name>_preset.yaml`。** include 會內插
-  `$(var perception_preset)_preset.yaml`，所以這個後綴不是慣例，而是查找方式。
-- **新檔案需要 `just build`** 來建立符號連結，即使工作空間是以
-  `--symlink-install` 建置的。修改*既有*預設組態會立即生效；新增的則在安裝前
-  並不存在。
-
-## 檢查預設組態解析成了什麼
-
-預設組態會讓實際生效的設定變得比較不明顯，所以請驗證而不要臆測：
-
-```bash
-play_launch resolve autosdv_launch autosdv.launch.yaml \
-  perception_preset:=camera_lidar_fusion -o ./tmp/resolved.yaml
-```
-
-當某個預設組態改變了堆疊實際載入哪些模型時，這也是重新推導
-`just build-engines` 所編譯模型集合的方法。
-
-## 相關頁面
-
-- [操作車輛](../running/on-the-vehicle.md) —— 完整的參數清單
-- 儲存庫中的 `config/{perception,localization}/preset/README.md`
+若要檢查預設組態解析後的結果，請使用 `play_launch resolve`，如[參數語法](../running/on-the-vehicle.md#參數語法)所示。

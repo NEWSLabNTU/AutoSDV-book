@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: recommended.md
-- Last synced: 2026-09-14
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -9,7 +9,7 @@ Translation Metadata:
 # 推薦安裝方式
 
 本指南以自動化設定程式安裝 AutoSDV。開始之前，請先完成
-[作業系統準備](./overview.md#prepare-operating-system)。
+[作業系統準備](./overview.md#作業系統準備)。
 
 ## 複製儲存庫
 
@@ -27,7 +27,7 @@ cd AutoSDV
 just checkout    # git submodule update --init --recursive --checkout
 ```
 
-## 執行設定程式
+## 設定程式
 
 ```bash
 ./setup.sh
@@ -39,9 +39,9 @@ just checkout    # git submodule update --init --recursive --checkout
 |--------|----------|
 | `dev` | 開發工作站：建置、模擬與執行所需的一切 |
 | `vehicle` | 車上電腦：`dev` 的內容，再加上 u-blox GNSS 的 udev 規則 |
-| `ci` | 只做建置的自動化。**不含 Autoware**——不是你在筆電上要的 |
+| `ci` | 只做建置的自動化。**不含 Autoware**，所以不是你在筆電上要的 |
 
-不進選單、直接跑完：
+無人值守的方式，效果相同：
 
 ```bash
 ./setup.sh --run --profile dev --yes
@@ -50,9 +50,9 @@ just checkout    # git submodule update --init --recursive --checkout
 選單會為每個步驟附上一行說明，所以請在那裡讀，而不是在這裡。其中有兩項要你做
 選擇，而且兩項都有合理的預設值：
 
-- **TensorRT 引擎**——下載為這台機器發佈的那一份（約 30 秒），或在本機建置
+- **TensorRT 引擎**：下載為這台機器發佈的那一份（約 30 秒），或在本機建置
   （Orin 上約一小時）。預設是下載；找不到相符的版本時會自動改為建置。
-- **ZED SDK**——只檢查、不安裝，因為 Stereolabs 沒有提供 apt 套件。如果你有 ZED
+- **ZED SDK**：只檢查、不安裝，因為 Stereolabs 沒有提供 apt 套件。如果你有 ZED
   相機，安裝流程結束時會告訴你要下載什麼，見
   [ZED SDK 安裝](./zed-sdk.md)。沒有相機就忽略它。
 
@@ -74,7 +74,7 @@ colcon build --base-paths src --symlink-install \
 | `--base-paths src` | 只建置 `src/` 底下的套件，而不是目錄裡的其他東西 |
 | `--symlink-install` | 以符號連結安裝，因此改 YAML、XML 與 Python 不必重新建置 |
 | `--cmake-args -DCMAKE_BUILD_TYPE=Release` | 最佳化的 C++ |
-| `--cargo-args --release` | 最佳化的 Rust——`CMAKE_BUILD_TYPE` 傳不到 cargo，而未最佳化的 `cuda_ndt_matcher` 慢上大約十五倍 |
+| `--cargo-args --release` | 最佳化的 Rust；`CMAKE_BUILD_TYPE` 傳不到 cargo，而未最佳化的 `cuda_ndt_matcher` 大約慢 15 倍 |
 
 **捷徑：** `just build` 執行的就是上面那串，連 source 都包含在內。
 
@@ -84,13 +84,13 @@ just build
 
 預期花幾分鐘，最後出現 `Summary:` 且沒有失敗的套件；stderr 上的警告是正常的。
 
-## 確認它成功了
+## 安裝檢查
 
 ```bash
 ./setup.sh --status
 ```
 
-接著看[驗證安裝](./verify.md)——幾個一分鐘就能做完的檢查。
+接著看[驗證安裝](./verify.md)，幾個一分鐘就能做完的檢查。
 
 ## 下一步
 
@@ -99,11 +99,11 @@ just build
 
 ---
 
-## 進階內容
+## 選用設定
 
-以下都不是「能用」所必需的。
+安裝要能運作，並不需要以下任何一項。
 
-### 用 direnv 自動進入環境
+### 以 direnv 自動載入環境
 
 AutoSDV 附了一個 `.envrc`，你一進入該目錄就會啟用環境：
 
@@ -123,10 +123,10 @@ source /opt/autoware/1.5.0/setup.bash   # 包含 ROS 2
 source install/setup.bash               # 第一次建置之後
 ```
 
-相依套件就是在這兩行裡解析的——見
-[環境與相依套件](../../concepts/environment.md)。
+相依套件就是在這兩行裡解析的，見
+[環境設定](../../concepts/environment.md)。
 
-### 從命令列驅動 setup.sh
+### 命令列上的 `setup.sh`
 
 ```bash
 ./setup.sh --status                      # 裝了什麼，會實際檢查機器
@@ -138,11 +138,11 @@ source install/setup.bash               # 第一次建置之後
 ```
 
 `--status` 不是「你跑過什麼」的紀錄。只要某個步驟能在機器上檢查，**以機器的答案
-為準**——所以一個步驟可能顯示未安裝，而它是對的：重開機會讓 loopback 失去
+為準**。所以即使你安裝過，某個步驟仍可能顯示為未安裝，而且它是對的：重開機會讓 loopback 失去
 `MULTICAST` 旗標、JetPack OTA 會替換掉 OpenCV 標頭檔、Autoware 升級會讓鏡像的
 模型樹失效。
 
-### TensorRT 引擎，事後補做
+### TensorRT 引擎
 
 如果你跳過了引擎步驟，或想改變主意：
 
@@ -158,7 +158,7 @@ just build-engines    # 直接在本機建置，忽略已發佈的版本
 
 ## 疑難排解
 
-### 建置因缺少套件而失敗
+### 缺少套件導致的建置失敗
 
 通常是 rosdep 尚未解析某項相依：
 
@@ -167,7 +167,7 @@ rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-### 建置成功，但少了 `cuda_ndt_matcher`
+### 建置成功後缺少 `cuda_ndt_matcher`
 
 缺少 Rust 工具鏈或 `colcon-cargo-ros2`，colcon 略過了該套件且未提示：
 
@@ -177,15 +177,15 @@ rosdep install --from-paths src --ignore-src -r -y
 just build
 ```
 
-### 完全沒有任何 ROS 2 節點啟動
+### ROS 2 節點啟動失敗
 
-核心 socket 緩衝區。這不是細微的失敗——是什麼都起不來：
+核心 socket 緩衝區。這不是細微的失敗，因為什麼都起不來：
 
 ```bash
 ./setup.sh --rerun cyclonedds-sysctl
 ```
 
-### 重開機後同一台機器上的節點彼此看不到
+### 重開機後的節點探索失敗
 
 loopback 介面失去了 `MULTICAST` 旗標：
 
@@ -194,7 +194,7 @@ loopback 介面失去了 `MULTICAST` 旗標：
 ./setup.sh --rerun multicast-lo
 ```
 
-### 感知模組在每次啟動時重新編譯模型
+### 每次啟動都重新編譯感知模型
 
 可寫入資料樹那一步被略過了，或 Autoware 升級使鏡像失效：
 
@@ -212,7 +212,7 @@ ldd /opt/autoware/1.5.0/lib/libtensorrt_ops.so | grep nvinfer
 nvidia-smi
 ```
 
-### 某個步驟顯示未安裝，但你明明裝過
+### 已安裝的步驟顯示為未安裝
 
 那是 `--status` 在讀取機器狀態而非它自己的紀錄，而它通常是對的。
 

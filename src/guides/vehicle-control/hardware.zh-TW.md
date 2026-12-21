@@ -1,341 +1,110 @@
 <!--
 Translation Metadata:
 - Source file: hardware.md
-- Last synced: 2026-11-02
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
-# 硬體詳情
+# 硬體細節
 
-車輛控制系統的實體硬體元件與電氣規格。
+致動器與輪速感測器的電氣與 PWM 特性。零件列在[核心組件](../../reference/hardware/core-components.md)，連接方式在[配線圖](../../reference/hardware/wiring-diagrams.md)，安裝步驟在[車輛組裝](../../getting-started/hardware-assembly.md)。
 
-## PCA9685 PWM Driver
+## PCA9685 PWM 驅動器
 
-**規格**：
-- **型號**：PCA9685 16 通道 PWM 控制器
-- **介面**：I2C
-- **I2C 位址**：0x40（預設）
-- **I2C 匯流排**：Bus 7（AGX Orin 上的 `/dev/i2c-7`，排針腳位 3 與 5）
-- **PWM 頻率**：60 Hz（`actuator.yaml` 中的 `pwm_freq`）
-- **解析度**：12 位元（4096 步進）
+| 屬性 | 值 | `actuator.yaml` 中的參數 |
+|---|---|---|
+| I2C 位址 | 0x40 | `i2c_address`（64） |
+| I2C 匯流排 | 7，在 AGX Orin 上是 `/dev/i2c-7` | `i2c_busnum` |
+| PWM 頻率 | 60 Hz，週期 16.67 ms | `pwm_freq` |
+| 解析度 | 12 位元，每週期 4096 個計數 | |
+| 通道 0 | 馬達 ESC | |
+| 通道 1 | 轉向伺服 | |
 
-**通道分配**：
-- **通道 0**：電機 ESC 控制
-- **通道 1**：轉向伺服馬達控制
-- **通道 2-15**：可供擴充使用
+本手冊中的每個 PWM 值都是 4096 中的計數。一個計數約為 4.07 μs，所以 370 是 1.51 ms 的脈衝。
 
-**I2C 配線**：
-```
-PCA9685         Jetson/Computer
-────────        ───────────────
-VCC      ────── 3.3V or 5V (check board)
-GND      ────── GND
-SDA      ────── I2C SDA (pin 3, I2C bus 7)
-SCL      ────── I2C SCL (pin 5, I2C bus 7)
-```
+**這塊板子會保持最後的脈衝。** 如果軟體沒有寫入空檔就終止，ESC 與伺服會持續收到最後的命令。
 
-**電源**：
-- 邏輯電源：3.3V 或 5V（來自電腦）
-- 伺服馬達電源：不經此板。轉向伺服由動力電池經 ESC 的 BEC 供電，所以 V+ 端子未使用，此板只傳送兩路 PWM 訊號。
+要檢查板子是否有回應，請執行以下指令，預期輸出中有 `40`：
 
-**裝置偵測**：
 ```bash
-# Check I2C devices on bus 7
 sudo i2cdetect -y 7
-
-# Expected output:
-#      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
-# 00:          -- -- -- -- -- -- -- -- -- -- -- -- --
-# 40: 40 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 ```
 
-**權限**：
-
-將使用者加入 i2c 群組：
-```bash
-sudo usermod -a -G i2c $USER
-# Log out and back in for changes to take effect
-
-# Verify membership
-groups $USER | grep i2c
-```
-
-**Python 函式庫**：
-
-Actuator 節點使用 Adafruit 的 PCA9685 函式庫：
-
-```python
-from Adafruit_PCA9685 import PCA9685
-
-# Initialize PCA9685
-pwm = PCA9685(address=0x40, busnum=7)  # i2c_busnum in actuator.yaml
-pwm.set_pwm_freq(60)  # 60 Hz for RC servos/ESC
-
-# Set motor PWM (channel 0)
-pwm.set_pwm(0, 0, motor_pwm)
-
-# Set steering PWM (channel 1)
-pwm.set_pwm(1, 0, steering_pwm)
-```
-
-## 電機 ESC
-
-**硬體**：Dynamite Fuze 無刷 ESC，驅動 4274 / 1500 kV 無刷馬達
-
-**PWM 訊號需求**：
-- 頻率：60 Hz（16.7 ms 週期）
-- PWM 值是每個週期 4096 中的計數，因此脈衝寬度為
-  `value × 16.67 ms / 4096`——每個計數約 4.07 μs。空檔 370 對應 1.51 ms 的脈衝。
-
-**PWM 值**（取自 `actuator.yaml`，以該檔案為準——重要時請直接查閱）：
-
-| 參數        | 值  | 意義                         |
-|-------------|-----|------------------------------|
-| `min_pwm`   | 360 | 控制器輸出的最低值（倒車）   |
-| `brake_pwm` | 340 | 煞車，用於前進轉倒車的過渡   |
-| `init_pwm`  | 370 | 空檔——車輛停止               |
-| `max_pwm`   | 470 | 控制器輸出的最高值（前進）   |
-
-PWM 與速度之間沒有固定的對照表。速度採閉迴路控制：actuator 節點中的 PID
-控制器依據霍爾感測器量到的速度調整 PWM，因此達到某一速度所需的 PWM 會隨電池電量、
-負載與地面而改變。校正方式請參閱[調校與測試](./tuning-and-testing.md)。
-
-**配線**：
-```
-ESC             PCA9685          Motor           Power
-────            ───────          ─────           ─────
-Signal   ────── Channel 0
-GND      ────── GND
-                                 Phase A  ────── ESC A
-                                 Phase B  ────── ESC B
-                                 Phase C  ────── ESC C
-Battery+ ──────────────────────────────────────── Battery+
-Battery- ──────────────────────────────────────── Battery-/GND
-```
-
-**電源需求**：
-- 工作電壓：本車為 11.1 V（3S LiPo），為 ESC 專用的獨立電池；更換前請先確認 ESC 的額定值
-- 電流額定值：需與馬達規格匹配
-- **安全**：務必最後連接 ESC 電池，最先移除
-
-## 轉向伺服馬達
-
-**硬體**：標準 RC 伺服馬達（例如 Futaba S3003）
-
-**PWM 訊號需求**：
-- 頻率：60 Hz（與電機通道共用）
-
-**PWM 值**（取自 `actuator.yaml`）。**轉向在硬體上是反向的：數值越低越往右轉。**
-
-| 參數         | 值  | 轉向位置     |
-|--------------|-----|--------------|
-| `min_steer`  | 439 | 最大右轉     |
-| `init_steer` | 489 | 中心（直行） |
-| `max_steer`  | 539 | 最大左轉     |
-
-**最大轉向角度**：0.349 rad ≈ 20°（`vehicle_info.param.yaml` 中的
-`max_steer_angle`）。actuator 會連同 `wheel_base` 與 `wheel_tread` 一起直接從該檔案讀取——
-也就是規劃器所用的同一份檔案——因此不需要維護第二份副本。
-
-車輪在最大轉角時實際達到的角度**尚未量測**。角度轉 PWM 的換算
-`tire_angle_to_steer_ratio: -1000` 在僅 0.05 rad 時就達到 ±50 計數的上限，
-這表示該比例或 20° 這個數字其中之一有誤；解決方法（繞圓測試）請參閱
-[已知設定缺陷 §8](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/known-config-defects.md)。
-
-**配線**：
-```
-Servo           PCA9685
-─────           ───────
-Signal (white)  Channel 1
-Power (red)     6 V from the ESC's BEC
-Ground (black)  GND
-```
-
-**電源需求**：
-- 工作電壓：4.8V - 6.0V（標準伺服馬達的典型值）
-- 電流消耗：0.5A - 1.5A（取決於負載與速度）
-- 與接收器一樣，由動力電池（3S）經 ESC 的 6 V BEC 供電；PCA9685 只送轉向脈衝給它。伺服馬達在運動時電流最大；抖動或沒有反應時先查這條電源。
-
-**實體安裝**：
-- 將伺服馬達固定在底盤上
-- 將伺服馬達臂連接至轉向連桿
-- 確保全範圍運動（439–539 PWM）不會卡住
-- 在連接連桿前，先將伺服馬達置於 PWM 489 的中心位置
-
-## 霍爾效應感測器（速度感測）
-
-**硬體**：KY-003 霍爾效應磁性感測器模組
-
-**用途**：偵測輪胎旋轉以測量速度
-
-**規格**：
-- **類型**：數位霍爾效應感測器
-- **輸出**：偵測到磁鐵時產生數位脈衝（HIGH/LOW）
-- **工作電壓**：3.3V - 5V
-- **工作電流**：~5mA
-- **偵測範圍**：距磁鐵 <5mm
-- **LED 指示燈**：偵測到磁鐵時板上 LED 閃爍
-
-**GPIO 連接**：
-```
-KY-003          Jetson/Computer
-──────          ───────────────
-VCC      ────── 5V or 3.3V
-GND      ────── GND
-Signal   ────── Pin 16 (`pin` in velocity_report.yaml)
-```
-
-**GPIO 配置範例**：
-```yaml
-# velocity_report.yaml
-pin: 16                        # physical header pin (Jetson.GPIO BOARD numbering)
-wheel_diameter: 10.5           # cm
-markers_per_rotation: 12
-```
-
-**磁鐵設定**：
-- **磁鐵**：小型釹磁鐵（例如 5mm 直徑）
-- **數量**：本車使用 12 個磁鐵（`velocity_report.yaml` 中的 `markers_per_rotation`）
-- **位置**：均勻分布在輪圈周圍
-- **間隙**：感測器到磁鐵距離 < 5mm 以確保可靠偵測
-- **極性**：北極或南極面向感測器（一致的方向）
-
-**實體安裝**：
-
-1. **安裝感測器**：
-   - 將 KY-003 感測器固定在底盤上靠近輪胎處
-   - 將感測器定位在距輪圈 <5mm 處
-   - 確保感測器在旋轉時不會接觸輪胎
-
-2. **貼附磁鐵**：
-   - 清潔輪圈表面
-   - 均勻分布磁鐵（360° / markers_per_rotation）
-   - 使用黏著劑（例如強力膠）固定磁鐵
-   - 驗證磁鐵對齊感測器路徑
-
-3. **測試偵測**：
-   - 用手慢慢旋轉輪胎
-   - KY-003 上的 LED 應該在每個磁鐵經過時閃爍
-   - 若 LED 不閃爍，調整感測器位置或間隙
-
-**上拉電阻**：
-
-某些感測器可能需要在訊號線上使用上拉電阻：
-```bash
-# Enable internal pull-up on GPIO pin (if needed)
-# This is typically configured in GPIO library initialization
-```
-
-**配線注意事項**：
-- 若線材長度 > 30cm，使用遮蔽電纜（減少雜訊）
-- 將感測器電纜遠離電機/ESC 電線（EMI）
-- 使用熱縮管或電工膠帶固定連接處
-
-## IMU 感測器（用於轉向回饋）
-
-**用途**：為轉向回饋控制提供偏航率測量
-
-**介面**：ROS 主題 `/sensing/imu/imu_data`
-
-**在控制中的角色**：
-- **正常模式**轉向控制（v ≥ 0.3 m/s）需要 IMU
-- 提供測量到的偏航率（繞 Z 軸的角速度）
-- 啟用閉迴路回饋以補償干擾
-
-**不需要 IMU 的情況**：
-- **後備模式**轉向（v < 0.3 m/s）
-- 低速時的開迴路前饋控制
-
-**來源**：ZED X Mini 內建 IMU（`imu_source:=zed`）；車輛沒有另外的 IMU。
-
-IMU 設定請參閱[感測器整合指南](../sensor-integration/imu.md)。
-
-## 配線摘要
-
-### 配線圖
-
-訊號側與電源側的配線圖，出自[配線圖](../../reference/hardware/wiring-diagrams.md)參考頁；該頁還有 Jetson 40 針接頭的逐針圖：
-
-![訊號與資料連接](../../figures/wiring/overview.svg)
-
-![電源分配](../../figures/wiring/power.svg)
-
-### 連接表
-
-| 元件               | 連接至            | 腳位/通道       | 備註                            |
-|--------------------|-------------------|-----------------|--------------------------------|
-| PCA9685 SDA        | Computer I2C SDA  | Pin 3 (Jetson)  | I2C 資料                        |
-| PCA9685 SCL        | Computer I2C SCL  | Pin 5 (Jetson)  | I2C 時脈                        |
-| PCA9685 VCC        | 3.3V or 5V        |                 | 邏輯電源                        |
-| PCA9685 V+         | 未使用            |                 | 伺服由 ESC 的 BEC 供電          |
-| PCA9685 GND        | Common GND        |                 | 接地參考                        |
-| PCA9685 Ch 0       | ESC Signal        |                 | 電機控制 PWM                    |
-| PCA9685 Ch 1       | Servo Signal      |                 | 轉向控制 PWM                    |
-| Hall Effect VCC    | 5V or 3.3V        |                 | 感測器電源                      |
-| Hall Effect GND    | Common GND        |                 |                                 |
-| Hall Effect Signal | Pin 16            | BOARD numbering | 可配置                          |
-| ESC Battery+       | Battery+          | 11.1 V (3S)     | 電機電源（檢查 ESC 額定值）     |
-| ESC Battery-       | Common GND        |                 |                                 |
-| Servo Power        | ESC BEC           | 6 V             | 來自 3S 動力電池                |
-| Servo GND          | Common GND        |                 |                                 |
-
-### 電源分配
-
-**電源軌**：
-1. **電池電源**（11.1 V，3S）：僅供電機 ESC 使用
-2. **ESC BEC**（6 V，來自 3S 電池）：接收器、轉向伺服
-3. **Jetson 5 V**（接頭第 2、4 針）：PCA9685 VCC、霍爾感測器
-4. **共地 GND**：所有元件共用共地
-
-**電流需求**：
-- 電機 ESC：10A-30A（取決於馬達與負載）
-- 轉向伺服馬達：0.5A-1.5A（運動時峰值）
-- PCA9685 邏輯：10mA
-- 霍爾效應感測器：5mA
-
-**安全注意事項**：
-- 高電流連接（電機電池）使用適當線徑
-- 在電池連接處加上保險絲（額定值比最大預期電流高 10%）
-- 將大電流路徑與訊號線分開以減少 EMI
-- 使用適當的連接器固定所有連接（避免裸線連接）
-- 上電前再次檢查極性
-
-## 測試硬體連接
-
-### 測試 PCA9685
+執行堆疊的使用者必須在 `i2c` 群組中：
 
 ```bash
-# Check I2C device detection
-sudo i2cdetect -y 7
-# Should show device at 0x40
-
-# Test PWM output (careful - vehicle may move!)
-# Use control_test calibration mode instead of direct commands
+sudo usermod -a -G i2c $USER    # 然後登出再登入
 ```
 
-### 測試霍爾效應感測器
+## 馬達 ESC
 
-```bash
-# Monitor velocity topic
-ros2 topic echo /vehicle/status/velocity_status
+ESC 接受的是 PWM 計數，而不是速度，而且它不是線性的：
 
-# Rotate wheel by hand
-# Velocity should show non-zero values as wheel rotates
-# LED on KY-003 should blink as magnets pass
-```
+- **前進有遲滯。** 停著的車需要 `forward_start_pwm` 才會起步。移動中的車會持續受驅動，直到降至 `forward_hold_pwm`。兩者之間的間隔就是死區。
+- **空檔是一個區間。** 在 `init_pwm` 附近，車子不會動。
+- **低於該區間時 ESC 會煞車。** 它不會倒車。
+- **倒車必須先備妥。** 拉到 `reverse_arm_pwm` 或更低，再回到空檔附近，就會備妥倒車。備妥之後，車子會在 `reverse_start_pwm` 開始後退，並在 `reverse_stop_pwm` 停止。到達 `forward_start_pwm` 的命令會解除備妥。
 
-### 測試 IMU
+因此停車用的煞車必須保持高於 `reverse_arm_pwm`，否則每次停車都會備妥倒車。
 
-```bash
-# Check IMU topic
-ros2 topic echo /sensing/imu/imu_data
+| 參數 | `car_a` | `car_b` | `car_c` | `sim` |
+|---|---|---|---|---|
+| `init_pwm`（空檔，即停止） | 380 | 390 | 385 | 370 |
+| `brake_pwm` | 360 | 365 | 375 | 340 |
+| `forward_start_pwm` | 385 | 395 | 400 | 376 |
+| `forward_hold_pwm` | 未量測 | 未量測 | 390 | 375 |
+| `reverse_stop_pwm` | 375 | 385 | 380 | 365 |
+| `reverse_start_pwm` | 365 | 380 | 375 | 355 |
+| `reverse_arm_pwm` | 345 | 355 | 340 | 335 |
 
-# Should see angular_velocity.z changing when vehicle rotates
-```
+- 實體車是以 5 個計數為一步量測的。它們的 `brake_pwm` 是暫定值：它能煞車而不會備妥倒車這一點，尚未經過測試。
+- 馬達的限幅範圍 `min_pwm` 360 到 `max_pwm` 470，每台車都相同。
+- 同一速度所需的 PWM 會隨電池電量、負載與地面而改變。沒有固定的 PWM 對速度對照表；致動器是以輪速[閉合迴路](./control-details.md#速度控制器)。
 
-## 下一步
+這些值來自各車的 [`actuator.param.yaml`](./overview.md#各車檔案)，並以該檔案為準。狀態機及其量測在 [`esc-pwm-model.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/design/esc-pwm-model.md)。要量測一台車，請依照 [ESC 的 PWM 點](../../tutorial/09-drive-the-vehicle.md#步驟-2esc-的-pwm-點)進行。
 
-- **了解控制演算法**：[控制詳情](./control-details.md)
-- **測試系統**：[調校與測試](./tuning-and-testing.md)
-- **返回總覽**：[總覽](./overview.md)
+## 轉向伺服
+
+| 參數 | `car_a` | `car_b` | `car_c` | `sim` |
+|---|---|---|---|---|
+| `init_steer`（直行） | 489 | 400 | 400 | 489 |
+| `min_steer` 到 `max_steer` | 394 到 584 | 330 到 470 | 320 到 480 | 439 到 539 |
+| `tire_angle_to_steer_ratio`（計數/rad） | -249 | -166 | 132，未量測 | -1000，預設值 |
+| `steer_deadband`（計數） | 0 | 0 | 13 | 0 |
+| 較高的計數會轉向 | 右 | 右 | 左 | |
+
+- **各車的方向不同。** Autoware 的輪胎角度以左為正，所以較高計數會右轉的車，比例為負。
+- **不要在車上使用預設比例。** 在 -1000 計數/rad 與 50 個計數的範圍下，每個大於 0.05 rad（約 3°）的命令都會打到底。參閱[已知設定缺陷第 8 項](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/known-config-defects.md)。
+- **在 car C 上，車輪只有在車子滾動時才會跟著伺服轉。** 它的伺服在中心附近還有一段死區，車輪在其中不會動。
+- 轉向極限（`max_steer_angle`，0.349 rad）、`wheel_base`（0.319 m）與 `wheel_tread`（0.263 m）由所有車輛共用，位於 `vehicle_info.param.yaml`。規劃器讀取的是同一個檔案。
+
+要量測一台車，請依照[轉向校正](../../tutorial/09-drive-the-vehicle.md#步驟-3轉向校正)進行。
+
+## 輪速感測器
+
+一個 KY-003 霍爾效應模組，裝在其中一個後輪上。
+
+| 屬性 | 值 | `velocity_report.yaml` 中的參數 |
+|---|---|---|
+| 訊號腳位 | 16，BOARD 編號 | `pin` |
+| 車輪每轉的磁鐵數 | 12 | `markers_per_rotation` |
+| 車輪直徑 | 10.5 cm | `wheel_diameter` |
+| 每顆磁鐵的距離 | 2.75 cm，每公尺約 36 顆磁鐵 | |
+| 輸出 | 磁鐵在感測器下方時為 LOW | `active_level`（0） |
+| 與磁鐵的間隙 | 小於 5 mm | |
+| 供電 | 5 V；感測器晶片的規格從 4.5 V 起 | |
+
+- **它沒有方向。** 回報的速度永遠不會是負值。
+- **它看不見緩慢移動。** 低於約 0.055 m/s 時，回報的速度為 0。
+- **它會抖動。** 每顆磁鐵會讓輸出切換兩次，而每次切換都是一串密集的邊緣。節點對每顆磁鐵只計一串。
+- **在支架上它什麼都讀不到。** 車子抬起時，懸吊會讓車輪下垂而遠離感測器。請在地面上測試。
+- 磁鐵經過時，模組的 LED 會亮起。如果 LED 會閃爍，但腳位一直停在 LOW，表示訊號沒有到達 Jetson。
+
+邊緣如何變成速度，參閱[速度估計](./control-details.md#速度估計)。
+
+## 相關頁面
+
+- [車輛控制總覽](./overview.md)：節點、主題與安全停車
+- [控制細節](./control-details.md)：這些值如何使用
+- [調校與測試](./tuning-and-testing.md)：測試各部分的工具

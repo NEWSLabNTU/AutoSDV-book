@@ -1,115 +1,84 @@
 <!--
 Translation Metadata:
 - Source file: coss-park-scenario.md
-- Last synced: 2026-09-12
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
-# COSS Park 情境
+# COSS 公園場景
 
-完整的定位堆疊，對著真實錄製資料回放，全部由一條指令完成——連取得資料都包含
-在內。這是 AutoSDV 中最接近「可以親眼看著跑」的回歸測試。
+以一道指令，讓定位堆疊對著錄製的行駛資料重播，並在最後產生指標報告。它不需要車輛。錄製資料是 [COSS Park 測試 bag](datasets.md#coss-park-測試-bag)；地圖是儲存庫中的 `data/COSS-map-planning`。
 
-## 這份錄製
+若要親手執行同樣的重播，並了解它呈現什麼，請依照[記錄重播模擬](../tutorial/03-logging-simulation.md)進行。
 
-`data/rosbags/outdoor_20251226_153115`，約 2.8 GB，在 COSS Park 錄製的 157 秒：
-前 115.7 秒停著不動，接著是 41 秒、最高 1.58 m/s 的行駛。完全不需要車輛——整件
-事都從錄製資料跑起來。
-
-## 執行
+## 用法
 
 ```bash
 just demo check        # 先決條件是否齊備？
 just demo run          # 全部
+just demo stop         # 停止它留下來繼續執行的堆疊
 ```
 
 `just demo run` 會依序做以下事情：
 
-1. 若 rosbag 不存在則取得它（約 2.8 GB），並檢查地圖是否存在
-2. 停掉上一次執行殘留的堆疊——兩個堆疊會爭搶同樣的主題
-3. 以 `pose_source:=cuda_ndt`、`use_gnss:=false` 啟動
-   `logging_simulation.launch.yaml`，並在 `$DISPLAY` 有設定時開啟 RViz
-4. 等待 `ndt_scan_matcher`，再給那張 490 萬點的地圖 25 秒載入
-5. 啟動輪速縮放器，並將 bag 的原始速度主題重新導向經過它
-6. 將所有定位診斷錄製到 `tmp/demo-runs/<label>_<stamp>/bag`
-7. 回放 bag，並在第 8 秒植入初始姿態
-8. 印出量測數據，並**讓堆疊繼續執行**，以便你檢視結果
+1. 如果 rosbag 不存在，就取得它
+2. 停止先前執行所留下的任何記錄重播模擬
+3. 以 `pose_source:=cuda_ndt`、`use_gnss:=false` 啟動 `logging_simulator.launch.yaml`，並在 `$DISPLAY` 已設定時啟動 RViz
+4. 等待匹配器載入 490 萬點的地圖，最多 240 s
+5. 啟動輪速縮放器（係數 0.5），並把 bag 的速度主題重新對應，使其經過它
+6. 把定位、車輛狀態、診斷與 TF 主題錄製到 `tmp/demo-runs/<label>_<stamp>/bag`
+7. 重播 bag，並在播放到 8 s 時發佈初始姿態
+8. 印出指標，並 **讓堆疊繼續執行** 以供檢視
 
-結束後停止它：
+!!! warning "`just demo run` 與 `just demo stop` 停止的不只是這個示範"
 
-```bash
-just demo stop
-```
-
-它會殺掉整個行程群組。這比聽起來更重要：只用 PID 殺掉啟動器會讓可組合節點的
-容器變成孤兒，而 `play_launch` 自己的包裝行程又經常能撐過群組訊號——這正是為何
-有這個 recipe，而不是在文件裡寫一行 `kill`。
+    兩者都會殺掉機器上的每一個 `component_container` 與 `rviz2` 行程，而不只是屬於這個示範的那些。不要在另一個 ROS 2 系統旁邊執行它們。
 
 ## 變體
 
+| Recipe | 差異 |
+|---|---|
+| `just demo run-headless` | 沒有 RViz，且最後會停止堆疊 |
+| `just demo run-manual-init` | 沒有初始姿態：由你自己在 RViz 中設定 |
+| `just demo run-raw-speed` | 使用錄製的輪速而不經過縮放器：姿態會突然跳動 |
+
+每一個都接受一個選用的標籤，作為其執行目錄的名稱。以下環境變數會改變 `just demo run`：
+
+| 變數 | 預設值 | 意義 |
+|---|---|---|
+| `POSE_SOURCE` | `cuda_ndt` | `ndt` 會執行 Autoware 的 CPU 匹配器 |
+| `NDT_USE_GPU` | `1` | `0` 會執行 `cuda_ndt` 自己的 CPU 路徑 |
+| `RATE` | `1.0` | 播放速率 |
+| `KEEP_UP` | `true` | `false` 會在最後停止堆疊 |
+
+## 結果
+
 ```bash
-just demo run-headless      # 不開 RViz，且不讓堆疊留著
-just demo run-manual-init   # 不植入姿態——自己在 RViz 裡設
-just demo run-raw-speed     # 使用未修正的原始輪速，看看它造成的頓挫
-```
-
-`run-manual-init` 是比較誠實的版本：`demo run` 中植入的姿態正是它可重現的原因，
-拿掉它就能看出結果有多少倚賴一個好的初始猜測。
-
-`run-raw-speed` 的存在是為了*展示*一個真實的缺陷而非掩蓋它——錄製的輪速需要
-縮放，沒有縮放時姿態會頓挫。
-
-## 讀取結果
-
-```bash
-just demo report              # 最近一次執行的量測數據
-just demo report run_dir=...  # 指定某次執行
+just demo report                      # 最近一次執行的指標
+just demo report <run_dir>            # 指定某次執行
 just demo list-runs
-just demo compare a=<dir> b=<dir>
+just demo compare a=<dir> b=<dir>     # 並排比較多次執行
+just demo map-quality                 # 地圖是否涵蓋掃描，並與它吻合？
+just demo yaw-bias                    # 車頭朝向與行進方向的比較
+just demo clean                       # 刪除各次執行（每次數 GB）
 ```
 
-`compare` 就是回歸測試的工作流程：在改動前錄一次、改動後再錄一次，然後並排
-比較。因為輸入是固定的錄製資料，輸出的差異就是程式碼的差異。
+輸入是固定的錄製資料，所以對更動前後的兩次執行使用 `compare`，就能看出該更動的影響。每項指標的意義說明在[記錄重播模擬](../tutorial/03-logging-simulation.md#讀懂結果)中。
 
-另外兩個較專門的報告：
+## 匹配器基準測試
 
 ```bash
-just demo map-quality    # 地圖有涵蓋到掃描嗎？有涵蓋之處兩者吻合嗎？
-just demo yaw-bias       # 某次執行中，車頭朝向與行進方向的偏航偏差
+just demo bench                 # GPU 上的 cuda_ndt、同一份程式碼在 CPU 上，以及 Autoware 的
+just demo bench-offline         # 以完全相同的錄製輸入比較 GPU 與 CPU
+just demo bench-nvtl-probe      # 在相同姿態下，兩者的 NVTL 評分是否一致
+just demo bench-report <tsv>    # 由已錄製的執行重新產生報告
 ```
 
-每次執行都有數 GB。`just demo clean` 會刪除它們。
+比較速度時請使用 `bench-offline`：兩邊得到完全相同的輸入，而即時執行看到的掃描則各不相同。
 
-## 比較掃描匹配器
-
-```bash
-just demo bench                 # GPU 上的 cuda_ndt、同一份程式碼跑 CPU，以及 Autoware 的版本
-just demo bench-offline         # 以完全相同的錄製輸入做離線 GPU-CPU 比較
-just demo bench-nvtl-probe      # 兩組在相同姿態下的 NVTL 評分一致性
-just demo bench-report <tsv>    # 從已錄製的執行重新產生報告
-```
-
-儲存庫把 `bench-offline` 描述為「公平的那一個」——它餵給兩邊完全相同的錄製輸入，
-而不是讓它們各自即時執行，而這是讓比較有意義的唯一方式。
-
-## 較低階的版本
-
-`just sim coss-park` 以較粗糙的方式執行同一個情境——記錄回放模擬、bag，以及一個
-定位錄製器，透過 GNU `parallel` 一起啟動並以固定的 sleep 等待：
-
-```bash
-parallel --line-buffer ::: \
-    "just coss logging-sim" \
-    "sleep 40 && ros2 bag play data/rosbags/outdoor_20251226_153115/ --clock -l -r 1.0" \
-    "sleep 45 && ./scripts/rosbag/record_localization.sh"
-```
-
-它需要 GNU `parallel`、寫死了那個 bag 路徑，而且是靠時鐘而非就緒狀態等待——因此
-在較慢的機器上，bag 可能在地圖載入完成前就開始播放。`just demo run` 改為等待
-掃描匹配器，這也是為什麼該用它。
-
-## 後續步驟
+## 相關頁面
 
 - [資料集與 Rosbag](./datasets.md)
-- [定位方法](../guides/localization-methods.md)
+- [定位診斷](../guides/localization-diagnostics.md)
+- [指令參考](../reference/commands.md#demo端到端執行的場景)

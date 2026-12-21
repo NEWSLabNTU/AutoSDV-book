@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: 06-play-launch.md
-- Last synced: 2026-09-12
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -9,9 +9,9 @@ Translation Metadata:
 # 6. play_launch
 
 本書中每一條啟動指令都是 `play_launch launch`。本頁說明它是什麼、為什麼這裡用它，
-以及——出問題時最重要的部分——**它是我們自己的軟體，以及如何繞過它。**
+以及（出問題時最重要的部分）**它是我們自己的軟體，以及如何繞過它。**
 
-## 它是什麼
+## 概觀
 
 一個取代 `ros2 launch` 的啟動執行器：
 
@@ -26,17 +26,17 @@ pip install play_launch
 play_launch setcap      # 選用：每行程 I/O 監控、非 root 的即時排程
 ```
 
-## 本專案為什麼用它
+## 使用理由
 
 **它能正確關閉系統。** 這是主要理由。AutoSDV 把多數節點以可組合節點的形式跑在容器
-行程內。殺掉 `ros2 launch` 只會殺掉啟動器，留下那些容器繼續執行——仍在發佈、仍佔著
+行程內。殺掉 `ros2 launch` 只會殺掉啟動器，留下那些容器繼續執行，仍在發佈、仍佔著
 記憶體與 GPU，並且比啟動它們的終端機活得更久。`play_launch` 會對整個行程群組逐級
 升高 SIGINT → SIGTERM → SIGKILL。
 
 **一個網頁介面**，預設在 `http://127.0.0.1:8080`，列出每個節點的狀態並串流其紀錄。
 當 34 個節點同時啟動時，這比讀一份合併的主控台輸出快得多。
 
-**監控** —— 每個行程的 CPU、記憶體、I/O 與 GPU，加上 `/diagnostics`。
+**監控**：每個行程的 CPU、記憶體、I/O 與 GPU，加上 `/diagnostics`。
 
 **一套解析／重放流程：**
 
@@ -48,7 +48,7 @@ play_launch up system_model.yaml              # 由該模型重複啟動
 
 `resolve` 是你最常用的那一個。它在不啟動任何東西的情況下回答「我的參數有沒有生效」。
 
-## 它是我們的軟體，而 `ros2 launch` 才是基準
+## 與 `ros2 launch` 的關係
 
 `ros2 launch` 是 ROS 2 的一部分。生態系中每個啟動檔都是對著它撰寫與測試的。
 `play_launch` 由本專案維護，所以當某個啟動檔在它底下表現異常時，第一個該問的問題不是
@@ -67,7 +67,7 @@ play_launch launch <pkg> <file> --parser python
 
 這個旗標的文件寫的是「為求最大相容性」，那就是一個明白的承認：快速路徑是一個重新
 實作，在不尋常的檔案上可能與基準實作不一致。如果某個啟動檔解析失敗，或解析出你沒
-預期的結果，請先試這個。
+預期的結果，請在做其他事之前先試這個。
 
 ### 容器模式
 
@@ -79,10 +79,10 @@ play_launch launch <pkg> <file> --container-mode observable   # 共用行程，C
 play_launch launch <pkg> <file> --container-mode stock        # 完全不覆寫
 ```
 
-`stock` 會使用啟動檔原本要求的容器，不做任何改變。如果可組合節點行為怪異——某個節點
-載入不了，或在 `ros2 launch` 下可以而在這裡不行——就該試這個設定。
+`stock` 會使用啟動檔原本要求的容器，不做任何改變。如果可組合節點行為怪異（某個節點
+載入不了，或在 `ros2 launch` 下可以而在這裡不行），就該試這個設定。
 
-## 退回的階梯
+## 退回階梯
 
 依序。每一步都放棄 `play_launch` 的一項行為：
 
@@ -100,7 +100,7 @@ kill -- -$(ps -o pgid= -p <pid> | tr -d ' ')
 ros2 node list    # 確認為空
 ```
 
-## 是誰的錯
+## 故障歸屬
 
 一條簡單的規則：
 
@@ -108,14 +108,14 @@ ros2 node list    # 確認為空
 > 的 bug。**
 
 請回報到 [play_launch](https://github.com/NEWSLabNTU/play_launch)，而不是開成
-AutoSDV 的 issue。附上啟動檔、參數，以及階梯上哪一階讓它能動——最後那個細節通常就
+AutoSDV 的 issue。附上啟動檔、參數，以及階梯上哪一階讓它能動；最後那個細節通常就
 指出了該負責的組件。
 
 反過來說，如果兩邊都失敗，那問題出在啟動檔或設定，而 `play_launch` 是無辜的。
 
 這個測試只花一個指令，卻能省下大量方向錯誤的除錯，這也是本頁存在的唯一理由。
 
-## 通訊埠的混淆
+## 網頁介面連接埠
 
 值得知道，因為它看起來像失敗：
 
@@ -124,7 +124,7 @@ AutoSDV 的 issue。附上啟動檔、參數，以及階梯上哪一階讓它能
 | `play_launch launch …` | `http://127.0.0.1:8080` |
 | `just launch`、`just sim …`、`just demo run` | `http://localhost:8081` |
 
-那些 `just` recipe 會傳 `--web-addr 0.0.0.0:8081`。開錯通訊埠會什麼都看不到，看起來
+那些 `just` recipe 會傳 `--web-addr 0.0.0.0:8081`。開錯連接埠會什麼都看不到，看起來
 就跟系統啟動失敗一模一樣。
 
 `0.0.0.0` 也表示網路上的其他機器連得到這個介面，在車上很方便，而在共用機器上則值得
@@ -132,11 +132,11 @@ AutoSDV 的 issue。附上啟動檔、參數，以及階梯上哪一階讓它能
 
 ## 升級
 
-`play_launch` 有過破壞性變更——0.9.0 把 `replay` 改成 `up`，還有其他幾項，而它的
+`play_launch` 有過破壞性變更（例如 0.9.0 把 `replay` 改成 `up`），而它的
 changelog 指出其中有些是改變行為而不是報錯。設定程式會安裝一個已知能與本儲存庫搭配
 的版本。如果你自行升級它，而啟動開始表現怪異，那是一個可能的原因。
 
-## 你完成教學了
+## 下一步
 
 你現在可以：
 
@@ -146,9 +146,9 @@ changelog 指出其中有些是改變行為而不是報錯。設定程式會安�
 - 傳入參數，並檢查它們是否生效
 - 在出問題時往下降一層
 
-接下來可以去：
+接下來可以前往：
 
-- **[定位方法](../guides/localization-methods.md)** —— `pose_source` 還能是什麼
-- **[預設組態](../guides/presets.md)** —— 設定感知與定位
-- **[操作車輛](../running/on-the-vehicle.md)** —— 完整的參數參考
-- **[地圖](../guides/maps.md)** —— 為你自己的場地建一張地圖
+- **[定位方法](../guides/localization-methods.md)**：`pose_source` 還能是什麼
+- **[預設組態](../guides/presets.md)**：設定感知與定位
+- **[在車上執行](../running/on-the-vehicle.md)**：完整的參數參考
+- **[地圖](../guides/maps.md)**：為你自己的場地建一張地圖

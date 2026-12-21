@@ -1,14 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: 03-logging-simulation.md
-- Last synced: 2026-09-14
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
-# 3. 記錄回放模擬
+# 3. 記錄重播模擬
 
-與上一頁相同的堆疊，但把感測、定位與感知放了回去——由一段真實行駛的錄製餵入，而不是
+與上一頁相同的堆疊，但把感測、定位與感知放了回去，並由一段真實行駛的錄製供應，而不是
 硬體。
 
 有一件事改變了，而它改變了一切：**車輛不再被告知自己在哪裡。** 它必須每秒十次，靠
@@ -21,13 +21,13 @@ Translation Metadata:
   <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 8px;">
     <source src="../../../figures/logging_sim_video/logging-sim.webm" type="video/webm">
   </video>
-  <figcaption>兩個終端機，然後是關鍵的一刻：stack 啟動、錄製開始、在 RViz 點下一個姿態——散開的即時掃描就貼合到地圖上，並在車輛行駛期間一直貼著。</figcaption>
+  <figcaption>兩個終端機，然後是關鍵的一刻：堆疊啟動、錄製開始、在 RViz 點下一個姿態，散開的即時掃描就貼合到地圖上，並在車輛行駛期間一直貼著。</figcaption>
 </figure>
 
-## 你需要什麼
+## 前置條件
 
 **地圖已經在了。** `data/COSS-map-planning` 已納入版本控制，clone 下來就同時拿到
-點雲地圖、lanelet2 地圖與佔據柵格。不用下載，也不用設定。
+點雲地圖、lanelet2 地圖與佔據網格。不用下載，也不用設定。
 
 **錄製檔不在**，因為它有 2.8 GB：
 
@@ -55,37 +55,31 @@ just coss download-rosbag    # 只需一次
     `data/rosbags/outdoor_20251226_153115` 目錄複製到每台機器，或發隨身碟；checksum
     檢查會讓 `just coss download-rosbag` 變成不做事，而不是再下載一次。
 
-## 啟動 —— 兩個終端機
+## 啟動
 
 兩個終端機都需要[環境](../concepts/environment.md)。
 
-**終端機 1 —— 堆疊：**
+**終端機 1，堆疊：**
 
 ```bash
 source install/setup.bash
 
-play_launch launch autosdv_launch logging_simulation.launch.yaml \
+play_launch launch autosdv_launch logging_simulator.launch.yaml \
   pose_source:=ndt \
   launch_perception:=false
 ```
 
 `pose_source:=ndt` 選的是 CPU 版的掃描匹配器而不是 CUDA 版，
-`launch_perception:=false` 則讓物件偵測模型不啟動——這兩者加起來，就是它能在任何
+`launch_perception:=false` 則讓物件偵測模型不啟動。這兩者加起來，就是它能在任何
 機器上跑起來的原因。下一節會說明為什麼。
 
-??? note "`just` 捷徑"
-
-    ```bash
-    just coss logging-sim      # 終端機 1：這套系統
-    just coss play-rosbag      # 終端機 2：下面那份錄製
-    ```
-
-    同樣的指令，另外加上網頁介面位址。等你讀完這份教學之後就用它們。
+注意 `.yaml`：旁邊還有一個 `logging_simulator.launch.xml`。那是 Autoware 的版本，不認得
+AutoSDV 的感測器。
 
 等它起來。點雲地圖有 490 萬個點，需要數十秒載入；掃描匹配器在它載完之前什麼都做不了。
 太早開始播放錄製只是浪費它的開頭。
 
-**終端機 2 —— 資料：**
+**終端機 2，資料：**
 
 ```bash
 source install/setup.bash
@@ -95,9 +89,9 @@ ros2 bag play data/rosbags/outdoor_20251226_153115 --clock
 
 !!! danger "`--clock` 不是選用的"
 
-    `logging_simulation.launch.yaml` 設定了 `use_sim_time:=true`，所以整個堆疊跑在
+    `logging_simulator.launch.yaml` 設定了 `use_sim_time:=true`，所以整個堆疊跑在
     取自 `/clock` 主題的模擬時間上。沒有 `--clock`，就沒有東西發佈那個主題，時鐘
-    永遠不會前進，系統就只是坐在那裡什麼都不做——而且沒有任何錯誤。
+    永遠不會前進，系統就只是坐在那裡什麼都不做，而且沒有任何錯誤。
 
     這是本頁最常見的失敗。如果什麼都沒發生，先檢查這個：
 
@@ -113,13 +107,13 @@ ros2 bag play data/rosbags/outdoor_20251226_153115 --clock
     just coss logging-sim gpu  # 有 GPU 的話，用 cuda_ndt 與感知
     ```
 
-## 如果你沒有 NVIDIA GPU——或者顯卡太新
+## 無支援 GPU 時的執行方式
 
 預設值假設你有：`pose_source:=cuda_ndt` 需要 CUDA，而感知會載入 TensorRT 模型。
 兩個參數就能移除這兩個需求：
 
 ```bash
-play_launch launch autosdv_launch logging_simulation.launch.yaml \
+play_launch launch autosdv_launch logging_simulator.launch.yaml \
   pose_source:=ndt \
   launch_perception:=false
 ```
@@ -145,11 +139,11 @@ play_launch launch autosdv_launch logging_simulation.launch.yaml \
         nvrtc: error: invalid value for --gpu-architecture (-arch)
     ```
 
-    兩種情況下 launcher 都回報每個節點就緒，而下游**什麼都沒有**發布——匹配器沒有，
-    連 EKF 也沒有——所以症狀是一個啟動得非常漂亮、卻完全沒有定位的 stack。
+    兩種情況下 launcher 都回報每個節點就緒，而下游**什麼都沒有**發佈（匹配器沒有，
+    連 EKF 也沒有），所以症狀是一個啟動得非常漂亮、卻完全沒有定位的堆疊。
 
     重新編譯救不了，因為根本沒有東西是事先編譯的。把工作空間指向夠新的 toolkit 就
-    能原樣運作——sm_120 需要 CUDA 12.8：
+    能原樣運作（sm_120 需要 CUDA 12.8）：
 
     ```bash
     just demo check                                  # 會說它們合不合
@@ -157,23 +151,23 @@ play_launch launch autosdv_launch logging_simulation.launch.yaml \
     ```
 
     `.envrc` 會依序解析 `CUDA_HOME`、`CUDA_PATH`、`/usr/local/cuda`，並把該
-    toolkit 的 `lib64` 放進 `LD_LIBRARY_PATH`——那才是決定實際載入哪個 NVRTC 的
-    地方。選用 CUDA 12.8 後，同一份錄製就會以感測器的完整速率發布位姿。
+    toolkit 的 `lib64` 放進 `LD_LIBRARY_PATH`，那才是決定實際載入哪個 NVRTC 的
+    地方。選用 CUDA 12.8 後，同一份錄製就會以感測器的完整速率發佈姿態。
 
     如果機器上沒有夠新的 toolkit，`pose_source:=ndt` 是通往下一步的路。車輛使用的
     Jetson Orin 是 compute capability 8.7，兩種情況都不受影響。
 
-## 植入初始姿態
+## 初始姿態
 
 NDT 需要一個起點。它會精修一個估計值，而不是搜尋整張地圖。
 
-- **在 RViz 中** —— 用 `2D Pose Estimate`，就像路徑規劃模擬那樣，點在錄製起始位置
+- **在 RViz 中**：用 `2D Pose Estimate`，就像路徑規劃模擬那樣，點在錄製起始位置
   附近。
-- **自動** —— `just coss demo` 會在回放開始 8 秒時發佈一個已知姿態，那正是它的結果
+- **自動**：`just coss demo` 會在重播開始 8 秒時發佈一個已知姿態，那正是它的結果
   可重現的原因。沒有那個植入，同一段錄製跑兩次可能不同。
 
 **要在 bag 播放中設定。** 初始化器會跑一次 NDT 對齊，那需要即時的掃描與正在前進的
-時鐘。在回放開始前點，什麼都不會發生。
+時鐘。在重播開始前點，什麼都不會發生。
 
 !!! tip "錄製從哪裡開始"
 
@@ -182,13 +176,13 @@ NDT 需要一個起點。它會精修一個估計值，而不是搜尋整張地�
     | 行駛起點 | −1.84 | −8.28 | 約 175° |
 
     單位是 `map` 座標系的公尺。NDT 會精修你給的任何值，所以點在兩公尺內、大致沿著
-    道路方向就夠了——其中**朝向**最重要，因為在路上朝反方向的姿態不會收斂。
+    道路方向就夠了；其中**朝向**最重要，因為在路上朝反方向的姿態不會收斂。
 
 錄製本身的 GNSS *不會*被使用（`use_gnss:=false`）：它是單點定位、約有 20 公尺的
 散佈，而且與行進方向不一致，所以讓它來初始化定位會讓車輛每次落在不同地方。那是一個
 真實的問題，不是這份資料集的怪癖。
 
-## 觀看
+## 重播監看
 
 !!! warning "車輛在前 116 秒是停著的"
 
@@ -196,7 +190,7 @@ NDT 需要一個起點。它會精修一個估計值，而不是搜尋整張地�
     1.58 m/s。兩分鐘的靜止車輛就是這段錄製。
 
 **在 RViz 中**，要看的是即時點雲與地圖的關係。如果定位正常運作，點雲會*貼在*地圖
-上——牆對齊牆。如果失敗，點雲會相對地圖滑動，或以固定偏移停在旁邊。那個視覺判斷比
+上：牆對齊牆。如果失敗，點雲會相對地圖滑動，或以固定偏移停在旁邊。那個視覺判斷比
 任何節點自己回報的狀態都可靠。
 
 **在第三個終端機中**，看數字：
@@ -217,7 +211,7 @@ python3 scripts/testing/localization/ndt_alignment_report.py
 
 ## 讀懂結果
 
-`just demo run` 印出的量測數據——以及這些腳本產生的——值得理解一次。
+`just demo run` 印出的量測數據（以及這些腳本產生的）值得理解一次。
 
 | 指標 | 意義 | 健康的樣子 |
 |---|---|---|
@@ -227,24 +221,24 @@ python3 scripts/testing/localization/ndt_alignment_report.py
 | **iterations** | 每次匹配的最佳化步數 | 個位數低值 |
 | **publish gap** | 兩次姿態之間的時間 | 約 0.100 秒 |
 
-!!! warning "迭代次數卡在上限，代表根本沒有位姿"
+!!! warning "迭代次數卡在上限，代表根本沒有姿態"
 
     `max_iterations` 是上限，碰到上限不是「算比較久」。Autoware 的匹配器會把碰到
-    上限的那一幀當成**未收斂**，把結果丟掉，位姿因此從來沒有發布過：
+    上限的那一幀當成**未收斂**，把結果丟掉，姿態因此從來沒有發佈過：
 
     ```
     The number of iterations has reached its upper limit.
     The number of iterations: 30, Limit: 30.
     ```
 
-    而整套系統看起來仍然「定位正常」，因為 EKF 仍然只靠輪速里程計與 IMU 持續發布
+    而整套系統看起來仍然「定位正常」，因為 EKF 仍然只靠輪速里程計與 IMU 持續發佈
     `/localization/kinematic_state`。真正的線索是這一對：
     `/localization/pose_estimator/pose_with_covariance` 是 0 則訊息，而
     `/localization/kinematic_state` 有好幾千則。
 
 最有資訊量的分割是 **`init` 與 `track`**：停著的時候匹配容易，因為每個掃描都像上
 一個。一旦車輛移動，同樣的工作大約要花兩倍。如果一台機器處於邊緣，它會在那裡
-失敗——而不是在啟動時。
+失敗，而不是在啟動時。
 
 ## 疑難排解
 
@@ -253,7 +247,7 @@ python3 scripts/testing/localization/ndt_alignment_report.py
 **姿態始終沒出現，或跳到原點。** 沒有設定初始姿態，或設定的位置離真實位置太遠，使
 NDT 無法收斂。請重新設定，並靠近一些。
 
-**點雲在中途漂離地圖。** 匹配失去了。注意 NVTL——在視覺上的漂移變明顯之前，它就已經
+**點雲在中途漂離地圖。** 匹配失去了。注意 NVTL：在視覺上的漂移變明顯之前，它就已經
 崩落了。
 
 **主題存在但沒有人訂閱。** 比對兩端的 QoS：
@@ -263,33 +257,33 @@ ros2 topic info -v /sensing/lidar/concatenated/pointcloud
 ```
 
 `RELIABLE` 的訂閱者不會從 `BEST_EFFORT` 的發佈者收到東西。參閱
-[檢視執行中的系統](../concepts/inspecting.md)。
+[執行時檢視](../concepts/inspecting.md)。
 
 **感知要花好幾分鐘啟動。** TensorRT 正在編譯引擎。執行一次
-`just setup-autoware-data`，接著 `just build-engines`——少了前者，引擎無法被快取，
+`just setup-autoware-data`，接著 `just build-engines`；少了前者，引擎無法被快取，
 它會在*每一次*啟動時發生。
 
-## 比較各種定位方法
+## 定位方法比較
 
-回放是比較它們的正確場合，因為每次執行的輸入逐位元組完全相同：
+重播是比較它們的正確場合，因為每次執行的輸入逐位元組完全相同：
 
 ```bash
-play_launch launch autosdv_launch logging_simulation.launch.yaml pose_source:=cuda_ndt
-play_launch launch autosdv_launch logging_simulation.launch.yaml pose_source:=ndt
-play_launch launch autosdv_launch logging_simulation.launch.yaml pose_source:=mcl
+play_launch launch autosdv_launch logging_simulator.launch.yaml pose_source:=cuda_ndt
+play_launch launch autosdv_launch logging_simulator.launch.yaml pose_source:=ndt
+play_launch launch autosdv_launch logging_simulator.launch.yaml pose_source:=mcl
 ```
 
 `mcl` 需要的是佔據網格而非點雲地圖，以及 2D `LaserScan` 而非 3D 點雲。參閱
 [定位方法](../guides/localization-methods.md)。
 
-## 你現在看過了什麼
+## 摘要
 
-| | 路徑規劃模擬 | 記錄回放模擬 |
+| | 路徑規劃模擬 | 記錄重播模擬 |
 |---|---|---|
-| 姿態 | 給定 | **估計，而且可能失敗** |
+| 姿態 | 給定 | **估測，而且可能失敗** |
 | 物件 | 你放置的 | 由真實回波偵測 |
 | 感測器資料 | 沒有 | 一段真實錄製 |
 | 最難的部分 | 挑一個好目標 | 維持定位 |
 
-**接下來：** [4. 拆解那條指令](./04-behind-the-recipe.md) —— `just demo run` 一直
+**接下來：** [4. 啟動層次](./04-behind-the-recipe.md)，看 `just demo run` 一直
 以來到底在做什麼。

@@ -1,252 +1,149 @@
 <!--
 Translation Metadata:
 - Source file: container.md
-- Last synced: 2026-09-16
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
-# 以容器執行
+# 桌面容器
 
-在你現有的筆電上執行模擬，不需要安裝 ROS 2、Autoware，也不需要編譯
-AutoSDV。你只要打開瀏覽器，就會看到一個含有 RViz 與終端機的桌面。
+一個 Docker 映像檔，內含 ROS 2、Autoware 與 AutoSDV 的必要相依項，以及一個能在瀏覽器中開啟、附有 RViz 的桌面。它可在 Windows、Linux 與 macOS（Intel 與 Apple Silicon）上執行。它不是那個已停止維護的 [`docker/` 映像檔](../getting-started/installation/docker.md)。
 
-這是為工作坊、課堂，以及任何想在投入一台機器之前先試用 AutoSDV 的人所準備的
-路徑。Windows、macOS（Intel **與** Apple Silicon）以及 Linux 都執行同一個指令。
+## 映像檔
 
-!!! info "這不是已停止維護的 `docker/` 映像檔"
+| 映像檔 | 內容 |
+|---|---|
+| `jerry73204/autosdv:desktop` *（啟動腳本的預設值）* | 所有必要相依項，**不含 AutoSDV 的建置結果**。你的 checkout 會掛載在 `/workspace`，由你在那裡建置 |
+| `jerry73204/autosdv:sim` | 與上者相同，另外在 `/opt/AutoSDV` 有一個已建置好的工作空間：不必建置就能執行模擬。內容凍結於 2026 年 9 月 |
 
-    那個是 [Docker 設定（已停止維護）](../getting-started/installation/docker.md)，是另一個已經無法建置的
-    東西。本頁說明的是 desktop 映像檔，它已建置、已發布，並在兩種架構上通過
-    測試。
+`:desktop` 是多架構的 tag：Docker 在 Windows、Linux 與 Intel Mac 上會拉取 amd64 映像檔，在 Apple Silicon 上則拉取 arm64 映像檔。
 
-## 你需要什麼
+## 需求
 
 | | |
 |---|---|
-| **Docker Desktop**（Linux 上為 Docker Engine） | [docs.docker.com/desktop](https://docs.docker.com/desktop/) |
-| **磁碟空間** | 30 GB 可用空間 |
-| **配給 Docker 的記憶體** | 最低 8 GB，**建議 12 GB** — 見[給 Docker 足夠的記憶體](#give-docker-enough-memory) |
-| **下載量** | Apple Silicon 為 5.4 GB，其他平台為 14.3 GB |
+| **Docker Desktop**（Linux 上可用 Docker Engine） | [docs.docker.com/desktop](https://docs.docker.com/desktop/) |
+| **磁碟** | 30 GB 可用空間 |
+| **配給 Docker 的記憶體** | 最低 8 GB，**建議 12 GB**；參閱 [Docker 記憶體](#docker-記憶體) |
+| **下載量** | Apple Silicon 為 5.4 GB，其他平台為 14.3 GB（以 `:sim` 量測） |
 
-不需要 GPU；在 macOS 上也不可能有 GPU：Hypervisor.framework 不會把 GPU 提供給
-容器，任何選項都改變不了這一點。兩種模擬都是以這個底線為前提設計的，沒有 GPU
-也能執行。
+不需要 GPU。在 macOS 上則不可能有 GPU：hypervisor 不會把 GPU 提供給容器。
 
-## 取得
+## 容器啟動
 
-你仍然需要 clone 儲存庫，因為地圖與 rosbag **不在**映像檔裡——它們很大、獨立
-更新，而且已經有這些檔案的學生不該再下載一次。
-
-```bash
-git clone https://github.com/NEWSLabNTU/AutoSDV.git
-cd AutoSDV
-```
-
-接著啟動容器。每個平台都有對應的啟動腳本，它會一次完成 pull、run 與開啟
-shell：
+地圖在儲存庫中，不在映像檔中，所以先 clone 儲存庫，再執行啟動腳本：
 
 === "Linux / macOS"
 
     ```bash
-    ./docker/desktop/autosdv.sh
+    git clone https://github.com/NEWSLabNTU/AutoSDV.git
+    cd AutoSDV
+    ./docker/desktop/autosdv.sh                                       # :desktop
+    ./docker/desktop/autosdv.sh --image jerry73204/autosdv:sim        # 或 :sim
     ```
 
-=== "Windows（PowerShell）"
+=== "Windows (PowerShell)"
 
     ```powershell
-    .\docker\desktop\autosdv.ps1
+    git clone https://github.com/NEWSLabNTU/AutoSDV.git
+    cd AutoSDV
+    .\docker\desktop\autosdv.ps1                                      # :desktop
+    .\docker\desktop\autosdv.ps1 -Image jerry73204/autosdv:sim        # 或 :sim
     ```
 
-    若 PowerShell 拒絕執行——顯示 *"running scripts is disabled"*——請為你自己的
-    帳號放行本機腳本，只需一次：
+    如果 PowerShell 回應 *"running scripts is disabled"*，請為你的帳號允許本機腳本，只需一次：
 
     ```powershell
     Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
     ```
 
-第一次執行會下載數 GB，而且只會發生一次。完成後你會進入容器**內部**的 shell，
-ROS 2、Autoware 與工作空間都已經 source 完成。
-
-在瀏覽器中開啟桌面：
+第一次執行會拉取映像檔、啟動容器，並在其中開啟一個已載入 ROS 2 與 Autoware 環境的 shell。桌面位於：
 
 ```
 http://localhost:6080/vnc.html?autoconnect=1&resize=remote
 ```
 
-!!! tip "一個 tag，適用每一台機器"
+再次執行啟動腳本，就會得到 **同一個容器中的第二個 shell**；記錄重播模擬需要兩個。shell 關閉後，容器仍會繼續執行。
 
-    `jerry73204/autosdv:desktop` 是一個多架構 manifest。Docker 會依你所在的平台
-    索取對應的映像檔——Windows、Linux 與 Intel Mac 取得 amd64 版，Apple Silicon
-    取得 arm64 版。沒有人需要挑選版本。
+### 掛載
 
-### 手動執行
-
-啟動腳本只是便利工具，不是必要條件。直接執行相同的動作：
-
-```bash
-docker pull jerry73204/autosdv:desktop
-
-docker run -dit --name autosdv \
-  -p 6080:6080 \
-  -v "$PWD/data:/opt/AutoSDV/data" \
-  --shm-size=2gb --cap-add=NET_ADMIN \
-  -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
-  jerry73204/autosdv:desktop
-
-docker exec -it autosdv bash
-```
-
-!!! warning "`data` 掛載不是選用的"
-
-    沒有它，地圖目錄會是空的，而 `lanelet2_map_loader` 面對缺少的地圖會直接
-    **segfault**，而不是回報問題——所以你看到的第一行是當機訊息，而不是原因：
-
-    ```
-    PCD load failed: /opt/AutoSDV/data/COSS-map-planning/pointcloud_map.pcd
-    Composable node '/map/lanelet2_map_loader' crashed: killed by signal 11
-    ```
-
-## 執行模擬
-
-在容器的 shell 中：
-
-```bash
-just sim planning
-```
-
-然後在瀏覽器分頁中觀看。關於你所看到的內容，教學本身的說明請繼續閱讀
-[1. 第一次執行](../tutorial/01-first-run.md)；那裡的每一步在容器中同樣適用。
-
-!!! note "RViz 大約 90 秒內不會畫出任何東西"
-
-    地圖載入期間畫面是黑的。這是載入時間，不是故障——在地圖出現之前不要開始
-    除錯。
-
-### 直接執行 Autoware 的 launch 檔
-
-如果你依照的教學會自己呼叫 `play_launch`，請加上
-`--container-mode observable`：
-
-```bash
-play_launch launch --container-mode observable \
-  autoware_launch planning_simulator.launch.xml \
-  map_path:=$PWD/data/COSS-map-planning \
-  vehicle_model:=autosdv_vehicle \
-  sensor_model:=autosdv_sensor_kit
-```
-
-預設值（`isolated`）會為每個 composable node 各 fork 一個行程。在筆電上，這就是
-能否正常運作的差別——在限制為 8 核心與 8 GB 的容器中實測：
-
-| | isolated（預設） | observable |
+| 容器中 | 主機上 | 使用者 |
 |---|---|---|
-| 所有節點就緒 | 約 90 秒 | **7 秒** |
-| 記憶體 | 5.71 GiB | **3.09 GiB** |
-| 行程數 | 119 | **49** |
+| `/workspace` | 儲存庫，或 `--workspace DIR` | 你的工作。這是唯一在移除容器後內容仍會保留的地方 |
+| `/opt/AutoSDV/data` | 儲存庫的 `data/` | `:sim`，用於它的地圖與 rosbag |
 
-代價是失去個別節點的故障隔離與 OOM 記帳，而這是教學用不到的。
+掛載、映像檔與 GPU 存取在容器建立時就固定了。若要更改其中任何一項，請停止容器再重新啟動。
 
-### 兩個終端機
+### 啟動腳本選項
 
-logging simulation 需要一個 shell 執行整個系統，另一個執行 rosbag 重播。再執行
-一次啟動腳本——在任何目錄都可以——它會在**同一個容器中開啟第二個 shell**，而不是
-啟動新的容器：
+| | Linux / macOS | Windows | 環境變數 |
+|---|---|---|---|
+| 使用另一個映像檔 | `--image IMAGE` | `-Image IMAGE` | `AUTOSDV_IMAGE` |
+| 在 `/workspace` 掛載另一個目錄 | `--workspace DIR` | `-Workspace DIR` | `AUTOSDV_WORKSPACE` |
+| 先取得較新的映像檔 | `--pull` | `-Pull` | |
+| 把 NVIDIA GPU 傳入容器 | `--gpu` | `-Gpu` | |
+| 停止並移除容器 | `--stop` | `-Stop` | |
+| 使用 6080 以外的瀏覽器連接埠 | | | `AUTOSDV_PORT` |
+| 使用 `autosdv` 以外的容器名稱 | | | `AUTOSDV_CONTAINER` |
 
-=== "Linux / macOS"
+`--gpu` 在 Linux 上需要 NVIDIA Container Toolkit，以及至少 570.124.06 版的 NVIDIA 驅動程式。在 Windows 上，它透過 Docker Desktop 的 WSL2 GPU 支援運作。
 
-    ```bash
-    ./docker/desktop/autosdv.sh
-    ```
+## 模擬
 
-=== "Windows（PowerShell）"
+在 `:desktop` 中，先在 `/workspace` 建置你的 checkout 一次：
 
-    ```powershell
-    .\docker\desktop\autosdv.ps1
-    ```
+```bash
+just build
+```
 
-<a id="give-docker-enough-memory"></a>
+接著，在任一個映像檔中，執行[第一次執行](../tutorial/01-first-run.md)中的模擬。載入地圖時，RViz 會有大約 90 秒是黑的。
 
-## 給 Docker 足夠的記憶體
+當你自己呼叫 `play_launch` 時，請加上 `--container-mode observable`。預設值（`isolated`）會為每個可組合節點啟動一個行程，可能耗盡 Docker 的記憶體。以記錄重播模擬量測：
 
-這是最容易毀掉第一次嘗試的設定，而它的症狀完全不會提到記憶體。
+| `--container-mode` | 行程數 | 記憶體 |
+|---|---|---|
+| `isolated`（預設） | 126 | 4.56 GiB |
+| `observable` | 49 | 2.05 GiB |
 
-**Docker Desktop → Settings → Resources → Memory。** 機器允許的話請給
-**12 GB**；8 GB 是底線。Linux 搭配 Docker Engine 沒有這個限制，不需要調整。
+這些模式的說明在 [play_launch](../tutorial/06-play-launch.md#容器模式) 中。
 
-當上限太低時，節點會在啟動過程中被殺掉，而 log 看起來會像是系統中彼此無關的
-部分零星當機：
+## Docker 記憶體
+
+在 **Docker Desktop 的 Settings、Resources、Memory** 中設定：機器有餘裕時設為 12 GB，至少 8 GB。Linux 上的 Docker Engine 沒有這種限制。
+
+記憶體太少時，互不相干的節點會在啟動時當掉，而且沒有任何訊息提到記憶體：
 
 ```
 Composable node '/map/lanelet2_map_visualization' crashed: killed by signal 6 (Aborted)
 Composable node '/adapi/node/vehicle_metrics' crashed: killed by signal 6 (Aborted)
 ```
 
-其中沒有任何一行提到記憶體不足。如果你看到數個不相關的節點出現 abort，請先
-提高記憶體並加上 `--container-mode observable`，再去找 bug。
+在尋找錯誤之前，請先提高記憶體並使用 `--container-mode observable`。
 
-## 停止容器
+## 離線散佈
 
-=== "Linux / macOS"
-
-    ```bash
-    ./docker/desktop/autosdv.sh --stop
-    ```
-
-=== "Windows（PowerShell）"
-
-    ```powershell
-    .\docker\desktop\autosdv.ps1 -Stop
-    ```
-
-容器會刻意在多個 shell 之間持續執行，所以關閉一個終端機並不會中斷模擬。
-
-## 選項
-
-| | Linux / macOS | Windows |
-|---|---|---|
-| 先檢查較新的映像檔 | `--pull` | `-Pull` |
-| 將 NVIDIA GPU 傳遞進容器 | `--gpu` | `-Gpu` |
-| 停止並移除 | `--stop` | `-Stop` |
-
-`--gpu` 可用於安裝了 NVIDIA Container Toolkit 的 Linux，以及透過 Docker Desktop
-的 WSL2 GPU 支援的 Windows。在 macOS 上**無法**運作。它只在容器建立時生效，所以
-若已有容器在執行，請先停止它。
-
-有三個環境變數可以改變預設值：`AUTOSDV_PORT`（當 6080 已被占用時）、
-`AUTOSDV_IMAGE` 與 `AUTOSDV_CONTAINER`。
-
-## 離線發放
-
-五十台筆電透過同一個無線基地台下載 14 GB，會浪費掉一整個早上。請改為把映像檔
-匯出成檔案並在本地端提供：
+若要安裝在許多機器上，請匯出映像檔一次，再於區域網路上提供：
 
 ```bash
-./docker/desktop/export-images.sh          # 兩種架構
-cd /srv/autosdv && ./docker/desktop/serve-images.sh
+OUT_DIR=/srv/autosdv ./docker/desktop/export-images.sh          # 兩種架構
+./docker/desktop/serve-images.sh /srv/autosdv                   # 印出位址
 ```
 
-它會印出一個可以寫在白板上的網址。每位學生下載自己筆電對應的檔案——檔名寫的是
-*"Apple Silicon Mac"* 而不是 *"arm64"*——然後載入：
+`AUTOSDV_IMAGE` 或 `AUTOSDV_VARIANT` 可選擇另一個映像檔。匯出內容還包含 COSS Park 的錄製（`ROSBAG=0` 會略過它）與一份 `READ-ME-FIRST.txt`。每位使用者下載適合自己機器的檔案並載入；之後啟動腳本就不會拉取任何東西：
+
+| 機器 | 檔案 |
+|---|---|
+| Windows、Linux、Intel Mac | `AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz` |
+| Apple Silicon Mac | `AutoSDV-for-Apple-Silicon-Mac.tar.gz` |
 
 ```bash
-docker load < autosdv-desktop-arm64.tar.gz
+docker load -i AutoSDV-for-Apple-Silicon-Mac.tar.gz
 ```
 
-啟動腳本接著會在本機找到映像檔，不會再下載。
+## 限制
 
-## 這個容器不適用於什麼
-
-- **車輛本體。** 容器沒有可以溝通的感測器驅動程式，而 Jetson 使用的是真正的
-  安裝方式。請見[軟體安裝](../getting-started/installation/overview.md)。
-- **感知（Perception）。** TensorRT engine 沒有預先建置，也沒有 GPU 可以執行；
-  工作坊的模擬不會啟動感知模組。
-- **`pose_source:=cuda_ndt`**，那是真實機器上的預設值，執行時需要 NVIDIA GPU。
-  在容器中請使用 `pose_source:=ndt`。
-
-## 下一步
-
-- [1. 第一次執行](../tutorial/01-first-run.md) — 教學，在容器中完全適用
-- [你需要什麼樣的機器](../getting-started/requirements.md) — 如果你更想直接安裝在主機上
-- [執行環境](../concepts/environment.md) — 那兩行 `source` 為何存在；啟動
-  腳本開啟的每個 shell 都已經幫你做好了
+- **車輛。** 在車上執行 AutoSDV 時，請使用[原生安裝](../getting-started/installation/overview.md)。
+- **`pose_source:=cuda_ndt`** 需要 NVIDIA GPU。沒有的話，請使用 `pose_source:=ndt`。
+- **感知** 需要 GPU 與 TensorRT 引擎，而映像檔不含這些引擎。請使用 `launch_perception:=false`。
+- **缺少地圖會讓地圖載入器當掉。** 當 `map_path` 中沒有地圖時，`lanelet2_map_loader` 會以 `killed by signal 11` 結束；在 `:sim` 中，請檢查 `data` 掛載。

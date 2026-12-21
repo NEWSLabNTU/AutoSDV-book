@@ -1,103 +1,40 @@
 <!--
 Translation Metadata:
 - Source file: imu.md
-- Last synced: 2026-11-02
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # IMU 感測器
 
-車輛 IMU 來源的配置詳情。
+各車使用 ZED X Mini 內建的 IMU（`imu_source:=zed`）：加速度計與陀螺儀，以 100 Hz 發佈。
 
-## 支援的 IMU
-
-車輛的 IMU 是 ZED X Mini 相機內建的那一顆：6 軸（加速度計與陀螺儀）感測器，
-與相機同步，以 400 Hz 發布。以 `imu_source:=zed` 選用，每個感測器套件都是如此。
-
-## ZED 內建 IMU
-
-### 硬體
-
-**整合**於 ZED X Mini 相機中
-**規格**：BMI088（或類似）、400 Hz、±16g 加速度計、±2000°/s 陀螺儀
-
-### 運作方式
+## 資料流
 
 ```
-ZED Camera Driver → /sensing/camera/zedxm/imu/data
-                    ↓ (relay node)
-                 /sensing/imu/zed/imu_raw → Autoware EKF
+ZED driver            /sensing/camera/zedxm/imu/data
+  -> imu_corrector    /sensing/imu/imu_data
+  -> gyro_odometer    twist for the EKF
 ```
 
-### 在 ZED 配置中啟用
+`imu_corrector` 會減去該車的陀螺儀偏差。`pointcloud_backend:=cuda` 的點雲去畸變也會讀取 `/sensing/imu/imu_data`。
 
-```yaml
-sensors.sensors_image_sync: true    # Sync with camera frames
-sensors.publish_imu_tf: true         # Publish TF transform
-```
+## 參數
 
-### IMU 中繼配置
+| 設定 | 檔案 |
+|---|---|
+| 發佈頻率，`sensors.sensors_pub_rate: 100.`（最高 400） | `zed_wrapper/config/common_stereo.yaml` |
+| 陀螺儀偏差與標準差 | 該車的 `autosdv_sensor_kit/imu_corrector.param.yaml` |
+| IMU 主題的 Reliable QoS | `autosdv_sensor_kit_launch/config/zed_imu_qos.yaml` |
+| 關閉相機串流，用於 `camera_model:=none` | `autosdv_sensor_kit_launch/config/zed_imu_minimal.yaml` |
 
-```xml
-<node pkg="topic_tools" exec="relay" name="zed_imu_relay">
-  <remap from="/sensing/camera/zedxm/imu/data" to="/sensing/imu/zed/imu_raw"/>
-</node>
-```
+該車的 `imu_corrector.param.yaml` 位於 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/` 中。它開頭的註解會說明偏差是否在那台車上量測過。
 
-### 優點
+## 座標系
 
-- **出廠校正**：無需手動校正
-- **同步**：與相機畫面硬體同步（精確時間戳記）
-- **高速率**：400 Hz
-- **穩定**：專業級感測器、漂移少
+訊息位於座標系 `zedxm_imu_link` 中。到它的轉換由 ZED 驅動程式發佈（`sensors.publish_imu_tf`），發佈在 `/tf` 上；相機只為了 IMU 而執行時，則發佈在 `/tf_static` 上。它不在 `sensor_kit_calibration.yaml` 中。沒有那個轉換，`imu_corrector` 會丟棄每一則訊息。
 
-### 測試
+`gyro_bias_estimator` 也會執行，並回報陀螺儀偏差的診斷。
 
-```bash
-# Launch ZED camera
-ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedxm
-
-# Verify IMU topic
-ros2 topic list | grep imu
-# Expected: /zedxm/zed_node/imu/data
-
-# Check rate
-ros2 topic hz /zedxm/zed_node/imu/data  # ~400 Hz
-```
-
-### 疑難排解
-
-**無 IMU 資料**：
-- 檢查 ZED 配置中的 `sensors.sensors_image_sync: true`
-- 驗證 ZED SDK 版本支援 IMU（5.1.2+）
-- 並非所有 ZED 型號都有內建 IMU
-
-**中繼不運作**：
-- 檢查中繼節點是否執行：`ros2 node list | grep relay`
-- 驗證主題是否存在：`ros2 topic list | grep imu`
-
-## IMU 資料格式
-
-IMU 發布標準的 `sensor_msgs/Imu`：
-
-```yaml
-header:
-  stamp: {sec, nanosec}
-  frame_id: "zed_imu_link"
-
-orientation: {x, y, z, w}           # Quaternion
-angular_velocity: {x, y, z}         # rad/s
-linear_acceleration: {x, y, z}      # m/s²
-```
-
-## 快速參考
-
-```bash
-# ZED IMU
-ros2 topic hz /sensing/imu/zed/imu_raw
-ros2 topic echo /sensing/camera/zedxm/imu/data --once
-
-# Verify relay
-ros2 node list | grep relay
-```
+當原始主題有資料而 `/sensing/imu/imu_data` 沒有時，參閱[感測器疑難排解](./troubleshooting.md#imu)。

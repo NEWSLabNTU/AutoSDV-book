@@ -1,177 +1,146 @@
 <!--
 Translation Metadata:
 - Source file: adding-sensor.md
-- Last synced: 2026-01-09
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 新增感測器
 
-將新感測器整合到 AutoSDV 的快速檢查清單。
+讓 AutoSDV 支援一種它尚未支援的感測器的檢查清單。[整合範例](./integration-walkthrough.md)會跟著一種感測器（Robin-W）走過相同的檔案；請先閱讀它。
 
-## 開始之前
+在以下路徑中，`<kit>` 是 `src/sensor_kit/autosdv_sensor_kit_launch`，`<car>` 是 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>`。
 
-**先了解系統**：閱讀[整合範例](./integration-walkthrough.md)以了解 Robin-W LiDAR 是如何整合的。這能讓您完整了解感測器在 AutoSDV 中的運作方式。
+## 需求
 
-**先決條件**：
-- 實體感測器硬體
-- 感測器規格（電源、介面、資料格式）
-- ROS 2 驅動程式套件（供應商提供或自訂）
+- 感測器本身，且已知其電源、介面與資料格式
+- 一個 ROS 2 驅動程式套件，由廠商提供或由你自行撰寫
 
 ## 整合檢查清單
 
-### 1. 讓驅動程式運作
+### 1. 驅動程式
+
+把驅動程式加入為子模組，並在更動 AutoSDV 之前先單獨執行它：
 
 ```bash
-# Add driver package to src/sensor_component/external/
-cd src/sensor_component/external/
-git submodule add <driver_repository_url>
-
-# Build standalone
-colcon build --packages-select <driver_package>
+cd ~/AutoSDV
+git submodule add <driver_repository_url> src/sensor_component/external/<driver>
+colcon build --base-paths src --symlink-install \
+    --cmake-args -DCMAKE_BUILD_TYPE=Release --packages-select <driver_package>
 source install/setup.bash
-
-# Test independently
 ros2 launch <driver_package> <launch_file>
-
-# Verify topic publishes data
-ros2 topic hz /<sensor_topic>
-ros2 topic echo /<sensor_topic> --once
 ```
 
-✅ **檢查點**：驅動程式執行並發布資料
+在第二個終端機中，檢查頻率與一則訊息：
 
-### 2. 測量實體位置
+```bash
+ros2 topic hz /<driver_topic>
+ros2 topic echo /<driver_topic> --once
+```
 
-測量感測器相對於 `sensor_kit_base_link` 的位置：
-- X：前/後（公尺）
-- Y：左/右（公尺）
-- Z：上/下（公尺）
+### 2. 安裝位置
 
-檢查感測器是否使用非標準座標（如 Robin-W）：
-- 計算旋轉：roll、pitch、yaw（弧度）
-- 參閱[整合範例](./integration-walkthrough.md#why-the-strange-rotation)的範例
+量測感測器相對於 `sensor_kit_base_link` 的位置：`x` 向前、`y` 向左、`z` 向上，單位為公尺。如果它的軸向不是 x 向前、y 向左、z 向上，也要求出旋轉；參閱[安裝旋轉](./integration-walkthrough.md#安裝旋轉)。
 
-### 3. 加入校正
+### 3. 校正項目
 
-**檔案**：`src/sensor_kit/autosdv_sensor_kit_description/config/sensor_kit_calibration.yaml`
+每台車都有自己的校正檔。請把感測器加入 **每一台** 車的檔案以及 `config/default`：機器人描述是共用的，所以缺少該項目的車會無法啟動。
+
+**檔案**：`<car>/autosdv_sensor_kit/sensor_kit_calibration.yaml`
 
 ```yaml
 sensor_kit_base_link:
-  your_sensor_link:
-    x: 0.15       # Your measured values
+  your_sensor:
+    x: 0.15
     y: 0.0
     z: 0.20
-    roll: 0.0     # Rotation if needed
+    roll: 0.0     # 弧度
     pitch: 0.0
     yaw: 0.0
 ```
 
-### 4. 加入 URDF
+### 4. 機器人描述
 
-**檔案**：`src/sensor_kit/autosdv_sensor_kit_description/urdf/sensor_kit.xacro`
+**檔案**：`<kit>/autosdv_sensor_kit_description/urdf/sensor_kit.xacro`
 
 ```xml
-<!-- Your Sensor -->
-<link name="your_sensor_link"/>
-
 <joint name="your_sensor_joint" type="fixed">
   <origin
-    xyz="${calibration['sensor_kit_base_link']['your_sensor_link']['x']} ..."
-    rpy="${calibration['sensor_kit_base_link']['your_sensor_link']['roll']} ..."
+    xyz="${calibration['sensor_kit_base_link']['your_sensor']['x']}
+         ${calibration['sensor_kit_base_link']['your_sensor']['y']}
+         ${calibration['sensor_kit_base_link']['your_sensor']['z']}"
+    rpy="${calibration['sensor_kit_base_link']['your_sensor']['roll']}
+         ${calibration['sensor_kit_base_link']['your_sensor']['pitch']}
+         ${calibration['sensor_kit_base_link']['your_sensor']['yaw']}"
   />
   <parent link="sensor_kit_base_link"/>
-  <child link="your_sensor_link"/>
+  <child link="your_sensor"/>
 </joint>
+<link name="your_sensor"/>
 ```
 
-### 5. 加入啟動檔案
+!!! warning "這個檔案中的註解"
 
-**檔案**：`src/sensor_kit/autosdv_sensor_kit_launch/launch/<sensor_type>.launch.xml`
+    不要在這裡的 XML 註解中寫半形冒號後接空格。註解最後會進入一個啟動參數，然後堆疊就永遠無法啟動。
+
+### 5. 啟動項目
+
+**檔案**：`<kit>/autosdv_sensor_kit_launch/launch/<type>.launch.xml`，其中 `<type>` 是 `lidar`、`camera`、`imu` 或 `gnss`。以 LiDAR 為例：
 
 ```xml
-<group if="$(eval &quot;'$(var sensor_model)' == 'your_sensor'&quot;)">
-
-  <!-- Launch driver -->
-  <include file="$(find-pkg-share your_driver)/launch/your_sensor.launch.py">
-    <arg name="config" value="$(var sensor_model_param_path)/your_sensor.param.yaml"/>
+<group if="$(eval &quot;'$(var lidar_model)'=='your_sensor'&quot;)">
+  <include file="$(find-pkg-share your_driver)/launch/your_sensor.launch.xml"
+           if="$(var launch_driver)">
+    <arg name="frame_id" value="your_sensor"/>
   </include>
-
-  <!-- Remap to Autoware standard -->
-  <remap from="/<driver_topic>" to="/sensing/<type>/<name>/<data>"/>
-
 </group>
 ```
 
-### 6. 建立參數檔案
+驅動程式的 `frame_id` 必須是步驟 4 中的 link 名稱。這個檔案在 `/sensing/lidar` 命名空間中執行，所以發佈相對主題 `points` 的驅動程式，最後會位於 `/sensing/lidar/points`。請把驅動程式自己的參數放在 `<kit>/autosdv_sensor_kit_launch/config/` 中。
 
-**檔案**：`src/param/autoware_individual_params/.../your_sensor.param.yaml`
+### 6. 點雲前處理器
 
-```yaml
-/**:
-  ros__parameters:
-    frame_id: "your_sensor_link"
-    # Add sensor-specific parameters
-```
+僅適用於 LiDAR。Autoware 讀取 `/sensing/lidar/concatenated/pointcloud`，它由前處理器從原始主題產生，所以前處理器必須知道那個主題。
 
-### 7. 加入啟動引數
-
-**檔案**：`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`
+**檔案**：`<kit>/autosdv_sensor_kit_launch/launch/pointcloud_preprocessor.launch.py`
 
 ```python
-sensor_model_param = DeclareLaunchArgument(
-    'sensor_model',
-    choices=['existing', 'models', 'your_sensor'],  # Add your sensor
-)
+LIDAR_TOPICS = {
+    ...
+    "your_sensor": "/sensing/lidar/points",
+}
 ```
 
-### 8. 測試整合
+只有當它的點帶有時間偏移量（`PointXYZIRCAEDT`）時，才把該型號也加入 `DESKEWABLE`；`pointcloud_backend:=cuda` 需要它。
+
+### 7. 感測器組合
+
+選用。`lidar_model:=your_sensor` 已經可以運作。若要用一個名稱選取整組感測器，請新增一個感測器組合：在 `<kit>/autosdv_sensor_kit_launch/launch/sensing.launch.xml` 中加入一段 `suite_*` 值，從既有的組合複製而來。然後在 `<car>/autosdv.preset.yaml` 中把它設為某台車的預設值。
+
+### 8. 整合測試
 
 ```bash
-# Rebuild
 just build
-
-# Launch with your sensor
-just launch "sensor_model:=your_sensor"
-
-# Verify topic in Autoware namespace
-ros2 topic list | grep /sensing
-ros2 topic hz /sensing/<type>/<name>/<data>
-
-# Verify TF transform
-ros2 run tf2_tools view_frames
-evince frames.pdf  # Check your_sensor_link exists
-
-# Check transform values
-ros2 run tf2_ros tf2_echo sensor_kit_base_link your_sensor_link
+just launch vehicle_id:=<car> lidar_model:=your_sensor
 ```
 
-✅ **檢查點**：感測器在完整的 AutoSDV 系統中運作，資料流正確
+```bash
+ros2 topic hz /sensing/lidar/points                      # 驅動程式
+ros2 topic hz /sensing/lidar/concatenated/pointcloud     # Autoware 讀取的主題
+ros2 run tf2_ros tf2_echo sensor_kit_base_link your_sensor
+```
 
-## 常見問題
+在 RViz 中，把固定座標系設為 `base_link`：地板必須是平坦的且位於車輛下方，而站在前方的人必須出現在前方。
 
-**RViz 中方向錯誤**：
-- 驗證校正旋轉值（roll、pitch、yaw）
-- 檢查感測器座標系統與 ROS 標準
-- 參閱 Robin-W 範例的座標轉換
+## 疑難排解
 
-**找不到主題**：
-- 檢查啟動檔案中的 `<remap>`
-- 驗證驅動程式主題名稱匹配
-- 使用絕對路徑：`/sensing/...`
+| 症狀 | 檢查 |
+|---|---|
+| 點雲是旋轉的或上下顛倒 | 校正中的旋轉，以及感測器自己的軸向 |
+| 缺少原始主題 | 單獨執行驅動程式（步驟 1），再檢查網路或 USB 連接 |
+| 原始主題正常，`concatenated/pointcloud` 不正常 | `LIDAR_TOPICS` 項目（步驟 6） |
+| 沒有到感測器的轉換 | link 名稱與驅動程式的 `frame_id` 是否一致 |
+| 更改 URDF 後堆疊無法啟動 | 這台車的檔案缺少校正鍵，或註解中有半形冒號加空格 |
 
-**TF 轉換遺失**：
-- URDF 變更後重新建置：`just build`
-- 檢查 URDF 語法：`check_urdf sensor_kit.urdf`
-
-**無資料發布**：
-- 先獨立測試驅動程式
-- 檢查網路/USB 連接
-- 驗證驅動程式參數
-
-## 下一步
-
-- **感測器特定指南**：[LiDAR](./lidar.md)、[相機](./camera.md)、[IMU](./imu.md)、[GNSS](./gnss.md)
-- **疑難排解**：檢查 `play_log/latest/` 中的日誌，啟用除錯記錄
-- **文件**：為未來參考記錄您的感測器配置
+紀錄在 `play_log/latest/` 中。已支援感測器的設定：[LiDAR](./lidar.md)、[相機](./camera.md)、[IMU](./imu.md)、[GNSS](./gnss.md)。

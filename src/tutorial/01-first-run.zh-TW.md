@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: 01-first-run.md
-- Last synced: 2026-09-12
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -14,7 +14,7 @@ Translation Metadata:
 先執行它，再理解它。親眼看到成品運作，比讀關於它的說明更有價值，而本頁之後的一切
 都在拆解它。
 
-## 先檢查
+## 前置條件
 
 ```bash
 cd ~/AutoSDV
@@ -32,30 +32,30 @@ COSS NDT demo prerequisites:
   ok   play_launch
 ```
 
-出現 `warn no DISPLAY; RViz disabled (headless is fine)` 不是問題——它表示你在一台
+出現 `warn no DISPLAY; RViz disabled (headless is fine)` 不是問題：它表示你在一台
 沒有圖形工作階段的機器上，執行會在沒有視覺化的情況下繼續。
 
 如果 rosbag 不存在，下一個指令會下載它（約 2.8 GB）。如果工作空間尚未建置，請回到
 [安裝](../getting-started/installation/overview.md)。
 
-## 執行
+## 執行示範
 
 ```bash
 just demo run
 ```
 
-這需要幾分鐘，其中大部分是 157 秒的回放。它依序做以下事情：
+這需要幾分鐘，其中大部分是 157 秒的重播。它依序做以下事情：
 
 1. 若 rosbag 不存在則取得它
-2. 停掉上一次執行殘留的堆疊——兩個堆疊會爭搶同樣的主題
-3. 以 `pose_source:=cuda_ndt` 與 `use_gnss:=false` 啟動記錄回放模擬
+2. 停掉上一次執行殘留的堆疊，因為兩個堆疊會爭搶同樣的主題
+3. 以 `pose_source:=cuda_ndt` 與 `use_gnss:=false` 啟動記錄重播模擬
 4. 等待 `ndt_scan_matcher` 出現，再給那張 490 萬點的地圖 25 秒載入
 5. 啟動輪速縮放器
 6. 錄製所有定位診斷
-7. 回放 bag，並在第 8 秒植入一個已知的起始姿態
+7. 重播 bag，並在第 8 秒植入一個已知的起始姿態
 8. 印出量測數據，並**讓堆疊繼續執行**，以便你檢視
 
-## 你會看到什麼
+## 預期輸出
 
 先是設定訊息：
 
@@ -110,14 +110,14 @@ ndt publish gaps [s]: n=1394 mean=0.100 p50=0.100 p95=0.101 max=0.200
 just demo stop
 ```
 
-請用這個，而不是 `Ctrl-C` 或 `kill`。它會殺掉整個**行程群組**——啟動器、容器，以及
+請用這個，而不是 `Ctrl-C` 或 `kill`。它會殺掉整個**行程群組**：啟動器、容器，以及
 裡面的可組合節點。只殺啟動器會留下仍佔著記憶體與 GPU 的孤兒行程。之後可以確認：
 
 ```bash
 ros2 node list    # 應為空
 ```
 
-## 事後查看那次執行
+## 執行紀錄
 
 ```bash
 just demo report        # 再次顯示最近一次的量測數據
@@ -127,20 +127,20 @@ just demo list-runs
 每次執行都寫到 `tmp/demo-runs/<label>_<timestamp>/`，內含錄製的診斷 bag、匹配器
 量測 CSV、啟動紀錄與節點清單。每次都有數 GB；`just demo clean` 會刪除它們。
 
-## 如果它沒成功
+## 疑難排解
 
-**完全沒有東西啟動。** 核心 socket 緩衝區——這會擋住每一個 ROS 2 節點，不只這個
-demo：
+**完全沒有東西啟動。** 核心 socket 緩衝區：這會擋住每一個 ROS 2 節點，不只這個
+示範：
 
 ```bash
 ./setup.sh --rerun cyclonedds-sysctl
 ```
 
 **`command not found`。** 你的終端機沒有環境。參閱
-[環境與相依套件](../concepts/environment.md)。
+[環境設定](../concepts/environment.md)。
 
 **感知模組花了好幾分鐘啟動。** TensorRT 正在節點建構子內編譯引擎。它會被快取，所以
-只會發生一次——除非模型目錄不可寫入，那樣它會在每一次啟動時發生：
+只會發生一次，除非模型目錄不可寫入，那樣它會在每一次啟動時發生：
 
 ```bash
 just setup-autoware-data
@@ -150,13 +150,13 @@ just build-engines
 **它跑起來了，但 NVTL 很低而且姿態亂飄。** 植入的姿態沒有收斂。
 `just demo run-manual-init` 讓你自己在 RViz 中設定。
 
-## 剛才發生了什麼
+## 摘要
 
-你執行的是**記錄回放模擬**：真實的 Autoware 堆疊，以錄製的感測器資料取代即時硬體，
+你執行的是**記錄重播模擬**：真實的 Autoware 堆疊，以錄製的感測器資料取代即時硬體，
 全程自行估計位置。
 
 `just demo run` 是一層包裝。它藏起了啟動指令、參數、播放 rosbag 的第二個終端機，
 以及姿態植入。這份教學接下來會把它們一一揭開，從比較簡單的那種模擬開始。
 
-**接下來：** [2. 路徑規劃模擬](./02-planning-simulation.md) —— 同樣的堆疊，但拿掉
+**接下來：** [2. 路徑規劃模擬](./02-planning-simulation.md)，同樣的堆疊，但拿掉
 感測與定位，讓你單獨看規劃器。

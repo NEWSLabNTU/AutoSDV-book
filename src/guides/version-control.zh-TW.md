@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: version-control.md
-- Last synced: 2026-01-09
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -20,7 +20,7 @@ git submodule status
 >
 > 官方 Autoware 採用與我們不同的版本控制策略。請勿混淆。
 
-## 下載包含子模組的儲存庫
+## 含子模組的複製
 
 下載包含子模組的儲存庫時，務必加上 `--recursive` 選項。
 
@@ -35,7 +35,7 @@ cd AutoSDV/
 git submodule update --init --recursive
 ```
 
-## 檢查子模組
+## 子模組檢視
 
 讓我們以 `src/sensor_kit/autosdv_sensor_kit_launch` 子模組為例進行檢查。開啟 `.gitmodules`，您可以看到下方的區段。它告訴我們子模組的目錄位置以及上游 URL。
 
@@ -53,7 +53,7 @@ $ git submodule status src/sensor_kit/autosdv_sensor_kit_launch
  a1b2c3d4e5f6... src/sensor_kit/autosdv_sensor_kit_launch (heads/main)
 ```
 
-## 儲存子模組內的變更
+## 子模組提交
 
 要儲存子模組內的變更，您必須以兩步驟的方式在子模組儲存庫和母儲存庫中提交變更。
 
@@ -67,22 +67,22 @@ $ git submodule status src/sensor_kit/autosdv_sensor_kit_launch
 完整流程如下。
 
 ```sh
-# Go into the submodule and checkout the branch we want to work on.
+# 進入子模組，並切換到要工作的分支。
 cd src/sensor_kit/autosdv_sensor_kit_launch
 git checkout main
 
-# Do some work in the submodule.
-touch a_new_file  # Create a file
+# 在子模組中做一些修改。
+touch a_new_file  # 建立一個檔案
 
-# Commit and push to the upstream repo.
+# 提交並推送到上游儲存庫。
 git add a_new_file
 git commit -m 'Add a new file'
 git push
 
-# Go back to the mother repo
+# 回到母儲存庫
 cd -
 
-# Save the new commit hash on the submodule and push it to the upstream repo.
+# 儲存子模組的新提交雜湊值，並推送到上游儲存庫。
 git add src/sensor_kit/autosdv_sensor_kit_launch
 git commit -m 'Update the autosdv_sensor_kit_launch submodule'
 git push

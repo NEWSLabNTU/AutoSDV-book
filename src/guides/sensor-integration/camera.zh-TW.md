@@ -1,214 +1,99 @@
 <!--
 Translation Metadata:
 - Source file: camera.md
-- Last synced: 2026-01-09
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 相機感測器
 
-支援的相機型號配置詳情。
+ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）的設定。`camera_model:=none` 不啟動任何相機；搭配 `imu_source:=zed` 時，ZED 仍會執行，但只為了它的 IMU。
 
-## 支援的型號
-
-| 型號 | 類型 | 解析度 | 畫面速率 | 功能 | 配置 |
-|-------|------|------------|------------|----------|--------|
-| **ZED X Mini** | 立體相機 | 1920×1200 | 15-60 FPS | 深度、IMU、AI 偵測 | `camera_model:=zedxm` |
-| **USB Camera** | 單眼相機 | 不定 | 30 FPS | 基本影像 | `camera_model:=usb` |
+除非路徑另有說明，這裡提到的檔案都在 `src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/` 中。
 
 ## ZED X Mini
 
-### 先決條件
+| | |
+|---|---|
+| 連接 | 以 GMSL 連到 Jetson 中的 ZED Link Duo 擷取卡 |
+| 軟體 | ZED SDK 5.4.1；參閱 [ZED SDK 安裝](../../getting-started/installation/zed-sdk.md) |
+| 驅動程式 | `zed_components`，位於子模組 `src/sensor_component/external/zed-ros2-wrapper/` 中 |
+| 啟動檔 | `launch/zed_with_object_detection.launch.xml` |
+| 安裝座標系 | `zedxm_camera_link`，取自該車的 `sensor_kit_calibration.yaml` |
 
-**硬體**：配備 ZED Link Duo 擷取卡的 NVIDIA Jetson（GMSL 連接）
-**軟體**：ZED SDK 5.1.2（參閱安裝指南）
+### ZED 主題
 
-### 連接
+| 主題 | 內容 |
+|---|---|
+| `/sensing/camera/zedxm/rgb/color/rect/image` | 校正後的彩色影像；壓縮版本在後面加上 `/compressed` |
+| `/sensing/camera/zedxm/rgb/color/rect/camera_info` | 它的相機資訊 |
+| `/sensing/camera/zedxm/point_cloud/cloud_registered` | 彩色點雲 |
+| `/sensing/camera/zedxm/imu/data` | IMU；參閱 [IMU 感測器](./imu.md) |
+| `/sensing/camera/zedxm/obj_det/objects` | 偵測到的物件，ZED 訊息型別 |
+| `/perception/object_recognition/detection/camera_objects` | 相同的物件，以 Autoware 訊息表示 |
 
-```
-ZED X Mini → GMSL Cable → ZED Link Duo → PCIe → Jetson
-```
+影像與點雲只在有人訂閱時才發佈。
 
-驗證偵測：
-```bash
-lspci | grep NVIDIA        # Check ZED Link card
-ZED_Explorer               # Test camera with GUI
-```
+### ZED 參數
 
-### 驅動程式套件
+驅動程式依序載入這些檔案，後面的檔案會覆寫前面的：
 
-**位置**：`src/sensor_component/external/zed-ros2-wrapper/`
-**套件**：`zed_components`（可組合節點架構）
-**外掛程式**：`stereolabs::ZedCamera`
+| 檔案 | 載入時機 | 內容 |
+|---|---|---|
+| `zed_wrapper/config/common_stereo.yaml` | 一律載入 | 所有 ZED 型號共通的設定 |
+| `zed_wrapper/config/zedxm.yaml` | 一律載入 | 解析度、幀率、曝光 |
+| `config/zed_object_detection.yaml` | 開啟物件偵測時 | AutoSDV 的偵測設定 |
+| `config/zed_imu_qos.yaml` | 一律載入 | 讓 IMU 主題成為 Reliable，這是 `imu_corrector` 所要求的 |
 
-<span id="special-namespace-workaround"></span>
-### 特殊：命名空間解決方案
+| 參數 | 值 | 選項 |
+|---|---|---|
+| `general.grab_resolution` | `HD1200` | `HD1200`、`HD1080`、`SVGA`、`AUTO` |
+| `general.grab_frame_rate` | 30 | HD1200 與 HD1080：15、30、60。SVGA：最高 120 |
+| `general.pub_frame_rate` | 0（擷取頻率）；開啟物件偵測時為 15 | 最高為擷取頻率 |
+| `depth.depth_mode` | `NEURAL_LIGHT` | `NONE`、`NEURAL_LIGHT`、`NEURAL`、`NEURAL_PLUS` |
+| `depth.point_cloud_freq` | 10；開啟物件偵測時為 15 | 最高為擷取頻率 |
 
-ZED Python 啟動檔案不遵守 XML 命名空間。**解決方案**：直接在 XML 中載入可組合節點。
-
-**正確配置**：
-```xml
-<!-- Container with ABSOLUTE namespace -->
-<node_container
-  pkg="rclcpp_components"
-  exec="component_container_isolated"
-  name="zed_container"
-  namespace="/sensing/camera/zedxm">  <!-- Starts with / -->
-</node_container>
-
-<!-- Load composable node -->
-<load_composable_node target="/sensing/camera/zedxm/zed_container">
-  <composable_node pkg="zed_components" plugin="stereolabs::ZedCamera" ...>
-</load_composable_node>
-```
-
-這會正確地在 `/sensing/camera/zedxm/*` 建立主題。
-
-### 內建 IMU
-
-ZED 具有整合的 6 軸 IMU（400 Hz，出廠校正）。
-
-**在 ZED 配置中啟用**：
-```yaml
-sensors.sensors_image_sync: true
-sensors.publish_imu_tf: true
-```
-
-**IMU 中繼模式**：
-```
-ZED Driver → /sensing/camera/zedxm/imu/data
-               ↓ (relay node)
-          /sensing/imu/zed/imu_raw → Autoware EKF
-```
-
-中繼配置：
-```xml
-<node pkg="topic_tools" exec="relay" name="zed_imu_relay">
-  <remap from="/sensing/camera/zedxm/imu/data" to="/sensing/imu/zed/imu_raw"/>
-</node>
-```
+`depth_mode: NONE` 也會關閉位置追蹤與物件偵測。
 
 ### 物件偵測
 
-ZED SDK 包含基於 AI 的物件偵測（人員、車輛、動物）。
+`enable_zed_object_detection:=true` 或 `false` 會覆寫感測器組合：`robin_zed` 與 `vlp32c_zed` 會開啟它，`vlp16_zed` 則保持關閉。`config/zed_object_detection.yaml` 中的設定：
 
-**啟用**：
-```xml
-<param name="object_detection.od_enabled" value="true"/>
-<param name="object_detection.model" value="MULTI_CLASS_BOX_MEDIUM"/>
-<param name="object_detection.confidence_threshold" value="50.0"/>
-```
+| 參數 | 值 |
+|---|---|
+| `object_detection.detection_model` | `MULTI_CLASS_BOX_ACCURATE`（另有 `_MEDIUM`、`_FAST`） |
+| `object_detection.max_range` | 20 m |
+| `object_detection.class.<class>.enabled` | people、vehicle、animal |
+| `object_detection.class.<class>.confidence_threshold` | 這三類皆為 40 |
 
-**輸出**：`/sensing/camera/zedxm/obj_det/objects`（ZED 格式）
+SDK 4 的參數名稱（`model`、`mc_people`、單一的 `confidence_threshold`）已不存在。
 
-**停用以提升效能**：
-```bash
-just launch "enable_zed_object_detection:=false"
-```
+### 命名空間的變通做法
 
-### 配置選項
+wrapper 自己的 `zed_camera.launch.py` 會忽略引入它的 XML 啟動檔的命名空間。因此，感測器套件自行把組件 `stereolabs::ZedCamera` 載入到容器 `/sensing/camera/zedxm/zed_container` 中。在你自己的啟動檔中也請這樣做。
 
-**深度模式**：
-```yaml
-depth.depth_mode:
-  NEURAL        # Best quality (GPU-intensive)
-  ULTRA         # High quality
-  QUALITY       # Standard
-  PERFORMANCE   # Fast
-```
+這個容器啟動時不帶 `DISPLAY` 與 `LD_PRELOAD`，因為在使用 VNC 顯示器或載入 VirtualGL 時，ZED 的擷取函式庫會無法開啟相機。
 
-**畫面速率**：
-```yaml
-general.grab_frame_rate: 15  # or 30, 60
-```
-
-**解析度**：
-```yaml
-general.grab_resolution:
-  HD2K    # 2208×1242 (highest)
-  HD1080  # 1920×1080
-  HD720   # 1280×720
-  VGA     # 672×376 (lowest latency)
-```
-
-### 獨立測試
+### ZED 工具
 
 ```bash
-# ZED SDK test
-ZED_Explorer
-
-# ROS 2 wrapper test
-ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedxm
-
-# Verify topics
-ros2 topic list | grep zedxm
-ros2 topic hz /zedxm/zed_node/rgb/image_rect_color  # ~15-30 Hz
+just tool zed        # 僅 ZED 節點，主題前綴為 /zedxm/zed_node
+ZED_Explorer         # 即時畫面，來自 SDK
+ZED_Calibration      # 校正工具，來自 SDK
 ```
-
-### 疑難排解
-
-**未偵測到相機**：
-- 檢查 `lspci | grep NVIDIA` 顯示 ZED Link
-- 檢查 `/usr/local/zed/settings/version.txt` 顯示 5.1.2
-- 將相機和 Jetson 重新啟動
-
-**命名空間錯誤**：
-- 使用可組合節點載入（不要使用 Python 啟動檔案）
-- 使用絕對命名空間 `/sensing/camera/zedxm`
-
-**VNC 問題**：
-- 使用 TurboVNC + VirtualGL 進行硬體加速
-- 標準 VNC 不支援 GPU
 
 ## USB 相機
 
-### 硬體
+`camera_model:=usb` 會啟動四個 `gscam` 節點，每台相機一個：
 
-- 標準 USB 網路攝影機（UVC 相容）
-- 透過 USB 連接到 Jetson
-- 偵測為 `/dev/video*`
+| 相機 | 裝置 | 影像主題 | 設定 |
+|---|---|---|---|
+| 前 | `/dev/video0` | `/sensing/camera/front/image_raw` | `config/usb_camera_front.yaml` |
+| 後 | `/dev/video1` | `/sensing/camera/rear/image_raw` | `config/usb_camera_rear.yaml` |
+| 左 | `/dev/video2` | `/sensing/camera/left/image_raw` | `config/usb_camera_left.yaml` |
+| 右 | `/dev/video3` | `/sensing/camera/right/image_raw` | `config/usb_camera_right.yaml` |
 
-### 驅動程式
+`camera_info` 與每個影像主題並列。前方相機的設定是 1920x1080、30 Hz，由 Jetson 的硬體解碼器解碼。裝置是每個檔案中 `gscam_config` 管線的一部分：請在那裡更改。`v4l2-ctl --list-devices` 會列出相機。
 
-**套件**：`v4l2_camera`
-**安裝**：`sudo apt install ros-humble-v4l2-camera`
-
-### 配置
-
-```xml
-<node pkg="v4l2_camera" exec="v4l2_camera_node" name="usb_camera">
-  <param name="video_device" value="/dev/video0"/>
-  <param name="image_size" value="[640, 480]"/>
-  <param name="pixel_format" value="YUYV"/>
-  <param name="camera_frame_id" value="usb_camera_link"/>
-</node>
-```
-
-### 獨立測試
-
-```bash
-# List available cameras
-v4l2-ctl --list-devices
-
-# Test camera
-ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video0
-```
-
-## 快速參考
-
-```bash
-# ZED SDK tools
-ZED_Explorer                                      # Live view
-ZED_Calibration                                   # Calibration tool
-cat /usr/local/zed/settings/version.txt           # Check SDK version
-
-# Topic verification
-ros2 topic list | grep /sensing/camera
-ros2 topic hz /sensing/camera/zedxm/rgb/image_rect_color
-ros2 topic echo /sensing/camera/zedxm/imu/data --once
-
-# USB camera
-v4l2-ctl --list-devices
-ros2 topic echo /image_raw --once
-```
+它們的姿態是 `sensor_kit_calibration.yaml` 中的 `usb_camera_*` 項目，都是標稱值。

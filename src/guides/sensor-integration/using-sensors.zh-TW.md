@@ -1,169 +1,83 @@
 <!--
 Translation Metadata:
 - Source file: using-sensors.md
-- Last synced: 2026-01-09
+- Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 使用感測器
 
-本指南說明如何使用不同的感測器配置啟動 AutoSDV。
+感測器組合、每台車選用哪一種，以及感測器發佈什麼。若要在車上啟動感測器並逐一檢查，請依照[感測器啟動](../../tutorial/08-bring-up-sensors.md)進行。
 
-## 感測器套件
+## 各車預設值
 
-AutoSDV 支援稱為**感測器套件**的預定義感測器組合。每個套件都是經過測試且能良好協同運作的感測器組合。
+`vehicle_id` 會選擇 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`，其中的 `autosdv.preset.yaml` 會設定感測器組合：
 
-| 感測器套件 | 光達 | 相機 | IMU | GNSS | 使用情境 |
-|--------------|-------|--------|-----|------|----------|
-| `robin_zed` | Robin-W | ZED X Mini | ZED IMU | u-blox ZED-F9R | **建議** - 完整戶外套件 |
-| `vlp32c_zed` | Velodyne VLP-32C | ZED X Mini | ZED IMU | u-blox ZED-F9R | 替代光達選項 |
-| `cube1_zed` | Blickfeld Cube1 | ZED X Mini | ZED IMU | u-blox ZED-F9R | 固態光達選項 |
+| `vehicle_id` | `sensor_suite` | `use_gnss` |
+|---|---|---|
+| `car_a` | `vlp16_zed` | `false` |
+| `car_b` | `robin_zed` | `false` |
+| `car_c` | `robin_zed` | `false` |
 
-## 快速入門
+同一個資料夾的 `autosdv_sensor_kit/` 中放著該車的校正：
 
-### 使用感測器套件啟動
+| 檔案 | 內容 |
+|---|---|
+| `sensors_calibration.yaml` | `base_link` 到 `sensor_kit_base_link` |
+| `sensor_kit_calibration.yaml` | `sensor_kit_base_link` 到每個感測器座標系 |
+| `imu_corrector.param.yaml` | 陀螺儀偏差與標準差 |
 
-```bash
-# Launch with Robin-W LiDAR + ZED camera (recommended)
-just launch "sensor_suite:=robin_zed"
+每個檔案開頭的註解會說明其數值是否在那台車上量測過。
 
-# Launch with Velodyne LiDAR + ZED camera
-just launch "sensor_suite:=vlp32c_zed"
+## 感測器組合
 
-# Launch with Blickfeld LiDAR + ZED camera
-just launch "sensor_suite:=cube1_zed"
-```
+`sensor_suite` 一次設定所有感測器（`autosdv_sensor_kit_launch/launch/sensing.launch.xml`）：
 
-### 驗證感測器運作
+| `sensor_suite` | `lidar_model` | `camera_model` | `imu_source` | `gnss_receiver` | `use_gnss` | ZED 物件偵測 |
+|---|---|---|---|---|---|---|
+| `robin_zed` | `robin-w` | `zedxm` | `zed` | `ublox` | `true` | 開啟 |
+| `vlp16_zed` | `vlp16` | `zedxm` | `zed` | `ublox` | `false` | 關閉 |
+| `vlp32c_zed` | `vlp32c` | `zedxm` | `zed` | `ublox` | `true` | 開啟 |
+| `vlp32c_zed_imu` | `vlp32c` | `none` | `zed` | `ublox` | `true` | 關閉 |
+| `cube1_usb` | `cube1` | `usb` | `mpu9250` | `ublox` | `true` | 關閉 |
+| `custom` | `vlp32c` | `zedxm` | `mpu9250` | `garmin` | `true` | 關閉 |
 
-啟動後，檢查感測器是否正在發布資料：
+車輛的預設組態會覆寫感測器組合的 `use_gnss`，所以除非你傳入 `use_gnss:=true`，否則三台車的 GNSS 都是關閉的。`mpu9250` 是一顆外接 IMU，目前的車輛並未搭載：使用 `cube1_usb` 或 `custom` 時，請傳入 `imu_source:=zed`。`robin_zed_mpu` 與 `vlp32c_zed_mpu` 兩種組合與 `robin_zed` 及 `vlp32c_zed` 的差別只在那顆 IMU。
 
-```bash
-# Check all sensor topics
-ros2 topic list | grep /sensing
+## 感測器覆寫
 
-# Check LiDAR data rate (should be ~10 Hz)
-ros2 topic hz /sensing/lidar/robin_lidar/points_raw
-
-# Check camera images (should be ~15 Hz)
-ros2 topic hz /sensing/camera/zedxm/rgb/image_rect_color
-
-# Check IMU data (should be ~400 Hz)
-ros2 topic hz /sensing/imu/zed/imu_raw
-
-# Check GNSS position (should be ~5 Hz)
-ros2 topic hz /sensing/gnss/ublox/nav_sat_fix
-```
-
-### 在 RViz 中視覺化
+個別參數會覆寫感測器組合：
 
 ```bash
-# Open RViz with AutoSDV configuration
-just tool rviz
+just launch "vehicle_id:=car_b use_gnss:=true"
+just launch "vehicle_id:=car_b camera_model:=none"
+just launch "vehicle_id:=car_a enable_zed_object_detection:=true"
 ```
 
-您應該會看到：
-- 來自光達的點雲（白色/彩色點）
-- 相機影像疊加
-- 地圖中的車輛姿態
-- 顯示感測器位置的 TF 框架
+這些參數與可用值在[選擇感測器](../../running/on-the-vehicle.md#選擇感測器)中。
 
-## 常見情境
+## 主題
 
-### 使用 RTK GPS 的戶外環境
+| 感測器 | 主題 | `header.frame_id` | 頻率 |
+|---|---|---|---|
+| Robin-W，原始 | `/sensing/lidar/iv_points` | `robin_w` | 10 Hz |
+| VLP-16，原始 | `/sensing/lidar/velodyne_points` | `vlp16` | 10 Hz |
+| VLP-32C，原始 | `/sensing/lidar/velodyne_points` | `vlp32c` | 10 Hz |
+| Cube1，原始 | `/sensing/lidar/bf_lidar/points_raw` | `cube1` | |
+| 任何 LiDAR，前處理後 | `/sensing/lidar/concatenated/pointcloud` | `base_link` | 與原始頻率相同 |
+| ZED 影像 | `/sensing/camera/zedxm/rgb/color/rect/image` | | 開啟物件偵測時 15 Hz，否則 30 Hz |
+| ZED IMU，原始 | `/sensing/camera/zedxm/imu/data` | | 約 100 Hz |
+| IMU，已修正 | `/sensing/imu/imu_data` | | 與原始頻率相同 |
+| u-blox 定位解 | `/sensing/gnss/ublox/nav_sat_fix` | `gnss_base_link` | 設定為 10 Hz |
+| 地圖座標系中的 GNSS 姿態 | `/sensing/gnss/pose_with_covariance` | | |
+| 輪速 | `/vehicle/status/velocity_status` | `base_link` | 20 Hz |
 
-對於使用 RTK 修正的高精度戶外定位：
+ZED 只在有人訂閱影像時才發佈它。
 
-```bash
-# Enable NTRIP for RTK positioning
-just launch "sensor_suite:=robin_zed use_ntrip:=true"
-```
+## 相關頁面
 
-這會連接到 e-GNSS Taiwan VRS 以獲得約 2 公分精度的 GPS。
-
-### 室內（無 GPS）
-
-對於無 GPS 訊號的室內操作：
-
-```bash
-# Disable GPS, use NDT localization only
-just launch "sensor_suite:=robin_zed use_gnss:=false"
-```
-
-您需要在 RViz 中使用「2D Pose Estimate」工具手動設定初始姿態。
-
-## 自訂感測器選擇
-
-除了使用預定義套件，您還可以選擇個別感測器：
-
-```bash
-# Custom combination
-just launch "lidar_model:=robin-w camera_model:=zedxm imu_source:=zed gnss_receiver:=ublox"
-
-# Minimal setup (LiDAR only)
-just launch "lidar_model:=robin-w camera_model:=none imu_source:=zed use_gnss:=false"
-```
-
-### 可用選項
-
-**光達型號：**
-- `robin-w` - Robin-W 固態光達，水平 120°（不是 360°）
-- `vlp32c` - Velodyne VLP-32C
-- `cube1` - Blickfeld Cube1
-
-**相機型號：**
-- `zedxm` - ZED X Mini 立體相機（預設）
-- `usb` - USB 網路攝影機
-- `none` - 無相機
-
-**IMU 來源：**
-- `zed` - ZED 內建 IMU（預設）
-
-**GNSS 接收器：**
-- `ublox` - u-blox ZED-F9R（支援 RTK，預設）
-- `garmin` - Garmin GPS 18x（標準 GPS）
-- `septentrio` - Septentrio 接收器
-
-## 疑難排解
-
-### 無感測器資料
-
-**檢查主題是否存在：**
-```bash
-ros2 topic list | grep /sensing
-```
-
-如果主題缺失，感測器驅動程式可能無法啟動。檢查日誌：
-```bash
-# View latest logs
-tail -f play_log/latest/*.log
-```
-
-### 未偵測到感測器
-
-**檢查硬體連接：**
-```bash
-# For LiDAR (check network)
-ping 172.168.1.10  # Robin-W
-ping 192.168.1.201  # Velodyne
-
-# For camera (check ZED SDK)
-ZED_Explorer
-
-# For GNSS (check USB device)
-ls -l /dev/ublox-gps
-```
-
-### RViz 中的轉換錯誤
-
-如果 RViz 顯示「No transform from X to Y」，請重新建置專案：
-```bash
-just build
-```
-
-## 下一步
-
-- **了解感測器如何整合**：[整合範例](./integration-walkthrough.md)
-- **配置特定感測器**：[光達](./lidar.md)、[相機](./camera.md)、[IMU](./imu.md)、[GNSS](./gnss.md)
-- **新增感測器**：[新增感測器指南](./adding-sensor.md)
+- 各感測器：[LiDAR](./lidar.md)、[相機](./camera.md)、[IMU](./imu.md)、[GNSS](./gnss.md)
+- [感測器能力對照表](../../reference/hardware/sensor-capability-matrix.md)：並排比較各款 LiDAR
+- [感測器疑難排解](./troubleshooting.md)
+- [新增感測器](./adding-sensor.md)
