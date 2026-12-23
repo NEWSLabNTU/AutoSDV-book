@@ -1,14 +1,14 @@
 # Planning Recipes for Small Lanes
 
 Four Autoware mechanisms cover most of what a project asks of the planner on a small car:
-changing speed, turning round, parking at the side, and passing an obstacle. For each:
-the mechanism and its file, how AutoSDV's shipped values behave in 1 m lanes, the changes
-that worked, and the pitfalls.
+changing speed, turning round, parking at the side, and passing an obstacle. For each: the
+mechanism and its file, how AutoSDV's shipped values behave in 1 m lanes, the changes that
+worked, and the pitfalls.
 
 !!! note "Tested in simulation, not on the car"
     Every value here was tested in simulation with AutoSDV's
-    [RC planning files](settings.md#rc-planning-files), at 3-5 km/h, on the example map below and on a straight test
-    lane. They are a starting point for your own tests, not values tuned for a car.
+    [RC planning files](settings.md#rc-planning-files), at 3-5 km/h. They are a starting
+    point for your own tests, not values tuned for a car.
 
 The files are in two places ([Setting Resolution](settings.md#rc-planning-files) says why):
 
@@ -17,8 +17,8 @@ The files are in two places ([Setting Resolution](settings.md#rc-planning-files)
 | `velocity_smoother`, `trajectory_checker`, `goal_planner` `.param.yaml` | [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning), the car's own values (a submodule) |
 | `obstacle_stop`, `static_obstacle_avoidance` `.param.yaml` | [`src/launcher/autosdv_launch/config/planning/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/planning), Autoware's values |
 
-Nodes read parameters at start: edit, then restart the stack. `ros2 param set` on a
-running node worked for some parameters and not others; do not rely on it.
+Nodes read parameters at start: edit, then restart the stack. Do not rely on `ros2 param
+set` on a running node; it works for some parameters and not others.
 
 ## Example Map
 
@@ -55,35 +55,25 @@ smoother turns into a profile within acceleration, jerk and curvature limits:
 
 `autosdv.launch.yaml` starts the overall limit's node (off with `use_speed_limit:=false`);
 the planning and RC simulators do not, so there only the lanelet limits and RViz cap the
-speed. A limit set from RViz also lands on `max_velocity_default`; the speed-limit node
-adopts and republishes it until the YAML file next changes, when the file wins again.
+speed. A limit set from RViz also lands on `max_velocity_default` and holds until the YAML
+file next changes, when the file wins again.
 
 ![Speed layers over one run](../../figures/guides/customizing/speed-layers.webp)
 
 *One run on the example map, lanelet 1047 set to 4 km/h: the commanded speed follows the
 lowest limit, and every change is a ramp.*
 
-| leg | file | RViz | lanelet | commanded |
-|---|---|---|---|---|
-| out | 3 km/h | - | 10 km/h | 0.83 m/s (3 km/h) |
-| out | file changed to 1.5 | - | 10 | 0.42 m/s, settled in about 2 s |
-| out | 1.5 | 6 km/h | 10 | 1.67 m/s (6 km/h): RViz overrides |
-| back | 1.5 | 6 | 4 | 1.11 m/s (4 km/h): the lanelet is lower |
-| back | file changed to 2 | (overridden) | 4 | 0.56 m/s (2 km/h): the file change wins |
-
 **Pitfalls.**
 
-- A speed change is a ramp, not a step: the smoother limits acceleration and jerk.
 - The smoother's curve slowdown never triggers at these speeds (`min_curve_velocity`
-  2.0 m/s exceeds any limit you will set), so the car does not slow for a U-turn by
-  itself; at 6 km/h it took the turn on the lane's outer edge. Give tight turns a lower
-  lanelet limit.
+  2.0 m/s exceeds any limit you will set), so the car does not slow for a U-turn by itself;
+  at 6 km/h it took the turn on the lane's outer edge. Give tight turns a lower lanelet
+  limit.
 - Two people setting limits (RViz and the file) confuses; agree on one.
 
 **Further reading.** Autoware
-[velocity_smoother](https://autowarefoundation.github.io/autoware_core/main/planning/autoware_velocity_smoother/);
-Y. Shimizu et al., "Jerk Constrained Velocity Planning for an Autonomous Vehicle: Linear
-Programming Approach", ICRA 2022; the lanelet
+[velocity_smoother](https://autowarefoundation.github.io/autoware_core/main/planning/autoware_velocity_smoother/)
+and the lanelet
 [`speed_limit` tag](https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/main/autoware_lanelet2_extension/docs/lanelet2_format_extension.md).
 
 ## Routes, U-Turns and AD API Scripting
@@ -100,46 +90,35 @@ $$
 (`autosdv_vehicle_description/config/vehicle_info.param.yaml`). **Nothing in planning
 rejects a U-turn lanelet tighter than that.**
 
-**Shipped behaviour.** On the example map (0.9 m U-turn) the shipped values drive the turn:
-a single-goal route and a route with a waypoint on the return leg both arrived, without
-validator or control warnings. Steering saturated through the turn and the driven radius
-was 0.90 m: a 0.9 m U-turn is at the edge of what the car can do.
+**Shipped behaviour.** On the example map the shipped values drive the 0.9 m U-turn, with
+the steering saturated: a 0.9 m U-turn is at the edge of what the car can do.
 
 ![U-turn chords and a too-tight lanelet](../../figures/guides/customizing/uturn-radius.webp)
 
 *Left: with 4 m resampling, the velocity smoother cuts a 0.9 m U-turn into chords. Right:
 a 0.7 m lanelet, driven: the car is still limited to about 0.9 m and leaves the lane.*
 
-**Why the resampling interval was changed, and what it teaches.** With Autoware's upstream
-value the same route failed: the car drove about 2 m and stopped for good, with
-`planning_validator: trajectory_validation_relative_angle` in the diagnostics and
-`planning trajectory yaw angle varies too fast` in the log. The velocity smoother resamples
-densely for the first 2 s and beyond that every `sparse_min_interval_distance`, 4 m
-upstream. Four-metre chords cut a 0.9 m semicircle into a few segments whose heading jumps
-exceed the validator's 2.0 rad limit, and the emergency stop holds the car before the
-turn. A corridor loop's 90° corners survive 4 m chords; a 180° turn does not.
-
-The lesson generalises: **a value sized for a full-size car can break a small car in a
-way that surfaces in a different module from the one at fault.**
+**The resampling change.** Beyond its first 2 s, the velocity smoother resamples the path
+every `sparse_min_interval_distance`, 4 m in Autoware. Four-metre chords cut a 0.9 m
+semicircle into segments whose heading jumps exceed the planning validator's 2.0 rad
+limit, and the car stops for good before the turn, with
+`planning_validator: trajectory_validation_relative_angle` in the diagnostics. A value
+sized for a full-size car can break a small car in a module other than the one at fault.
 
 | file | parameter | Autoware | AutoSDV |
 |---|---|---|---|
 | `velocity_smoother.param.yaml` | `sparse_min_interval_distance` | 4.0 | 0.5 (marked `AutoSDV rc:`) |
 
-Disabling the check (`trajectory_checker.param.yaml`,
-`trajectory_checker.relative_angle.enable: false`) also lets the car through, but removes a
-safety check rather than the cause.
+Disabling the check (`trajectory_checker.relative_angle.enable: false`) also lets the car
+through, but removes a safety check rather than the cause.
 
 **Pitfalls.**
 
-- With a 0.7 m U-turn the car never moved until `post_sparse_min_interval_distance` was
-  also lowered (1.0 to 0.2); it then arrived but, still limited to about 0.9 m, ran wide
-  with part of its body about 0.2 m outside the lane, without warning. Check the turn
-  radius on paper before drawing it.
+- The car cannot follow a U-turn tighter than 0.88 m: driven on a 0.7 m lanelet, it put
+  part of its body about 0.2 m outside the lane, without warning. Check the radius on paper
+  before drawing it.
 - The goal must lie in a lanelet *before* the start's lanelet on the route (one goal per
   lap); on a round trip, put it on the return lanelet.
-- The trajectory checker's curvature limit (1.2) never fired in these tests; it is not
-  what stops a too-tight turn.
 
 **Scripting a route.** Everything RViz does is an AD API service, so a run can be repeated
 exactly:
@@ -161,9 +140,7 @@ state topics show when each step took effect. In Python,
 [`scripts/testing/rc_sim/smoke.py`]([[ autosdv_src ]]/scripts/testing/rc_sim/smoke.py) makes the route and engage calls and waits on the
 state topics.
 
-**Further reading.** F. Poggenhans et al., "Lanelet2: A high-definition map framework for
-the future of automated driving", ITSC 2018; J. Kong et al., "Kinematic and dynamic
-vehicle models for autonomous driving control design", IV 2015; Autoware
+**Further reading.** Autoware
 [MPC lateral controller](https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/).
 
 ## Road-Side Parking
@@ -197,13 +174,10 @@ a 1.0 m lane.
 | `goal_planner.goal_search.lateral_offset_interval` | 0.5 | 0.1 |
 | `goal_planner.goal_search.goal_search_interval` | 2.0 | 0.5 |
 
-With these, a round trip with the goal beside the start parked 0.28 m toward the wall,
-0.17 m before the requested goal, and arrived. The margin must be at least
-`lane_departure_check_expansion_margin`, or no path is found. With the shipped
-`max_lateral_offset` 1.0 and interval 0.5, the second row of candidates lies right of the
-centre line, and the planner chose one of them 4.2 m early, on the wrong side and short.
-Every run stopped 0.30-0.33 m short of the path's end (the longitudinal controller's
-smooth stop), with at most 0.02 m lateral error.
+With these, the car parked 0.28 m toward the wall, beside the requested goal. The margin
+must be at least `lane_departure_check_expansion_margin`, or no path is found. With the
+shipped lateral offset and interval, the planner can choose a candidate right of the centre
+line, on the wrong side.
 
 **The cheapest alternative.** To just stop beside the wall, give a fixed goal about 0.28 m
 off the centre line toward it: the path ends there, no goal-planner tuning needed.
@@ -217,10 +191,7 @@ off the centre line toward it: the path ends there, no goal-planner tuning neede
   on Autoware 1.5.0, and parallel parking into a tight slot needs reversing.
 
 **Further reading.** Autoware
-[goal_planner](https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_goal_planner_module/);
-J. A. Reeds, L. A. Shepp, "Optimal paths for a car that goes both forwards and
-backwards", Pacific J. Math., 1990; D. Dolgov et al., "Path Planning for Autonomous
-Vehicles in Unknown Semi-structured Environments", IJRR, 2010.
+[goal_planner](https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_goal_planner_module/).
 
 ## Obstacle Avoidance
 
@@ -232,18 +203,13 @@ Vehicles in Unknown Semi-structured Environments", IJRR, 2010.
   `obstacle_stop.param.yaml`.
 
 With `perception_preset:=lidar_only`, a box on the floor is a LiDAR cluster classified
-`UNKNOWN`, so the avoidance module's `unknown` settings apply.
-
-!!! note "Reproducing the box"
-    The RC simulator publishes an empty object list unless it is started with
-    `enable_object_recognition:=true`. [Tutorial 15](../../tutorial/15-integration-test.md)
-    places the same 0.3 m box, 0.2 m left of the centre line, from the command line and
-    measures the pass. A dummy car or pedestrian placed in RViz is judged by the margins of
-    its own class, not by the `unknown` ones below.
+`UNKNOWN`, so the avoidance module's `unknown` settings apply. In the RC simulator, start
+with `enable_object_recognition:=true`; [Tutorial 15](../../tutorial/15-integration-test.md)
+places the box used below from the command line.
 
 **Shipped behaviour in 1 m lanes.** No shift: **obstacle stop stops the car first**, about
-`stop_margin` (5 m) before the box. The avoidance module's unknown-object margins plus its
-drivable-area margins leave no room to shift in a 1 m lane.
+`stop_margin` (5 m) before the box. The avoidance module's margins leave no room to shift in
+a 1 m lane.
 
 ![Stock stop versus tuned shift](../../figures/guides/customizing/avoid-shift.webp)
 
@@ -265,37 +231,28 @@ before it (red); with the values below it shifts right and passes (green).*
 | same | `obstacle_stop.stop_planning.terminal_stop_margin`, `min_behavior_stop_margin` | 3.0 | 0.5 |
 | same | `obstacle_stop.obstacle_filtering.lateral_margin.nominal.unknown` | 0.3 | 0.02 |
 
-With these the car shifted right 7.5 m before the box, passed with about 0.09 m clearance,
-returned to the centre and arrived. Without `nominal_avoidance_speed` 1.0 the return shift
-is about 25 m long, sized for a 30 km/h car; without the obstacle-stop lateral margin,
-obstacle stop still blocks the shifted path. Without `resample_interval_for_output` 0.5
-the module, which registers the box tens of metres ahead, outputs its path every 4 m over
-the curves before it; the planning validator rejects that ("yaw angle varies too fast")
-and the car ends in an MRM before reaching the box. AutoSDV ships 0.5 on `develop`,
-after release 0.2.0.
+With these the car shifted right, passed with about 0.09 m clearance, returned to the
+centre and arrived. Each change matters: without `nominal_avoidance_speed` 1.0 the return
+shift is about 25 m long; without the obstacle-stop lateral margin, obstacle stop still
+blocks the shifted path; without `resample_interval_for_output` 0.5 the planning validator
+rejects the path ("yaw angle varies too fast") and the car ends in an MRM before the box.
+AutoSDV ships 0.5 on `develop`, after release 0.2.0.
 
 **Pitfalls.**
 
-- **No avoidance within 20 m of the goal.** An object closer than
-  `avoidance.target_filtering.object_check_goal_distance` (20 m) to the goal is never an
-  avoidance target; obstacle stop handles it. On a one-goal lap the goal is just behind the
-  start, so the last 20 m avoid nothing. Lowering it to 2 m was not enough: the return
-  shift must also end `avoidance.avoidance.return_dead_line.goal.buffer` (3 m) before the
-  goal. Place obstacles early in the route, or split the lap into two routes.
+- **No avoidance within 20 m of the goal**
+  (`avoidance.target_filtering.object_check_goal_distance`); obstacle stop handles such an
+  object. On a one-goal lap the goal is just behind the start, so the last 20 m avoid
+  nothing. Place obstacles early in the route, or split the lap into two routes.
 - **A neighbour lane changes everything.** With a same-direction lane on the left sharing
-  the boundary, the *shipped* margins worked and the car moved 0.44 m into the neighbour;
-  without one, they stopped.
+  the boundary, the *shipped* margins shift the car into it.
 - 0.09 m clearance in simulation is very little on a real car with a pose error of a few
   centimetres; measure your localization error before trusting it.
-- `ros2 param set` changed the avoidance margins live, but not the obstacle-stop stop.
-  Relaunch to be sure.
 
 **Further reading.** Autoware
 [static_obstacle_avoidance](https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_static_obstacle_avoidance_module/),
 [path shifter design](https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_planner_common/docs/behavior_path_planner_path_generation_design/),
-[obstacle_stop](https://autowarefoundation.github.io/autoware_core/main/planning/motion_velocity_planner/autoware_motion_velocity_obstacle_stop_module/);
-M. Werling et al., "Optimal trajectory generation for dynamic street scenarios in a
-Frenét Frame", ICRA 2010.
+[obstacle_stop](https://autowarefoundation.github.io/autoware_core/main/planning/motion_velocity_planner/autoware_motion_velocity_obstacle_stop_module/).
 
 The published Autoware documentation follows Autoware's `main` branch, not 1.5.0: read it
 for concepts, and take parameter names and defaults from the 1.5.0 files.
