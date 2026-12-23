@@ -19,6 +19,18 @@ The recipe verifies the recording's SHA-256. When the recording is already there
 it and exits. It installs `synology-dl` with `cargo` if that is missing, so Rust must be
 present. `just demo run` fetches the recording by itself.
 
+## Indoor Course Run
+
+| | |
+|---|---|
+| Path | `data/indoor-course-run/{bag,map}` once unpacked |
+| Content | 175 s on car B indoors: one autonomous lap, Robin-W LiDAR, NDT on a point cloud map |
+| Size | [2.2 GB to download](https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0), 2.9 GB unpacked |
+| Map | in the archive: point cloud and lanelet2 |
+
+[Indoor Course Run](indoor-course-run.md) has the video, the checksum and the
+replay command.
+
 ## Leo Drive Bus-ODD Dataset
 
 An Autoware Foundation dataset with camera streams. The tools are in the

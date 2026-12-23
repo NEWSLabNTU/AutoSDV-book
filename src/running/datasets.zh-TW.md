@@ -25,6 +25,17 @@ just coss download-rosbag
 
 這個 recipe 會驗證錄製資料的 SHA-256。如果錄製資料已經存在，它會檢查後結束。如果缺少 `synology-dl`，它會用 `cargo` 安裝，所以必須有 Rust。`just demo run` 會自行取得這份錄製。
 
+## 室內賽道行駛
+
+| | |
+|---|---|
+| 路徑 | 解壓後為 `data/indoor-course-run/{bag,map}` |
+| 內容 | 車 B 在室內的 175 秒：自動駕駛一圈，Robin-W 光達，對點雲地圖做 NDT 定位 |
+| 大小 | [下載 2.2 GB](https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0)，解壓後 2.9 GB |
+| 地圖 | 在壓縮檔內：點雲與 lanelet2 |
+
+影片、校驗碼與回放指令見[室內賽道行駛](indoor-course-run.md)。
+
 ## Leo Drive Bus-ODD 資料集
 
 一份 Autoware Foundation 的資料集，含有相機串流。工具在 `scripts/leodrive-bus-launch` 子模組中。

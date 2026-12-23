@@ -185,6 +185,7 @@ plugins:
             Planning Simulation: 規劃模擬
             Logging Simulation: 記錄模擬
             COSS Park Scenario: COSS 公園場景
+            Indoor Course Run: 室內賽道行駛
             Datasets and Rosbags: 資料集與 Rosbag
             Guides: 指南
             Development Guide: 開發指南
@@ -334,6 +335,7 @@ nav:
       - Desktop Container: running/container.md
       - Command Reference: reference/commands.md
       - COSS Park Scenario: running/coss-park-scenario.md
+      - Indoor Course Run: running/indoor-course-run.md
       - Datasets and Rosbags: running/datasets.md
       - RC Simulator: guides/rc-simulator.md
     - The Vehicle:
