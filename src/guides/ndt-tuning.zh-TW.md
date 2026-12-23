@@ -192,27 +192,9 @@ python3 scripts/testing/localization/ndt_alignment_report.py  # 掃描對地圖�
 ## 常見陷阱
 
 - **未校正的安裝旋轉。** NDT 會把感測器擺對，但每一幀的航向都偏掉安裝誤差，而這樣的匹配能通過每一項分數檢查。此時直線路段上航向與對地航跡角相差一個常數，且 `initial_to_result_distance` 只在行進時偏高。對全是零的 `sensor_kit_calibration.yaml` 要懷疑。
-- **相鄰影格統計會藏住緩慢漂移**：10 秒內 30° 的 yaw 誤差，每幀只有 0.3°。要把絕對量對時間畫出來，並與獨立參照並排。
-- **轉彎中的對地航跡角**會落後航向，製造出不存在的偏差；只在 |yaw rate| < 2 deg/s 處比較。
 - **共用的 GPU** 曾讓 CUDA NDT 每次掃描從幾毫秒變成 67-83 ms，迭代次數與 NVTL 卻不變；迭代次數不變的時間退化，指向演算法之外。以 `nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv` 檢查。
 - **消費級 GNSS 不是真值。** 沒有 RTK 時，COSS 的定位解散布約 20 m：信任 `/sensing/gnss/pose` 之前，檢查 `nav_sat_fix.status` 與 RTCM 是否流動。
-- **錄製檔會把感測器誤差烙進去。** 任何參數都無法消除 `/vehicle/status/velocity_status` 中的輪速尺度誤差；修正要在車上做。
 - **地圖的遠場比近場差**，最後地圖就結束了（在 COSS 地圖上約 60 m）。放寬 crop box 之前，先以 `mapcheck/map_coverage.py` 與 `map_agreement.py` 量測地圖是否值得；見[定位診斷](./localization-diagnostics.md)。
-
-## 檢查清單
-
-在調任何東西之前：
-
-- [ ] 重播能從頭跑到尾並記錄診斷資料
-- [ ] 初始姿態刻意設定，每次執行都相同
-- [ ] Release 建置：用 `just build`，而不是手寫、少了 `--cargo-args --release` 的 colcon
-- [ ] `check_ndt_activated.py` 離開碼為 0
-- [ ] IMU 主題有在發佈，且 `imu_corrector` 的 log 乾淨
-- [ ] twist 有在發佈，且 EKF 位移在一段行駛中與現實相符
-- [ ] 每個感測器 TF 都能從 `base_link` 解析
-- [ ] 參數從執行中的節點讀回，而不是從你編輯的檔案
-- [ ] 在把 GNSS 用於任何用途之前先確立其品質
-- [ ] 若要相信任何時間數字，GPU 沒有與其他行程共用
 
 ## 相關頁面
 

@@ -232,37 +232,16 @@ wrong everywhere else.
   straights the heading then differs from the course over ground by a constant, and
   `initial_to_result_distance` is elevated only while moving. Distrust a
   `sensor_kit_calibration.yaml` full of zeros.
-- **Frame-to-frame statistics hide slow drift**: 30° of yaw error over 10 s is only 0.3° per
-  frame. Plot the absolute quantity against time beside an independent reference.
-- **Course over ground through a turn** lags the heading and manufactures a bias; compare
-  only where |yaw rate| < 2 deg/s.
 - **A shared GPU** slowed CUDA NDT from a few milliseconds to 67-83 ms per scan, with
   unchanged iterations and NVTL; a timing regression with unchanged iteration counts
   points outside the algorithm. Check with
   `nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv`.
 - **Consumer GNSS is not ground truth.** Without RTK the COSS fix scatters about 20 m:
   check `nav_sat_fix.status` and the RTCM flow before trusting `/sensing/gnss/pose`.
-- **A recording bakes in sensor errors.** No parameter undoes a wheel-speed scale error in
-  `/vehicle/status/velocity_status`; the fix is on the vehicle.
 - **The map's far field is worse than its near field**, and eventually the map ends (on the
   COSS map around 60 m). Before widening the crop box, measure whether the map deserves it
   with `mapcheck/map_coverage.py` and `map_agreement.py`; see
   [Localization Diagnostics](./localization-diagnostics.md).
-
-## Checklist
-
-Before tuning anything:
-
-- [ ] The replay runs end to end and records diagnostics
-- [ ] Initial pose seeded deliberately, identical across runs
-- [ ] Release build: `just build`, not a hand-rolled colcon without `--cargo-args --release`
-- [ ] `check_ndt_activated.py` exits 0
-- [ ] IMU topic publishing, and `imu_corrector`'s log is clean
-- [ ] Twist publishing, and EKF displacement matches reality over a drive
-- [ ] Every sensor TF resolves from `base_link`
-- [ ] Parameters read back from the running node, not from the file you edited
-- [ ] GNSS quality established before using GNSS for anything
-- [ ] GPU not shared with another process, if any timing is to be believed
 
 ## Related
 
