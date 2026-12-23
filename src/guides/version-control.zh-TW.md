@@ -1,34 +1,28 @@
 <!--
 Translation Metadata:
 - Source file: version-control.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 版本控制
 
-本專案採用**超專案**方法來管理大量的 Git 儲存庫。AutoSDV 儲存庫本身，也就是所謂的超專案，將子專案儲存為 _Git 子模組_，但不儲存其實際資料。您可以從[此處](https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects)的教學了解超專案的概念。
-
-Git 子模組的運作方式如同母儲存庫中的超連結。母儲存庫將子模組的資訊儲存在 `.gitmodules` 檔案中。您可以列出它們：
+AutoSDV 儲存庫是一個**超專案**：它把子專案儲存為 _Git 子模組_，在 `.gitmodules` 中記錄各自的 URL 與一個提交雜湊值，但不儲存其檔案（[教學](https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects)）。官方 Autoware 採用不同的策略，請勿混淆。
 
 ```sh
 git submodule status
 ```
 
-> **注意**
->
-> 官方 Autoware 採用與我們不同的版本控制策略。請勿混淆。
-
 ## 含子模組的複製
 
-下載包含子模組的儲存庫時，務必加上 `--recursive` 選項。
+以 `--recursive` 複製：
 
 ```sh
 git clone --recursive https://github.com/NEWSLabNTU/AutoSDV.git
 ```
 
-如果您忘記加上此選項，子模組目錄將會是空的。您可以在之後取得子模組內容。
+少了它，子模組目錄會是空的；之後可以這樣補上：
 
 ```sh
 cd AutoSDV/
@@ -37,7 +31,7 @@ git submodule update --init --recursive
 
 ## 子模組檢視
 
-讓我們以 [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764) 子模組為例進行檢查。開啟 `.gitmodules`，您可以看到下方的區段。它告訴我們子模組的目錄位置以及上游 URL。
+每個子模組在 `.gitmodules` 中都有一個區段，記載其路徑與上游 URL，例如 [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764)：
 
 ```
 [submodule "src/sensor_kit/autosdv_sensor_kit_launch"]
@@ -46,7 +40,7 @@ git submodule update --init --recursive
 
 ```
 
-從母儲存庫的角度來看，路徑 `src/sensor_kit/autosdv_sensor_kit_launch` 被視為一個連結檔案。它儲存被追蹤的 Git 儲存庫的提交雜湊值。您可以使用以下指令顯示提交雜湊值。如果提交雜湊值改變，我們會經歷一般的 git add 與 commit 流程來儲存它。
+對超專案而言，該路徑是一個儲存提交雜湊值的連結。雜湊值改變時，以一般的 `git add` 與 `git commit` 儲存它。
 
 ```sh
 $ git submodule status src/sensor_kit/autosdv_sensor_kit_launch
@@ -55,16 +49,14 @@ $ git submodule status src/sensor_kit/autosdv_sensor_kit_launch
 
 ## 子模組提交
 
-要儲存子模組內的變更，您必須以兩步驟的方式在子模組儲存庫和母儲存庫中提交變更。
-
-讓我們以 `src/sensor_kit/autosdv_sensor_kit_launch` 子模組為例。
+子模組內的變更要提交兩次，並依此順序推送：
 
 | 已提交的變更                                       | 推送至上游儲存庫                                                                                           |
 |----------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
 | `autosdv_sensor_kit_launch` 子模組內的變更。      | [autosdv\_sensor\_kit\_launch](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch) 子專案儲存庫    |
 | `autosdv_sensor_kit_launch` 子模組的新提交雜湊值。| [AutoSDV](https://github.com/NEWSLabNTU/AutoSDV) 母儲存庫                                                 |
 
-完整流程如下。
+先推送子模組：只存在於你本機檢出中的 pin 雜湊值，別人無法解析，他們的 `git submodule update` 會失敗，CI 也會跟著失敗。
 
 ```sh
 # 進入子模組，並切換到要工作的分支。

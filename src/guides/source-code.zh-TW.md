@@ -1,19 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: source-code.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 原始碼說明
 
-AutoSDV 遵循[超專案](https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects)慣例。它把套件依功能分類到各目錄，並以 Git 子模組的形式收錄驅動程式以及與其他專案共用的套件。它建構在 Autoware 之上，再加上本專案專屬的額外套件，組成一個大型的 ROS 工作空間。
-
-你可以在此造訪 GitHub 儲存庫：
-
-[https://github.com/NEWSLabNTU/AutoSDV](https://github.com/NEWSLabNTU/AutoSDV)。
-
+[AutoSDV](https://github.com/NEWSLabNTU/AutoSDV) 是建構在 Autoware 之上的大型 ROS 工作空間。它把套件依功能分類到各目錄；驅動程式以及與其他專案共用的套件是 Git 子模組（參閱[版本控制](./version-control.md)）。
 
 | 目錄            | 功能                                                          |
 |-----------------|---------------------------------------------------------------|

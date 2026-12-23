@@ -1,11 +1,6 @@
 # Source Code Walkthrough
 
-The AutoSDV follows the [superproject](https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects) convention. It sorts its packages by function into directories, and keeps the drivers and the packages shared with other projects as Git submodules. It is built atop Autoware plus additional packages specific to the project and constitutes a large ROS workspace.
-
-Here you can visit the GitHub repository:
-
-[https://github.com/NEWSLabNTU/AutoSDV](https://github.com/NEWSLabNTU/AutoSDV).
-
+[AutoSDV](https://github.com/NEWSLabNTU/AutoSDV) is a large ROS workspace built on Autoware. Its packages are sorted by function into directories; drivers and packages shared with other projects are Git submodules (see [Version Control](./version-control.md)).
 
 | Directory       | Function                                                                       |
 |-----------------|--------------------------------------------------------------------------------|
