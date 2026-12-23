@@ -272,21 +272,18 @@ configuration, not the accuracy; Step 9 measures that.
 
 ## Step 9: Experiment: Number of Placements
 
-A transform from one placement is under-constrained rather than obviously wrong. Measure
-the effect:
+A transform from few placements is under-constrained rather than obviously wrong.
+Measure the effect:
 
-1. Save the full collection as `detections_all.json`. In the review page trim to **six**
-   well-spread placements and export; then remove placements (all Captures of each) to
-   keep **four**, **two** and **one**, exporting each, and waiting for the estimate to
-   recompute before each export. **Load archive…** restores the full collection.
-2. Record a **separate held-out collection** with the same rig, with different
-   placements, never used for solving.
-3. For each candidate, project the held-out board corners from LiDAR coordinates through
-   its transform into the image and compare with the camera's detections. Pool the errors
-   as an RMS in pixels, **giving each placement equal weight**.
-
-For a corner $\mathbf{p}_l$ in LiDAR coordinates, the candidate's rotation $R$ and
-translation $\mathbf{t}$, the camera matrix $K$ and the detected corner $(u^{*}, v^{*})$:
+1. Save the full collection as `detections_all.json`, then in the review page trim it,
+   removing whole placements (all their Captures), to **six**, **four**, **two** and
+   **one** well-spread placements, exporting each once the estimate has recomputed. **Load archive…** restores the full
+   collection.
+2. Record a **held-out collection** with the same rig and different placements, never
+   used for solving.
+3. For each candidate, project each held-out board corner $\mathbf{p}_l$ (LiDAR
+   coordinates) through its transform into the image and compare with the camera's
+   detections, as a pixel RMS **with each placement weighted equally**:
 
 $$
 \mathbf{p}_c = R\,\mathbf{p}_l + \mathbf{t},\qquad
@@ -294,13 +291,12 @@ $$
 e = \left\lVert (u,v) - (u^{*},v^{*}) \right\rVert
 $$
 
-LCTK's [extrinsic validation guide](https://github.com/NEWSLabNTU/LCTK/blob/main/book/src/user-guide/extrinsic-validation.md)
-gives a command-line contract for this evaluator; writing one is a good exercise. Freeze
-each candidate before looking at its error. A lower reprojection error ranks candidates
-on that data; it does not prove a calibration correct.
-
-Compare other factors the same way at a fixed placement count: yaw diversity, near-only
-against near-and-far, centre-only against the full field of view.
+with $R$, $\mathbf{t}$ the candidate's rotation and translation, $K$ the camera matrix
+and $(u^{*}, v^{*})$ the detected corner. LCTK's
+[extrinsic validation guide](https://github.com/NEWSLabNTU/LCTK/blob/main/book/src/user-guide/extrinsic-validation.md)
+specifies such an evaluator. Freeze each candidate before looking at its error; a lower
+error ranks candidates on that data, it does not prove a calibration correct. Yaw
+diversity, near-and-far coverage and field-of-view coverage can be compared the same way.
 
 ## Troubleshooting
 
