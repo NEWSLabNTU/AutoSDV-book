@@ -1,10 +1,9 @@
 # Vector Map Builder Reference
 
 [Vector Map Builder](https://tools.tier4.jp/vector_map_builder_ll2/) is TIER IV's
-browser-based editor for lanelet2 maps. It runs in the browser (no install) and asks
-you to sign in with a free TIER IV account. This page shows the operations
-[Tutorial 11](11-build-the-map.md) needs to draw a closed loop on a point-cloud map, on the example
-corridor map.
+browser-based lanelet2 editor; it needs no install, only a free TIER IV account. This
+page shows the operations [Tutorial 11](11-build-the-map.md) needs to draw a closed loop
+on a point-cloud map.
 
 ## Window Layout
 
@@ -61,8 +60,8 @@ the point budget in *Settings → Basic*.
 
 ## Straight Lanelets
 
-A lanelet has a left and a right boundary (two linestrings) and a direction, start to
-end. Draw one straight lanelet along each side of the loop; leave the corners empty.
+A lanelet has a left and a right boundary and a direction. Draw one straight lanelet
+along each side of the loop; leave the corners empty.
 
 1. On **Lanelet2Maps**, switch on **Lanelet**.
 2. Click where the straight starts, then where it ends, on the car's line, in the
@@ -95,9 +94,8 @@ along every lanelet. Fix a wrong one with *Reverse Direction*.
 </div>
 
 **Split at the start mark.** Switch on **SplitLanelet** and click the straight through
-the start mark **0.5 m behind the origin**, measured with *Measure distance*. The
-second half becomes the first's successor; this is the start boundary that lets one
-goal drive a whole lap.
+the start mark **0.5 m behind the origin** (use *Measure distance*). This is the start
+boundary that lets one goal drive a whole lap.
 
 ## Corners: Add Joint Lanelet
 
@@ -124,8 +122,8 @@ corner, delete it (bin icon in *Edit*), adjust the straights, add it again.
 - **Speed limit**: for every lanelet, corners included, enter km/h in *Edit*'s
   **speed limit**, at most 10. A corner may carry less than a straight.
   `just map lanelet-speed` can change the limits after the export.
-- **Problem**: the count should be 0 before exporting; each problem names its object.
-  `just map check-lanelet`, not this tab, has the final word.
+- **Problem**: the count should be 0 before exporting; `just map check-lanelet` has the
+  final word.
 - **File → Export Lanelet2Maps** saves `lanelet2_maps.osm` to the browser's downloads.
   Save it as `lanelet2_map.osm` (note: no `s`) in the map folder. On a shared desktop, a repeat
   download is named `lanelet2_maps (1).osm`; move the newest:
@@ -143,7 +141,6 @@ Do **not** export the projector file: keep the `map_projector_info.yaml` that
 ## Distance Measurement
 
 *Measure distance* (*Action*): click the two ends; the result appears by the ruler icon
-in the bottom bar; click the button again to leave. Use it for lane width, a corner's
-gap, clearance from walls, and the distance from the origin to the start boundary.
+in the bottom bar; click the button again to leave.
 
 ![A distance readout](../figures/labs/lab3/measure_readout_deck.webp){ width="360" }

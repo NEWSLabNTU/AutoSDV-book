@@ -1,14 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: vector-map-builder.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # Vector Map Builder 參考
 
-[Vector Map Builder](https://tools.tier4.jp/vector_map_builder_ll2/) 是 TIER IV 以瀏覽器執行的 lanelet2 地圖編輯器。它在瀏覽器中執行（不需安裝），並要求你以免費的 TIER IV 帳號登入。本頁以範例走廊地圖，說明[第 11 章](11-build-the-map.md)在點雲地圖上畫出封閉迴路所需的操作。
+[Vector Map Builder](https://tools.tier4.jp/vector_map_builder_ll2/) 是 TIER IV 以瀏覽器執行的 lanelet2 編輯器；不需安裝，只需要一個免費的 TIER IV 帳號。本頁說明[第 11 章](11-build-the-map.md)在點雲地圖上畫出封閉迴路所需的操作。
 
 ## 視窗配置
 
@@ -57,7 +57,7 @@ Translation Metadata:
 
 ## 直線 Lanelet
 
-一個 lanelet 有左右兩條邊界（兩條線串）與一個方向，由起點到終點。請沿著迴路的每一邊各畫一個直線 lanelet；轉角先留空。
+一個 lanelet 有左右兩條邊界與一個方向。請沿著迴路的每一邊各畫一個直線 lanelet；轉角先留空。
 
 1. 在 **Lanelet2Maps** 上開啟 **Lanelet**。
 2. 在車子要走的線上，依照行駛方向，先點直線的起點，再點終點。*Project* 會列出 *Lanelets (1)*。按 **Esc** 離開工具。
@@ -84,7 +84,7 @@ Translation Metadata:
 
 </div>
 
-**在起始標記處切割。** 開啟 **SplitLanelet**，在 **原點後方 0.5 m** 處（以 *Measure distance* 量測）點選穿過起始標記的直線。後半段會成為前半段的後繼；這就是讓一個目標能行駛一整圈的起始邊界。
+**在起始標記處切割。** 開啟 **SplitLanelet**，在 **原點後方 0.5 m** 處（用 *Measure distance*）點選穿過起始標記的直線。這就是讓一個目標能行駛一整圈的起始邊界。
 
 ## 轉角：Add Joint Lanelet
 
@@ -105,7 +105,7 @@ Translation Metadata:
 ## 速限、驗證與匯出
 
 - **速限**：對每個 lanelet（包括轉角），在 *Edit* 的 **speed limit** 中輸入 km/h 值，最高 10。轉角的速限可以比直線低。匯出之後可以用 `just map lanelet-speed` 變更速限。
-- **Problem**：匯出之前數量應該是 0；每個問題都會指出它的物件。最終判斷以 `just map check-lanelet` 為準，而不是這個分頁。
+- **Problem**：匯出之前數量應該是 0；最終判斷以 `just map check-lanelet` 為準。
 - **File → Export Lanelet2Maps** 會把 `lanelet2_maps.osm` 存到瀏覽器的下載資料夾。請把它以 `lanelet2_map.osm`（注意：沒有 `s`）存到地圖資料夾。在共用的桌面上，重複下載的檔案會命名為 `lanelet2_maps (1).osm`；請移動最新的那個：
 
     ```bash
@@ -118,6 +118,6 @@ Translation Metadata:
 
 ## 距離量測
 
-*Measure distance*（*Action*）：點選兩端；結果會出現在底部列的尺規圖示旁；再按一次按鈕即可離開。可以用它量測車道寬度、轉角的空隙、與牆的間距，以及從原點到起始邊界的距離。
+*Measure distance*（*Action*）：點選兩端；結果會出現在底部列的尺規圖示旁；再按一次按鈕即可離開。
 
 ![距離讀數](../figures/labs/lab3/measure_readout_deck.webp){ width="360" }
