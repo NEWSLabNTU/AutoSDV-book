@@ -7,13 +7,10 @@ this page says where to look, in order; usually nothing in NDT needs changing.
 ## Upstream Failures
 
 The matcher ends a chain (TF, IMU, twist, EKF, point cloud preprocessing, map), and fails
-*loudly* when something earlier fails *quietly*, so it collects the blame.
-
-The failure behind this page looked like a tuning problem: NDT scored badly, rejected most
-frames and stopped publishing. The cause was a missing IMU transform in logging
-simulation, so the EKF never propagated and NDT got the same stale prior on every scan.
-Tuning resolution, threshold or crop box to compensate would have made the stack worse once
-the TF was fixed. Hence: **prove the chain, then tune the matcher**, the order below.
+*loudly* when an earlier link fails *quietly*: a missing IMU transform, for instance, stops
+the EKF, and NDT then scores badly on a stale prior. A parameter tuned to compensate is
+wrong once the real fault is fixed. Hence: **prove the chain, then tune the matcher**, the
+order below.
 
 ## Repeatable Replay
 
@@ -41,24 +38,15 @@ just coss logging-sim        # cpu path (pose_source:=ndt); `gpu` for cuda_ndt
 just coss play-rosbag        # --clock is not optional, and the recipe knows it
 ```
 
-`just coss download-rosbag` fetches a missing recording (about 1.6 GB downloaded, 2.8 GB
-unpacked). Three easily skipped things make runs comparable:
+To make runs comparable:
 
-- **Seed the initial pose deliberately**, not with GNSS: on this recording GNSS auto-init
-  lands about 5 m apart between runs, a scatter that looks like a parameter difference.
-  Capture a pose once and replay it; see
+- **Seed the initial pose deliberately**, not with GNSS, whose auto-initialization lands
+  about 5 m apart between runs; see
   [Localization Diagnostics](./localization-diagnostics.md#automated-pose-seeding).
-- **Turn off what you are not studying.** `launch_perception:=false` removes the TensorRT
+- **Turn off what you are not studying**: `launch_perception:=false` removes the TensorRT
   engine build and its GPU contention.
-- **Build in release.** `-DCMAKE_BUILD_TYPE=Release` does not reach Rust packages such as
-  `cuda_ndt_matcher`; `just build` adds `--cargo-args --release` for that. A debug matcher
-  is roughly an order of magnitude slower and drops scans, which looks like a tuning
-  problem and is not.
-
-!!! note "These commands need a built workspace and the recording"
-
-    They were not run while this page was written. The parameter names, defaults
-    and file paths below *were* read out of the tree.
+- **Build in release** with `just build`: a debug `cuda_ndt_matcher` is about ten times
+  slower and drops scans, which looks like a tuning problem.
 
 ## Parameter Files
 
@@ -88,10 +76,9 @@ ros2 param get /localization/util/crop_box_filter_measurement_range max_x
 
 ### 1. Matcher Activation
 
-Activated, not merely alive: `ndt_scan_matcher`'s `is_activated_` latch is set only by the
-trigger service, and if initialization throws first, NDT stays off with no retry. The EKF
-keeps dead-reckoning, so `/localization/kinematic_state` runs at 40 Hz and the vehicle still
-moves on the map: nothing looks broken.
+If initialization fails, NDT stays off with no retry, while the EKF keeps dead-reckoning and
+the vehicle still moves on the map, so nothing looks broken. Check that the matcher is
+activated, not merely alive:
 
 ```bash
 python3 scripts/testing/localization/check_ndt_activated.py
@@ -109,19 +96,12 @@ ros2 topic hz /sensing/imu/imu_data
 ros2 topic hz /localization/twist_estimator/twist_with_covariance
 ros2 topic hz /localization/kinematic_state
 ros2 run tf2_ros tf2_echo base_link <sensor_frame>
+python3 scripts/testing/localization/check_imu_velocity.py   # axes, signs, scale, gaps
 ```
 
 A zero-rate topic or an unresolved TF here is the bug. Read the *other* nodes' logs too
-(`play_log/latest/node/*/err`): the COSS failure showed as thousands of
-`Please publish TF base_link to zedxm_imu_link` from `imu_corrector`, a node nobody
-watched, while `ndt_scan_matcher` merely reported low scores.
-
-The prior's two input signals have their own check, for wrong axes or signs, scale error,
-and gaps or a sagging rate:
-
-```bash
-python3 scripts/testing/localization/check_imu_velocity.py
-```
+(`play_log/latest/node/*/err`): a missing IMU transform shows only in `imu_corrector`'s
+log, while `ndt_scan_matcher` merely reports low scores.
 
 ### 3. Independent Pose Quality
 
@@ -144,9 +124,8 @@ python3 scripts/testing/localization/ndt_alignment_report.py  # scan-to-map resi
 
 ### 4. Parameters
 
-One variable per run. For two confounded causes, a 2x2 costs two extra runs and settles
-it: on this map, crossing resolution against crop range reversed the conclusion either
-alone supported.
+Change one variable per run. For two confounded causes, cross them in a 2x2: on the COSS
+map, crossing resolution against crop range reversed the conclusion either alone supported.
 
 ## Metrics
 
@@ -161,11 +140,11 @@ alone supported.
 | `exe_time_ms` | one scan match | comfortably inside the 100 ms scan period |
 | NVTL | mean per-point fit score | above its gate with margin, and nothing more (see below) |
 
-`initial_to_result_distance` is the most informative single number, split by motion: near
-zero parked but much larger moving puts the problem in the prediction path (twist scale,
-IMU or an extrinsic), not the matcher. On the COSS recording it ran 0.819 m moving against
-0.024 m parked; correcting the wheel-speed scale and LiDAR mounting yaw brought the moving
-figure to 0.049 m without touching an NDT parameter.
+`initial_to_result_distance` is the most informative single number. Near zero parked but
+much larger moving puts the problem in the prediction path (twist scale, IMU or an
+extrinsic), not the matcher: on the COSS recording, correcting the wheel-speed scale and
+the LiDAR mounting yaw brought it from 0.819 m to 0.049 m moving without touching an NDT
+parameter.
 
 ## NVTL as a Convergence Gate
 
@@ -173,25 +152,16 @@ A frame is published when `nearest_voxel_transformation_likelihood` passes
 `converged_param_nearest_voxel_transformation_likelihood`. It is a *gate*, not an accuracy
 metric, and maximising it inverts the answer:
 
-- **It scales with `ndt.resolution`.** Coarser voxels raise NVTL and lower accuracy: on
-  this map, resolution 4.0 scored substantially higher than 2.0 with five times the
-  per-frame position scatter.
-- **Honest but imperfect far returns lower the mean while improving the pose.** Widening
-  the crop box dropped NVTL and halved the yaw error.
+- **It rises with `ndt.resolution`** while accuracy falls: on the COSS map, resolution 4.0
+  scored higher than 2.0 with five times the position scatter.
+- **Wider crop boxes lower it** while improving the pose: widening the crop box halved the
+  yaw error.
 
 Rank instead on position scatter, yaw step, `initial_to_result_distance` and publish
-continuity.
-
-**A low NVTL means a bad prior at least as often as a bad matcher**, so look upstream first.
-The failure reinforces itself (rejected frames, staler prior, lower score), and shows as a
-cliff in the published-pose rate.
-
-**An absolute score is comparable only within one build.** NVTL is not physical: it
-depends on resolution, point count and correct scoring code. Two defects in this project's
-CUDA matcher inflated it by about 1.45x until fixed in August 2026, so any earlier
-threshold is on a different scale. **Re-derive a threshold from the distribution of the
-build you are running**; never carry one across a version, map, resolution or downsample
-count.
+continuity. **A low NVTL means a bad prior at least as often as a bad matcher**, so look
+upstream first. An absolute score is comparable only within one build: **re-derive a
+threshold from the build you are running**, and never carry one across a version, map,
+resolution or downsample count.
 
 ## Tuning Parameters
 
@@ -204,10 +174,14 @@ count.
 | `ndt.max_iterations` | `exe_time_ms` fits the scan period with room to spare | fix non-convergence caused by a stale prior |
 | `initial_pose_estimation.particles_num` | Monte Carlo initialization is unreliable | improve tracking |
 
+Keep `ndt.max_iterations` at 30, Autoware's value. Autoware discards a frame that reaches
+the cap as not converged, so a low cap (AutoSDV once shipped 15) publishes no pose at all
+while the EKF keeps the stack looking localized; the log then says
+`The number of iterations has reached its upper limit.`
+
 ### Default Values
 
-Read from the two parameter files, 2026-09-21. Differences are deliberate; the CUDA file
-comments each value with its measurements.
+From the two parameter files; the CUDA file comments each value with its measurements.
 
 | Parameter | `ndt` | `cuda_ndt` |
 |---|---|---|
@@ -227,43 +201,19 @@ comments each value with its measurements.
 
 !!! warning "The two resolutions disagree, and the measurement favours 2.0"
 
-    On the COSS map, the repository's measurement has resolution 2.0 beating 4.0 on
-    every pose-quality metric while scoring *lower* NVTL. `cuda_ndt` ships 2.0; the
-    built-in `ndt` path still ships 4.0, though its crop box comment records
-    measurements taken at 2.0. Tuning the `ndt` path, try 2.0 first: nothing in the
-    tree presents the difference as a deliberate CPU-versus-GPU trade.
+    On the COSS map, resolution 2.0 beat 4.0 on every pose-quality metric. `cuda_ndt` ships
+    2.0, the built-in `ndt` path still 4.0; tuning the `ndt` path, try 2.0 first.
 
 `cuda_ndt` has four parameters the CPU path lacks:
 
 - `ndt.use_line_search` (`true`): batched parallel line search, which can cut iterations
   by about a quarter.
 - `score_estimation.compute_before_scores` (`false`): also scores the scan at the initial
-  pose, filling two diagnostic fields nothing else consumes, at about 28 ms against a
-  32 ms alignment on an AGX Orin. Turn it on while tuning to see how far NDT moved the
-  pose, then off. While off, both fields report NaN rather than 0.0, so a disabled score
-  cannot be misread as zero.
+  pose, showing how far NDT moved it, at nearly the cost of a second alignment. Turn it on
+  while tuning, then off; while off, both fields report NaN.
 - `initial_pose_estimation.yaw_weight_sigma` (`30.0`, degrees): how strongly
   initialization favours the initial heading.
 - `batch.*` (`enabled: false`): queue several scans for GPU-parallel alignment.
-
-### `max_iterations`
-
-Its failure looks like success. AutoSDV once shipped `max_iterations: 15` against
-Autoware's 30, and `pose_source:=ndt` published no pose at all on the COSS recording.
-Autoware's matcher discards a frame that reaches the cap as **not converged**, so nothing
-reaches `/localization/pose_estimator/pose_with_covariance`:
-
-```
-The number of iterations has reached its upper limit.
-The number of iterations: 15, Limit: 15.
-```
-
-The stack still *looks* localized through the EKF; the tell is
-`/localization/kinematic_state` carrying thousands of messages and the pose estimator's
-topic zero. Restoring 30 was also *faster*: the matcher converges in about four iterations
-after the first few frames, which the low cap never let through. Both values are now 30;
-measured comparison:
-[the repository's tuning guide]([[ autosdv_src ]]/docs/guides/ndt-tuning.md#incident-a-max_iterations-cap-that-published-nothing).
 
 ## Non-Tunable Settings
 
@@ -277,53 +227,27 @@ wrong everywhere else.
 
 ## Common Traps
 
-**An uncalibrated mounting rotation.** With the LiDAR yawed against `base_link` and the
-calibration saying 0, NDT places the *sensor* correctly but the heading is constantly off
-by the mounting error, and the good match passes every score check. Symptoms: heading
-differs from course over ground by a constant on straights, yaw *changes* agree with the
-gyro, and `initial_to_result_distance` is elevated moving, fine at rest. Check
-`sensor_kit_calibration.yaml` early; distrust a file full of zeros.
-
-**Frame-to-frame statistics hiding slow drift.** A yaw error accumulating 30 degrees over
-10 seconds is only 0.3 degrees per frame, healthy in any p95-of-step metric. Plot the
-absolute quantity against time beside an independent reference.
-
-**Course over ground through a turn.** Comparing heading with the direction of travel
-catches a yaw offset, but a finite chord lags the instantaneous heading through a curve and
-manufactures a bias. Restrict it to roughly |yaw rate| < 2 deg/s; on the COSS recording that
-turned a confounded -11.5 degrees into a clean -12.66.
-
-**A shared GPU.** CUDA NDT measured 67-83 ms per scan for a whole investigation, instead of
-a few: another process held 26 GB of the 32 GB card. Iterations and NVTL were unchanged,
-since contention costs time, not convergence; a timing regression with unchanged iteration
-counts points outside the algorithm.
-
-```bash
-nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
-```
-
-**Consumer GNSS treated as ground truth.** Check `nav_sat_fix.status` and RTCM flow before
-trusting `/sensing/gnss/pose`. The COSS fix is `status: 0` without NTRIP: about 20 m
-horizontal scatter, altitude off by tens of metres, at odds with the direction of travel.
-A rough initialization seed, useless as a reference.
-
-**A recording bakes in sensor errors.** No parameter undoes a wheel-speed scale error in
-`/vehicle/status/velocity_status`; a rescaled copy tests the hypothesis, the fix is on the
-vehicle. COSS recordings also carry `steering_status` identically zero: the vehicle has no
-steering angle sensor.
-
-**The map's far field is worse than its near field.** Scan-to-map residual grows with range,
-and eventually the map ends: on the COSS map around 60 m, beyond which very few returns land
-on a mapped cell. Before widening the crop box, measure whether the map deserves it:
-
-```bash
-python3 scripts/testing/localization/mapcheck/map_coverage.py --run <run_dir>
-python3 scripts/testing/localization/mapcheck/map_agreement.py --run <run_dir>
-```
-
-To tell a warped map from moving vegetation, compare the residual for one map cell seen
-from several vehicle poses: coherent across observers means the map is displaced there,
-random means foliage.
+- **An uncalibrated mounting rotation.** NDT places the sensor correctly, but the heading
+  is off by the mounting error on every frame, and the match passes every score check. On
+  straights the heading then differs from the course over ground by a constant, and
+  `initial_to_result_distance` is elevated only while moving. Distrust a
+  `sensor_kit_calibration.yaml` full of zeros.
+- **Frame-to-frame statistics hide slow drift**: 30° of yaw error over 10 s is only 0.3° per
+  frame. Plot the absolute quantity against time beside an independent reference.
+- **Course over ground through a turn** lags the heading and manufactures a bias; compare
+  only where |yaw rate| < 2 deg/s.
+- **A shared GPU** slowed CUDA NDT from a few milliseconds to 67-83 ms per scan, with
+  unchanged iterations and NVTL; a timing regression with unchanged iteration counts
+  points outside the algorithm. Check with
+  `nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv`.
+- **Consumer GNSS is not ground truth.** Without RTK the COSS fix scatters about 20 m:
+  check `nav_sat_fix.status` and the RTCM flow before trusting `/sensing/gnss/pose`.
+- **A recording bakes in sensor errors.** No parameter undoes a wheel-speed scale error in
+  `/vehicle/status/velocity_status`; the fix is on the vehicle.
+- **The map's far field is worse than its near field**, and eventually the map ends (on the
+  COSS map around 60 m). Before widening the crop box, measure whether the map deserves it
+  with `mapcheck/map_coverage.py` and `map_agreement.py`; see
+  [Localization Diagnostics](./localization-diagnostics.md).
 
 ## Checklist
 
@@ -340,30 +264,10 @@ Before tuning anything:
 - [ ] GNSS quality established before using GNSS for anything
 - [ ] GPU not shared with another process, if any timing is to be believed
 
-Per run, record:
-
-- [ ] published poses, aligned frames, and the worst publish gap
-- [ ] `initial_to_result_distance`, split parked versus moving
-- [ ] per-frame position scatter and yaw step
-- [ ] NVTL as a gate check only, with its margin over the threshold
-- [ ] iterations and `exe_time_ms` against the scan period
-
-Validate before believing:
-
-- [ ] yaw change against integrated gyro, bucketed over time
-- [ ] heading against course over ground, on straight segments only
-- [ ] travelled distance against wheel odometry and against the map
-- [ ] one changed variable per run, or a full cross of the confounded pair
-
 ## Related
 
-- [Localization Diagnostics](./localization-diagnostics.md): every script named here, and
-  the question each answers
-- [Localization Methods](./localization-methods.md): choosing between `ndt`, `cuda_ndt` and
-  `mcl`
-- [Maps](./maps.md): what each method needs, and how to build it
-- [Logging Simulation](../tutorial/03-logging-simulation.md): the replay tuned against here,
-  from the beginning
+- [Localization Diagnostics](./localization-diagnostics.md): every script named here
+- [Logging Simulation](../tutorial/03-logging-simulation.md): the replay tuned against here
 - Measured results behind this page:
   [`docs/reports/cuda-ndt-coss-replay.md`]([[ autosdv_src ]]/docs/reports/cuda-ndt-coss-replay.md)
   and
