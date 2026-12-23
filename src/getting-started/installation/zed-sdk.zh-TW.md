@@ -19,7 +19,7 @@ API。**這一步由你手動安裝**：Stereolabs 只提供需要接受專有�
 | 元件 | 版本 |
 |------|------|
 | ZED SDK | 5.4.1 |
-| ZED ROS 2 wrapper | 5.4.1（我們的 `ntust-workshop` 分支，rebase 到 `v5.4.1`） |
+| ZED ROS 2 wrapper | 5.4.1（我們 fork 的 `autosdv-5.4.1` 分支，rebase 到 `v5.4.1`） |
 
 `zed_components` 對著 SDK 的標頭檔編譯，所以版本不一致會建置或執行失敗。這一對
 版本記錄在 [`versions.yaml`]([[ autosdv_src ]]/versions.yaml) 的 `zed:` 之下；要升就兩個一起升。
@@ -54,8 +54,12 @@ head -1 /etc/nv_tegra_release     # "# R36 (release), REVISION: 5.0" -> L4T 36.5
 
 ## 步驟 3：安裝
 
+把 `URL` 設為步驟 2 中你機器那一列的網址，再執行安裝程式：
+
 ```bash
-curl -fsSL -o zed_sdk.run 'https://download.stereolabs.com/zedsdk/5.4/cu12/ubuntu22'
+URL='https://download.stereolabs.com/zedsdk/5.4/cu12/ubuntu22'      # amd64
+# URL='https://download.stereolabs.com/zedsdk/5.4/l4t36.5/jetsons'  # Jetson, L4T 36.5
+curl -fsSL -o zed_sdk.run "$URL"
 chmod +x zed_sdk.run
 ./zed_sdk.run
 ```
@@ -86,20 +90,21 @@ amd64 版安裝檔附帶 TensorRT 10.9，但 Autoware 的感知需要**恰好** 
 
 ## ZED Link 驅動程式安裝（選用）
 
-使用 ZED Link 擷取卡（Mono：一台相機、Dual：兩台、Quad：四台）時：
+ZED X 相機接在 ZED Link 擷取卡上時（Mono：一台相機、Duo：兩台、Quad：四台）：
 
 1. 從 [Stereolabs Download Center](https://www.stereolabs.com/developers/release)
    下載適合你型號與 Ubuntu 版本的驅動程式。
-2. 安裝：
+2. 安裝下載的套件，然後重新開機：
 
 ```bash
-sudo dpkg -i zed-link-mono_*.deb    # 或 zed-link-dual_*.deb、zed-link-quad_*.deb
+sudo dpkg -i ./<downloaded-driver>.deb
+sudo reboot
 ```
 
-3. 確認擷取卡以 PCIe 裝置出現：
+3. 確認 SDK 看得到相機：
 
 ```bash
-lspci | grep -i stereolabs
+/usr/local/zed/tools/ZED_Explorer --all
 ```
 
 ## 疑難排解
@@ -127,7 +132,10 @@ python3 -c "import numpy; print(numpy.__file__)"
 ### 未偵測到相機
 
 ```bash
-# 檢查 USB 連線
+# 列出 SDK 看得到的相機（USB 與 ZED Link）
+/usr/local/zed/tools/ZED_Explorer --all
+
+# USB 型號（ZED 2/2i）：檢查連線
 lsusb | grep -i stereo
 
 # 將使用者加入 video 群組
@@ -138,17 +146,6 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 
 # 登出再登入，讓群組變更生效
-```
-
-### 權限錯誤
-
-```bash
-# 修正 ZED SDK 目錄的權限
-sudo chown -R root:root /usr/local/zed
-sudo chmod -R 755 /usr/local/zed
-
-# 修正校正檔目錄的權限
-sudo chmod 777 /usr/local/zed/settings
 ```
 
 ## 下一步

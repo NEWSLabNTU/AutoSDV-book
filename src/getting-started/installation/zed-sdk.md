@@ -13,7 +13,7 @@ of the workspace builds.
 | Component | Version |
 |-----------|---------|
 | ZED SDK | 5.4.1 |
-| ZED ROS 2 wrapper | 5.4.1 (our `ntust-workshop` branch, rebased onto `v5.4.1`) |
+| ZED ROS 2 wrapper | 5.4.1 (our fork's `autosdv-5.4.1` branch, rebased onto `v5.4.1`) |
 
 `zed_components` compiles against the SDK's headers, so mismatched versions fail
 to build or run. The pair is recorded in [`versions.yaml`]([[ autosdv_src ]]/versions.yaml) under `zed:`; bump
@@ -49,8 +49,12 @@ head -1 /etc/nv_tegra_release     # "# R36 (release), REVISION: 5.0" -> L4T 36.5
 
 ## Step 3: Installation
 
+Set `URL` to your machine's row from Step 2, then run the installer:
+
 ```bash
-curl -fsSL -o zed_sdk.run 'https://download.stereolabs.com/zedsdk/5.4/cu12/ubuntu22'
+URL='https://download.stereolabs.com/zedsdk/5.4/cu12/ubuntu22'      # amd64
+# URL='https://download.stereolabs.com/zedsdk/5.4/l4t36.5/jetsons'  # Jetson, L4T 36.5
+curl -fsSL -o zed_sdk.run "$URL"
 chmod +x zed_sdk.run
 ./zed_sdk.run
 ```
@@ -82,20 +86,21 @@ the system's 10.9 for the ZED SDK:
 
 ## ZED Link Driver Installation (Optional)
 
-For a ZED Link capture card (Mono: one camera, Dual: two, Quad: four):
+For a ZED X camera on a ZED Link capture card (Mono: one camera, Duo: two, Quad: four):
 
 1. Download the driver for your model and Ubuntu version from the
    [Stereolabs Download Center](https://www.stereolabs.com/developers/release).
-2. Install it:
+2. Install the downloaded package, then reboot:
 
 ```bash
-sudo dpkg -i zed-link-mono_*.deb    # or zed-link-dual_*.deb, zed-link-quad_*.deb
+sudo dpkg -i ./<downloaded-driver>.deb
+sudo reboot
 ```
 
-3. Check that the card appears as a PCIe device:
+3. Check that the SDK sees the camera:
 
 ```bash
-lspci | grep -i stereolabs
+/usr/local/zed/tools/ZED_Explorer --all
 ```
 
 ## Troubleshooting
@@ -124,7 +129,10 @@ python3 -c "import numpy; print(numpy.__file__)"
 ### Camera Not Detected
 
 ```bash
-# Check USB connection
+# List the cameras the SDK sees (USB and ZED Link)
+/usr/local/zed/tools/ZED_Explorer --all
+
+# USB models (ZED 2/2i): check the connection
 lsusb | grep -i stereo
 
 # Add user to video group
@@ -135,17 +143,6 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 
 # Log out and back in for group changes to take effect
-```
-
-### Permission Errors
-
-```bash
-# Fix ZED SDK directory permissions
-sudo chown -R root:root /usr/local/zed
-sudo chmod -R 755 /usr/local/zed
-
-# Fix calibration directory permissions
-sudo chmod 777 /usr/local/zed/settings
 ```
 
 ## Next Step
