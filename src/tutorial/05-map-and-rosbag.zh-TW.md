@@ -174,5 +174,5 @@ play_launch launch autosdv_launch logging_simulator.launch.yaml \
 先用 `just map check` 驗證地圖。更多內容參閱
 [資料集與 Rosbag](../running/datasets.md)與[地圖](../guides/maps.md)。
 
-**接下來：** [6. play_launch](./06-play-launch.md)，最後一層，也是你在需要之前就
-該知道其注意事項的那一層。
+**接下來：** [6. play_launch](./06-play-launch.md)，本書使用的啟動執行器，以及你在
+需要之前就該知道的注意事項。

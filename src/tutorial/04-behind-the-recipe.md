@@ -4,14 +4,14 @@
 layer at a time, downwards, because the day something fails, you will need to
 run the layer underneath the one that broke.
 
-There are four:
+There are three:
 
 1. **A recipe**: `just demo run`, which calls
-2. **a launch runner (ours)**: `play_launch launch …`, which does what
-3. **the reference launch runner** does: `ros2 launch …`, inside
-4. **the environment everything needs**: `source …/setup.bash`.
+2. **a launch runner**: `play_launch launch …` or `ros2 launch …`, either one, with
+   the same arguments, inside
+3. **the environment everything needs**: `source …/setup.bash`.
 
-## Layer 4: Environment
+## Layer 3: Environment
 
 At the bottom, always, two lines:
 
@@ -28,35 +28,48 @@ If any command on this page fails with "command not found" or "package not
 found", it is this layer. See
 [Environment Setup](../concepts/environment.md).
 
-## Layer 3: `ros2 launch`
+## Layer 2: Launch Runner
 
-The standard way to start a ROS 2 system:
+A launch runner reads a launch file and starts its nodes. There are two, and they
+are interchangeable: `play_launch` replaces `ros2 launch`, it does not run on top
+of it. Both take the same three positions, the installed package, the launch file
+inside it, then arguments as `name:=value` (see
+[Launch Files](../concepts/launch-files.md) for what the launch file does with
+them):
 
 ```bash
-ros2 launch <package> <launch_file> [name:=value ...]
+play_launch launch autosdv_launch logging_simulator.launch.yaml   # this book's choice
+ros2 launch        autosdv_launch logging_simulator.launch.yaml   # the reference runner
 ```
 
-For the logging simulation:
+### `play_launch`
+
+It shuts the whole stack down cleanly, and adds a web UI at
+`http://127.0.0.1:8080`, per-process CPU/memory/GPU monitoring, and
+`/diagnostics` collection. It is **our own software**, which matters enough to
+have [its own page](./06-play-launch.md) covering when it can differ from
+`ros2 launch` and how to switch.
+
+It can also resolve a launch without running it:
 
 ```bash
-ros2 launch autosdv_launch logging_simulator.launch.yaml
+play_launch resolve autosdv_launch autosdv.launch.yaml \
+  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
-Three positions: the installed package, the launch file inside it, then
-arguments as `name:=value`. (See [Launch Files](../concepts/launch-files.md) for
-what the launch file is doing with them.)
+This evaluates the launch file and writes out every node it *would* start with
+every parameter it *would* get, without starting anything. When an argument
+seems to have no effect, this is how you find out whether it reached a node,
+and it is faster than launching to find out.
 
-This works, and it is the reference implementation. It has one practical problem
-for a system like this, which is the reason for the next layer up.
+### `ros2 launch`
 
-### Orphan Processes
-
-AutoSDV runs most of its nodes as **composable nodes** inside container
-processes. `ros2 launch` starts those containers; killing `ros2 launch` by PID
+The reference implementation, and the one to switch to when you suspect
+`play_launch`. One practical problem: AutoSDV runs most of its nodes as
+**composable nodes** inside container processes. Killing `ros2 launch` by PID
 kills the launcher and leaves the containers running, still publishing, still
-holding memory and the GPU. They do not stop when your terminal closes.
-
-If you use `ros2 launch`, kill the **process group**:
+holding memory and the GPU. They do not stop when your terminal closes. Kill the
+**process group** instead:
 
 ```bash
 ros2 launch autosdv_launch logging_simulator.launch.yaml &
@@ -70,33 +83,6 @@ and check afterwards:
 ```bash
 ros2 node list    # should be empty
 ```
-
-## Layer 2: `play_launch`
-
-```bash
-play_launch launch autosdv_launch logging_simulator.launch.yaml
-```
-
-Same three positions, same arguments: a drop-in for `ros2 launch`. It does the
-process-group shutdown above for you, and adds a web UI at
-`http://127.0.0.1:8080`, per-process CPU/memory/GPU monitoring, and
-`/diagnostics` collection.
-
-It is **our own software**, which matters enough to have
-[its own page](./06-play-launch.md) covering when it can differ from
-`ros2 launch` and how to fall back.
-
-### Argument Resolution
-
-```bash
-play_launch resolve autosdv_launch autosdv.launch.yaml \
-  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
-```
-
-This evaluates the launch file and writes out every node it *would* start with
-every parameter it *would* get, without starting anything. When an argument
-seems to have no effect, this is how you find out whether it reached a node,
-and it is faster than launching to find out.
 
 ## Layer 1: `just` Recipe
 
@@ -180,9 +166,9 @@ just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
 - **Daily work**: the `just` recipes. They are shorter and carry flags that
   matter.
 - **Anything unusual** (a new argument combination, a different launch file,
-  debugging): `play_launch launch` directly.
-- **When you suspect the launcher itself**: `ros2 launch`. See
-  [the next page](./06-play-launch.md).
+  debugging): the launch runner directly, `play_launch launch`.
+- **When you suspect `play_launch` itself**: the same command with `ros2 launch`.
+  See [chapter 6](./06-play-launch.md).
 
 **Next:** [5. Map and Rosbag Data](./05-map-and-rosbag.md), what the data you
 have been replaying actually is.

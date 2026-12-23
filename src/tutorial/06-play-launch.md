@@ -152,7 +152,7 @@ You can now:
 - drive the planning simulator and read the state panel
 - replay real sensor data and tell whether localization is actually working
 - pass arguments, and check whether they took effect
-- drop a layer when something breaks
+- switch to `ros2 launch`, or run a recipe's command by hand, when something breaks
 
 Where to go next:
 

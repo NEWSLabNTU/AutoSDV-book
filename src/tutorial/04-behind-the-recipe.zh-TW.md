@@ -11,14 +11,14 @@ Translation Metadata:
 `just demo run` 做了很多事，卻什麼都沒給你看。本頁一層一層把它打開，由上往下，
 因為某天出問題時，你會需要執行壞掉那層底下的那一層。
 
-總共四層：
+總共三層：
 
 1. **一個 recipe**：`just demo run`，它呼叫
-2. **一個啟動執行器（我們的）**：`play_launch launch …`，它做的事等同於
-3. **官方的啟動執行器**：`ros2 launch …`，兩者都在
-4. **一切都需要的環境**之中執行：`source …/setup.bash`。
+2. **一個啟動執行器**：`play_launch launch …` 或 `ros2 launch …`，兩者擇一，參數相同，
+   在
+3. **一切都需要的環境**之中執行：`source …/setup.bash`。
 
-## 第 4 層：環境
+## 第 3 層：環境
 
 在最底下，永遠是那兩行：
 
@@ -33,32 +33,42 @@ source install/setup.bash               # AutoSDV 工作空間
 如果本頁任何指令以「command not found」或「package not found」失敗，就是這一層。
 參閱[環境設定](../concepts/environment.md)。
 
-## 第 3 層：`ros2 launch`
+## 第 2 層：啟動執行器
 
-啟動 ROS 2 系統的標準方式：
-
-```bash
-ros2 launch <package> <launch_file> [name:=value ...]
-```
-
-對記錄重播模擬而言：
+啟動執行器讀取啟動檔並啟動其中的節點。有兩個，可以互換：`play_launch` 取代
+`ros2 launch`，而不是疊在它上面執行。兩者都接受相同的三個位置：已安裝的套件、其中的
+啟動檔，然後是 `name:=value` 形式的參數（啟動檔拿這些參數做什麼，參閱
+[啟動檔與設定](../concepts/launch-files.md)）：
 
 ```bash
-ros2 launch autosdv_launch logging_simulator.launch.yaml
+play_launch launch autosdv_launch logging_simulator.launch.yaml   # 本書的選擇
+ros2 launch        autosdv_launch logging_simulator.launch.yaml   # 官方的執行器
 ```
 
-三個位置：已安裝的套件、其中的啟動檔，然後是 `name:=value` 形式的參數。（啟動檔拿
-這些參數做什麼，參閱[啟動檔與設定](../concepts/launch-files.md)。）
+### `play_launch`
 
-它可以用，而且它是官方實作。對這樣的系統它有一個實際問題，那就是上面還有一層的原因。
+它會乾淨地關閉整個堆疊，並加上 `http://127.0.0.1:8080` 的網頁介面、每個行程的
+CPU／記憶體／GPU 監控，以及 `/diagnostics` 收集。它是**我們自己的軟體**，這件事
+重要到值得有[專屬的一頁](./06-play-launch.md)，說明它何時可能與 `ros2 launch` 不同，
+以及如何切換。
 
-### 孤兒行程
+它也能在不執行的情況下解析一次啟動：
 
-AutoSDV 把多數節點以**可組合節點**的形式跑在容器行程內。`ros2 launch` 啟動那些容器；
-以 PID 殺掉 `ros2 launch` 只會殺掉啟動器，留下那些容器繼續執行，仍在發佈，仍佔著
-記憶體與 GPU。它們不會因為你關掉終端機而停止。
+```bash
+play_launch resolve autosdv_launch autosdv.launch.yaml \
+  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
+```
 
-如果你用 `ros2 launch`，請殺掉**行程群組**：
+它會求值啟動檔，並寫出它*將會*啟動的每個節點與它們*將會*取得的每個參數，而不啟動
+任何東西。當某個參數似乎沒有作用時，這就是你查出它有沒有到達節點的方法，而且比
+啟動起來看還快。
+
+### `ros2 launch`
+
+官方實作，也是你懷疑 `play_launch` 時要切換過去的那一個。它有一個實際問題：AutoSDV
+把多數節點以**可組合節點**的形式跑在容器行程內。以 PID 殺掉 `ros2 launch` 只會殺掉
+啟動器，留下那些容器繼續執行，仍在發佈，仍佔著記憶體與 GPU。它們不會因為你關掉
+終端機而停止。請改為殺掉**行程群組**：
 
 ```bash
 ros2 launch autosdv_launch logging_simulator.launch.yaml &
@@ -72,31 +82,6 @@ kill -- -$(ps -o pgid= -p $LAUNCH_PID | tr -d ' ')
 ```bash
 ros2 node list    # 應為空
 ```
-
-## 第 2 層：`play_launch`
-
-```bash
-play_launch launch autosdv_launch logging_simulator.launch.yaml
-```
-
-相同的三個位置、相同的參數：`ros2 launch` 的直接替代品。它替你做上面那個行程群組
-關閉，並加上 `http://127.0.0.1:8080` 的網頁介面、每個行程的 CPU／記憶體／GPU 監控，
-以及 `/diagnostics` 收集。
-
-它是**我們自己的軟體**，這件事重要到值得有
-[專屬的一頁](./06-play-launch.md)，說明它何時可能與 `ros2 launch` 不同，以及如何
-退回去。
-
-### 參數解析
-
-```bash
-play_launch resolve autosdv_launch autosdv.launch.yaml \
-  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
-```
-
-它會求值啟動檔，並寫出它*將會*啟動的每個節點與它們*將會*取得的每個參數，而不啟動
-任何東西。當某個參數似乎沒有作用時，這就是你查出它有沒有到達節點的方法，而且比
-啟動起來看還快。
 
 ## 第 1 層：`just` recipe
 
@@ -171,9 +156,10 @@ just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
 ## 層次選擇
 
 - **日常工作**：用 `just` recipe。它們比較短，而且帶有重要的旗標。
-- **任何不尋常的事**（新的參數組合、不同的啟動檔、除錯）：直接用
+- **任何不尋常的事**（新的參數組合、不同的啟動檔、除錯）：直接用啟動執行器，
   `play_launch launch`。
-- **當你懷疑啟動器本身時**：`ros2 launch`。參閱[下一頁](./06-play-launch.md)。
+- **當你懷疑 `play_launch` 本身時**：把同一道指令換成 `ros2 launch`。參閱
+  [第 6 章](./06-play-launch.md)。
 
 **接下來：** [5. 地圖與 Rosbag 資料](./05-map-and-rosbag.md)，看你一直在重播的資料究竟
 是什麼。
