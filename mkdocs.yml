@@ -173,7 +173,6 @@ plugins:
             Presets: 預設組態
             Localization Methods: 定位方法
             Maps: 地圖
-            CUDA Point Cloud Pipeline: CUDA 點雲管線
             Software: 軟體
             Vehicle Build Variants: 車輛組裝變體
             Machine Requirements: 機器需求
@@ -354,7 +353,6 @@ nav:
       - IMU Sensors: guides/sensor-integration/imu.md
       - GNSS Sensors: guides/sensor-integration/gnss.md
       - Sensor Capability Matrix: reference/hardware/sensor-capability-matrix.md
-      - CUDA Point Cloud Pipeline: guides/cuda-pipeline.md
       - Sensor Troubleshooting: guides/sensor-integration/troubleshooting.md
     - Localization:
       - Localization Methods: guides/localization-methods.md

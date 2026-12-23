@@ -17,7 +17,7 @@ For developers extending, modifying or contributing to AutoSDV.
   selects between, and what each option requires
 - **[Maps](./maps.md)**: which map artefact each method consumes, and how to
   build and validate one
-- **[The CUDA Point Cloud Pipeline](./cuda-pipeline.md)**: GPU preprocessing,
+- **[The CUDA Point Cloud Pipeline](./sensor-integration/lidar.md#preprocessing-chain)**: GPU preprocessing,
   and the single-container constraint that governs it
 
 ## Sensors and Vehicle

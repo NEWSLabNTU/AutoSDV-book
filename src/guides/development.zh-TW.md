@@ -23,7 +23,7 @@ Translation Metadata:
 - **[定位方法](./localization-methods.md)**：`pose_source` 在選擇什麼，各個
   選項各自需要什麼
 - **[地圖](./maps.md)**：每種方法消費哪種地圖產物，以及如何建立與驗證
-- **[CUDA 點雲管線](./cuda-pipeline.md)**：GPU 前處理，以及支配它的單一容器
+- **[CUDA 點雲管線](./sensor-integration/lidar.md#前處理鏈)**：GPU 前處理，以及支配它的單一容器
   限制
 
 ## 感測器與車輛

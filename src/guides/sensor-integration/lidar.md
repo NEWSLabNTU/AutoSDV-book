@@ -126,9 +126,30 @@ Without the kit's namespace, the topics lack the `/sensing/lidar` prefix.
 ## Preprocessing Chain
 
 `launch/pointcloud_preprocessor.launch.py` turns the raw topic into
-`/sensing/lidar/concatenated/pointcloud` in `base_link`. With `pointcloud_backend:=cpu` it
-only transforms the cloud; with `cuda` it also crops the car out, deskews and filters
-outliers (see [CUDA Point Cloud Pipeline](../cuda-pipeline.md)).
+`/sensing/lidar/concatenated/pointcloud` in `base_link`. Two arguments move preprocessing to
+the GPU:
+
+| Argument | Default | Stage |
+|---|---|---|
+| `pointcloud_backend` | `cpu` | sensing: `cpu` only transforms the cloud; `cuda` also crops the car out, deskews and filters ring outliers |
+| `localization_pointcloud_backend` | `cpu` | the NDT input chain: crop box, voxel grid, random downsample |
+
+```bash
+just launch "vehicle_id:=car_b pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"
+```
+
+- Deskewing needs a per-point time, so `pointcloud_backend:=cuda` works with `robin-w` (see
+  [Robin-W Driver](#robin-w-driver)), `vlp16` and `vlp32c`; with `cube1` the launch stops
+  with an error.
+- Every CUDA stage must load into one container, `pointcloud_container`: the stages pass
+  GPU memory by an id that is valid only inside one process. Hence each argument covers a
+  whole stage.
+- `localization_pointcloud_backend:=cuda` gives the same pose quality as the CPU chain.
+- Autoware 1.5.0 lacks a standalone CUDA crop box and random downsample; AutoSDV adds them
+  in [`src/sensing/cuda_pointcloud_filters`](https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7),
+  submitted upstream as
+  [autoware_universe#13301](https://github.com/autowarefoundation/autoware_universe/pull/13301).
+  Data flow: [`docs/design/cuda-pipeline-data-flow.md`]([[ autosdv_src ]]/docs/design/cuda-pipeline-data-flow.md).
 
 **One LiDAR only.** The chain takes one raw topic and ends in a passthrough node, since
 Autoware's concatenator refuses a single input. `sensor_kit_calibration.yaml` can hold a

@@ -89,7 +89,7 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 Autoware 把許多節點載入共用的行程，也就是**組件容器**，讓點雲在同一個行程內傳遞，而不是經過網路（[ROS 2：composition](https://docs.ros.org/en/humble/Tutorials/Intermediate/Composition.html)）。這在 AutoSDV 中有兩個後果：
 
 - 以 PID 終止啟動指令，會讓容器成為孤兒繼續執行，仍然佔用記憶體與 GPU。請改為終止整個行程群組（`play_launch` 會這麼做）。
-- CUDA 點雲管線*要求*它的各階段位於同一個容器，因為它們彼此交付的是 GPU 指標，而不是資料。見 [CUDA 管線](../guides/cuda-pipeline.md)。
+- CUDA 點雲管線*要求*它的各階段位於同一個容器，因為它們彼此交付的是 GPU 指標，而不是資料。見 [CUDA 前處理鏈](../guides/sensor-integration/lidar.md#前處理鏈)。
 
 ## 接下來
 

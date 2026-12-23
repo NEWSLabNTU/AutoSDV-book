@@ -103,12 +103,7 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 
 ### 點雲後端
 
-| 參數 | 預設值 | 意義 |
-|----------|---------|---------|
-| `pointcloud_backend` | `cpu` | `cpu` 或 `cuda`：感測前處理 |
-| `localization_pointcloud_backend` | `cpu` | `cpu` 或 `cuda`：NDT 輸入鏈 |
-
-參閱 [CUDA 點雲管線](../guides/cuda-pipeline.md)。
+`pointcloud_backend`（感測）與 `localization_pointcloud_backend`（NDT 輸入鏈）預設皆為 `cpu`，可設為 `cuda`；參閱[前處理鏈](../guides/sensor-integration/lidar.md#前處理鏈)。
 
 ### 模組開關
 

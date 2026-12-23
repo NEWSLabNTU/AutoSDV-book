@@ -117,7 +117,21 @@ ros2 launch nebula_ros velodyne_launch_all_hw.xml sensor_model:=VLP16 \
 
 ## 前處理鏈
 
-`launch/pointcloud_preprocessor.launch.py` 把原始主題轉成位於 `base_link` 的 `/sensing/lidar/concatenated/pointcloud`。使用 `pointcloud_backend:=cpu` 時只轉換點雲；使用 `cuda` 時還會裁掉車輛自身、去畸變並濾除離群點（參閱 [CUDA 點雲管線](../cuda-pipeline.md)）。
+`launch/pointcloud_preprocessor.launch.py` 把原始主題轉成位於 `base_link` 的 `/sensing/lidar/concatenated/pointcloud`。兩個參數可把前處理移到 GPU 上：
+
+| 參數 | 預設值 | 階段 |
+|---|---|---|
+| `pointcloud_backend` | `cpu` | 感測：`cpu` 只轉換點雲；`cuda` 還會裁掉車輛自身、去畸變並濾除環狀離群點 |
+| `localization_pointcloud_backend` | `cpu` | NDT 輸入鏈：裁切盒、體素網格、隨機降採樣 |
+
+```bash
+just launch "vehicle_id:=car_b pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"
+```
+
+- 去畸變需要每點時間，所以 `pointcloud_backend:=cuda` 可搭配 `robin-w`（參閱 [Robin-W 驅動程式](#robin-w-驅動程式)）、`vlp16` 與 `vlp32c`；使用 `cube1` 時，啟動會以錯誤中止。
+- 每個 CUDA 階段都必須載入同一個容器 `pointcloud_container`：各階段以只在單一行程內有效的 id 傳遞 GPU 記憶體。因此每個參數涵蓋一整個階段。
+- `localization_pointcloud_backend:=cuda` 的姿態品質與 CPU 鏈相同。
+- Autoware 1.5.0 沒有獨立的 CUDA 裁切盒與隨機降採樣；AutoSDV 在 [`src/sensing/cuda_pointcloud_filters`](https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7) 中加入兩者，並已提交到上游 [autoware_universe#13301](https://github.com/autowarefoundation/autoware_universe/pull/13301)。資料流：[`docs/design/cuda-pipeline-data-flow.md`]([[ autosdv_src ]]/docs/design/cuda-pipeline-data-flow.md)。
 
 **只支援一顆 LiDAR。** 這條鏈接受一個原始主題並以直通節點結尾，因為 Autoware 的串接器會拒絕單一輸入。`sensor_kit_calibration.yaml` 可以存放第二顆 LiDAR 的姿態，但它的點雲不會被合併。
 

@@ -105,12 +105,8 @@ planning and control values: the planning files come from
 
 ### Point Cloud Backends
 
-| Argument | Default | Meaning |
-|----------|---------|---------|
-| `pointcloud_backend` | `cpu` | `cpu` or `cuda`: sensing preprocessing |
-| `localization_pointcloud_backend` | `cpu` | `cpu` or `cuda`: the NDT input chain |
-
-See [CUDA Point Cloud Pipeline](../guides/cuda-pipeline.md).
+`pointcloud_backend` (sensing) and `localization_pointcloud_backend` (the NDT input chain),
+both `cpu` by default, take `cuda`; see [Preprocessing Chain](../guides/sensor-integration/lidar.md#preprocessing-chain).
 
 ### Module Toggles
 

@@ -128,7 +128,7 @@ Two consequences in AutoSDV:
   holding memory and the GPU. Kill the process group instead (`play_launch` does).
 - The CUDA point cloud pipeline *requires* its stages to be in one container,
   because they hand each other GPU pointers rather than data. See
-  [the CUDA pipeline](../guides/cuda-pipeline.md).
+  [the CUDA preprocessing chain](../guides/sensor-integration/lidar.md#preprocessing-chain).
 
 ## Next
 
