@@ -11,21 +11,6 @@ just bag play     # a module's recipe; `just bag::play` is the same
 They are in [`justfile`]([[ autosdv_src ]]/justfile), `just/*.just` and
 [`demo/justfile`]([[ autosdv_src ]]/demo/justfile). `KEY:=VALUE` arguments go to the launch file.
 
-| Module | Covers |
-|--------|--------|
-| [`arbiter`](#arbiter-rc-override-firmware) | firmware of the RC override arbiter board |
-| [`aruco-map`](#aruco-map-marker-maps) | surveying ArUco boards into a map |
-| [`bag`](#bag-recording-and-playback) | rosbag recording, playback and mapping |
-| [`calibration`](#calibration-field-calibration) | speed steps, motor fit, braking and detector reports |
-| [`control`](#control-control-system-testing) | control test launch and canned trajectories |
-| [`coss`](#coss-coss-park-scenario) | the COSS Park recording and its two simulations |
-| [`demo`](#demo-end-to-end-scenarios) | end-to-end replay, reports, localization benchmarks |
-| [`map`](#map-map-construction-and-validation) | mapping drives, point cloud, lanelet and grid maps, replay against a map |
-| [`sim`](#sim-simulation) | the planning simulator and the RC car simulator |
-| [`tool`](#tool-development-and-monitoring) | RViz, PlotJuggler, drive monitor, manual control |
-| [`twin`](#twin-isaac-sim-digital-twin) | car A's digital twin in Isaac Sim |
-| [`waypoint`](#waypoint-waypoint-follower) | following a route with ArUco localization |
-
 ## Root Recipes
 
 | Recipe | Does |

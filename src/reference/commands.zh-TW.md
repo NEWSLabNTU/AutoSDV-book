@@ -18,21 +18,6 @@ just bag play     # 模組中的 recipe；`just bag::play` 相同
 
 它們位於 [`justfile`]([[ autosdv_src ]]/justfile)、`just/*.just` 與 [`demo/justfile`]([[ autosdv_src ]]/demo/justfile)。`KEY:=VALUE` 參數會傳給啟動檔。
 
-| 模組 | 涵蓋 |
-|--------|--------|
-| [`arbiter`](#arbiterrc-覆寫韌體) | RC 覆寫仲裁板的韌體 |
-| [`aruco-map`](#aruco-map標記地圖) | 把 ArUco 板測繪成地圖 |
-| [`bag`](#bag錄製與播放) | rosbag 錄製、播放與建圖 |
-| [`calibration`](#calibration現場校正) | 速度階梯、馬達擬合、煞車與偵測器報告 |
-| [`control`](#control控制系統測試) | 控制測試啟動與預錄軌跡 |
-| [`coss`](#cosscoss-park-場景) | COSS Park 錄製資料與它的兩種模擬 |
-| [`demo`](#demo端到端執行的場景) | 端到端重播、報告、定位基準測試 |
-| [`map`](#map地圖建立與驗證) | 建圖行駛、點雲、lanelet 與網格地圖、對地圖重播 |
-| [`sim`](#sim模擬) | 路徑規劃模擬器與 RC 模擬器 |
-| [`tool`](#tool開發與監控) | RViz、PlotJuggler、行駛監控器、手動控制 |
-| [`twin`](#twinisaac-sim-數位分身) | 車 A 在 Isaac Sim 中的數位分身 |
-| [`waypoint`](#waypoint路徑點追蹤) | 以 ArUco 定位跟隨路線 |
-
 ## 根層級 recipe
 
 | Recipe | 作用 |
