@@ -57,28 +57,8 @@ Pin numbers are BOARD numbers, as in `velocity_report.yaml` and Jetson.GPIO. Fac
 header, pin 1 is top right, marked by a white triangle on the carrier board; odd pins run
 along the top row. Pin names are NVIDIA's carrier board specification's.
 
-| Device | Label | Pin | Pin | Label | Device |
-|---|---|---|---|---|---|
-| | 3.3V | 1 | 2 | 5.0V | KY-003 |
-| PCA9685 | I2C5_DAT (I2C bus 7) | 3 | 4 | 5.0V | PCA9685 |
-| PCA9685 | I2C5_CLK (I2C bus 7) | 5 | 6 | GND | PCA9685 |
-| | MCLK05 | 7 | 8 | UART1_TX | |
-| | GND | 9 | 10 | UART1_RX | |
-| | UART1_RTS | 11 | 12 | I2S2_CLK | |
-| | GPIO32 | 13 | 14 | GND | KY-003 |
-| | GPIO27 (PWM) | 15 | 16 | GPIO08 | KY-003 |
-| | 3.3V | 17 | 18 | GPIO35 (PWM) | |
-| | SPI1_MOSI | 19 | 20 | GND | |
-| | SPI1_MISO | 21 | 22 | GPIO17 | |
-| | SPI1_SCK | 23 | 24 | SPI1_CS0_N | |
-| | GND | 25 | 26 | SPI1_CS1_N | |
-| | I2C2_DAT (I2C bus 1) | 27 | 28 | I2C2_CLK (I2C bus 1) | |
-| | CAN0_DIN | 29 | 30 | GND | |
-| | CAN0_DOUT | 31 | 32 | GPIO09 | |
-| | CAN1_DOUT | 33 | 34 | GND | |
-| | I2S_FS | 35 | 36 | UART1_CTS | |
-| | CAN1_DIN | 37 | 38 | I2S_SDIN | |
-| | GND | 39 | 40 | I2S_SDOUT | |
+Seven pins are used: the PCA9685 on pins 3 to 6 and the KY-003 on pins 2, 14 and 16; see
+[Hall Sensor](#hall-sensor) and [PCA9685 PWM Driver](#pca9685-pwm-driver).
 
 Full pinout: NVIDIA's
 [hardware layout page](https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/hardware_layout.html).
@@ -154,7 +134,3 @@ Jetson through a USB-to-Ethernet adapter. See
   runs longer than 30 cm.
 - Use proper connectors, and insulate every joint with heat shrink.
 
-## Related
-
-- [Vehicle Assembly](../../getting-started/hardware-assembly.md): the mechanical build
-- [Core Components](./core-components.md): the parts list

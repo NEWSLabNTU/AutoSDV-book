@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: wiring-diagrams.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -58,28 +58,7 @@ Translation Metadata:
 
 腳位編號採用 BOARD 編號，與 `velocity_report.yaml` 及 Jetson.GPIO 相同。面對排針時，腳位 1 在右上角，載板上以白色三角形標示；奇數腳位沿上排排列。腳位名稱取自 NVIDIA 載板規格書。
 
-| 裝置 | 標示 | 腳位 | 腳位 | 標示 | 裝置 |
-|---|---|---|---|---|---|
-| | 3.3V | 1 | 2 | 5.0V | KY-003 |
-| PCA9685 | I2C5_DAT（I2C 匯流排 7） | 3 | 4 | 5.0V | PCA9685 |
-| PCA9685 | I2C5_CLK（I2C 匯流排 7） | 5 | 6 | GND | PCA9685 |
-| | MCLK05 | 7 | 8 | UART1_TX | |
-| | GND | 9 | 10 | UART1_RX | |
-| | UART1_RTS | 11 | 12 | I2S2_CLK | |
-| | GPIO32 | 13 | 14 | GND | KY-003 |
-| | GPIO27 (PWM) | 15 | 16 | GPIO08 | KY-003 |
-| | 3.3V | 17 | 18 | GPIO35 (PWM) | |
-| | SPI1_MOSI | 19 | 20 | GND | |
-| | SPI1_MISO | 21 | 22 | GPIO17 | |
-| | SPI1_SCK | 23 | 24 | SPI1_CS0_N | |
-| | GND | 25 | 26 | SPI1_CS1_N | |
-| | I2C2_DAT（I2C 匯流排 1） | 27 | 28 | I2C2_CLK（I2C 匯流排 1） | |
-| | CAN0_DIN | 29 | 30 | GND | |
-| | CAN0_DOUT | 31 | 32 | GPIO09 | |
-| | CAN1_DOUT | 33 | 34 | GND | |
-| | I2S_FS | 35 | 36 | UART1_CTS | |
-| | CAN1_DIN | 37 | 38 | I2S_SDIN | |
-| | GND | 39 | 40 | I2S_SDOUT | |
+只用到七個腳位：PCA9685 接在腳位 3 到 6，KY-003 接在腳位 2、14 與 16；參閱[霍爾感測器](#霍爾感測器)與 [PCA9685 PWM 驅動器](#pca9685-pwm-驅動器)。
 
 完整腳位配置：NVIDIA 的[硬體配置頁面](https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/hardware_layout.html)。
 
@@ -146,7 +125,3 @@ Translation Metadata:
 - 讓訊號線（含霍爾感測器的線）遠離馬達與 ESC 的導線；超過 30 cm 的請使用屏蔽線。
 - 使用合適的連接器，並以熱縮套管絕緣每個接點。
 
-## 相關頁面
-
-- [車輛組裝](../../getting-started/hardware-assembly.md)：機械組裝
-- [核心組件](./core-components.md)：零件清單

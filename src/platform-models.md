@@ -11,7 +11,6 @@ the 5G router.
 | **Front dock** | free | free | LiDAR | LiDAR |
 | **`sensor_suite`** | none shipped | `vlp32c_zed`, `vlp16_zed` | `robin_zed` | `robin_zed` |
 | **NDT localization** | no | yes | yes, with a narrower view | yes, with a narrower view |
-| **Battery life** | 40 min | 40 min | 40 min | 40 min |
 
 <table align="center" border="0" style="margin: 2em 0;">
   <tr>
@@ -44,7 +43,7 @@ the 5G router.
   </tr>
 </table>
 
-Parts: [Core Components](reference/hardware/core-components.md). Fields of view, ranges and
+Every build runs about 40 minutes on a charge. Parts: [Core Components](reference/hardware/core-components.md); assembly: [Vehicle Assembly](getting-started/hardware-assembly.md). Fields of view, ranges and
 driver support: [Sensor Capability Matrix](reference/hardware/sensor-capability-matrix.md).
 
 ## Base Model
@@ -99,7 +98,3 @@ remote connection to the car.
   [5G/LTE Deployment](reference/networking/5g-deployment.md).
 - The photo at the top shows it with a Blickfeld Cube1, which is end of life.
 
-## Related
-
-- [Vehicle Assembly](getting-started/hardware-assembly.md): build instructions
-- [Software Installation](getting-started/installation/overview.md): software setup

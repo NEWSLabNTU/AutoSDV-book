@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: core-components.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -19,10 +19,10 @@ Translation Metadata:
 | 底盤 | RC 卡車套件，16 × 11 × 5 英吋 | Tekno TKR9500 |
 | 動力系統 | 無刷馬達 | 4274，1500 kV |
 | | 電子調速器（ESC） | Dynamite Fuze 無刷 |
-| | 轉向伺服 | 型號待記錄 |
+| | 轉向伺服 | |
 | | PWM 驅動器 | PCA9685，16 通道 |
-| | RC 遙控器與接收器 | 型號待記錄 |
-| | 切換開關，選擇 Orin 或遙控器 | 型號待記錄 |
+| | RC 遙控器與接收器 | |
+| | 切換開關，選擇 Orin 或遙控器 | |
 | 電腦 | 車載電腦 | NVIDIA Jetson AGX Orin Developer Kit，64 GB 或 32 GB |
 | | 儲存裝置 | Micron P3 Plus 1000 GB SSD |
 | 相機 | 內建 IMU 的立體相機 | ZED X Mini，2.2 mm 鏡頭，附偏光鏡 |
@@ -31,24 +31,14 @@ Translation Metadata:
 | 速度感測器 | 霍爾效應模組 | KY-003 |
 | | 車輪磁鐵 | 12 顆小型釹磁鐵 |
 | 電源 | 上層電池，供電給電腦與感測器 | Gens ACE 5000 mAh 45C 22.2 V 6S1P，XT60 |
-| | 下層電池，供電給動力 | 11.1 V 3S LiPo，型號待記錄 |
+| | 下層電池，供電給動力 | 11.1 V 3S LiPo |
 | | DC-DC 轉換器 | 24 V 輸入，12 V 10 A 輸出 |
 | | 斷路器 | 4230-T110-K0BE-8AB8 |
-| | 電池電壓監視器，每顆電池一個 | 型號待記錄 |
+| | 電池電壓監視器，每顆電池一個 | |
 
 *表 1. 車輛的核心零件。*
 
 車輛唯一的 IMU 是 ZED X Mini 內建的。
-
-### Jetson 介面
-
-| 介面 | 連接埠 |
-|---|---|
-| Ethernet | 一個 RJ45，最高 10 GbE；由 LiDAR 使用 |
-| USB | 4 × USB 3.2 Type-A、2 × USB 3.2 Type-C |
-| GPIO | [40 針腳排針](./wiring-diagrams.md#jetson-agx-orin-40-針腳排針)，具備 I2C、SPI、UART 與 PWM |
-| PCIe | M.2 Key M 與 Key E 插槽 |
-| 顯示 | DisplayPort |
 
 ## LiDAR 感測器
 
@@ -63,7 +53,7 @@ LiDAR 是選配，一次一個。
 
 *表 2. 支援的 LiDAR 感測器。*
 
-旋轉式 LiDAR 能看見四周，適合點雲定位（NDT）；固態 LiDAR 只看前方，點密度較高。各型號支援：參閱[感測器能力對照表](./sensor-capability-matrix.md)。
+各型號支援：參閱[感測器能力對照表](./sensor-capability-matrix.md)。
 
 ## 5G/LTE 通訊
 

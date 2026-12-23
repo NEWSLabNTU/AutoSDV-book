@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: platform-models.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -18,7 +18,6 @@ Translation Metadata:
 | **前方安裝座** | 空閒 | 空閒 | LiDAR | LiDAR |
 | **`sensor_suite`** | 未隨附 | `vlp32c_zed`、`vlp16_zed` | `robin_zed` | `robin_zed` |
 | **NDT 定位** | 否 | 是 | 是，但視野較窄 | 是，但視野較窄 |
-| **電池續航力** | 40 分鐘 | 40 分鐘 | 40 分鐘 | 40 分鐘 |
 
 <table align="center" border="0" style="margin: 2em 0;">
   <tr>
@@ -51,7 +50,7 @@ Translation Metadata:
   </tr>
 </table>
 
-零件：[核心組件](reference/hardware/core-components.md)。視野、範圍與驅動程式支援：[感測器能力對照表](reference/hardware/sensor-capability-matrix.md)。
+每種組裝充一次電約可行駛 40 分鐘。零件：[核心組件](reference/hardware/core-components.md)；組裝：[車輛組裝](getting-started/hardware-assembly.md)。視野、範圍與驅動程式支援：[感測器能力對照表](reference/hardware/sensor-capability-matrix.md)。
 
 ## 基礎型
 
@@ -96,7 +95,3 @@ Translation Metadata:
 - 需要 5G/LTE 數據方案或私有 5G 網路；參閱 [5G/LTE 部署](reference/networking/5g-deployment.md)。
 - 頁面上方的照片顯示它搭載 Blickfeld Cube1，該型號已停產。
 
-## 相關頁面
-
-- [車輛組裝](getting-started/hardware-assembly.md)：組裝說明
-- [軟體安裝](getting-started/installation/overview.md)：軟體設定

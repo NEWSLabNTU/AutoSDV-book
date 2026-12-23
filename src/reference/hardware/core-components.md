@@ -13,10 +13,10 @@ Every build uses these parts.
 | Chassis | RC truck kit, 16 × 11 × 5 inch | Tekno TKR9500 |
 | Powertrain | brushless motor | 4274, 1500 kV |
 | | electronic speed controller (ESC) | Dynamite Fuze brushless |
-| | steering servo | model to be recorded |
+| | steering servo | |
 | | PWM driver | PCA9685, 16 channels |
-| | RC transmitter and receiver | model to be recorded |
-| | selector switch, Orin or transmitter | model to be recorded |
+| | RC transmitter and receiver | |
+| | selector switch, Orin or transmitter | |
 | Computer | onboard computer | NVIDIA Jetson AGX Orin Developer Kit, 64 GB or 32 GB |
 | | storage | Micron P3 Plus 1000 GB SSD |
 | Camera | stereo camera with built-in IMU | ZED X Mini, 2.2 mm lens, with polarizer |
@@ -25,24 +25,14 @@ Every build uses these parts.
 | Speed sensor | Hall effect module | KY-003 |
 | | wheel magnets | 12 small neodymium magnets |
 | Power | upper battery, computer and sensors | Gens ACE 5000 mAh 45C 22.2 V 6S1P, XT60 |
-| | lower battery, drive | 11.1 V 3S LiPo, model to be recorded |
+| | lower battery, drive | 11.1 V 3S LiPo |
 | | DC-DC converter | 24 V in, 12 V 10 A out |
 | | circuit breaker | 4230-T110-K0BE-8AB8 |
-| | cell monitors, one per battery | model to be recorded |
+| | cell monitors, one per battery | |
 
 *Table 1. Core parts of the vehicle.*
 
 The vehicle's only IMU is the ZED X Mini's.
-
-### Jetson Interfaces
-
-| Interface | Ports |
-|---|---|
-| Ethernet | one RJ45, up to 10 GbE; the LiDAR uses it |
-| USB | 4 × USB 3.2 Type-A, 2 × USB 3.2 Type-C |
-| GPIO | [40-pin header](./wiring-diagrams.md#jetson-agx-orin-40-pin-header) with I2C, SPI, UART and PWM |
-| PCIe | M.2 Key M and Key E slots |
-| Display | DisplayPort |
 
 ## LiDAR Sensors
 
@@ -57,8 +47,7 @@ The LiDAR is optional, one at a time.
 
 *Table 2. Supported LiDAR sensors.*
 
-A spinning LiDAR sees all around, which suits point cloud localization (NDT); a solid-state
-one sees only ahead, more densely. Per-model support: the
+Per-model support: the
 [Sensor Capability Matrix](./sensor-capability-matrix.md).
 
 ## 5G/LTE Communication
