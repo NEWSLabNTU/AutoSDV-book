@@ -1,7 +1,7 @@
 # IMU Sensors
 
-The cars use the IMU built into the ZED X Mini (`imu_source:=zed`): accelerometer and
-gyroscope, published at 100 Hz.
+The cars use the ZED X Mini's built-in IMU (`imu_source:=zed`): accelerometer and
+gyroscope at 100 Hz.
 
 ## Data Flow
 
@@ -11,8 +11,8 @@ gyroscope, published at 100 Hz.
 | 2 | `imu_corrector` | `/sensing/imu/imu_data` |
 | 3 | `gyro_odometer` | the twist the EKF fuses |
 
-`imu_corrector` subtracts the car's gyro bias. The point cloud deskewing of
-`pointcloud_backend:=cuda` reads `/sensing/imu/imu_data` too.
+`imu_corrector` subtracts the car's gyro bias. `pointcloud_backend:=cuda`'s deskewing also
+reads `/sensing/imu/imu_data`.
 
 ## Parameters
 
@@ -24,17 +24,15 @@ gyroscope, published at 100 Hz.
 | camera streams off, for `camera_model:=none` | `autosdv_sensor_kit_launch/config/zed_imu_minimal.yaml` |
 
 The car's `imu_corrector.param.yaml` is in
-`src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`. Its header
-comment says whether the bias was measured on that car.
+`src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`; its header
+says whether the bias was measured on that car.
 
 ## Frame
 
-The messages are in the frame `zedxm_imu_link`. The ZED driver publishes the transform to
-it (`sensors.publish_imu_tf`), on `/tf`, or on `/tf_static` when the camera runs for its IMU
-alone. It is not in `sensor_kit_calibration.yaml`. Without that transform `imu_corrector`
-drops every message.
+Messages are in `zedxm_imu_link`. The ZED driver publishes its transform
+(`sensors.publish_imu_tf`) on `/tf`, or on `/tf_static` when the camera runs for its IMU
+alone; it is not in `sensor_kit_calibration.yaml`. Without it `imu_corrector` drops every
+message. `gyro_bias_estimator` also runs and reports a gyro bias diagnostic.
 
-`gyro_bias_estimator` also runs, and reports a gyro bias diagnostic.
-
-When the raw topic runs and `/sensing/imu/imu_data` does not, see
+Raw topic running but `/sensing/imu/imu_data` not: see
 [Sensor Troubleshooting](./troubleshooting.md#imu).

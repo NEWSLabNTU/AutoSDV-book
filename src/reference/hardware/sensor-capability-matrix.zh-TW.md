@@ -1,14 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: sensor-capability-matrix.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-23
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 感測器能力對照表
 
-並排比較各款 LiDAR：各自發佈什麼，以及堆疊的哪個部分能使用它。它們的設定在 [LiDAR 感測器](../../guides/sensor-integration/lidar.md)中；選用它們的感測器組合在[使用感測器](../../guides/sensor-integration/using-sensors.md#感測器組合)中。
+並排比較各款 LiDAR：各自發佈什麼，以及堆疊的哪些部分能使用。設定：[LiDAR 感測器](../../guides/sensor-integration/lidar.md)；感測器組合：[使用感測器](../../guides/sensor-integration/using-sensors.md#感測器組合)。
 
 ## LiDAR 硬體
 
@@ -21,7 +21,7 @@ Translation Metadata:
 | 掃描線 | 192 | 16 | 32 | |
 | 距離 | 200 m | 設定為 300 m | 設定為 300 m | 150 m |
 
-「設定為」指的是參數檔中的 `max_range`，不是量測到的距離；其他距離與 Cube1 的視野是廠商數據。Robin-W 垂直視野的討論在 [LiDAR 感測器](../../guides/sensor-integration/lidar.md#垂直視野)中。
+「設定為」是參數檔的 `max_range`，不是量測值；其他距離與 Cube1 的視野是廠商數據。Robin-W 的垂直視野：[LiDAR 感測器](../../guides/sensor-integration/lidar.md#垂直視野)。
 
 ## LiDAR 驅動程式輸出
 

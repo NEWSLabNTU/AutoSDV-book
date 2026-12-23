@@ -1,14 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: using-sensors.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-23
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 使用感測器
 
-感測器組合、每台車選用哪一種，以及感測器發佈什麼。若要在車上啟動感測器並逐一檢查，請依照[感測器啟動](../../tutorial/08-bring-up-sensors.md)進行。
+感測器組合、每台車選用哪一種，以及感測器發佈什麼。若要在車上逐一啟動並檢查，請依照[感測器啟動](../../tutorial/08-bring-up-sensors.md)。
 
 ## 各車預設值
 
@@ -20,7 +20,7 @@ Translation Metadata:
 | `car_b` | `robin_zed` | `false` |
 | `car_c` | `robin_zed` | `false` |
 
-同一個資料夾的 `autosdv_sensor_kit/` 中放著該車的校正：
+其中的 `autosdv_sensor_kit/` 放著該車的校正：
 
 | 檔案 | 內容 |
 |---|---|
@@ -43,7 +43,7 @@ Translation Metadata:
 | `cube1_usb` | `cube1` | `usb` | `mpu9250` | `ublox` | `true` | 關閉 |
 | `custom` | `vlp32c` | `zedxm` | `mpu9250` | `garmin` | `true` | 關閉 |
 
-車輛的預設組態會覆寫感測器組合的 `use_gnss`，所以除非你傳入 `use_gnss:=true`，否則三台車的 GNSS 都是關閉的。`mpu9250` 是一顆外接 IMU，目前的車輛並未搭載：使用 `cube1_usb` 或 `custom` 時，請傳入 `imu_source:=zed`。`robin_zed_mpu` 與 `vlp32c_zed_mpu` 兩種組合與 `robin_zed` 及 `vlp32c_zed` 的差別只在那顆 IMU。
+車輛的預設組態會覆寫感測器組合的 `use_gnss`，所以除非你傳入 `use_gnss:=true`，否則三台車的 GNSS 都是關閉的。目前沒有車搭載外接 IMU `mpu9250`：使用 `cube1_usb` 或 `custom` 時，請傳入 `imu_source:=zed`。`robin_zed_mpu` 與 `vlp32c_zed_mpu` 與 `robin_zed` 及 `vlp32c_zed` 的差別只在那顆 IMU。
 
 ## 感測器覆寫
 
@@ -55,7 +55,7 @@ just launch "vehicle_id:=car_b camera_model:=none"
 just launch "vehicle_id:=car_a enable_zed_object_detection:=true"
 ```
 
-這些參數與可用值在[選擇感測器](../../running/on-the-vehicle.md#選擇感測器)中。
+參數與可用值：[選擇感測器](../../running/on-the-vehicle.md#選擇感測器)。
 
 ## 主題
 
@@ -73,7 +73,7 @@ just launch "vehicle_id:=car_a enable_zed_object_detection:=true"
 | 地圖座標系中的 GNSS 姿態 | `/sensing/gnss/pose_with_covariance` | | |
 | 輪速 | `/vehicle/status/velocity_status` | `base_link` | 20 Hz |
 
-ZED 只在有人訂閱影像時才發佈它。
+ZED 只在影像被訂閱時才發佈。
 
 ## 相關頁面
 

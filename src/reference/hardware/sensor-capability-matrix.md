@@ -1,8 +1,7 @@
 # Sensor Capability Matrix
 
-The LiDAR models side by side: what each publishes, and which part of the stack can use it.
-Their configuration is in [LiDAR Sensors](../../guides/sensor-integration/lidar.md); the
-suites that select them are in
+The LiDAR models side by side: what each publishes and which stack parts can use it.
+Configuration: [LiDAR Sensors](../../guides/sensor-integration/lidar.md); suites:
 [Using Sensors](../../guides/sensor-integration/using-sensors.md#sensor-suites).
 
 ## LiDAR Hardware
@@ -16,9 +15,8 @@ suites that select them are in
 | Scan lines | 192 | 16 | 32 | |
 | Range | 200 m | 300 m as configured | 300 m as configured | 150 m |
 
-"As configured" is `max_range` in the parameter file, not a measured range; the other ranges
-and the Cube1's fields of view are vendor figures. The Robin-W's vertical field of
-view is discussed in
+"As configured" is the parameter file's `max_range`, not a measurement; the other ranges and
+the Cube1's fields of view are vendor figures. The Robin-W's vertical field of view:
 [LiDAR Sensors](../../guides/sensor-integration/lidar.md#vertical-field-of-view).
 
 ## LiDAR Driver Output

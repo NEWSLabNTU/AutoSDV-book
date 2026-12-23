@@ -1,11 +1,9 @@
 # Sensor Troubleshooting
 
-Symptoms, causes and fixes, by sensor. The checks of topic, rate, frame and transform are
-in [Sensor Bring-up](../../tutorial/08-bring-up-sensors.md), and the inspection commands in
-[Runtime Inspection](../../concepts/inspecting.md).
-
-A node's log is in `play_log/latest/node/<node_name>/` (`out` and `err`), and in the web UI
-on port 8081.
+Symptoms, causes and fixes, by sensor. Topic, rate, frame and transform checks:
+[Sensor Bring-up](../../tutorial/08-bring-up-sensors.md); inspection commands:
+[Runtime Inspection](../../concepts/inspecting.md). Node logs are in
+`play_log/latest/node/<node_name>/` (`out`, `err`) and the web UI on port 8081.
 
 ## Any Sensor
 
@@ -18,7 +16,7 @@ on port 8081.
 | high CPU load | object detection, or perception | `enable_zed_object_detection:=false`, `launch_perception:=false` or `launch_system_monitor:=false` |
 | permission denied on a serial device or camera | your user is not in the group | `sudo usermod -aG dialout,video $USER`, then log out and in |
 
-On a Jetson, use `tegrastats` or [`scripts/profiling/jetson_gpu_sampler.py`]([[ autosdv_src ]]/scripts/profiling/jetson_gpu_sampler.py) for the GPU load;
+On a Jetson, read the GPU load with `tegrastats` or [`scripts/profiling/jetson_gpu_sampler.py`]([[ autosdv_src ]]/scripts/profiling/jetson_gpu_sampler.py);
 `nvidia-smi` does not report it.
 
 ## LiDAR
@@ -33,8 +31,8 @@ On a Jetson, use `tegrastats` or [`scripts/profiling/jetson_gpu_sampler.py`]([[ 
 | the launch stops with a `ValueError` naming a per-point time offset | `pointcloud_backend:=cuda` with `cube1` | use `pointcloud_backend:=cpu` |
 | the CUDA preprocessor rejects the Robin-W cloud | the driver was built with `PointXYZIRC` | rebuild `seyond` with the default `POINT_TYPE` |
 
-The first launch with perception compiles TensorRT models for 10-30 minutes. That repeats
-on every launch if the model directory is not writable; see
+The first launch with perception compiles TensorRT models for 10-30 minutes, and again on
+every launch if the model directory is not writable; see
 [TensorRT Engines](../../reference/commands.md#tensorrt-engines).
 
 ## Camera
@@ -49,7 +47,7 @@ on every launch if the model directory is not writable; see
 | topics are under `/zedxm/zed_node` | the wrapper's own launch file was used | see [Namespace Workaround](./camera.md#namespace-workaround) |
 | RViz is black or crashes over VNC | the VNC desktop has no GPU | TurboVNC with VirtualGL: `./setup.sh --run --only turbovnc-virtualgl turbovnc-xstartup` |
 
-The daemon's log is `journalctl -u zed_x_daemon`.
+Daemon log: `journalctl -u zed_x_daemon`.
 
 ## IMU
 
@@ -73,6 +71,6 @@ The daemon's log is `journalctl -u zed_x_daemon`.
 
 ## Problem Reports
 
-Search the [AutoSDV issues](https://github.com/NEWSLabNTU/AutoSDV/issues) first. In a new
-one, give the car and its sensors, the full launch command, the output of
-`ros2 topic list`, and the `play_log/latest/` logs of the nodes concerned.
+Search the [AutoSDV issues](https://github.com/NEWSLabNTU/AutoSDV/issues) first. A new one
+gives the car and sensors, the full launch command, `ros2 topic list` output and the
+concerned nodes' `play_log/latest/` logs.

@@ -1,10 +1,8 @@
 # Camera Sensors
 
-Configuration of the ZED X Mini (`camera_model:=zedxm`) and of USB cameras
-(`camera_model:=usb`). `camera_model:=none` starts no camera; with `imu_source:=zed` the
-ZED then runs for its IMU alone.
-
-Files named here are in
+The ZED X Mini (`camera_model:=zedxm`) and USB cameras (`camera_model:=usb`).
+`camera_model:=none` starts no camera; with `imu_source:=zed` the ZED then runs for its IMU
+alone. Files are in
 [`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch) unless a path says
 otherwise.
 
@@ -22,18 +20,18 @@ otherwise.
 
 | Topic | Content |
 |---|---|
-| `/sensing/camera/zedxm/rgb/color/rect/image` | rectified color image; `/compressed` is appended for the compressed one |
+| `/sensing/camera/zedxm/rgb/color/rect/image` | rectified color image; append `/compressed` for the compressed one |
 | `/sensing/camera/zedxm/rgb/color/rect/camera_info` | its camera info |
 | `/sensing/camera/zedxm/point_cloud/cloud_registered` | colored point cloud |
 | `/sensing/camera/zedxm/imu/data` | IMU; see [IMU Sensors](./imu.md) |
 | `/sensing/camera/zedxm/obj_det/objects` | detected objects, ZED message type |
 | `/perception/object_recognition/detection/camera_objects` | the same objects as Autoware messages |
 
-Images and clouds are published only while something subscribes to them.
+Images and clouds are published only while subscribed.
 
 ### ZED Parameters
 
-The driver loads these files in order, and a later file overrides an earlier one:
+The driver loads these files in order, later overriding earlier:
 
 | File | Loaded | Content |
 |---|---|---|
@@ -54,9 +52,8 @@ The driver loads these files in order, and a later file overrides an earlier one
 
 ### Object Detection
 
-`enable_zed_object_detection:=true` or `false` overrides the suite: `robin_zed` and
-`vlp32c_zed` turn it on, `vlp16_zed` leaves it off. The settings in
-`config/zed_object_detection.yaml`:
+`enable_zed_object_detection:=true|false` overrides the suite (`robin_zed` and
+`vlp32c_zed` turn it on, `vlp16_zed` leaves it off). `config/zed_object_detection.yaml`:
 
 | Parameter | Value |
 |---|---|
@@ -65,18 +62,16 @@ The driver loads these files in order, and a later file overrides an earlier one
 | `object_detection.class.<class>.enabled` | people, vehicle, animal |
 | `object_detection.class.<class>.confidence_threshold` | 40 for those three |
 
-The SDK 4 parameter names (`model`, `mc_people`, a single `confidence_threshold`) no
-longer exist.
+The SDK 4 names (`model`, `mc_people`, a single `confidence_threshold`) no longer exist.
 
 ### Namespace Workaround
 
-The wrapper's own `zed_camera.launch.py` ignores the namespace of an XML launch file that
-includes it. The sensor kit therefore loads the component `stereolabs::ZedCamera` itself,
-into the container `/sensing/camera/zedxm/zed_container`. Do the same in a launch file of
-your own.
+The wrapper's `zed_camera.launch.py` ignores the namespace of an including XML launch
+file, so the sensor kit loads the component `stereolabs::ZedCamera` itself into
+`/sensing/camera/zedxm/zed_container`; do the same in your own launch file.
 
-The container is started without `DISPLAY` and `LD_PRELOAD`, because the ZED's capture
-library fails to open the camera with a VNC display or VirtualGL loaded.
+The container starts without `DISPLAY` and `LD_PRELOAD`: the ZED's capture library fails to
+open the camera with a VNC display or VirtualGL loaded.
 
 ### ZED Tools
 
@@ -97,9 +92,7 @@ ZED_Calibration      # calibration tool, from the SDK
 | left | `/dev/video2` | `/sensing/camera/left/image_raw` | `config/usb_camera_left.yaml` |
 | right | `/dev/video3` | `/sensing/camera/right/image_raw` | `config/usb_camera_right.yaml` |
 
-`camera_info` is beside each image. The front camera's settings are 1920x1080 at 30 Hz,
-decoded by the Jetson's hardware decoder. The device is part of each file's
-`gscam_config` pipeline: change it there. `v4l2-ctl --list-devices` lists the cameras.
-
-The poses are the `usb_camera_*` entries of `sensor_kit_calibration.yaml`, which are
-nominal values.
+`camera_info` is beside each image. The front camera runs 1920x1080 at 30 Hz through the
+Jetson's hardware decoder. Change the device in each file's `gscam_config` pipeline;
+`v4l2-ctl --list-devices` lists the cameras. The poses, nominal values, are the
+`usb_camera_*` entries of `sensor_kit_calibration.yaml`.

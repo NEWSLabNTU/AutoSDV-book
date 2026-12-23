@@ -1,8 +1,7 @@
 # Using Sensors
 
-The sensor suites, what each car selects, and what the sensors publish. To start the
-sensors on a car and check them one by one, follow
-[Sensor Bring-up](../../tutorial/08-bring-up-sensors.md).
+Sensor suites, what each car selects, and what the sensors publish. To start and check
+them one by one on a car, follow [Sensor Bring-up](../../tutorial/08-bring-up-sensors.md).
 
 ## Per-Car Defaults
 
@@ -16,7 +15,7 @@ sensors on a car and check them one by one, follow
 | `car_b` | `robin_zed` | `false` |
 | `car_c` | `robin_zed` | `false` |
 
-The same folder holds the car's calibration in `autosdv_sensor_kit/`:
+Its `autosdv_sensor_kit/` holds the car's calibration:
 
 | File | Content |
 |---|---|
@@ -41,13 +40,13 @@ Each file's header comment says whether its values were measured on that car.
 | `custom` | `vlp32c` | `zedxm` | `mpu9250` | `garmin` | `true` | off |
 
 A car's preset overrides the suite's `use_gnss`, so GNSS is off on all three cars unless
-you pass `use_gnss:=true`. `mpu9250` is an external IMU that the current cars do not
-carry: with `cube1_usb` or `custom`, pass `imu_source:=zed`. The `robin_zed_mpu` and
-`vlp32c_zed_mpu` suites differ from `robin_zed` and `vlp32c_zed` only in that IMU.
+you pass `use_gnss:=true`. No current car carries the external `mpu9250` IMU: with
+`cube1_usb` or `custom`, pass `imu_source:=zed`. `robin_zed_mpu` and `vlp32c_zed_mpu`
+differ from `robin_zed` and `vlp32c_zed` only in that IMU.
 
 ## Sensor Overrides
 
-An individual argument overrides the suite:
+Individual arguments override the suite:
 
 ```bash
 just launch "vehicle_id:=car_b use_gnss:=true"
@@ -55,8 +54,7 @@ just launch "vehicle_id:=car_b camera_model:=none"
 just launch "vehicle_id:=car_a enable_zed_object_detection:=true"
 ```
 
-The arguments and their values are in
-[Sensor Selection](../../running/on-the-vehicle.md#sensor-selection).
+Arguments and values: [Sensor Selection](../../running/on-the-vehicle.md#sensor-selection).
 
 ## Topics
 
@@ -74,13 +72,13 @@ The arguments and their values are in
 | GNSS pose in the map frame | `/sensing/gnss/pose_with_covariance` | | |
 | wheel speed | `/vehicle/status/velocity_status` | `base_link` | 20 Hz |
 
-The ZED publishes an image only while something subscribes to it.
+The ZED publishes an image only while subscribed.
 
 ## Related
 
 - Per sensor: [LiDAR](./lidar.md), [Camera](./camera.md), [IMU](./imu.md),
   [GNSS](./gnss.md)
-- [Sensor Capability Matrix](../../reference/hardware/sensor-capability-matrix.md): the
-  LiDAR models side by side
+- [Sensor Capability Matrix](../../reference/hardware/sensor-capability-matrix.md): LiDAR
+  models side by side
 - [Sensor Troubleshooting](./troubleshooting.md)
 - [Adding a Sensor](./adding-sensor.md)

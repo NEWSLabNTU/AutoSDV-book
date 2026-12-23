@@ -1,16 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: troubleshooting.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-23
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 感測器疑難排解
 
-依感測器分類的症狀、原因與修正。主題、頻率、座標系與轉換的檢查在[感測器啟動](../../tutorial/08-bring-up-sensors.md)中，檢視指令則在[執行時檢視](../../concepts/inspecting.md)中。
-
-節點的紀錄在 `play_log/latest/node/<node_name>/`（`out` 與 `err`）中，也可在連接埠 8081 的網頁介面中查看。
+依感測器分類的症狀、原因與修正。主題、頻率、座標系與轉換的檢查：[感測器啟動](../../tutorial/08-bring-up-sensors.md)；檢視指令：[執行時檢視](../../concepts/inspecting.md)。節點紀錄在 `play_log/latest/node/<node_name>/`（`out`、`err`）與連接埠 8081 的網頁介面。
 
 ## 任何感測器
 
@@ -37,7 +35,7 @@ Translation Metadata:
 | 啟動中止，`ValueError` 提到每點時間偏移量 | `pointcloud_backend:=cuda` 搭配了 `cube1` | 使用 `pointcloud_backend:=cpu` |
 | CUDA 前處理器拒絕 Robin-W 的點雲 | 驅動程式以 `PointXYZIRC` 建置 | 以預設的 `POINT_TYPE` 重新建置 `seyond` |
 
-第一次啟動感知時，會花 10-30 分鐘編譯 TensorRT 模型。如果模型目錄不可寫入，每次啟動都會重複這個過程；參閱 [TensorRT 引擎](../../reference/commands.md#tensorrt-引擎)。
+第一次啟動感知時會花 10-30 分鐘編譯 TensorRT 模型，若模型目錄不可寫入，每次啟動都會重複；參閱 [TensorRT 引擎](../../reference/commands.md#tensorrt-引擎)。
 
 ## 相機
 
@@ -51,7 +49,7 @@ Translation Metadata:
 | 主題位於 `/zedxm/zed_node` 之下 | 使用了 wrapper 自己的啟動檔 | 參閱[命名空間的變通做法](./camera.md#命名空間的變通做法) |
 | 透過 VNC 的 RViz 是黑的或當掉 | VNC 桌面沒有 GPU | TurboVNC 搭配 VirtualGL：`./setup.sh --run --only turbovnc-virtualgl turbovnc-xstartup` |
 
-常駐程式的紀錄是 `journalctl -u zed_x_daemon`。
+常駐程式紀錄：`journalctl -u zed_x_daemon`。
 
 ## IMU
 
@@ -75,4 +73,4 @@ Translation Metadata:
 
 ## 問題回報
 
-請先搜尋 [AutoSDV issues](https://github.com/NEWSLabNTU/AutoSDV/issues)。建立新的 issue 時，請提供車輛與其感測器、完整的啟動指令、`ros2 topic list` 的輸出，以及相關節點在 `play_log/latest/` 中的紀錄。
+請先搜尋 [AutoSDV issues](https://github.com/NEWSLabNTU/AutoSDV/issues)。新的 issue 請提供車輛與感測器、完整的啟動指令、`ros2 topic list` 的輸出，以及相關節點在 `play_log/latest/` 中的紀錄。

@@ -1,16 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: camera.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-23
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 相機感測器
 
-ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）的設定。`camera_model:=none` 不啟動任何相機；搭配 `imu_source:=zed` 時，ZED 仍會執行，但只為了它的 IMU。
-
-除非路徑另有說明，這裡提到的檔案都在 [`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch) 中。
+ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）。`camera_model:=none` 不啟動任何相機；搭配 `imu_source:=zed` 時，ZED 只為了它的 IMU 而執行。除非路徑另有說明，檔案都在 [`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch) 中。
 
 ## ZED X Mini
 
@@ -26,18 +24,18 @@ ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）的�
 
 | 主題 | 內容 |
 |---|---|
-| `/sensing/camera/zedxm/rgb/color/rect/image` | 校正後的彩色影像；壓縮版本在後面加上 `/compressed` |
+| `/sensing/camera/zedxm/rgb/color/rect/image` | 校正後的彩色影像；壓縮版本加上 `/compressed` |
 | `/sensing/camera/zedxm/rgb/color/rect/camera_info` | 它的相機資訊 |
 | `/sensing/camera/zedxm/point_cloud/cloud_registered` | 彩色點雲 |
 | `/sensing/camera/zedxm/imu/data` | IMU；參閱 [IMU 感測器](./imu.md) |
 | `/sensing/camera/zedxm/obj_det/objects` | 偵測到的物件，ZED 訊息型別 |
 | `/perception/object_recognition/detection/camera_objects` | 相同的物件，以 Autoware 訊息表示 |
 
-影像與點雲只在有人訂閱時才發佈。
+影像與點雲只在被訂閱時才發佈。
 
 ### ZED 參數
 
-驅動程式依序載入這些檔案，後面的檔案會覆寫前面的：
+驅動程式依序載入這些檔案，後者覆寫前者：
 
 | 檔案 | 載入時機 | 內容 |
 |---|---|---|
@@ -58,7 +56,7 @@ ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）的�
 
 ### 物件偵測
 
-`enable_zed_object_detection:=true` 或 `false` 會覆寫感測器組合：`robin_zed` 與 `vlp32c_zed` 會開啟它，`vlp16_zed` 則保持關閉。`config/zed_object_detection.yaml` 中的設定：
+`enable_zed_object_detection:=true|false` 會覆寫感測器組合（`robin_zed` 與 `vlp32c_zed` 開啟，`vlp16_zed` 關閉）。`config/zed_object_detection.yaml`：
 
 | 參數 | 值 |
 |---|---|
@@ -67,13 +65,13 @@ ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）的�
 | `object_detection.class.<class>.enabled` | people、vehicle、animal |
 | `object_detection.class.<class>.confidence_threshold` | 這三類皆為 40 |
 
-SDK 4 的參數名稱（`model`、`mc_people`、單一的 `confidence_threshold`）已不存在。
+SDK 4 的名稱（`model`、`mc_people`、單一的 `confidence_threshold`）已不存在。
 
 ### 命名空間的變通做法
 
-wrapper 自己的 `zed_camera.launch.py` 會忽略引入它的 XML 啟動檔的命名空間。因此，感測器套件自行把組件 `stereolabs::ZedCamera` 載入到容器 `/sensing/camera/zedxm/zed_container` 中。在你自己的啟動檔中也請這樣做。
+wrapper 的 `zed_camera.launch.py` 會忽略引入它的 XML 啟動檔的命名空間，所以感測器套件自行把組件 `stereolabs::ZedCamera` 載入 `/sensing/camera/zedxm/zed_container`；你自己的啟動檔也請這樣做。
 
-這個容器啟動時不帶 `DISPLAY` 與 `LD_PRELOAD`，因為在使用 VNC 顯示器或載入 VirtualGL 時，ZED 的擷取函式庫會無法開啟相機。
+容器啟動時不帶 `DISPLAY` 與 `LD_PRELOAD`：在 VNC 顯示器或載入 VirtualGL 時，ZED 的擷取函式庫無法開啟相機。
 
 ### ZED 工具
 
@@ -94,6 +92,4 @@ ZED_Calibration      # 校正工具，來自 SDK
 | 左 | `/dev/video2` | `/sensing/camera/left/image_raw` | `config/usb_camera_left.yaml` |
 | 右 | `/dev/video3` | `/sensing/camera/right/image_raw` | `config/usb_camera_right.yaml` |
 
-`camera_info` 與每個影像主題並列。前方相機的設定是 1920x1080、30 Hz，由 Jetson 的硬體解碼器解碼。裝置是每個檔案中 `gscam_config` 管線的一部分：請在那裡更改。`v4l2-ctl --list-devices` 會列出相機。
-
-它們的姿態是 `sensor_kit_calibration.yaml` 中的 `usb_camera_*` 項目，都是標稱值。
+`camera_info` 與每個影像並列。前方相機以 1920x1080、30 Hz 經 Jetson 的硬體解碼器執行。請在每個檔案的 `gscam_config` 管線中更改裝置；`v4l2-ctl --list-devices` 會列出相機。姿態為 `sensor_kit_calibration.yaml` 中的 `usb_camera_*` 項目，都是標稱值。
