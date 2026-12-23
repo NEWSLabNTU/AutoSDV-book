@@ -1,14 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: commands.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-23
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 指令參考
 
-AutoSDV 儲存庫的每一個 `just` recipe。請從儲存庫根目錄執行它們。
+AutoSDV 儲存庫的每一個 `just` recipe，從儲存庫根目錄執行。
 
 ```bash
 just              # 每個 recipe，模組會展開
@@ -16,7 +16,7 @@ just bag          # 單一模組的 recipe
 just bag play     # 模組中的 recipe；`just bag::play` 相同
 ```
 
-大多數 recipe 會載入環境並包裝一道指令。它們位於 [`justfile`]([[ autosdv_src ]]/justfile)、`just/*.just` 與 [`demo/justfile`]([[ autosdv_src ]]/demo/justfile)。寫成 `KEY:=VALUE` 的參數會傳給啟動檔。如何新增模組，見 `justfile` 開頭的註解。
+大多數 recipe 會載入環境並包裝一道指令。它們位於 [`justfile`]([[ autosdv_src ]]/justfile)（開頭註解說明如何新增模組）、`just/*.just` 與 [`demo/justfile`]([[ autosdv_src ]]/demo/justfile)。`KEY:=VALUE` 參數會傳給啟動檔。
 
 | 模組 | 涵蓋 |
 |--------|--------|
@@ -41,7 +41,7 @@ just bag play     # 模組中的 recipe；`just bag::play` 相同
 | `just test` | 執行測試並印出結果 |
 | `just clean` | 詢問後刪除 `build/`、`install/` 與 `log/` |
 | `just launch "ARGS"` | 啟動完整系統；`vehicle_id:=<car>` 是必填的 |
-| `just checkout` | 把每個子模組設為它記錄的提交，並移動不相符的那些 |
+| `just checkout` | 把每個子模組移到它記錄的提交 |
 | `just setup` | 執行互動式安裝程式 [`./setup.sh`]([[ autosdv_src ]]/setup.sh) |
 | `just setup-autoware-data` | 把 Autoware 的模型樹鏡射到可寫入的 `data/autoware_data` |
 | `just engines` | 取回為這塊板子發佈的 TensorRT 引擎，沒有就建置 |
@@ -56,9 +56,7 @@ colcon build --base-paths src --symlink-install \
     --cmake-args -DCMAKE_BUILD_TYPE=Release --cargo-args --release
 ```
 
-在那之前，這個 recipe 會檢查 Python 環境、選擇驅動程式能執行且認得這顆 GPU 的 CUDA 工具鏈（`CUDA_HOME` 可覆寫這項選擇），並清除以另一套工具鏈設定的套件的建置結果。
-
-若要手動建置單一套件，請保留所有這些旗標，並加上 `--packages-select <package>`。少了 `--cargo-args --release`，CUDA NDT 匹配器會以未最佳化的方式建置，每次掃描約需 80 ms，而不是 5 ms。
+這個 recipe 會先檢查 Python 環境、選擇驅動程式能執行且認得這顆 GPU 的 CUDA 工具鏈（`CUDA_HOME` 可覆寫），並清除以另一套工具鏈設定的套件。手動建置單一套件時，請保留這些旗標並加上 `--packages-select <package>`。少了 `--cargo-args --release`，CUDA NDT 匹配器未經最佳化，每次掃描約需 80 ms 而不是 5 ms。
 
 ### `just launch`
 
@@ -67,17 +65,15 @@ just launch vehicle_id:=car_b
 just launch "vehicle_id:=car_b use_gnss:=true"
 ```
 
-它執行的指令與所有參數，見[在車上執行](../running/on-the-vehicle.md#啟動參數)。
+指令與參數：[在車上執行](../running/on-the-vehicle.md#啟動參數)。
 
 ### TensorRT 引擎
 
-感知節點第一次啟動時，會把它的 ONNX 模型編譯成 TensorRT 引擎，每個模型需要數分鐘。引擎相關的 recipe 會在第一次啟動之前先完成這件事。
+感知節點第一次啟動時會把 ONNX 模型編譯成 TensorRT 引擎，每個模型需數分鐘；這些 recipe 在第一次啟動前先完成這件事。`just build-engines` 建置五個：CenterPoint tiny、YOLOX 相機偵測器與三個號誌燈模型。`just engines`（由安裝程式執行）會先尋找與這塊板子相符的已發佈引擎。
 
-`just build-engines` 會建置五個模型：CenterPoint tiny、YOLOX 相機偵測器，以及三個號誌燈模型。`just engines` 由安裝程式執行，它會先尋找與這塊板子相符的已發佈引擎。
-
-- 引擎專屬於特定的 GPU 與 TensorRT 版本。請在目標板子上執行這個 recipe，並在 Autoware 或 JetPack 升級之後再執行一次。
-- Autoware 把引擎存放在模型旁邊。如果該目錄不可寫入，每次啟動都會重新編譯。
-- 在 amd64 上，Autoware 會丟棄以不同修補版本的 TensorRT 建置的引擎。`just build-engines` 會比較兩個版本並提出警告；安裝步驟 `tensorrt-runtime` 會安裝相符的版本。
+- 引擎專屬於 GPU 與 TensorRT 版本：請在目標板子上建置，並在 Autoware 或 JetPack 升級後再建置一次。
+- Autoware 把引擎存放在模型旁邊；如果該目錄不可寫入，每次啟動都會重新編譯。
+- 在 amd64 上，Autoware 會丟棄以不同 TensorRT 修補版本建置的引擎。`just build-engines` 會提出警告；安裝步驟 `tensorrt-runtime` 會安裝相符的版本。
 
 ## `arbiter`：RC 覆寫韌體
 
@@ -87,15 +83,15 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 |--------|------|
 | `just arbiter test` | 主機上的單元測試，不需要板子 |
 | `just arbiter build` | 為 XIAO RP2350 交叉編譯 |
-| `just arbiter flash` | 透過 USB 燒錄。第一次請在插上板子時按住 BOOT |
+| `just arbiter flash` | 透過 USB 燒錄；第一次請在插上時按住 BOOT |
 | `just arbiter monitor` | USB 序列日誌，每次模式改變一行 |
 | `just arbiter clean` | 移除建置產物 |
 
-同一套邏輯的第二種建置，使用 Zephyr 與 nano-ros，其 recipe 有 `nros-setup`（約 1 GB，一次即可）、`nros-build`、`nros-flash`、`nros-clean`、`nros-sim`（Wokwi）與 `nros-qemu`。
+同一套邏輯在 Zephyr 與 nano-ros 上的版本有 `nros-setup`（約 1 GB，一次即可）、`nros-build`、`nros-flash`、`nros-clean`、`nros-sim`（Wokwi）與 `nros-qemu`。
 
 ## `aruco-map`：標記地圖
 
-以車上的 ZED 測繪 ArUco 板。這裡沒有任何東西會駕駛車輛。
+以車上的 ZED 測繪 ArUco 板；這裡沒有任何東西會駕駛車輛。
 
 | Recipe | 作用 |
 |--------|------|
@@ -106,7 +102,7 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `just aruco-map solve [DIR] [--origin ID]` | 重新求解錄製的掃描，不需要車 |
 | `just aruco-map check [DIR]` | 手動駕駛並觀察定位 |
 
-`DIR` 在測繪時是新的 `surveys/<date>_<time>`，在其他 recipe 中是 `surveys/latest`。請傳入 `vehicle_id:=<car>` 以使用該車的校正。
+`DIR` 在測繪時是新的 `surveys/<date>_<time>`，其他情況是 `surveys/latest`。傳入 `vehicle_id:=<car>` 以使用該車的校正。
 
 ## `bag`：錄製與播放
 
@@ -117,11 +113,11 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `just bag play` | 以 `--clock` 播放最新的 `rosbags/outdoor_*` |
 | `just bag map VEHICLE_ID [BAG] [ARGS]` | 以 GLIM 建立點雲地圖；除非給了 `BAG`，否則使用最新的錄製 |
 
-錄製的內容見[資料集與 Rosbag](../running/datasets.md#你的錄製)。`bag map` 適用於搭載 VLP-16 或 Robin-W 的車，並寫出 `<BAG>_glim/raw_map.pcd`。
+內容：[資料集與 Rosbag](../running/datasets.md#你的錄製)。`bag map` 適用於 VLP-16 或 Robin-W，並寫出 `<BAG>_glim/raw_map.pcd`。
 
 ## `calibration`：現場校正
 
-以沒有規劃器的腳本化行駛，量測車輛的馬達與煞車。使用三個終端機，順序是：`vehicle`、`record`、`speed-steps`。當你執行 `just waypoint engage` 時，車輛就會起步。
+以腳本化行駛（無規劃器）量測馬達與煞車。三個終端機，依序為：`vehicle`、`record`、`speed-steps`；車輛在 `just waypoint engage` 時起步。
 
 | Recipe | 作用 |
 |--------|------|
@@ -140,7 +136,7 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `just control straight` | 以 0.8 m/s 直行約 10 m，然後停車 |
 | `just control circle` | 向左繞約一圈，轉向 15 度，速度 0.6 m/s，然後停車 |
 
-請先啟動 `basic`。這兩條軌跡會直接送到車輛介面：沒有規劃器，也沒有速限會作用於它們。第一次嘗試時請把車輪架空。見[調校與測試](../guides/vehicle-control/tuning-and-testing.md)。
+請先啟動 `basic`。軌跡直接送到車輛介面，沒有規劃器也沒有速限；第一次嘗試時請把車輪架空。見[調校與測試](../guides/vehicle-control/tuning-and-testing.md)。
 
 ## `coss`：COSS Park 場景
 
@@ -152,11 +148,11 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `just coss download-rosbag` | 取回錄製資料 |
 | `just coss demo` | 與 `just demo run` 相同 |
 
-預設的 `logging-sim cpu` 會傳入 `pose_source:=ndt launch_perception:=false`；`gpu` 則傳入 `pose_source:=cuda_ndt` 並執行感知。每個啟動 recipe 都會印出它執行的 `play_launch` 指令。見[路徑規劃模擬](../tutorial/02-planning-simulation.md)與[記錄重播模擬](../tutorial/03-logging-simulation.md)。
+`logging-sim cpu`（預設）傳入 `pose_source:=ndt launch_perception:=false`；`gpu` 傳入 `pose_source:=cuda_ndt` 並執行感知。每個啟動 recipe 都會印出它的 `play_launch` 指令。見[路徑規劃模擬](../tutorial/02-planning-simulation.md)與[記錄重播模擬](../tutorial/03-logging-simulation.md)。
 
 ## `demo`：端到端執行的場景
 
-這次執行、它的變體與它的報告做了什麼，見[COSS Park 場景](../running/coss-park-scenario.md)。
+執行、變體與報告：[COSS Park 場景](../running/coss-park-scenario.md)。
 
 | Recipe | 作用 |
 |--------|------|
@@ -172,11 +168,11 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `just demo bench`、`bench-offline`、`bench-nvtl-probe`、`bench-report` | 匹配器基準測試 |
 | `just demo exhibition VEHICLE_ID [MODEL]` | 車上的即時感知，沒有地圖、定位、規劃或控制 |
 
-`exhibition` 會在 RViz 中顯示偵測結果。`MODEL` 預設是 `centerpoint`；`centerpoint_tiny` 需要的 GPU 較少。
+`exhibition` 在 RViz 中顯示偵測結果；`MODEL` 預設為 `centerpoint`，`centerpoint_tiny` 需要的 GPU 較少。
 
 ## `map`：地圖建立與驗證
 
-依序從建圖行駛到地圖目錄。`BAG` 與 `MAP_DIR` 都是目錄。
+依序從建圖行駛到地圖目錄；`BAG` 與 `MAP_DIR` 都是目錄。
 
 | Recipe | 作用 |
 |--------|------|
@@ -192,11 +188,11 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `just map grid-from-pcd MAP_DIR [--z-min A --z-max B]` | 由點雲地圖的一段高度帶建立佔據網格 |
 | `just map grid-from-bag BAG MAP_DIR` | 由錄製的行駛建立佔據網格 |
 
-- `record --kind run --map MAP_DIR` 改為錄製在地圖上的行駛，包含定位、規劃與控制的主題。
+- `record --kind run --map MAP_DIR` 錄製在地圖上的行駛，包含定位、規劃與控制主題。
 - `check-lanelet` 接受 `--direction cw|ccw` 與 `--start-boundary [MIN,MAX]`，以要求更多條件。
-- `check` 也會確認網格與 lanelet2 地圖位於同一個座標系。不帶 z 限制時，`grid-from-pcd` 會印出高度分佈與建議的高度帶。其他旗標：`--resolution`、`--min-points`（PCD）與 `--min-hits`（bag）。
+- `check` 也會確認網格與 lanelet2 地圖共用座標系。不帶 z 限制時，`grid-from-pcd` 會印出高度分佈與建議的高度帶。其他旗標：`--resolution`、`--min-points`（PCD）與 `--min-hits`（bag）。
 
-每一步需要什麼、寫出什麼，見[地圖](../guides/maps.md)。
+每一步需要與寫出什麼：[地圖](../guides/maps.md)。
 
 ## `sim`：模擬
 
@@ -216,11 +212,11 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `rviz` | 有顯示器時為 `true` | 啟動 RViz |
 | `enable_object_recognition` | `false` | `true` 會把在 RViz 中放置的虛擬物件傳給規劃 |
 
-其餘的見 [RC 模擬器](../guides/rc-simulator.md#啟動參數)。
+其餘：[RC 模擬器](../guides/rc-simulator.md#啟動參數)。
 
 ### 已棄用的名稱
 
-它們仍可使用，並會印出新的名稱。
+它們仍可使用並會印出新名稱。
 
 | 已棄用 | 改用 |
 |------------|-----|
@@ -238,13 +234,13 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `just tool controller` | 鍵盤手動控制，在一個視窗中（需要顯示器） |
 | `just tool zed` | 只有 ZED 節點 |
 
-**`tui`** 也能從鍵盤操作系統：它以具名的姿態設定初始姿態與路線、啟用自動駕駛、停車並限制速度，所以不用 RViz 也能透過 SSH 使用。這些姿態位於 [`scripts/testing/drive/poses.json`]([[ autosdv_src ]]/scripts/testing/drive/poses.json)，是 COSS Park 的。
+**`tui`** 也能從鍵盤操作系統（以具名姿態設定初始姿態與路線、啟用、停車、限速），所以不用 RViz 也能透過 SSH 使用。這些 COSS Park 的姿態位於 [`scripts/testing/drive/poses.json`]([[ autosdv_src ]]/scripts/testing/drive/poses.json)。
 
-**`controller`** 不經規劃器就移動車輛。它的速度與轉向限制位於 [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml)（隨附值為 1 m/s）。
+**`controller`** 不經規劃器就移動車輛；速度與轉向限制位於 [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml)（隨附值為 1 m/s）。
 
 ## `twin`：Isaac Sim 數位分身
 
-Isaac Sim 6.1 中的車 A，由 AutoSDV 的 Autoware 駕駛。需要 Isaac Sim（`ISAAC_ROOT`）與一份 scenario-world-bridge 的取出（`SWB_ROOT`）。說明見 AutoSDV 儲存庫中的 [`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)。
+Isaac Sim 6.1 中的車 A，由 AutoSDV 的 Autoware 駕駛。需要 Isaac Sim（`ISAAC_ROOT`）與一份 scenario-world-bridge 的取出（`SWB_ROOT`）。說明：[`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)。
 
 | Recipe | 作用 |
 |--------|------|
@@ -253,12 +249,12 @@ Isaac Sim 6.1 中的車 A，由 AutoSDV 的 Autoware 駕駛。需要 Isaac Sim�
 | `just twin drive [ROUTE]` | 定位、設定目標、啟用自動駕駛並等待抵達 |
 | `just twin record [NAME]` | 以 `just bag record-proof` 的主題錄製這次執行 |
 | `just twin down` | 停止 `up` 所啟動的東西 |
-| `just twin generate`、`check` | 寫出由車輛規格產生的檔案，或檢查它們是否為最新 |
+| `just twin generate`、`check` | 寫出或檢查由車輛規格產生的檔案 |
 | `just twin vehicle-check` | 在平坦的平面上單獨測試模擬車 |
 
 ## `waypoint`：路徑點追蹤
 
-以路徑追蹤器（預設為 pure pursuit）與 ArUco 定位跟隨路線，取代 Autoware 的規劃器。路線是一個含有 `route.yaml`、`path.csv` 與其標記地圖的目錄；以 `route:=NAME` 或 `route_dir:=DIR` 選定。
+以路徑追蹤器（預設為 pure pursuit）與 ArUco 定位跟隨路線，取代 Autoware 的規劃器。路線是含有 `route.yaml`、`path.csv` 與其標記地圖的目錄，以 `route:=NAME` 或 `route_dir:=DIR` 選定。
 
 | Recipe | 作用 |
 |--------|------|

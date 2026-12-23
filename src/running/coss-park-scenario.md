@@ -1,12 +1,10 @@
 # COSS Park Scenario
 
-The localization stack replayed against a recorded drive, from one command, with a metrics
-report at the end. It needs no vehicle. The recording is the
+The localization stack replayed against a recorded drive from one command, with a metrics
+report and no vehicle. The recording is the
 [COSS Park test bag](datasets.md#coss-park-test-bag); the map is
-[`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning), in the repository.
-
-To run the same replay by hand and learn what it shows, follow
-[Logging Simulation](../tutorial/03-logging-simulation.md).
+[`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning). To run the replay by
+hand, follow [Logging Simulation](../tutorial/03-logging-simulation.md).
 
 ## Usage
 
@@ -16,7 +14,7 @@ just demo run          # everything
 just demo stop         # stop the stack it leaves running
 ```
 
-`just demo run` does the following, in order:
+`just demo run`, in order:
 
 1. fetches the rosbag if it is missing
 2. stops any logging simulation left from an earlier run
@@ -32,8 +30,8 @@ just demo stop         # stop the stack it leaves running
 
 !!! warning "`just demo run` and `just demo stop` stop more than the demo"
 
-    Both kill every `component_container` and `rviz2` process on the machine, not only
-    those of the demo. Do not run them beside another ROS 2 system.
+    Both kill every `component_container` and `rviz2` process on the machine. Do not run
+    them beside another ROS 2 system.
 
 ## Variants
 
@@ -43,8 +41,7 @@ just demo stop         # stop the stack it leaves running
 | `just demo run-manual-init` | no initial pose: set it yourself in RViz |
 | `just demo run-raw-speed` | the recorded wheel speed without the scaler: the pose lurches |
 
-Each takes an optional label for its run directory. These environment variables change
-`just demo run`:
+Each takes an optional run-directory label. Environment variables of `just demo run`:
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -65,9 +62,8 @@ just demo yaw-bias                    # heading versus direction of travel
 just demo clean                       # delete the runs (several GB each)
 ```
 
-The input is a fixed recording, so `compare` on a run before and after a change shows the
-effect of the change. What each metric means is in
-[Results Report](../tutorial/03-logging-simulation.md#results-report).
+The input is fixed, so `compare` on runs before and after a change shows its effect.
+Metrics: [Results Report](../tutorial/03-logging-simulation.md#results-report).
 
 ## Matcher Benchmarks
 
@@ -78,8 +74,7 @@ just demo bench-nvtl-probe      # NVTL scoring parity between the two, at identi
 just demo bench-report <tsv>    # rebuild a report from runs already recorded
 ```
 
-Use `bench-offline` to compare speeds: both sides get identical input, while live runs see
-different scans.
+Compare speeds with `bench-offline`: live runs see different scans.
 
 ## Related
 

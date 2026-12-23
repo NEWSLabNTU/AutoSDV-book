@@ -1,7 +1,7 @@
 # Presets
 
-A preset is a launch file that sets the defaults of several arguments at once. Select one
-by name; an argument on the command line still overrides it.
+A preset is a launch file that sets the defaults of several arguments at once; the
+command line still overrides it.
 
 ```bash
 # the fusion preset, but without traffic lights
@@ -27,33 +27,32 @@ just launch "vehicle_id:=car_b perception_preset:=camera_lidar_fusion use_traffi
 | `use_pointcloud_map` | `true` | `true` | `false` |
 | `use_multi_channel_tracker_merger` | `false` | not set | not set |
 
-- **`lidar_only`** sends clustered LiDAR points to the tracker as `UNKNOWN` objects. That
-  is what `use_multi_channel_tracker_merger: false` does, and only this preset sets it.
+- **`lidar_only`** sends clustered LiDAR points to the tracker as `UNKNOWN` objects
+  (`use_multi_channel_tracker_merger: false`, set only here).
 - **`camera_lidar_fusion`** needs a working camera.
 - **`minimal`** is for development and debugging.
 - `use_pointcloud_map` is forced to `false` with `pose_source:=mcl` and in mapless mode.
 
-To turn perception off entirely, use `launch_perception:=false`, not a preset.
+To turn perception off, use `launch_perception:=false`, not a preset.
 
 ## Localization Presets
 
 | Preset | `twist_source` | Needs |
 |--------|----------------|-------|
 | `default` | `gyro_odom` | the IMU and the wheel speed |
-| `eagleye` | `eagleye` | GNSS with a usable fix, so also `use_gnss:=true` on the cars |
+| `eagleye` | `eagleye` | a usable GNSS fix, so `use_gnss:=true` on the cars |
 | `indoor` | `gyro_odom` | a map of a room or corridor; pass `pose_source:=ndt` |
 
-These select the **twist** (velocity) estimator. `indoor` also loads NDT and input filter
-settings for small sites, from `config/localization/indoor/`. The pose estimator is `pose_source`; see
-[Localization Methods](localization-methods.md).
+These select the **twist** (velocity) estimator; `indoor` also loads small-site NDT and
+input filter settings from `config/localization/indoor/`. The pose estimator is
+`pose_source`; see [Localization Methods](localization-methods.md).
 
 ## Custom Presets
 
-1. Copy a preset in the same directory, for example to `custom_preset.yaml`. The
-   `_preset.yaml` suffix is part of the lookup.
-2. Change the defaults in the copy.
-3. Run `just build` once, which installs the new file. Later edits need no build.
-4. Select it with `perception_preset:=custom`.
+1. Copy a preset in the same directory, e.g. to `custom_preset.yaml` (the `_preset.yaml`
+   suffix is part of the lookup), and change its defaults.
+2. Run `just build` once to install the new file; later edits need no build.
+3. Select it with `perception_preset:=custom`.
 
-To check what a preset resolves to, use `play_launch resolve`, as in
+Check what it resolves to with `play_launch resolve`, as in
 [Argument Syntax](../running/on-the-vehicle.md#argument-syntax).
