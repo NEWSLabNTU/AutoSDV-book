@@ -234,17 +234,12 @@ Vehicles in Unknown Semi-structured Environments", IJRR, 2010.
 With `perception_preset:=lidar_only`, a box on the floor is a LiDAR cluster classified
 `UNKNOWN`, so the avoidance module's `unknown` settings apply.
 
-!!! note "How the box was simulated is not recorded"
-    How the box reached planning in these tests was not recorded, so repeat a test before
-    you rely on its numbers. The RC simulator publishes an empty object list unless it is
-    told otherwise:
-
-    ```bash
-    just sim rc map:=MAP_DIR enable_object_recognition:=true
-    ```
-
-    Then place a dummy object in RViz. A dummy car or pedestrian is judged by the margins
-    of its own class, not by the `unknown` ones below.
+!!! note "Reproducing the box"
+    The RC simulator publishes an empty object list unless it is started with
+    `enable_object_recognition:=true`. [Tutorial 15](../../tutorial/15-integration-test.md)
+    places the same 0.3 m box, 0.2 m left of the centre line, from the command line and
+    measures the pass. A dummy car or pedestrian placed in RViz is judged by the margins of
+    its own class, not by the `unknown` ones below.
 
 **Shipped behaviour in 1 m lanes.** No shift: **obstacle stop stops the car first**, about
 `stop_margin` (5 m) before the box. The avoidance module's unknown-object margins plus its
@@ -265,6 +260,7 @@ before it (red); with the values below it shifts right and passes (green).*
 | same | `avoidance.avoidance.lateral.soft_drivable_bound_margin` | 0.3 | 0.05 |
 | same | `avoidance.avoidance.lateral.hard_drivable_bound_margin` | 0.3 | 0.05 |
 | same | `avoidance.avoidance.longitudinal.nominal_avoidance_speed` | 8.33 | 1.0 |
+| same | `avoidance.resample_interval_for_output` | 4.0 | 0.5 |
 | `obstacle_stop.param.yaml` | `obstacle_stop.stop_planning.stop_margin` | 5.0 | 1.0 |
 | same | `obstacle_stop.stop_planning.terminal_stop_margin`, `min_behavior_stop_margin` | 3.0 | 0.5 |
 | same | `obstacle_stop.obstacle_filtering.lateral_margin.nominal.unknown` | 0.3 | 0.02 |
@@ -272,7 +268,11 @@ before it (red); with the values below it shifts right and passes (green).*
 With these the car shifted right 7.5 m before the box, passed with about 0.09 m clearance,
 returned to the centre and arrived. Without `nominal_avoidance_speed` 1.0 the return shift
 is about 25 m long, sized for a 30 km/h car; without the obstacle-stop lateral margin,
-obstacle stop still blocks the shifted path.
+obstacle stop still blocks the shifted path. Without `resample_interval_for_output` 0.5
+the module, which registers the box tens of metres ahead, outputs its path every 4 m over
+the curves before it; the planning validator rejects that ("yaw angle varies too fast")
+and the car ends in an MRM before reaching the box. AutoSDV ships 0.5 on `develop`,
+after release 0.2.0.
 
 **Pitfalls.**
 

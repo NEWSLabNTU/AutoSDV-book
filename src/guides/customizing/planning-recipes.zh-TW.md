@@ -168,14 +168,11 @@ ros2 service call /api/operation_mode/change_to_autonomous autoware_adapi_v1_msg
 
 使用 `perception_preset:=lidar_only` 時，地板上的箱子是分類為 `UNKNOWN` 的 LiDAR 分群，所以適用避障模組的 `unknown` 設定。
 
-!!! note "箱子如何模擬沒有留下記錄"
-    這些測試中的箱子是如何到達規劃的，並沒有記錄下來，所以在你依賴它的數字之前，請先重做測試。除非另外指定，RC 模擬器發佈的是空的物件清單：
-
-    ```bash
-    just sim rc map:=MAP_DIR enable_object_recognition:=true
-    ```
-
-    然後在 RViz 中放置虛擬物件。虛擬的車或行人是依它自己類別的餘裕判斷，而不是依下方 `unknown` 的那些。
+!!! note "重現這個箱子"
+    除非以 `enable_object_recognition:=true` 啟動，RC 模擬器發佈的是空的物件清單。
+    [教學 15](../../tutorial/15-integration-test.md)從命令列放置同樣的 0.3 m 箱子（位於中心線左側
+    0.2 m），並量測通過的情形。在 RViz 中放置的虛擬車或行人是依它自己類別的餘裕判斷，而不是依下方
+    `unknown` 的那些。
 
 **隨附數值在 1 m 車道中的表現。**不會偏移：**障礙物停車先把車停下**，約在箱子前 `stop_margin`（5 m）處。避障模組的未知物件餘裕加上可行駛區域餘裕，在 1 m 車道中沒有偏移的空間。
 
@@ -193,11 +190,12 @@ ros2 service call /api/operation_mode/change_to_autonomous autoware_adapi_v1_msg
 | 同上 | `avoidance.avoidance.lateral.soft_drivable_bound_margin` | 0.3 | 0.05 |
 | 同上 | `avoidance.avoidance.lateral.hard_drivable_bound_margin` | 0.3 | 0.05 |
 | 同上 | `avoidance.avoidance.longitudinal.nominal_avoidance_speed` | 8.33 | 1.0 |
+| 同上 | `avoidance.resample_interval_for_output` | 4.0 | 0.5 |
 | `obstacle_stop.param.yaml` | `obstacle_stop.stop_planning.stop_margin` | 5.0 | 1.0 |
 | 同上 | `obstacle_stop.stop_planning.terminal_stop_margin`、`min_behavior_stop_margin` | 3.0 | 0.5 |
 | 同上 | `obstacle_stop.obstacle_filtering.lateral_margin.nominal.unknown` | 0.3 | 0.02 |
 
-使用這些數值時，車輛在箱子前 7.5 m 往右偏移，以約 0.09 m 間隙通過，回到中央並抵達。沒有 `nominal_avoidance_speed` 1.0 時，返回的偏移約長 25 m，是依 30 km/h 的車設定的；沒有障礙物停車的橫向餘裕時，它仍會擋住偏移後的路徑。
+使用這些數值時，車輛在箱子前 7.5 m 往右偏移，以約 0.09 m 間隙通過，回到中央並抵達。沒有 `nominal_avoidance_speed` 1.0 時，返回的偏移約長 25 m，是依 30 km/h 的車設定的；沒有障礙物停車的橫向餘裕時，它仍會擋住偏移後的路徑。沒有 `resample_interval_for_output` 0.5 時，這個模組會在數十公尺外就登記箱子，並在箱子之前的彎道上每 4 m 輸出一次路徑；規劃驗證器會拒絕它（「yaw angle varies too fast」），車輛在到達箱子之前就以 MRM 收場。AutoSDV 的 `develop` 自 0.2.0 版之後已改為 0.5。
 
 **陷阱。**
 
