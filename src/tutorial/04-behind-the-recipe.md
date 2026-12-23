@@ -1,10 +1,8 @@
 # 4. Launch Layers
 
-`just demo run` did a lot and showed you none of it. This page opens it, one
-layer at a time, downwards, because the day something fails, you will need to
-run the layer underneath the one that broke.
-
-There are three:
+`just demo run` showed you none of what it did. This page opens it one layer at a time,
+because when something fails you will need to run the layer underneath the one that
+broke:
 
 1. **A recipe**: `just demo run`, which calls
 2. **a launch runner**: `play_launch launch …` or `ros2 launch …`, either one, with
@@ -20,22 +18,17 @@ source /opt/autoware/1.5.0/setup.bash   # ROS 2 Humble AND Autoware
 source install/setup.bash               # the AutoSDV workspace
 ```
 
-`just` recipes do this internally, which is why `just demo run` works in a
-terminal where `ros2` is not even on the `PATH`. That convenience is also why
-people get stranded the first time they run something by hand.
-
-If any command on this page fails with "command not found" or "package not
-found", it is this layer. See
+`just` recipes source these internally, so they work in a terminal where `ros2` is not
+on the `PATH`, and a hand-run command in the same terminal does not. "command not
+found" or "package not found" means this layer; see
 [Environment Setup](../concepts/environment.md).
 
 ## Layer 2: Launch Runner
 
-A launch runner reads a launch file and starts its nodes. There are two, and they
-are interchangeable: `play_launch` replaces `ros2 launch`, it does not run on top
-of it. Both take the same three positions, the installed package, the launch file
-inside it, then arguments as `name:=value` (see
-[Launch Files](../concepts/launch-files.md) for what the launch file does with
-them):
+A launch runner reads a launch file and starts its nodes. The two are interchangeable:
+`play_launch` replaces `ros2 launch`, it does not run on top of it. Both take the
+installed package, the launch file inside it, then `name:=value` arguments (see
+[Launch Files](../concepts/launch-files.md)):
 
 ```bash
 play_launch launch autosdv_launch logging_simulator.launch.yaml   # this book's choice
@@ -44,11 +37,10 @@ ros2 launch        autosdv_launch logging_simulator.launch.yaml   # the referenc
 
 ### `play_launch`
 
-It shuts the whole stack down cleanly, and adds a web UI at
-`http://127.0.0.1:8080`, per-process CPU/memory/GPU monitoring, and
-`/diagnostics` collection. It is **our own software**, which matters enough to
-have [its own page](./06-play-launch.md) covering when it can differ from
-`ros2 launch` and how to switch.
+It shuts the whole stack down cleanly, and adds a web UI at `http://127.0.0.1:8080`,
+per-process CPU/memory/GPU monitoring and `/diagnostics` collection. It is **our own
+software**; [chapter 6](./06-play-launch.md) covers when it can differ from
+`ros2 launch`.
 
 It can also resolve a launch without running it:
 
@@ -57,19 +49,15 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
   vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
-This evaluates the launch file and writes out every node it *would* start with
-every parameter it *would* get, without starting anything. When an argument
-seems to have no effect, this is how you find out whether it reached a node,
-and it is faster than launching to find out.
+This writes every node the launch *would* start with every parameter it *would* get.
+When an argument seems to have no effect, it shows whether it reached a node.
 
 ### `ros2 launch`
 
-The reference implementation, and the one to switch to when you suspect
-`play_launch`. One practical problem: AutoSDV runs most of its nodes as
-**composable nodes** inside container processes. Killing `ros2 launch` by PID
-kills the launcher and leaves the containers running, still publishing, still
-holding memory and the GPU. They do not stop when your terminal closes. Kill the
-**process group** instead:
+The reference implementation, to switch to when you suspect `play_launch`. AutoSDV runs
+most nodes as **composable nodes** inside container processes, and killing
+`ros2 launch` by PID leaves the containers running, holding memory and the GPU. Kill
+the **process group** instead:
 
 ```bash
 ros2 launch autosdv_launch logging_simulator.launch.yaml &
@@ -90,8 +78,9 @@ ros2 node list    # should be empty
 just demo run
 ```
 
-The recipe is [`demo/justfile`]([[ autosdv_src ]]/demo/justfile), which calls [`demo/scripts/run-coss-ndt.sh`]([[ autosdv_src ]]/demo/scripts/run-coss-ndt.sh). Its
-core is this:
+The recipe is [`demo/justfile`]([[ autosdv_src ]]/demo/justfile), which calls
+[`demo/scripts/run-coss-ndt.sh`]([[ autosdv_src ]]/demo/scripts/run-coss-ndt.sh). Its
+core is:
 
 ```bash
 play_launch launch --web-addr 0.0.0.0:8081 \
@@ -102,21 +91,10 @@ play_launch launch --web-addr 0.0.0.0:8081 \
     rviz:=$RVIZ
 ```
 
-plus the orchestration you did not see:
-
-1. **Fetch the rosbag** if missing
-2. **Stop any previous stack**, since two would fight over the same topics
-3. **Wait for `ndt_scan_matcher` to exist**, then allow 25 s for the map to load.
-   This is why the recipe is more reliable than doing it by hand: it waits for a
-   *condition*, not for a guessed number of seconds
-4. **Start the wheel-speed scaler** and remap the bag's raw velocity topic
-   through it
-5. **Record diagnostics** to `tmp/demo-runs/<label>_<stamp>/bag`
-6. **Play the bag** and seed a known pose 8 s in
-7. **Print metrics** and leave the stack up
-
-Steps 3 and 6 are the ones that make the result reproducible, and they are
-exactly what a person doing this by hand gets wrong.
+Around it runs the orchestration listed in [chapter 1](./01-first-run.md#running-the-demo).
+Two steps make the result reproducible, and are what people get wrong by hand: it
+waits for `ndt_scan_matcher` to *exist* rather than for a guessed number of seconds,
+and it seeds a known pose 8 s into playback.
 
 ### Manual Reproduction
 
@@ -134,28 +112,21 @@ ros2 bag play data/rosbags/outdoor_20251226_153115 --clock
 python3 demo/scripts/seed_initialpose.py
 ```
 
-Same system. What you lose is the waiting, the recording and the metrics.
+The same system, without the waiting, the recording and the metrics.
 
 ## `just` Recipe Reference
-
-Throughout this book a recipe is shown next to its underlying command. The ones
-worth knowing:
 
 | Recipe | Wraps |
 |---|---|
 | `just build` | `colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release --cargo-args --release` |
 | `just launch` | `play_launch launch --web-addr 0.0.0.0:8081 autosdv_launch autosdv.launch.yaml` (plus `rviz:=false` with no `$DISPLAY`) |
 | `just coss logging-sim` | the same, with `logging_simulator.launch.yaml`, the COSS map, and the two arguments that need no GPU |
-| `just coss planning-sim` | `just sim planning` with the COSS map, which is `play_launch launch autosdv_launch planning_simulator.launch.xml` with AutoSDV's vehicle and sensor models |
+| `just coss planning-sim` | `play_launch launch autosdv_launch planning_simulator.launch.xml` with the COSS map and AutoSDV's vehicle and sensor models |
 | `just demo stop` | kills the stack's process group |
 
-Two details in `just launch` worth carrying: the web UI moves to **8081**, not
-`play_launch`'s own 8080, and RViz is silently disabled when `$DISPLAY` is unset.
-Both are invisible from the command line, which is why this book teaches the
-`play_launch` form first.
-
-Arguments to a recipe go in one quoted string, a `just` requirement, not a ROS
-one:
+Note that `just launch` moves the web UI to **8081**, not `play_launch`'s 8080, and
+silently disables RViz when `$DISPLAY` is unset. Arguments to a recipe go in one
+quoted string, which `just` requires:
 
 ```bash
 just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
@@ -163,12 +134,11 @@ just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
 
 ## Layer Choice
 
-- **Daily work**: the `just` recipes. They are shorter and carry flags that
-  matter.
-- **Anything unusual** (a new argument combination, a different launch file,
-  debugging): the launch runner directly, `play_launch launch`.
+- **Daily work**: the `just` recipes, which are shorter and carry flags that matter.
+- **Anything unusual** (a new argument combination, another launch file, debugging):
+  `play_launch launch` directly.
 - **When you suspect `play_launch` itself**: the same command with `ros2 launch`.
   See [chapter 6](./06-play-launch.md).
 
-**Next:** [5. Map and Rosbag Data](./05-map-and-rosbag.md), what the data you
-have been replaying actually is.
+**Next:** [5. Map and Rosbag Data](./05-map-and-rosbag.md), what the data you have
+been replaying is.

@@ -1,18 +1,17 @@
 <!--
 Translation Metadata:
 - Source file: 07-ros2-instrumenting-a-drive.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 7. ROS 2 節點、主題與啟動檔
 
-撰寫一個小型的 ROS 2 套件，用來觀察一段錄製好的 AutoSDV 行駛：它訂閱車輛的狀態、算出車子走了多遠、開得多快，把這些數字發佈出去，並回應重設請求。過程中你會在真實的車輛主題上用到構成 AutoSDV 其餘一切的五種機制（**發佈／訂閱、參數、服務、啟動檔，以及錄製與重播**），而不必動到 Autoware 本身。
+撰寫一個小型的 ROS 2 套件，用來觀察一段錄製好的 AutoSDV 行駛：它訂閱車輛的狀態、算出車子走了多遠、開得多快，把這些數字發佈出去，並回應重設請求。過程中你會用到構成 AutoSDV 其餘一切的五種機制：**發佈／訂閱、參數、服務、啟動檔，以及錄製與重播**。
 
 | | |
 |---|---|
-| **你將會** | 檢視一份錄製檔；撰寫一個帶有參數、計時器與服務的 Python 節點、第二個負責顯示的節點，以及一個啟動檔；錄製並重播你的節點輸出；診斷一個什麼都收不到的訂閱者 |
 | **你需要** | 任何一台 AutoSDV 機器（不需要車）：[推薦安裝方式](../getting-started/installation/recommended.md)或[容器](../running/container.md) |
 | **時間** | 大約一天，分散在一週內 |
 | **先備內容** | [路徑規劃模擬](../tutorial/02-planning-simulation.md)、[執行時檢視](../concepts/inspecting.md)、[啟動檔](../concepts/launch-files.md) |
@@ -30,22 +29,20 @@ Translation Metadata:
 |---|---|---|---|
 | `speed_threshold` | double | 3.0 | 速度門檻，單位 m/s，高於此值的時間會計入 `seconds_over` |
 | `publish_rate_hz` | double | 2.0 | 三項統計值的發佈頻率 |
-| `window_seconds` | double | 30.0 | 節點在紀錄中輸出任何滾動數值時所涵蓋的近期時間長度，**不** 用於發佈的統計值 |
+| `window_seconds` | double | 30.0 | 節點在紀錄中輸出的滾動數值所涵蓋的時間長度，**不** 用於發佈的統計值 |
 
-`vehicle_monitor` 另外提供 `~/reset`（`std_srvs/srv/Trigger`）：它將三項統計值歸零，並回覆 `success: true` 與一則說明清除了哪些項目的訊息。
-
-**這三項統計值都是累計的**，從節點啟動或上次重設開始計算：總距離、最高速度、高於門檻的總時間。只限於最近 30 秒的距離，並不是車輛行駛的距離。
+`vehicle_monitor` 另外提供 `~/reset`（`std_srvs/srv/Trigger`），將統計值歸零。**這三項統計值都是累計的**，從節點啟動或上次重設開始計算：總距離、最高速度、高於門檻的總時間。
 
 ## 步驟 0：行駛錄製
 
-錄製檔會代替車輛：重播它會把主題放回 ROS 圖上，而訂閱的節點無法分辨那是錄製檔還是車輛。請從路徑規劃模擬器製作一份：依照[路徑規劃模擬](../tutorial/02-planning-simulation.md)啟動它，設定姿態與目標，並在車輛行駛時執行：
+錄製檔會代替車輛：訂閱者無法分辨重播與車輛。依照[路徑規劃模擬](../tutorial/02-planning-simulation.md)啟動模擬器，設定姿態與目標，並在車輛行駛時執行：
 
 ```bash
 ros2 bag record -o ~/lab0/drive_bag \
     /localization/kinematic_state /vehicle/status/velocity_status
 ```
 
-行駛幾分鐘，其間經歷幾次速度變化，然後以 Ctrl-C 停止錄製並關閉模擬器。請保留這個 bag：以下每個數字都是從它讀出來的，而你可以從模擬器自己的路線得知它真正的距離與最高速度。
+行駛幾分鐘，其間經歷幾次速度變化，然後以 Ctrl-C 停止錄製並關閉模擬器。請保留這個 bag；以下每個數字都是從它讀出來的。
 
 ## 步驟 1：Bag 檢視
 
@@ -55,7 +52,7 @@ ros2 bag info drive_bag          # 時長、主題、訊息數；不發佈任何
 ros2 bag play drive_bag          # 以錄製時的頻率把訊息放回 ROS 圖上
 ```
 
-播放期間，在第二個終端機中逐一執行下列指令：
+播放期間，在第二個終端機中執行：
 
 ```bash
 ros2 topic list
@@ -65,13 +62,13 @@ ros2 topic hz /vehicle/status/velocity_status
 ros2 interface show autoware_vehicle_msgs/msg/VelocityReport
 ```
 
-在撰寫任何程式碼之前，先記下三件事：
+撰寫程式碼之前，先記下：
 
-1. 每個主題的訊息型別，以及 `nav_msgs/msg/Odometry` 中存放位置的欄位（`pose.pose.position`，位於 map 座標系）；
-2. `ros2 topic hz` 回報的頻率，並與 `ros2 bag info` 的訊息數除以時長相比較；兩者必須一致；
-3. `ros2 topic info -v` 回報的內容：發佈者、訂閱者，以及發佈者所提供的 **可靠性（reliability）**。步驟 7 會拿它和一個無法運作的發佈者比較。
+1. 每個主題的訊息型別，以及 `Odometry` 中存放位置的欄位（`pose.pose.position`，位於 map 座標系）；
+2. `ros2 topic hz` 的頻率，必須與 `ros2 bag info` 的訊息數除以時長一致；
+3. `ros2 topic info -v` 中發佈者的 **可靠性（reliability）**；步驟 7 會用到。
 
-如果 `ros2 topic hz` 什麼都沒印出，表示重播已經結束，或兩個終端機使用了不同的 `ROS_DOMAIN_ID` 或中介軟體。
+如果 `ros2 topic hz` 什麼都沒印出，表示重播已經結束，或兩個終端機的 `ROS_DOMAIN_ID` 或中介軟體不同。
 
 ## 步驟 2：套件設定
 
@@ -94,7 +91,7 @@ lab0_monitor/
 └── config/params.yaml       ← to write
 ```
 
-這個目錄結構有兩點造成了第一週的大多數錯誤：`lab0_monitor/lab0_monitor/` 是 **模組**，而其中的檔案在 `setup.py` 的 `entry_points` 底下宣告之前，**無法** 用 `ros2 run` 執行。launch 與 config 目錄也要安裝：在 `setup.py` 開頭加入 `import os` 與 `from glob import glob`，並在 `data_files` 加入：
+模組 `lab0_monitor/lab0_monitor/` 中的檔案在 `setup.py` 的 `entry_points` 底下宣告之前，**無法** 用 `ros2 run` 執行。要安裝 launch 與 config 目錄，在 `setup.py` 開頭加入 `import os` 與 `from glob import glob`，並在 `data_files` 加入：
 
 ```python
 (os.path.join('share', package_name, 'launch'), glob('launch/*.xml')),
@@ -109,7 +106,7 @@ ros2 pkg list | grep lab0_monitor
 ```
 
 !!! tip "`source install/setup.bash` 只對單一終端機有效"
-    在每個終端機都要重做一次，任何新增檔案的建置之後也要。出現 `Package 'lab0_monitor' not found` 幾乎總是因為這件事。使用 `--symlink-install` 時，修改既有的 `.py` 檔案不必重新建置就會生效；新檔案仍然需要建置一次。
+    在每個終端機都要重做一次，任何新增檔案的建置之後也要。使用 `--symlink-install` 時，修改既有的 `.py` 檔案不必重新建置；新檔案則需要。
 
 ## 步驟 3：`vehicle_monitor` 節點
 
@@ -157,14 +154,14 @@ def main():
     rclpy.spin(VehicleMonitor())
 ```
 
-- **距離** 是對連續的 `pose.pose.position` 加總 $\sqrt{\Delta x^2 + \Delta y^2}$：也就是行駛路徑的長度，而不是從起點算起的直線距離。
+- **距離** 是對連續的 `pose.pose.position` 加總 $\sqrt{\Delta x^2 + \Delta y^2}$：行駛路徑，而不是直線距離。
 - **速度** 是 `VelocityReport` 的 `longitudinal_velocity`。
-- **`seconds_over`** 是連續的 `VelocityReport` 其 **`header.stamp`** 之間間隔的總和：當結束該間隔的那筆回報高於門檻時，就加上這段間隔；第一筆回報不加任何東西。
+- **`seconds_over`** 累加連續 `VelocityReport` 的 **`header.stamp`** 之間的間隔：當結束該間隔的那筆回報高於門檻時，就加上這段間隔。
 
 !!! warning "使用 `header.stamp`，絕對不要用系統時鐘"
-    不論重播倍率為何，時間戳描述的都是那段行駛；`time.time()` 描述的則是重播。使用系統時鐘的監控節點在實時播放時是對的，在 `ros2 bag play -r 5` 時則會小五倍。另一個常見錯誤是計算訊息數，而不是累加間隔。
+    `time.time()` 描述的是重播而不是行駛，所以依系統時鐘算出的數字在 `ros2 bag play -r 5` 時會小五倍。另一個常見錯誤是計算訊息數，而不是累加間隔。
 
-在 `setup.py` 中註冊它。左邊的名稱就是 `ros2 run` 所使用的名稱：
+在 `setup.py` 中註冊它；左邊的名稱就是 `ros2 run` 所使用的名稱：
 
 ```python
 entry_points={
@@ -174,7 +171,7 @@ entry_points={
 },
 ```
 
-建置、啟動監控節點，然後在另一個終端機把 bag 播放 **一次** 並觀察：
+建置、啟動監控節點，然後在另一個終端機把 bag 播放 **一次**：
 
 ```bash
 ros2 run lab0_monitor vehicle_monitor --ros-args -p speed_threshold:=2.4
@@ -182,7 +179,7 @@ ros2 bag play ~/lab0/drive_bag            # 終端機 2
 ros2 topic echo /lab0/distance            # 終端機 3
 ```
 
-bag 播放時距離會增加，播完就停止。每個數字都要在恰好完整播放一次之後讀取：統計值是累計的，所以播放兩次會回報兩倍的距離。接著試試 `ros2 bag play drive_bag -r 5`：三個數字都不應改變。
+bag 播放時距離會增加，播完就停止。每個數字都要在恰好播放一次之後讀取（播放兩次會回報兩倍的距離）。接著試試 `ros2 bag play drive_bag -r 5`：三個數字都不應改變。
 
 ## 步驟 4：重設服務
 
@@ -193,11 +190,11 @@ ros2 service list | grep reset
 ros2 service call /vehicle_monitor/reset std_srvs/srv/Trigger
 ```
 
-重點是距離真的會歸零，這樣不必重新啟動節點就能讀取第二次播放的結果。**為什麼用服務而不是主題？** 主題是沒有回應的廣播；服務則把請求與回覆配成一對，當呼叫者需要知道事情已經完成時，你要的正是這個。
+距離必須歸零，這樣不必重新啟動就能讀取第二次播放的結果。用服務而不是主題，因為呼叫者需要一個確認事情已完成的回覆。
 
 ## 步驟 5：儀表板、啟動檔與參數
 
-`dashboard.py` 訂閱三個 `/lab0/...` 主題，並以計時器重新繪製一張表。它不做任何計算；每個數字都是透過主題送來的。它從 **自己的** `speed_threshold` 參數顯示目前使用的門檻：節點只會讀取它自己宣告的參數。請在 `setup.py` 中把它註冊在監測節點旁邊：`'dashboard = lab0_monitor.dashboard:main',`。例如，在某份錄製檔播放一次結束時：
+`dashboard.py` 訂閱三個 `/lab0/...` 主題，並以計時器重新繪製一張表，不做任何計算。它從 **自己的** `speed_threshold` 參數顯示門檻，因為節點只會讀取它自己宣告的參數。把它註冊在監測節點旁邊：`'dashboard = lab0_monitor.dashboard:main',`。播放一次結束時：
 
 ```
   AutoSDV monitor           threshold 2.4 m/s
@@ -239,15 +236,15 @@ ros2 launch lab0_monitor lab0.launch.xml speed_threshold:=8.0
 
 儀表板應該先回報 2.4，再回報 8.0。
 
-!!! warning "四個啟動檔陷阱，其中三個很難看懂"
-    - ROS 2 的 *double* 在 XML 中是 `type="float"`；`type="double"` 會引發 `ValueError: Got invalid type identifier 'double'`。
-    - XML 註解不可包含兩個連續的連字號：把 `--flag` 註解掉會使整個檔案無法解析（`not well-formed (invalid token)`）。
-    - `<param from="…"/>` 必須放在覆寫項 **之前**：寫在後面的話，檔案會無聲地蓋掉命令列的值。
-    - 沒有 `output="screen"` 時，儀表板會正確執行，卻什麼都不顯示：除非另外指定，啟動檔會把節點的標準輸出送到它的紀錄檔。
+!!! warning "四個啟動檔陷阱"
+    - ROS 2 的 *double* 在 XML 中是 `type="float"`。
+    - XML 註解不可包含兩個連續的連字號，所以把 `--flag` 註解掉會使檔案損壞（`not well-formed (invalid token)`）。
+    - `<param from="…"/>` 必須放在覆寫項 **之前**，否則檔案會無聲地蓋掉命令列的值。
+    - 沒有 `output="screen"` 時，儀表板的輸出會進到紀錄檔，而不是終端機。
 
 ## 步驟 6：錄製與重播
 
-在那段行駛流經你的節點時，錄製你的節點所發佈的內容（而不是車輛的）。使用三個終端機：
+在那段行駛流經你的節點時，錄製你的節點所發佈的內容。使用三個終端機：
 
 ```bash
 ros2 launch lab0_monitor lab0.launch.xml                                     # 1
@@ -255,18 +252,18 @@ ros2 bag record -o ~/lab0/monitor_bag /lab0/distance /lab0/max_speed /lab0/secon
 ros2 bag play ~/lab0/drive_bag -r 5                                          # 3
 ```
 
-重播結束後停止錄製；`ros2 bag info monitor_bag` 應該顯示三個主題，且訊息數相同。接著停止 launch，把新的 bag 重播給單獨執行的儀表板：
+重播結束後停止錄製；`ros2 bag info monitor_bag` 應該顯示三個主題，且訊息數相同。停止 launch，把新的 bag 重播給單獨執行的儀表板：
 
 ```bash
 ros2 run lab0_monitor dashboard
 ros2 bag play ~/lab0/monitor_bag
 ```
 
-數字會和先前完全一樣地填入，而此時沒有監控節點在執行，也沒有任何車輛。對訂閱者來說，重播的錄製檔與即時的發佈者是同一回事，這就是為什麼你可以先在桌前對著 bag 開發，之後再到車上驗證。
+數字會和先前一樣地填入，而此時沒有監控節點，也沒有車輛。對訂閱者來說，重播與即時的發佈者是同一回事，這就是為什麼你可以在桌前對著 bag 開發。
 
 ## 步驟 7：QoS 不相符的診斷
 
-兩支小程式。第一支是以 20 Hz 發佈速度的感測器替身：
+一個以 20 Hz 發佈速度的感測器替身：
 
 ```python
 # speed_sensor.py：以 python3 speed_sensor.py 執行
@@ -282,7 +279,7 @@ node.create_timer(0.05, lambda: pub.publish(Float32(data=1.5)))
 rclpy.spin(node)
 ```
 
-第二支是應該把它印出來的節點。將它以 `sensor_echo.py` 加入套件、註冊，然後重新建置：
+以及一個應該把它印出來的節點。將它以 `sensor_echo.py` 加入套件、註冊，然後重新建置：
 
 ```python
 import rclpy
@@ -310,19 +307,19 @@ def main():
     rclpy.spin(SensorEcho())
 ```
 
-兩個都執行。echo 節點每秒都回報零，而第三個終端機卻有不同的說法：
+兩個都執行。echo 節點每秒都回報零，而第三個終端機卻顯示有流量：
 
 ```bash
 ros2 topic hz /sensing/speed_raw          # 約 20 Hz：流量是真的
 ros2 topic info -v /sensing/speed_raw     # 比較兩個端點的 QoS
 ```
 
-兩個檔案單獨來看都沒有錯；問題出在訂閱如何與發佈者 *配對*。請從 `ros2 topic info -v` 找出原因，就地修正 `sensor_echo.py`，並寫下：每道指令回報了什麼、用一兩句話說明原因、確切的修改內容，以及並列的兩份 QoS 設定。
+兩個檔案單獨來看都沒有錯；問題出在訂閱如何與發佈者 *配對*。用 `ros2 topic info -v` 找出原因，修正 `sensor_echo.py`，並寫下每道指令回報了什麼、原因、修改內容，以及並列的兩份 QoS 設定。
 
 ??? note "答案：請自己找到之後再打開"
     ![QoS 不相符](../figures/labs/lab0/ros2-qos.webp)
 
-    替身以 `BEST_EFFORT` 發佈。預設的訂閱（`depth 10`）要求的是 `RELIABLE`。要求可靠的讀取端不會接受盡力而為的寫入端，所以 DDS 從未把它們連在一起：訂閱建立了，回呼函式從不觸發，`ros2 topic hz` 持續回報流量，而且沒有任何東西記錄錯誤，因為並沒有東西失敗；唯一的例外是 rclpy 的一行警告，它會指出不相容的政策 `RELIABILITY`。修正方式是改一個引數：在 `create_subscription` 中使用 `qos_profile_sensor_data`（或帶有 `reliability=BEST_EFFORT` 的 `QoSProfile`）。這條規則是單向的：盡力而為的訂閱者與兩種發佈者都能配對，所以要求盡力而為只會增加配對的機會。感測器驅動程式是刻意以盡力而為發佈的，因此當你的訂閱者收不到感測器的任何資料時，這是第一個要檢查的地方。
+    替身以 `BEST_EFFORT` 發佈；預設的訂閱（`depth 10`）要求的是 `RELIABLE`。要求可靠的讀取端不接受盡力而為的寫入端，所以 DDS 從未把它們連在一起：回呼函式從不觸發，`ros2 topic hz` 仍顯示流量，唯一的跡象是 rclpy 指出 `RELIABILITY` 的一行警告。修正方式是在 `create_subscription` 中使用 `qos_profile_sensor_data`（或帶有 `reliability=BEST_EFFORT` 的 `QoSProfile`）。盡力而為的訂閱者與兩種發佈者都能配對。感測器驅動程式以盡力而為發佈，所以當你的訂閱者收不到感測器資料時，先檢查這個。
 
 ## 疑難排解
 
@@ -342,4 +339,4 @@ ros2 topic info -v /sensing/speed_raw     # 比較兩個端點的 QoS
 
 ## 成果
 
-一個可運作的套件，能把車輛主題轉換成衍生數值，並具備參數、一個服務、一個啟動檔與一份自身輸出的錄製檔；以及一個習慣：資料沒有送達時，先檢查 `ros2 topic info -v` 再去讀程式碼。之後每一章所駕駛的，都是由同樣這些元件以更大的規模構成的。
+一個能把車輛主題轉換成衍生數值的套件，具備參數、一個服務、一個啟動檔與一份自身輸出的錄製檔；以及資料沒有送達時先檢查 `ros2 topic info -v` 的習慣。

@@ -1,21 +1,17 @@
 <!--
 Translation Metadata:
 - Source file: 04-behind-the-recipe.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 4. 啟動層次
 
-`just demo run` 做了很多事，卻什麼都沒給你看。本頁一層一層把它打開，由上往下，
-因為某天出問題時，你會需要執行壞掉那層底下的那一層。
-
-總共三層：
+`just demo run` 做的事一樣都沒給你看。本頁一層一層把它打開，因為出問題時，你會需要執行壞掉那層底下的那一層：
 
 1. **一個 recipe**：`just demo run`，它呼叫
-2. **一個啟動執行器**：`play_launch launch …` 或 `ros2 launch …`，兩者擇一，參數相同，
-   在
+2. **一個啟動執行器**：`play_launch launch …` 或 `ros2 launch …`，兩者擇一，參數相同，在
 3. **一切都需要的環境**之中執行：`source …/setup.bash`。
 
 ## 第 3 層：環境
@@ -27,18 +23,11 @@ source /opt/autoware/1.5.0/setup.bash   # ROS 2 Humble 與 Autoware
 source install/setup.bash               # AutoSDV 工作空間
 ```
 
-`just` recipe 在內部會做這件事，這也是為什麼 `just demo run` 在一個連 `ros2` 都不在
-`PATH` 上的終端機裡仍然可用。那份便利，也正是為什麼人們第一次手動執行東西時會卡住。
-
-如果本頁任何指令以「command not found」或「package not found」失敗，就是這一層。
-參閱[環境設定](../concepts/environment.md)。
+`just` recipe 在內部載入這兩行，所以它們在 `ros2` 不在 `PATH` 上的終端機裡也能用，而在同一個終端機手動執行的指令則不行。「command not found」或「package not found」就是這一層；參閱[環境設定](../concepts/environment.md)。
 
 ## 第 2 層：啟動執行器
 
-啟動執行器讀取啟動檔並啟動其中的節點。有兩個，可以互換：`play_launch` 取代
-`ros2 launch`，而不是疊在它上面執行。兩者都接受相同的三個位置：已安裝的套件、其中的
-啟動檔，然後是 `name:=value` 形式的參數（啟動檔拿這些參數做什麼，參閱
-[啟動檔與設定](../concepts/launch-files.md)）：
+啟動執行器讀取啟動檔並啟動其中的節點。兩者可以互換：`play_launch` 取代 `ros2 launch`，而不是疊在它上面執行。兩者都接受已安裝的套件、其中的啟動檔，然後是 `name:=value` 參數（參閱[啟動檔與設定](../concepts/launch-files.md)）：
 
 ```bash
 play_launch launch autosdv_launch logging_simulator.launch.yaml   # 本書的選擇
@@ -47,10 +36,7 @@ ros2 launch        autosdv_launch logging_simulator.launch.yaml   # 官方的執
 
 ### `play_launch`
 
-它會乾淨地關閉整個堆疊，並加上 `http://127.0.0.1:8080` 的網頁介面、每個行程的
-CPU／記憶體／GPU 監控，以及 `/diagnostics` 收集。它是**我們自己的軟體**，這件事
-重要到值得有[專屬的一頁](./06-play-launch.md)，說明它何時可能與 `ros2 launch` 不同，
-以及如何切換。
+它會乾淨地關閉整個堆疊，並加上 `http://127.0.0.1:8080` 的網頁介面、每個行程的 CPU／記憶體／GPU 監控，以及 `/diagnostics` 收集。它是**我們自己的軟體**；[第 6 章](./06-play-launch.md)說明它何時可能與 `ros2 launch` 不同。
 
 它也能在不執行的情況下解析一次啟動：
 
@@ -59,16 +45,11 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
   vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
-它會求值啟動檔，並寫出它*將會*啟動的每個節點與它們*將會*取得的每個參數，而不啟動
-任何東西。當某個參數似乎沒有作用時，這就是你查出它有沒有到達節點的方法，而且比
-啟動起來看還快。
+它會寫出這次啟動*將會*啟動的每個節點，與它們*將會*取得的每個參數。當某個參數似乎沒有作用時，它能告訴你參數有沒有到達節點。
 
 ### `ros2 launch`
 
-官方實作，也是你懷疑 `play_launch` 時要切換過去的那一個。它有一個實際問題：AutoSDV
-把多數節點以**可組合節點**的形式跑在容器行程內。以 PID 殺掉 `ros2 launch` 只會殺掉
-啟動器，留下那些容器繼續執行，仍在發佈，仍佔著記憶體與 GPU。它們不會因為你關掉
-終端機而停止。請改為殺掉**行程群組**：
+官方實作，懷疑 `play_launch` 時就切換過去。AutoSDV 把多數節點以**可組合節點**的形式跑在容器行程內，以 PID 殺掉 `ros2 launch` 會留下那些容器繼續執行，仍佔著記憶體與 GPU。請改為殺掉**行程群組**：
 
 ```bash
 ros2 launch autosdv_launch logging_simulator.launch.yaml &
@@ -100,18 +81,7 @@ play_launch launch --web-addr 0.0.0.0:8081 \
     rviz:=$RVIZ
 ```
 
-加上你沒看到的編排：
-
-1. **取得 rosbag**（若不存在）
-2. **停掉先前的堆疊**，因為兩個會爭搶同樣的主題
-3. **等待 `ndt_scan_matcher` 出現**，再給地圖 25 秒載入。這就是為什麼 recipe 比手動
-   做更可靠：它等的是一個*條件*，而不是一個猜出來的秒數
-4. **啟動輪速縮放器**，並把 bag 的原始速度主題重新導向經過它
-5. **錄製診斷**到 `tmp/demo-runs/<label>_<stamp>/bag`
-6. **播放 bag**，並在第 8 秒植入一個已知姿態
-7. **印出量測數據**並讓堆疊繼續執行
-
-第 3 與第 6 步是讓結果可重現的關鍵，也正是手動操作的人最容易弄錯的地方。
+外圍是[第 1 章](./01-first-run.md#執行示範)列出的編排。有兩個步驟讓結果可重現，也正是手動操作時容易弄錯的：它等待 `ndt_scan_matcher` *出現*，而不是等一個猜出來的秒數；並在重播第 8 秒植入一個已知姿態。
 
 ### 手動重現
 
@@ -129,25 +99,19 @@ ros2 bag play data/rosbags/outdoor_20251226_153115 --clock
 python3 demo/scripts/seed_initialpose.py
 ```
 
-同樣的系統。你失去的是等待、錄製與量測。
+同樣的系統，只是少了等待、錄製與量測。
 
 ## `just` recipe 參考
-
-本書全程都會把 recipe 放在它底層的指令旁邊。值得知道的有：
 
 | Recipe | 包裝的是 |
 |---|---|
 | `just build` | `colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release --cargo-args --release` |
 | `just launch` | `play_launch launch --web-addr 0.0.0.0:8081 autosdv_launch autosdv.launch.yaml`（在沒有 `$DISPLAY` 時另加 `rviz:=false`） |
 | `just coss logging-sim` | 同上，但用 `logging_simulator.launch.yaml`、COSS 地圖，以及不需要 GPU 的那兩個參數 |
-| `just coss planning-sim` | 帶 COSS 地圖的 `just sim planning`，也就是 `play_launch launch autosdv_launch planning_simulator.launch.xml` 搭配 AutoSDV 的車輛與感測器模型 |
+| `just coss planning-sim` | `play_launch launch autosdv_launch planning_simulator.launch.xml`，搭配 COSS 地圖與 AutoSDV 的車輛與感測器模型 |
 | `just demo stop` | 殺掉堆疊的行程群組 |
 
-`just launch` 有兩個值得記住的細節：網頁介面移到 **8081**，而不是 `play_launch`
-自己的 8080；而在 `$DISPLAY` 未設定時 RViz 會被靜默關閉。兩者從命令列上都看不出來，
-這也是為什麼本書先教 `play_launch` 的形式。
-
-給 recipe 的參數要放進單一個加引號的字串，這是 `just` 的要求，不是 ROS 的：
+注意 `just launch` 會把網頁介面移到 **8081**，而不是 `play_launch` 的 8080，並在 `$DISPLAY` 未設定時靜默關閉 RViz。給 recipe 的參數要放進單一個加引號的字串，這是 `just` 的要求：
 
 ```bash
 just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
@@ -155,11 +119,8 @@ just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
 
 ## 層次選擇
 
-- **日常工作**：用 `just` recipe。它們比較短，而且帶有重要的旗標。
-- **任何不尋常的事**（新的參數組合、不同的啟動檔、除錯）：直接用啟動執行器，
-  `play_launch launch`。
-- **當你懷疑 `play_launch` 本身時**：把同一道指令換成 `ros2 launch`。參閱
-  [第 6 章](./06-play-launch.md)。
+- **日常工作**：用 `just` recipe，比較短，而且帶有重要的旗標。
+- **任何不尋常的事**（新的參數組合、其他啟動檔、除錯）：直接用 `play_launch launch`。
+- **當你懷疑 `play_launch` 本身時**：把同一道指令換成 `ros2 launch`。參閱[第 6 章](./06-play-launch.md)。
 
-**接下來：** [5. 地圖與 Rosbag 資料](./05-map-and-rosbag.md)，看你一直在重播的資料究竟
-是什麼。
+**接下來：** [5. 地圖與 Rosbag 資料](./05-map-and-rosbag.md)，看你一直在重播的資料是什麼。

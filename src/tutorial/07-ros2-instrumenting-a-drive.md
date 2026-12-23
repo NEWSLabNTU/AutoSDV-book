@@ -1,14 +1,13 @@
 # 7. ROS 2 Nodes, Topics and Launch
 
-Write one small ROS 2 package that watches a recorded AutoSDV drive: it subscribes to
-the car's state, works out how far it went and how fast, publishes those numbers, and
-answers a reset request. Along the way you use the five mechanisms everything else in
-AutoSDV is built from (**publish/subscribe, parameters, services, launch files, and
-recording and replay**) on real vehicle topics, without touching Autoware itself.
+Write a small ROS 2 package that watches a recorded AutoSDV drive: it subscribes to the
+car's state, works out how far and how fast it went, publishes those numbers, and
+answers a reset request. Along the way you use the five mechanisms the rest of AutoSDV
+is built from: **publish/subscribe, parameters, services, launch files, and recording
+and replay**.
 
 | | |
 |---|---|
-| **You will** | inspect a recording, write a Python node with parameters, a timer and a service, a second node that displays it, a launch file, record your node's output and replay it, and diagnose a subscriber that receives nothing |
 | **You need** | any AutoSDV machine (no car): [Recommended Installation](../getting-started/installation/recommended.md) or the [container](../running/container.md) |
 | **Time** | about a day, spread over a week |
 | **Builds on** | [Planning Simulation](../tutorial/02-planning-simulation.md), [Runtime Inspection](../concepts/inspecting.md), [Launch Files](../concepts/launch-files.md) |
@@ -26,20 +25,16 @@ recording and replay**) on real vehicle topics, without touching Autoware itself
 |---|---|---|---|
 | `speed_threshold` | double | 3.0 | speed in m/s above which time counts toward `seconds_over` |
 | `publish_rate_hz` | double | 2.0 | how often the three statistics are published |
-| `window_seconds` | double | 30.0 | the span of recent history for any rolling figure the node logs, **not** for the published statistics |
+| `window_seconds` | double | 30.0 | the span of any rolling figure the node logs, **not** of the published statistics |
 
-`vehicle_monitor` also offers `~/reset` (`std_srvs/srv/Trigger`): it zeroes the three
-statistics and replies `success: true` with a message naming what it cleared.
-
-**The three statistics are cumulative** since the node started or was last reset: total
-distance, greatest speed, total time above the threshold. A distance confined to the
-last 30 s is not the distance the vehicle travelled.
+`vehicle_monitor` also offers `~/reset` (`std_srvs/srv/Trigger`), which zeroes the
+statistics. **The three statistics are cumulative** since the node started or was last
+reset: total distance, greatest speed, total time above the threshold.
 
 ## Step 0: Drive Recording
 
-A recording stands in for the car: replaying it puts the topics back on the graph, and a
-node that subscribes cannot tell the recording from the vehicle. Make one from the
-planning simulator: start it as in [Planning Simulation](../tutorial/02-planning-simulation.md),
+A recording stands in for the car: a subscriber cannot tell a replay from the vehicle.
+Start the planning simulator as in [Planning Simulation](../tutorial/02-planning-simulation.md),
 set a pose and a goal, and while the car drives:
 
 ```bash
@@ -47,9 +42,8 @@ ros2 bag record -o ~/lab0/drive_bag \
     /localization/kinematic_state /vehicle/status/velocity_status
 ```
 
-Drive for a couple of minutes, through a few speed changes, then Ctrl-C the recorder
-and stop the simulator. Keep this bag: every figure below is read from it, and you will
-know its true distance and peak speed from the simulator's own route.
+Drive for a couple of minutes through a few speed changes, then Ctrl-C the recorder and
+stop the simulator. Keep this bag; every figure below is read from it.
 
 ## Step 1: Bag Inspection
 
@@ -59,7 +53,7 @@ ros2 bag info drive_bag          # duration, topics, message counts; publishes n
 ros2 bag play drive_bag          # puts the messages back on the graph at the recorded rate
 ```
 
-While it plays, in a second terminal, one command at a time:
+While it plays, in a second terminal:
 
 ```bash
 ros2 topic list
@@ -69,17 +63,16 @@ ros2 topic hz /vehicle/status/velocity_status
 ros2 interface show autoware_vehicle_msgs/msg/VelocityReport
 ```
 
-Write down three things before writing any code:
+Before writing code, note:
 
-1. the message type on each topic, and the field of `nav_msgs/msg/Odometry` that holds
-   the position (`pose.pose.position`, in the map frame);
-2. the rate `ros2 topic hz` reports, against the message count divided by the duration
-   from `ros2 bag info`; they must agree;
-3. what `ros2 topic info -v` reports: publishers, subscribers, and the **reliability**
-   the publisher offers. Step 7 compares this with a publisher that does not work.
+1. each topic's message type, and the `Odometry` field holding the position
+   (`pose.pose.position`, in the map frame);
+2. the `ros2 topic hz` rate, which must agree with message count over duration from
+   `ros2 bag info`;
+3. the publisher's **reliability** in `ros2 topic info -v`; step 7 needs it.
 
-If `ros2 topic hz` prints nothing, the replay has ended, or the two terminals are on
-different `ROS_DOMAIN_ID`s or middleware.
+If `ros2 topic hz` prints nothing, the replay has ended, or the terminals differ in
+`ROS_DOMAIN_ID` or middleware.
 
 ## Step 2: Package Setup
 
@@ -102,11 +95,10 @@ lab0_monitor/
 └── config/params.yaml       ← to write
 ```
 
-Two things about this layout cause most first-week errors: `lab0_monitor/lab0_monitor/`
-is the **module**, and a file there is **not** runnable with `ros2 run` until it is
-declared under `entry_points` in `setup.py`. Install the launch and config directories
-too: add `import os` and `from glob import glob` at the head of `setup.py`, and to
-`data_files`:
+A file in the module `lab0_monitor/lab0_monitor/` is **not** runnable with `ros2 run`
+until it is declared under `entry_points` in `setup.py`. To install the launch and
+config directories, add `import os` and `from glob import glob` at the head of
+`setup.py`, and to `data_files`:
 
 ```python
 (os.path.join('share', package_name, 'launch'), glob('launch/*.xml')),
@@ -121,9 +113,8 @@ ros2 pkg list | grep lab0_monitor
 ```
 
 !!! tip "`source install/setup.bash` is per terminal"
-    Repeat it in every terminal, and after any build that adds a file. `Package
-    'lab0_monitor' not found` almost always means this. With `--symlink-install`, edits
-    to an existing `.py` file take effect without a rebuild; a new file still needs one.
+    Repeat it in every terminal, and after any build that adds a file. With
+    `--symlink-install`, edits to an existing `.py` file need no rebuild; a new file does.
 
 ## Step 3: The `vehicle_monitor` Node
 
@@ -173,20 +164,18 @@ def main():
     rclpy.spin(VehicleMonitor())
 ```
 
-- **Distance** is the sum, over consecutive `pose.pose.position`s, of
-  $\sqrt{\Delta x^2 + \Delta y^2}$: the path, not the straight line from the start.
+- **Distance** is the sum of $\sqrt{\Delta x^2 + \Delta y^2}$ over consecutive
+  `pose.pose.position`s: the path, not the straight line.
 - **Speed** is `longitudinal_velocity` of `VelocityReport`.
-- **`seconds_over`** is the sum of the gaps between consecutive `VelocityReport`
-  **`header.stamp`s**: add a gap when the report that ends it is above the threshold;
-  the first report adds nothing.
+- **`seconds_over`** sums the gaps between consecutive `VelocityReport`
+  **`header.stamp`s**, adding a gap when the report that ends it is above the threshold.
 
 !!! warning "Use `header.stamp`, never the wall clock"
-    The stamps describe the drive at any replay rate; `time.time()` describes the
-    replay. A monitor that uses the clock is right at real time and five times too small
-    at `ros2 bag play -r 5`. Counting messages instead of integrating the gaps is the
-    other common mistake.
+    `time.time()` describes the replay, not the drive, so a clock-based figure is five
+    times too small at `ros2 bag play -r 5`. Counting messages instead of integrating
+    the gaps is the other common mistake.
 
-Register it in `setup.py`. The name on the left is what `ros2 run` takes:
+Register it in `setup.py`; the name on the left is what `ros2 run` takes:
 
 ```python
 entry_points={
@@ -196,7 +185,7 @@ entry_points={
 },
 ```
 
-Build, start the monitor, then play the bag **once** in another terminal and watch:
+Build, start the monitor, then play the bag **once** in another terminal:
 
 ```bash
 ros2 run lab0_monitor vehicle_monitor --ros-args -p speed_threshold:=2.4
@@ -205,8 +194,8 @@ ros2 topic echo /lab0/distance            # terminal 3
 ```
 
 The distance climbs while the bag plays and stops when it ends. Read each figure after
-exactly one complete pass: the statistics are cumulative, so two plays report twice the
-distance. Then try `ros2 bag play drive_bag -r 5`: the three figures must not change.
+exactly one pass (two plays report twice the distance). Then try
+`ros2 bag play drive_bag -r 5`: the three figures must not change.
 
 ## Step 4: Reset Service
 
@@ -218,18 +207,15 @@ ros2 service list | grep reset
 ros2 service call /vehicle_monitor/reset std_srvs/srv/Trigger
 ```
 
-The point is a distance that really falls back to zero, so a second pass can be read
-without restarting the node. **Why a service and not a topic?** A topic is a broadcast
-with no answer; a service pairs a request with a reply, which is what you want when the
-caller needs to know the thing was done.
+The distance must fall back to zero, so a second pass can be read without restarting.
+A service rather than a topic, because the caller needs a reply confirming it was done.
 
 ## Step 5: Dashboard, Launch File and Parameters
 
-`dashboard.py` subscribes to the three `/lab0/...` topics and redraws a table on a
-timer. It computes nothing; every figure arrived over a topic. It shows the threshold
-in use from a `speed_threshold` parameter **of its own**: a node reads only the
-parameters it declares. Register it in `setup.py` beside the monitor:
-`'dashboard = lab0_monitor.dashboard:main',`. For example, at the end of one pass of a recording:
+`dashboard.py` subscribes to the three `/lab0/...` topics and redraws a table on a timer,
+computing nothing. It shows the threshold from a `speed_threshold` parameter **of its
+own**, since a node reads only the parameters it declares. Register it beside the
+monitor: `'dashboard = lab0_monitor.dashboard:main',`. At the end of one pass:
 
 ```
   AutoSDV monitor           threshold 2.4 m/s
@@ -271,20 +257,17 @@ ros2 launch lab0_monitor lab0.launch.xml speed_threshold:=8.0
 
 The dashboard should report 2.4, then 8.0.
 
-!!! warning "Four launch-file traps, three of them cryptic"
-    - A ROS 2 *double* is `type="float"` in XML; `type="double"` raises
-      `ValueError: Got invalid type identifier 'double'`.
-    - An XML comment may not contain two consecutive hyphens: commenting out a
-      `--flag` makes the whole file unparseable (`not well-formed (invalid token)`).
-    - `<param from="…"/>` must come **before** the override: written after it, the file
-      overwrites the command-line value, silently.
-    - Without `output="screen"` the dashboard runs correctly and shows nothing: a launch
-      file sends a node's standard output to its log unless told otherwise.
+!!! warning "Four launch-file traps"
+    - A ROS 2 *double* is `type="float"` in XML.
+    - An XML comment may not contain two consecutive hyphens, so commenting out a
+      `--flag` breaks the file (`not well-formed (invalid token)`).
+    - `<param from="…"/>` must come **before** the override, or the file silently
+      overwrites the command-line value.
+    - Without `output="screen"` the dashboard's output goes to its log, not the terminal.
 
 ## Step 6: Recording and Replay
 
-Record what your nodes publish (not the vehicle) while the drive plays through them.
-Three terminals:
+Record what your nodes publish while the drive plays through them. Three terminals:
 
 ```bash
 ros2 launch lab0_monitor lab0.launch.xml                                     # 1
@@ -292,22 +275,20 @@ ros2 bag record -o ~/lab0/monitor_bag /lab0/distance /lab0/max_speed /lab0/secon
 ros2 bag play ~/lab0/drive_bag -r 5                                          # 3
 ```
 
-Stop the recorder after the replay ends; `ros2 bag info monitor_bag` should show the
-three topics with equal counts. Then stop the launch and replay the new bag into a
-dashboard on its own:
+Stop the recorder after the replay; `ros2 bag info monitor_bag` should show the three
+topics with equal counts. Stop the launch and replay the new bag into a dashboard alone:
 
 ```bash
 ros2 run lab0_monitor dashboard
 ros2 bag play ~/lab0/monitor_bag
 ```
 
-The figures fill in exactly as before, with no monitor running and no vehicle anywhere.
-To a subscriber a replayed recording and a live publisher are the same thing, which is
-why you can develop against a bag at a desk and validate on the car later.
+The figures fill in as before, with no monitor and no vehicle. To a subscriber a replay
+and a live publisher are the same, which is why you can develop against a bag at a desk.
 
 ## Step 7: QoS Mismatch Diagnosis
 
-Two small programs. A sensor stub that publishes a speed at 20 Hz:
+A sensor stub that publishes a speed at 20 Hz:
 
 ```python
 # speed_sensor.py: run with: python3 speed_sensor.py
@@ -352,7 +333,7 @@ def main():
     rclpy.spin(SensorEcho())
 ```
 
-Run both. The echo reports zero every second, while a third terminal says otherwise:
+Run both. The echo reports zero every second, while a third terminal shows traffic:
 
 ```bash
 ros2 topic hz /sensing/speed_raw          # about 20 Hz: the traffic is real
@@ -360,23 +341,20 @@ ros2 topic info -v /sensing/speed_raw     # compare the two endpoints' QoS
 ```
 
 Neither file is wrong by itself; the fault is in how the subscription *matches* the
-publisher. Find it from `ros2 topic info -v`, fix `sensor_echo.py` in place, and write
-down: what each command reported, the cause in one or two sentences, the exact change,
-and the two QoS profiles side by side.
+publisher. Find it with `ros2 topic info -v`, fix `sensor_echo.py`, and write down what
+each command reported, the cause, the change, and the two QoS profiles side by side.
 
 ??? note "The answer: open after you have found it yourself"
     ![A QoS mismatch](../figures/labs/lab0/ros2-qos.webp)
 
-    The stub publishes `BEST_EFFORT`. The default subscription (`depth 10`) asks for
-    `RELIABLE`. A reliable reader will not accept a best-effort writer, so DDS never
-    joins them: the subscription is created, the callback never fires, `ros2 topic hz`
-    keeps reporting traffic, and nothing logs an error because nothing failed, apart
-    from rclpy's one-line warning naming the incompatible policy, `RELIABILITY`. The fix
-    is one argument, `qos_profile_sensor_data` (or a `QoSProfile` with
-    `reliability=BEST_EFFORT`) in `create_subscription`. The rule is one-way: a
-    best-effort subscriber matches both kinds of publisher, so asking for best effort
-    only adds matches. Sensor drivers publish best-effort on purpose, which is why this
-    is the first thing to check when a subscriber of yours hears nothing from a sensor.
+    The stub publishes `BEST_EFFORT`; the default subscription (`depth 10`) asks for
+    `RELIABLE`. A reliable reader does not accept a best-effort writer, so DDS never
+    joins them: the callback never fires, `ros2 topic hz` still shows traffic, and the
+    only sign is rclpy's one-line warning naming `RELIABILITY`. The fix is
+    `qos_profile_sensor_data` (or a `QoSProfile` with `reliability=BEST_EFFORT`) in
+    `create_subscription`. A best-effort subscriber matches both kinds of publisher.
+    Sensor drivers publish best-effort, so check this first when your subscriber hears
+    nothing from a sensor.
 
 ## Troubleshooting
 
@@ -396,7 +374,6 @@ and the two QoS profiles side by side.
 
 ## Results
 
-A working package that turns vehicle topics into derived quantities, with parameters, a
-service, a launch file and a recording of its own output, and the habit of checking
-`ros2 topic info -v` before reading code when data does not arrive. The same pieces, at a
-larger scale, are what every later chapter drives.
+A package that turns vehicle topics into derived quantities, with parameters, a service,
+a launch file and a recording of its own output, and the habit of checking
+`ros2 topic info -v` first when data does not arrive.
