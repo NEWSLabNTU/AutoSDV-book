@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: hardware.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -103,8 +103,3 @@ ESC 接受的是 PWM 計數而非速度，而且不是線性的：
 
 從邊緣到速度：[速度估計](./control-details.md#速度估計)。
 
-## 相關頁面
-
-- [車輛控制總覽](./overview.md)：節點、主題與安全停車
-- [控制細節](./control-details.md)：這些值如何使用
-- [調校與測試](./tuning-and-testing.md)：測試各部分的工具

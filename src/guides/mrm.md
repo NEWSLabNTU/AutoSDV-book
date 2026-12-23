@@ -18,16 +18,11 @@ This page covers the first.
 
 ## Trigger Chain
 
-An MRM starts when *autonomous mode is no longer available*, a yes-or-no value computed from
-a diagnostics tree:
-
-1. **Every module's diagnostics** feed `diagnostic_graph_aggregator`.
-2. **`diagnostic_graph_aggregator`** evaluates `/autoware/modes/autonomous`: map AND
-   localization AND planning AND perception AND control AND vehicle AND system.
-3. **`converter_node`** turns that into `/system/operation_mode/availability`.
-4. **`mrm_handler`** starts an MRM when autonomous mode is unavailable, or when no
-   availability message has arrived for `timeout_operation_mode_availability` (0.5 s).
-5. **An MRM operator** carries the stop out.
+An MRM starts when *autonomous mode is no longer available*. `diagnostic_graph_aggregator`
+combines every module's diagnostics into `/autoware/modes/autonomous` (map AND localization
+AND planning AND perception AND control AND vehicle AND system), and `mrm_handler` starts an
+MRM when it is false, or when no availability message has arrived for 0.5 s
+(`timeout_operation_mode_availability`); an MRM operator carries the stop out.
 
 **Any branch can stop the vehicle**: a silent perception node triggers an MRM as surely as a
 localization failure. Read the whole graph, not only the suspect branch. The stop reaches
@@ -98,8 +93,6 @@ parameters.
   acceleration.
 - **A comfortable stop does not trigger the actuator's brake** unless the vehicle interface
   runs with `emergency_stop_on_any_mrm:=true`.
-- Autoware sets the hazard light status on an emergency
-  (`turning_hazard_on.emergency: true`); the car has no lamps.
 - The emergency is not latched after its cause clears (`use_emergency_holding: false`).
 
 ## Parameter Locations
@@ -150,8 +143,7 @@ grep -E "timeout|ERROR" play_log/latest/node/topic_state_monitor_*/err | tail
 | No route | the MRM starts when you request autonomous mode | set the initial pose, wait for localization, set the goal, wait for a trajectory, then engage |
 | No control command | `/control/command/control_cmd` is silent | check `/planning/scenario_planning/trajectory`: planning produced none, or it starts too far from the car |
 
-A late pose also causes tracking errors and rejected trajectories in other logs, as
-consequences. [`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) lists each failure's messages.
+[`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) lists each failure's messages.
 
 ## MRM Without the System Component
 
@@ -166,7 +158,5 @@ Use it only on the bench, for sensing or perception alone. **Do not drive with i
 
 ## Related
 
-- [Vehicle Control Overview](./vehicle-control/overview.md): the actuator's own safety stops
-- [Localization Methods](./localization-methods.md): the `pose_source` values
 - Autoware's
   [fail-safe design](https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture/fail-safe/)

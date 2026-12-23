@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: overview.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -22,10 +22,7 @@ Translation Metadata:
 
 ![命令如何到達車輪：control_cmd 到 actuator_node，經由 I2C 到 PCA9685，通道 0 接 ESC 與馬達，通道 1 接轉向伺服；KY-003 霍爾感測器供應 velocity_report_node，其速度送往致動器與 Autoware；steering_status_node 則回傳命令值](../../figures/diagrams/command-path.webp)
 
-1. 規劃模組發佈一條軌跡。
-2. Autoware 的軌跡追隨器把它轉換成目標速度與輪胎角度。
-3. `vehicle_cmd_gate` 選擇來源、套用其限制，並發佈 `/control/command/control_cmd`。
-4. `actuator_node` 每秒 100 次把命令的速度與輪胎角度（忽略加速度）轉換成兩個 PWM 計數，並寫入 PCA9685。
+Autoware 的軌跡追隨器把規劃的軌跡轉換成目標速度與輪胎角度，由 `vehicle_cmd_gate` 發佈在 `/control/command/control_cmd` 上。`actuator_node` 每秒 100 次把它們（忽略命令的加速度）轉換成兩個 PWM 計數，並寫入 PCA9685。
 
 ## 節點
 
@@ -61,13 +58,7 @@ Translation Metadata:
 
 ## 啟動
 
-車輛介面會隨完整堆疊啟動；`launch_vehicle:=false` 會略過它：
-
-```bash
-just launch vehicle_id:=car_b launch_vehicle:=false
-```
-
-單獨啟動它：
+車輛介面會隨完整堆疊啟動（`launch_vehicle:=false` 會略過它）。單獨啟動它：
 
 ```bash
 source install/setup.bash
@@ -152,22 +143,7 @@ Autoware 自己的停車機制在[最小風險操作](../mrm.md)。
 
     **車上沒有轉向角感測器。** `steering_status_node` 取得命令的輪胎角度，把它限制在 `max_steer_angle`，套用 0.1 s 的一階延遲（`steering_response_time`），然後發佈結果。沒有任何東西在觀察車輪。
 
-後果：
+- **橫向控制器沒有回饋。** Autoware 的 MPC 把這個主題當作目前的轉向，看不見伺服延遲、死區與飽和；對著這個回傳狀態穩定的增益，在車上不一定穩定。
+- **在未接合自動駕駛時錄製的任何 bag 中，它的讀數都是 0**，所以手動駕駛的錄製檔無法驗證轉向幾何。
 
-- **橫向控制器沒有回饋。** Autoware 的 MPC 把這個主題當作目前的轉向，看不見伺服延遲、死區、飽和與連桿間隙；在控制器自己狀態中穩定的增益，在車上不一定穩定。
-- **在未接合自動駕駛時錄製的任何 bag 中，它的讀數都是 0**，因為沒有命令可以回傳，所以手動駕駛的錄製檔無法驗證轉向幾何。
-
-比較這兩者：
-
-```bash
-ros2 topic echo /control/command/control_cmd --field lateral.steering_tire_angle
-ros2 topic echo /vehicle/status/steering_status --field steering_tire_angle
-```
-
-輪胎角度可以由橫擺角速度與速度估計，但目前沒有接上。量測結果與限制：[`steering-status-has-no-feedback.md`]([[ autosdv_src ]]/docs/reports/steering-status-has-no-feedback.md)。
-
-## 相關頁面
-
-- [硬體細節](./hardware.md)：PWM 板、ESC、伺服與速度感測器
-- [控制細節](./control-details.md)：演算法與參數
-- [調校與測試](./tuning-and-testing.md)：測試工具與疑難排解
+量測結果與限制：[`steering-status-has-no-feedback.md`]([[ autosdv_src ]]/docs/reports/steering-status-has-no-feedback.md)。

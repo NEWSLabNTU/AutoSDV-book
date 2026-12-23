@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: tuning-and-testing.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -145,8 +145,3 @@ ros2 topic echo --qos-durability transient_local /autosdv/actuator_node/debug/mo
 | 車子偏向一側 | `init_steer` 偏離了中心 |
 | 抖動，或對 PWM 變化沒有回應 | 來自 ESC 的伺服 6 V 供電，或連桿卡住 |
 
-## 相關頁面
-
-- [控制細節](./control-details.md)：每個參數與除錯主題
-- [硬體細節](./hardware.md)：各車的量測值
-- [指令參考](../../reference/commands.md)：所有 recipe

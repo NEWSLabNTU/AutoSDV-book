@@ -120,8 +120,3 @@ A KY-003 Hall effect module on one rear wheel.
 From edges to speed:
 [Velocity Estimation](./control-details.md#velocity-estimation).
 
-## Related
-
-- [Overview](./overview.md): nodes, topics and safety stops
-- [Control Details](./control-details.md): how these values are used
-- [Tuning & Testing](./tuning-and-testing.md): tools to test each part

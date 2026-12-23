@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: control-details.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -99,14 +99,7 @@ Car C 設定 `ki_speed` 6.0、`esc_deadzone_compensation` `true` 與 `drive_floo
 - `armed` 時，除非目標速度為負，低於 `reverse_stop_pwm` 的命令會變成空檔。
 - 它從不執行備妥程序，所以堆疊絕不會刻意倒車。
 
-啟動時，它會拒絕下列情況的車輛檔案：
-
-- `brake_pwm` 或 `min_pwm` 等於或低於 `reverse_arm_pwm`。
-- `init_pwm` 不在 `reverse_stop_pwm` 與 `forward_start_pwm` - 1 之間。
-- `forward_hold_pwm` 不在 `init_pwm` 與 `forward_start_pwm` - 1 之間。
-- `reverse_start_pwm` 沒有低於 `reverse_stop_pwm`。
-
-門檻為 0 表示未量測，並會略過它的檢查。
+啟動時，它會拒絕門檻與這個模型矛盾的車輛檔案，例如 `brake_pwm` 等於或低於 `reverse_arm_pwm`，並指出該參數。門檻為 0 表示未量測，並會略過它的檢查。
 
 ### 速度控制器外掛
 
@@ -197,8 +190,3 @@ $$
 
 原因：`emergency`、`command_timeout`、`velocity_timeout`、`controller_fault`、`wheel_speed`。`gear_manager_node` 讀取 `pwm_values`，所以檔位狀態需要除錯發佈。`mode` 與 `esc_state` 在變更時發佈並保留給較晚的訂閱者；在 `ros2 topic echo` 加上 `--qos-durability transient_local` 可看到目前的值。
 
-## 相關頁面
-
-- [車輛控制總覽](./overview.md)：節點、主題與安全停車
-- [硬體細節](./hardware.md)：各車的量測值
-- [調校與測試](./tuning-and-testing.md)：工具與疑難排解

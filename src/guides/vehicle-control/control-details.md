@@ -112,14 +112,9 @@ publishes it on `/autosdv/actuator_node/debug/esc_state`: `locked`, `forward`, `
   is negative.
 - It never runs the arming sequence, so the stack never drives backward on purpose.
 
-At startup it refuses a car file where:
-
-- `brake_pwm` or `min_pwm` is at or below `reverse_arm_pwm`.
-- `init_pwm` is not between `reverse_stop_pwm` and `forward_start_pwm` - 1.
-- `forward_hold_pwm` is not between `init_pwm` and `forward_start_pwm` - 1.
-- `reverse_start_pwm` is not below `reverse_stop_pwm`.
-
-A threshold of 0 means not measured, and skips its checks.
+At startup it refuses a car file whose thresholds contradict this model, for instance a
+`brake_pwm` at or below `reverse_arm_pwm`, and names the parameter. A threshold of 0 means
+not measured, and skips its checks.
 
 ### Speed Controller Plug-In
 
@@ -225,8 +220,3 @@ Reasons: `emergency`, `command_timeout`, `velocity_timeout`, `controller_fault`,
 `mode` and `esc_state` are published on change and latched; add
 `--qos-durability transient_local` to `ros2 topic echo` for the current value.
 
-## Related
-
-- [Overview](./overview.md): nodes, topics and safety stops
-- [Hardware](./hardware.md): the measured values of each car
-- [Tuning & Testing](./tuning-and-testing.md): tools and troubleshooting

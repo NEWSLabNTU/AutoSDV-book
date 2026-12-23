@@ -157,8 +157,3 @@ one program can hold the pin.
 | The car pulls to one side | `init_steer` is off centre |
 | Jitter, or no response to PWM changes | the servo's 6 V supply from the ESC, or a binding linkage |
 
-## Related
-
-- [Control Details](./control-details.md): every parameter and debug topic
-- [Hardware](./hardware.md): the measured values of each car
-- [Command Reference](../../reference/commands.md): all recipes

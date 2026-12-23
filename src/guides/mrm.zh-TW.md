@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: mrm.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -25,15 +25,7 @@ Translation Metadata:
 
 ## 觸發鏈
 
-當 *自動駕駛模式不再可用* 時，MRM 就會開始。這是由一棵診斷樹計算出的是非值：
-
-1. **每個模組的診斷**送進 `diagnostic_graph_aggregator`。
-2. **`diagnostic_graph_aggregator`** 評估 `/autoware/modes/autonomous`：map AND
-   localization AND planning AND perception AND control AND vehicle AND system。
-3. **`converter_node`** 把結果轉成 `/system/operation_mode/availability`。
-4. **`mrm_handler`** 在自動模式不可用時，或在 `timeout_operation_mode_availability`
-   （0.5 秒）內沒有收到可用性訊息時，啟動 MRM。
-5. **一個 MRM operator** 執行停車。
+當 *自動駕駛模式不再可用* 時，MRM 就會開始。`diagnostic_graph_aggregator` 把每個模組的診斷合併成 `/autoware/modes/autonomous`（map AND localization AND planning AND perception AND control AND vehicle AND system），`mrm_handler` 在它為否時，或在 0.5 秒（`timeout_operation_mode_availability`）內沒有收到可用性訊息時啟動 MRM；由一個 MRM operator 執行停車。
 
 **任何一個分支都能讓車輛停下**：停止發佈的感知節點和定位失效一樣會觸發 MRM。請閱讀整張圖，而不是只看懷疑的分支。停車以兩種方式到達車輛：
 
@@ -92,7 +84,6 @@ Translation Metadata:
 - **預期會是緊急停車，而不是舒適停車。** 舒適停車需要的分支與自動駕駛模式相同，所以任一分支失效會讓兩者都不可用。
 - **車子的煞車會比參數所寫的更重或更輕**：緊急停車時，致動器套用該車的 `brake_pwm` 最多 1.5 s，然後回到空檔，不依照加速度。
 - **舒適停車不會觸發致動器的煞車**，除非車輛介面以 `emergency_stop_on_any_mrm:=true` 執行。
-- 緊急狀態時，Autoware 會設定危險警示燈狀態（`turning_hazard_on.emergency: true`）；車上沒有燈。
 - 原因消失後，緊急狀態不會被鎖住（`use_emergency_holding: false`）。
 
 ## 參數位置
@@ -137,7 +128,7 @@ grep -E "timeout|ERROR" play_log/latest/node/topic_state_monitor_*/err | tail
 | 沒有路線 | 在你要求自動駕駛模式時 MRM 開始 | 設定初始姿態，等待定位，設定目標，等待軌跡，然後接合自動駕駛 |
 | 沒有控制命令 | `/control/command/control_cmd` 沒有訊息 | 檢查 `/planning/scenario_planning/trajectory`：規劃沒有產生軌跡，或它的起點離車子太遠 |
 
-延遲的姿態也會在其他日誌中造成追蹤誤差與被拒絕的軌跡，那些是結果。[`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) 列出每種失效的訊息。
+[`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) 列出每種失效的訊息。
 
 ## 停用系統組件與 MRM
 
@@ -151,6 +142,4 @@ just launch vehicle_id:=car_b launch_system:=false
 
 ## 相關頁面
 
-- [車輛控制總覽](./vehicle-control/overview.md)：致動器自己的安全停車
-- [定位方法](./localization-methods.md)：`pose_source` 的各個值
 - Autoware 的[失效安全設計](https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture/fail-safe/)

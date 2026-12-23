@@ -17,12 +17,10 @@ Step-by-step calibration, driving and tuning:
 
 ![How a command reaches the wheels: control_cmd to actuator_node, over I2C to the PCA9685, channel 0 to the ESC and motor, channel 1 to the steering servo; the KY-003 hall sensor feeds velocity_report_node, whose speed goes to the actuator and Autoware; steering_status_node echoes the command](../../figures/diagrams/command-path.webp)
 
-1. Planning publishes a trajectory.
-2. Autoware's trajectory follower turns it into a target speed and a tire angle.
-3. `vehicle_cmd_gate` selects the source, applies its limits and publishes
-   `/control/command/control_cmd`.
-4. `actuator_node` converts the command's velocity and tire angle (ignoring its
-   acceleration) to two PWM counts, 100 times a second, and writes them to the PCA9685.
+Autoware's trajectory follower turns the planned trajectory into a target speed and a tire
+angle, and `vehicle_cmd_gate` publishes them on `/control/command/control_cmd`.
+`actuator_node` converts them (ignoring the command's acceleration) to two PWM counts,
+100 times a second, and writes them to the PCA9685.
 
 ## Nodes
 
@@ -58,13 +56,8 @@ Actuator debug topics: [Control Details](./control-details.md#debug-topics).
 
 ## Launch
 
-The interface starts with the full stack; `launch_vehicle:=false` leaves it out:
-
-```bash
-just launch vehicle_id:=car_b launch_vehicle:=false
-```
-
-To start it alone:
+The interface starts with the full stack (`launch_vehicle:=false` leaves it out). To start
+it alone:
 
 ```bash
 source install/setup.bash
@@ -171,27 +164,11 @@ limits (25 m/s), no constraint for a car this size, in
     0.1 s (`steering_response_time`) and publishes the result. Nothing observes the
     wheels.
 
-Consequences:
-
 - **The lateral controller has no feedback.** Autoware's MPC reads this topic as the
-  current steering, blind to servo lag, dead band, saturation and linkage play; a gain
-  stable in the controller's own state may not be stable on the car.
-- **It reads 0 in any bag recorded while disengaged**, with no command to echo, so a
-  manually driven recording cannot validate the steering geometry.
+  current steering, blind to servo lag, dead band and saturation; a gain stable
+  against this echoed state may not be stable on the car.
+- **It reads 0 in any bag recorded while disengaged**, so a manually driven recording
+  cannot validate the steering geometry.
 
-To compare the two:
-
-```bash
-ros2 topic echo /control/command/control_cmd --field lateral.steering_tire_angle
-ros2 topic echo /vehicle/status/steering_status --field steering_tire_angle
-```
-
-The tire angle could be estimated from yaw rate and speed, but this is not wired in.
 Measurements and limits:
 [`steering-status-has-no-feedback.md`]([[ autosdv_src ]]/docs/reports/steering-status-has-no-feedback.md).
-
-## Related
-
-- [Hardware](./hardware.md): the PWM board, the ESC, the servo and the speed sensor
-- [Control Details](./control-details.md): algorithms and parameters
-- [Tuning & Testing](./tuning-and-testing.md): test tools and troubleshooting
