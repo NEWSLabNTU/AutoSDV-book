@@ -191,6 +191,6 @@ ros2 topic echo /api/planning/velocity_factors
 
 ## 成果
 
-這台車現在做到了主線教學一開始想達成的事：它以自己的地圖定位、在自己的車道上規劃、自行駛完迴圈，並為擋路的東西停下，全部使用 Autoware 的內建模組與你能閱讀和更改的參數。主線教學到此結束。
+這台車現在做到了主線教學一開始想達成的事：它以自己的地圖定位、在自己的車道上規劃、自行駛完迴圈，並為擋路的東西停下，全部使用 Autoware 的內建模組與你能閱讀和更改的參數。[第 15 章](15-integration-test.md)會在模擬器中，以一條四階段賽道把這一切放在一起測試。
 
-接下來，[客製化 AutoSDV](../guides/customizing/index.md) 說明如何更改堆疊本身：各項設定與它們的來源、為不肯行駛的車子除錯、接上你自己的感知或姿態估測器，以及在窄車道中關於速度、迴轉、停車與避讓的規劃秘訣。附加的[第 15 章](15-aruco-waypoint-pursuit.md)則離開 Autoware 的內建規劃：它以 ArUco 標記定位，並用純追蹤（pure pursuit）跟隨路徑點。
+接下來，[客製化 AutoSDV](../guides/customizing/index.md) 說明如何更改堆疊本身：各項設定與它們的來源、為不肯行駛的車子除錯、接上你自己的感知或姿態估測器，以及在窄車道中關於速度、迴轉、停車與避讓的規劃秘訣。附加的[第 16 章](16-aruco-waypoint-pursuit.md)則離開 Autoware 的內建規劃：它以 ArUco 標記定位，並用純追蹤（pure pursuit）跟隨路徑點。

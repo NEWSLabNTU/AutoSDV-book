@@ -1,4 +1,4 @@
-# 15. ArUco Localization and Waypoint Pursuit
+# 16. ArUco Localization and Waypoint Pursuit
 
 Put printed ArUco boards around a hall, survey them into a map with one drive, and let
 the car drive a taped U-turn route localized by those boards alone. This chapter leaves

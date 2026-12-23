@@ -22,7 +22,7 @@ Its `launch/` folder holds the entry files:
 | `logging_simulator.launch.yaml` | the full stack fed from a rosbag, no drivers, no vehicle | `just coss logging-sim`, [Tutorial 3](../tutorial/03-logging-simulation.md) |
 | `planning_simulator.launch.xml` | planning and control with a simple model of the car | `just sim planning`, [Tutorial 2](../tutorial/02-planning-simulation.md) |
 | `mapping.launch.xml` | the car's sensors alone, for a mapping drive | `just map stack`, [Tutorial 11](../tutorial/11-build-the-map.md) |
-| `waypoint_follow.launch.xml`, `waypoint_follow_bench.launch.xml` | AutoSDV's own waypoint stack, on the car and on a computer | `just waypoint stack` and `bench`, the [add-on chapter](../tutorial/15-aruco-waypoint-pursuit.md) |
+| `waypoint_follow.launch.xml`, `waypoint_follow_bench.launch.xml` | AutoSDV's own waypoint stack, on the car and on a computer | `just waypoint stack` and `bench`, the [add-on chapter](../tutorial/16-aruco-waypoint-pursuit.md) |
 
 `just launch` runs `play_launch launch autosdv_launch autosdv.launch.yaml` with your
 arguments ([why play_launch](../tutorial/06-play-launch.md)).

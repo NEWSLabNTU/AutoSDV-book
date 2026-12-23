@@ -8,9 +8,10 @@ a map of your own.
   without owning one, take apart what you ran, and write a ROS 2 node of your own.
 - **Part 2, the car (8-10).** You bring up the sensors, make the car drive and tune its
   speed controller, and calibrate the camera against the LiDAR.
-- **Part 3, localization and planning (11-14).** You map a room, measure localization
-  on the map, drive laps with Autoware's planner, and stop for an obstacle.
-- **Add-on feature (15).** ArUco markers with AutoSDV's own waypoint pursuit planner, in
+- **Part 3, localization and planning (11-15).** You map a room, measure localization
+  on the map, drive laps with Autoware's planner, stop for an obstacle, and test it all
+  together on a four-stage course in the simulator.
+- **Add-on feature (16).** ArUco markers with AutoSDV's own waypoint pursuit planner, in
   place of a LiDAR map and Autoware's planner.
 
 Parts 2 and 3 are written so that any class, team or company with AutoSDV cars can run
@@ -114,6 +115,7 @@ need for the rest of the tutorial.
 | **[12. NDT Localization](12-localize-on-the-map.md)** | a localization report from the mapping drive replayed against the map | any GPU machine |
 | **[13. Route Planning and Autonomous Driving](13-ndt-lap.md)** | a lap rehearsed in the RC simulator, then an autonomous lap: NDT localization, one goal, Auto; recorded and measured | the car |
 | **[14. Obstacle Detection and Stopping](14-stop-for-an-obstacle.md)** | a box in the lane detected by LiDAR perception, and the car stopping before it | the car |
+| **[15. Integration Test: The Full Course](15-integration-test.md)** | parking, U-turn, obstacle and speed stages driven in one engagement on a shipped course, then the real car's recording replayed | any machine |
 | [Vector Map Builder Reference](vector-map-builder.md) | reference for chapter 11 | a browser |
 
 ## Add-on Feature
@@ -123,7 +125,7 @@ chapter 9.
 
 | chapter | you build | on |
 |---|---|---|
-| **[15. ArUco Localization and Waypoint Pursuit](15-aruco-waypoint-pursuit.md)** | a surveyed map of printed ArUco boards and an autonomous U-turn on a taped route | the car |
+| **[16. ArUco Localization and Waypoint Pursuit](16-aruco-waypoint-pursuit.md)** | a surveyed map of printed ArUco boards and an autonomous U-turn on a taped route | the car |
 
 **After the tutorial**, [Customizing AutoSDV](../guides/customizing/index.md) shows
 where the levers are for a project of your own: how settings reach a node, debugging a

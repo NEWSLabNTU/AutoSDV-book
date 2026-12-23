@@ -161,7 +161,8 @@ plugins:
             13. Route Planning and Autonomous Driving: 13. 路線規劃與自動駕駛
             14. Obstacle Detection and Stopping: 14. 障礙物偵測與停車
             Add-on Feature: 附加功能
-            15. ArUco Localization and Waypoint Pursuit: 15. ArUco 定位與路徑點追蹤
+            "15. Integration Test: The Full Course": "15. 整合測試：完整賽道"
+            16. ArUco Localization and Waypoint Pursuit: 16. ArUco 定位與路徑點追蹤
             Vector Map Builder Reference: Vector Map Builder 參考
             Planning Recipes for Small Lanes: 窄車道規劃秘訣
             Customizing AutoSDV: 客製化 AutoSDV
@@ -188,7 +189,6 @@ plugins:
             Planning Simulation: 規劃模擬
             Logging Simulation: 記錄模擬
             COSS Park Scenario: COSS 公園場景
-            Indoor Course Run: 室內賽道行駛
             Datasets and Rosbags: 資料集與 Rosbag
             Guides: 指南
             Development Guide: 開發指南
@@ -328,8 +328,9 @@ nav:
     - "12. NDT Localization": tutorial/12-localize-on-the-map.md
     - "13. Route Planning and Autonomous Driving": tutorial/13-ndt-lap.md
     - "14. Obstacle Detection and Stopping": tutorial/14-stop-for-an-obstacle.md
+    - "15. Integration Test: The Full Course": tutorial/15-integration-test.md
     - Add-on Feature:
-      - "15. ArUco Localization and Waypoint Pursuit": tutorial/15-aruco-waypoint-pursuit.md
+      - "16. ArUco Localization and Waypoint Pursuit": tutorial/16-aruco-waypoint-pursuit.md
     - Vector Map Builder Reference: tutorial/vector-map-builder.md
   - User Manual:
     - Running:
@@ -338,7 +339,6 @@ nav:
       - Desktop Container: running/container.md
       - Command Reference: reference/commands.md
       - COSS Park Scenario: running/coss-park-scenario.md
-      - Indoor Course Run: running/indoor-course-run.md
       - Datasets and Rosbags: running/datasets.md
       - RC Simulator: guides/rc-simulator.md
     - The Vehicle:

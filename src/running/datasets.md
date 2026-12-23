@@ -28,8 +28,8 @@ present. `just demo run` fetches the recording by itself.
 | Size | [2.2 GB to download](https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0), 2.9 GB unpacked |
 | Map | in the archive: point cloud and lanelet2 |
 
-[Indoor Course Run](indoor-course-run.md) has the video, the checksum and the
-replay command.
+[15. Integration Test: The Full Course](../tutorial/15-integration-test.md) has the
+checksum, the course in the simulator and the replay command.
 
 ## Leo Drive Bus-ODD Dataset
 

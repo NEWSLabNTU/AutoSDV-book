@@ -34,7 +34,7 @@ just coss download-rosbag
 | 大小 | [下載 2.2 GB](https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0)，解壓後 2.9 GB |
 | 地圖 | 在壓縮檔內：點雲與 lanelet2 |
 
-影片、校驗碼與回放指令見[室內賽道行駛](indoor-course-run.md)。
+校驗碼、在模擬器中跑這條賽道的方法與回放指令見[15. 整合測試：完整賽道](../tutorial/15-integration-test.md)。
 
 ## Leo Drive Bus-ODD 資料集
 

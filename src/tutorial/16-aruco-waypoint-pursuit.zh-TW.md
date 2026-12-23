@@ -1,12 +1,12 @@
 <!--
 Translation Metadata:
-- Source file: 15-aruco-waypoint-pursuit.md
+- Source file: 16-aruco-waypoint-pursuit.md
 - Last synced: 2026-12-21
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
-# 15. ArUco 定位與路徑點追蹤
+# 16. ArUco 定位與路徑點追蹤
 
 在大廳四周放置印好的 ArUco 標記板，用一次行駛把它們測繪成地圖，然後讓車子只靠這些標記板定位，自行駛完一條用膠帶貼出的迴轉路線。本章離開 Autoware 的規劃，改用 AutoSDV 自己的路徑點追蹤器（[`src/planning/autosdv_waypoint_follower`]([[ autosdv_src ]]/src/planning/autosdv_waypoint_follower)）：以純追蹤（pure pursuit）跟隨一串路徑點，並以相機標記取代 LiDAR 地圖。它不需要點雲地圖，也不需要 lanelet，所以在任何大廳都能很快架設起來。
 

@@ -293,12 +293,13 @@ box (red); with the tuned values it shifts and passes (green).*
 
 The car now does what the main path set out to build: it localizes against its own map,
 plans round its own lanes, drives the loop by itself and stops for what is in the way,
-all with Autoware's built-in modules and parameters you can read and change. That is the
-end of the main path.
+all with Autoware's built-in modules and parameters you can read and change.
+[Chapter 15](15-integration-test.md) tests all of it together on a four-stage course,
+in the simulator.
 
 From here, [Customizing AutoSDV](../guides/customizing/index.md) covers changing the
 stack itself: settings and where each comes from, debugging a car that will not drive,
 plugging in your own perception or pose estimator, and the planning recipes for speed,
 U-turns, parking and avoidance in small lanes. The add-on
-[chapter 15](15-aruco-waypoint-pursuit.md) leaves Autoware's built-in planning: it
+[chapter 16](16-aruco-waypoint-pursuit.md) leaves Autoware's built-in planning: it
 localizes with ArUco markers and follows waypoints with pure pursuit.

@@ -22,7 +22,7 @@ Translation Metadata:
 | `logging_simulator.launch.yaml` | 由 rosbag 供應資料的完整堆疊，沒有驅動程式，也沒有車輛 | `just coss logging-sim`，[第 3 章](../tutorial/03-logging-simulation.md) |
 | `planning_simulator.launch.xml` | 規劃與控制，搭配簡單的車輛模型 | `just sim planning`，[第 2 章](../tutorial/02-planning-simulation.md) |
 | `mapping.launch.xml` | 只有車上的感測器，用於建圖行駛 | `just map stack`，[第 11 章](../tutorial/11-build-the-map.md) |
-| `waypoint_follow.launch.xml`、`waypoint_follow_bench.launch.xml` | AutoSDV 自己的路徑點堆疊，分別在車上與電腦上 | `just waypoint stack` 與 `bench`，[附加功能章節](../tutorial/15-aruco-waypoint-pursuit.md) |
+| `waypoint_follow.launch.xml`、`waypoint_follow_bench.launch.xml` | AutoSDV 自己的路徑點堆疊，分別在車上與電腦上 | `just waypoint stack` 與 `bench`，[附加功能章節](../tutorial/16-aruco-waypoint-pursuit.md) |
 
 `just launch` 以你的參數執行 `play_launch launch autosdv_launch autosdv.launch.yaml`（[為什麼用 play_launch](../tutorial/06-play-launch.md)）。
 
