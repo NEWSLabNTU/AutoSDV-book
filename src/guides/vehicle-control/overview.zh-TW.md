@@ -1,14 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: overview.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-23
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 車輛控制總覽
 
-車輛介面把 Autoware 的控制命令轉換成馬達與轉向的 PWM，並把車輛的速度、轉向、檔位與模式回報給 Autoware。它位於 [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a)，分成三個套件：
+車輛介面把 Autoware 的控制命令轉換成馬達與轉向的 PWM，並回報速度、轉向、檔位與模式。它位於 [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a)，分成三個套件：
 
 | 套件 | 內容 |
 |---|---|
@@ -16,7 +16,7 @@ Translation Metadata:
 | `autosdv_vehicle_launch` | `launch/vehicle_interface.launch.xml`，啟動下列節點 |
 | `autosdv_vehicle_interface` | 各節點及其參數 `params/*.yaml` |
 
-若要逐步校正、駕駛並調校一台車，請依照[車輛致動與速度控制](../../tutorial/09-drive-the-vehicle.md)進行。
+逐步的校正、駕駛與調校：[車輛致動與速度控制](../../tutorial/09-drive-the-vehicle.md)。
 
 ## 命令路徑
 
@@ -24,10 +24,8 @@ Translation Metadata:
 
 1. 規劃模組發佈一條軌跡。
 2. Autoware 的軌跡追隨器把它轉換成目標速度與輪胎角度。
-3. `vehicle_cmd_gate` 選擇命令來源、套用自己的限制，並發佈 `/control/command/control_cmd`。
-4. `actuator_node` 每秒 100 次把命令轉換成兩個 PWM 計數，並寫入 PCA9685。
-
-致動器只使用命令中的速度與輪胎角度，會忽略加速度欄位。
+3. `vehicle_cmd_gate` 選擇來源、套用其限制，並發佈 `/control/command/control_cmd`。
+4. `actuator_node` 每秒 100 次把命令的速度與輪胎角度（忽略加速度）轉換成兩個 PWM 計數，並寫入 PCA9685。
 
 ## 節點
 
@@ -59,11 +57,11 @@ Translation Metadata:
 | `/vehicle/status/turn_indicators_status` | `autoware_vehicle_msgs/msg/TurnIndicatorsReport` | 輸出 |
 | `/vehicle/status/hazard_lights_status` | `autoware_vehicle_msgs/msg/HazardLightsReport` | 輸出 |
 
-致動器的除錯主題列在[控制細節](./control-details.md#除錯主題)。
+致動器除錯主題：[控制細節](./control-details.md#除錯主題)。
 
 ## 啟動
 
-車輛介面會隨完整堆疊啟動。`launch_vehicle:=false` 會略過它：
+車輛介面會隨完整堆疊啟動；`launch_vehicle:=false` 會略過它：
 
 ```bash
 just launch vehicle_id:=car_b launch_vehicle:=false
@@ -76,7 +74,7 @@ source install/setup.bash
 play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_id:=car_b
 ```
 
-以下是 `vehicle_interface.launch.xml` 的參數。`just launch` 只轉送 `vehicle_id`，所以其餘參數適用於直接啟動，或會把它們往下傳的啟動檔。
+以下是 `vehicle_interface.launch.xml` 的參數。`just launch` 只轉送 `vehicle_id`；其餘參數適用於直接啟動，或會往下傳的啟動檔。
 
 | 參數 | 預設 | 意義 |
 |---|---|---|
@@ -92,7 +90,7 @@ play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_i
 
 ## 各車檔案
 
-各實體車之間的差異存放在 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`：
+各實體車之間的差異在 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`：
 
 | 檔案 | 內容 |
 |---|---|
@@ -101,9 +99,9 @@ play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_i
 | `autosdv.preset.yaml` | 啟動預設值：感測器套件、車輛模型、感測器組合、GNSS |
 | `autosdv_sensor_kit/` | 感測器校正與 IMU 偏差 |
 
-致動器依序載入 `actuator.yaml`、`vehicle_info.param.yaml`、`actuator_param_overrides`、該車的 `actuator.param.yaml`，最後是它的 `speed_controller.param.yaml`。以最後載入的檔案為準。
+致動器依序載入（後者為準）`actuator.yaml`、`vehicle_info.param.yaml`、`actuator_param_overrides`、該車的 `actuator.param.yaml`，最後是它的 `speed_controller.param.yaml`。
 
-`car_a`、`car_b` 與 `car_c` 是實體車，`sim` 與 `twin` 是模擬車。沒有 `vehicle_id` 時致動器會拒絕啟動，因為各車停止的 PWM 計數不同，用錯值會讓車子開動而不是停下。
+`car_a`、`car_b` 與 `car_c` 是實體車；`sim` 與 `twin` 是模擬車。沒有 `vehicle_id` 時致動器會拒絕啟動：各車停止的 PWM 計數不同，用錯值會讓車子開動而不是停下。
 
 ## 控制模式
 
@@ -123,11 +121,11 @@ ros2 service call /control/control_mode_request \
   autoware_vehicle_msgs/srv/ControlModeCommand "{mode: 4}"
 ```
 
-這個模式是提供給 Autoware 的狀態。**致動器不會讀取它**，所以要求 `MANUAL` 並不會讓馬達停下。這個模式也不會跟著把車輪交給遙控器的[切換開關](../../reference/hardware/wiring-diagrams.md#訊號與資料)改變。
+這個模式是提供給 Autoware 的狀態。**致動器不會讀取它**，所以要求 `MANUAL` 並不會讓馬達停下，模式也不會跟著把車輪交給遙控器的[切換開關](../../reference/hardware/wiring-diagrams.md#訊號與資料)改變。
 
 ## 安全停車
 
-安全停車永遠優先於速度控制器。只要車速高於 `brake_threshold`（0.2 m/s），它就套用 `brake_pwm`，最多 1.5 s（`override_brake_duration`），之後保持空檔。
+安全停車永遠優先於速度控制器：車速高於 `brake_threshold`（0.2 m/s）時套用 `brake_pwm`，最多 1.5 s（`override_brake_duration`），之後保持空檔。
 
 | 原因 | 條件 | `actuator.yaml` 中的參數 |
 |---|---|---|
@@ -138,7 +136,7 @@ ros2 service call /control/control_mode_request \
 | 來自 Autoware 的緊急狀態 | `vehicle_cmd_gate` 的 `emergency_cmd`，或是緊急停車或失敗的 MRM | `enable_emergency_input` |
 | 控制器錯誤 | 外掛引發例外，或傳回不是數字的值 | `controller_fault_holdoff`、`controller_max_faults` |
 
-- 每種停車都會在原因消失時解除，但有兩個例外。車輪沒有轉動的停車會保持到命令已連續 1 s 為停止為止。控制器在三次錯誤之後會一直停用，直到節點重新啟動。
+- 每種停車都隨原因消失而解除，但有兩個例外：車輪沒有轉動的停車會保持到命令已連續 1 s 為停止，而三次錯誤之後控制器會一直停用到節點重新啟動。
 - 車輪轉動檢查需要該車的 `forward_start_pwm`。Car B 允許 3 s。
 - 正常結束時，致動器會寫入空檔並讓轉向置中。**在 `kill -9` 或電腦當機之後，它無法這麼做**：PCA9685 會繼續送出最後的脈衝。請把遙控器放在伸手可及之處，並參閱[切換開關](../../reference/hardware/wiring-diagrams.md#訊號與資料)。
 
@@ -146,7 +144,7 @@ Autoware 自己的停車機制在[最小風險操作](../mrm.md)。
 
 ## 速度限制
 
-`autosdv_speed_limit` 限制規劃器所要求的速度：隨附設定為 3 km/h，最高 10 km/h（[`src/planning/autosdv_speed_limit/config/`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config) 中的 `max_speed_kmh`）。它作用於規劃，所以直接發佈 `/control/command/control_cmd` 的工具會繞過它。`vehicle_cmd_gate` 以 Autoware 的限制（25 m/s）執行，對這種尺寸的車沒有約束作用；這些限制位於 [`src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml)。致動器會把輪胎角度限制在 `max_steer_angle`，即 0.349 rad。
+`autosdv_speed_limit` 限制規劃器所要求的速度：隨附設定為 3 km/h，最高 10 km/h（[`src/planning/autosdv_speed_limit/config/`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config) 中的 `max_speed_kmh`）。直接發佈 `/control/command/control_cmd` 的工具會繞過它。`vehicle_cmd_gate` 保留 Autoware 的限制（25 m/s），對這種尺寸的車沒有約束，位於 [`src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml)。致動器會把輪胎角度限制在 `max_steer_angle`，即 0.349 rad。
 
 ## 轉向回饋
 
@@ -156,8 +154,8 @@ Autoware 自己的停車機制在[最小風險操作](../mrm.md)。
 
 後果：
 
-- **橫向控制器沒有回饋。** Autoware 的 MPC 把這個主題當作目前的轉向讀取，所以它看不見伺服延遲、死區、飽和與連桿間隙。在控制器自己的狀態中看似穩定的增益，在車上不一定穩定。
-- **在未接合自動駕駛時錄製的任何 bag 中，它的讀數都是 0**，因為沒有命令可以回傳。手動駕駛的錄製檔無法驗證轉向幾何。
+- **橫向控制器沒有回饋。** Autoware 的 MPC 把這個主題當作目前的轉向，看不見伺服延遲、死區、飽和與連桿間隙；在控制器自己狀態中穩定的增益，在車上不一定穩定。
+- **在未接合自動駕駛時錄製的任何 bag 中，它的讀數都是 0**，因為沒有命令可以回傳，所以手動駕駛的錄製檔無法驗證轉向幾何。
 
 比較這兩者：
 
@@ -166,7 +164,7 @@ ros2 topic echo /control/command/control_cmd --field lateral.steering_tire_angle
 ros2 topic echo /vehicle/status/steering_status --field steering_tire_angle
 ```
 
-輪胎角度可以由橫擺角速度與速度估計，但目前沒有接上這項功能。量測結果與限制在 [`steering-status-has-no-feedback.md`]([[ autosdv_src ]]/docs/reports/steering-status-has-no-feedback.md)。
+輪胎角度可以由橫擺角速度與速度估計，但目前沒有接上。量測結果與限制：[`steering-status-has-no-feedback.md`]([[ autosdv_src ]]/docs/reports/steering-status-has-no-feedback.md)。
 
 ## 相關頁面
 

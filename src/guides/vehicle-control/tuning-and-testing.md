@@ -1,8 +1,7 @@
 # Tuning & Testing
 
-The tools that test the vehicle interface, what to plot, and what to check when the car
-does not respond. For the procedures, from the first PWM measurement to a tuned speed
-controller, follow
+Tools that test the vehicle interface, what to plot, and what to check when the car does
+not respond. Procedures, from the first PWM measurement to a tuned speed controller:
 [Vehicle Actuation and Speed Control](../../tutorial/09-drive-the-vehicle.md).
 
 ## Test Tools
@@ -35,13 +34,13 @@ controller, follow
 
 ### Vehicle Interface Alone
 
-`just control basic` loads the same parameter files as the full stack, including the car's
-`speed_controller.param.yaml`. It has no `vehicle_cmd_gate` and no planning, so the
+`just control basic` loads the full stack's parameter files, the car's
+`speed_controller.param.yaml` included, but without `vehicle_cmd_gate` or planning the
 [speed limit](./overview.md#speed-limits) does not apply.
 
 ### Keyboard Window
 
-`just tool controller` needs a display. Click the window to focus it.
+`just tool controller` needs a display; click the window to focus it.
 
 | Key | Does |
 |---|---|
@@ -52,9 +51,8 @@ controller, follow
 | `x`, `c`, `v` | gear DRIVE, REVERSE, PARK |
 | `z` | gate mode AUTO or EXTERNAL |
 
-The steps and limits are in [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml). The
-target speed **stays set when you release the key**: press Space to stop. The window has two
-output presets:
+Steps and limits: [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml). The target
+speed **stays set when you release the key**: press Space to stop. Two output presets:
 
 | Preset | Publishes to | Use with |
 |---|---|---|
@@ -64,30 +62,29 @@ output presets:
 ### Trajectory Replay
 
 `just control straight` and `just control circle` publish a timed profile from
-[`src/vehicle/control_test/trajectories/`]([[ autosdv_src ]]/src/vehicle/control_test/trajectories). Start `just control basic` first. The replay has
-no distance, overspeed or stall guard, and the profile's own speeds are the only limit. It
-prints the mean squared speed error at the end.
+[`src/vehicle/control_test/trajectories/`]([[ autosdv_src ]]/src/vehicle/control_test/trajectories), after `just control basic`. No distance, overspeed
+or stall guard: the profile's speeds are the only limit. It prints the mean squared speed
+error at the end.
 
 ### Raw PWM Keyboard
 
 `keyboard_pwm_control.py --vehicle-id car_b` reads the car's neutral, limits and centre from
-its `actuator.param.yaml`. Options such as `--stop`, `--motor-max` and `--centre` override
-them for one run, and `--motor-step` sets the count per key press. It applies none of the
-actuator's safety stops.
+its `actuator.param.yaml`; `--stop`, `--motor-max`, `--centre` and the like override them
+for one run, and `--motor-step` sets the count per key press. None of the actuator's safety
+stops apply.
 
 ### Speed Step Test
 
 `run_trial.sh <vehicle_id> <name>` runs `velocity_report` and the actuator alone, publishes
 a speed profile, and aborts on overspeed, stall, distance, a lost speed report or run time.
-It writes `tmp/speed_control/<vehicle_id>/<name>.csv` and prints the steady error, standard
-deviation, rise time and peak of each step.
+It writes `tmp/speed_control/<vehicle_id>/<name>.csv` and prints each step's steady error,
+standard deviation, rise time and peak.
 
 - Arguments before `--` are actuator parameters, for example `-p kp_speed:=8.0`.
 - Arguments after `--` go to `step_test.py`, for example `--profile 0:1,0.3:2,0:2`.
 - `-p dry_run:=true` writes no PWM.
 
-The guards and their defaults are in
-[Step Test](../../tutorial/09-drive-the-vehicle.md#step-test).
+Guards and defaults: [Step Test](../../tutorial/09-drive-the-vehicle.md#step-test).
 
 ## Plot Topics
 
@@ -99,10 +96,8 @@ The guards and their defaults are in
 | motor and steering PWM | `/autosdv/actuator_node/debug/pwm_values/data[0]`, `data[1]` |
 | P, I and D terms | `/autosdv/actuator_node/debug/pid_values/data[4]`, `data[5]`, `data[6]` |
 
-`mode` and `esc_state`, next to `pwm_values`, are text: read them with `ros2 topic echo`. To
-turn a curve into a parameter change, see
-[Response Curves](../../tutorial/09-drive-the-vehicle.md#response-curves).
-
+`mode` and `esc_state`, beside `pwm_values`, are text; read them with `ros2 topic echo`. From
+curve to parameter change: [Response Curves](../../tutorial/09-drive-the-vehicle.md#response-curves).
 To record the same signals:
 
 ```bash
@@ -114,7 +109,7 @@ ros2 bag record -o tmp/control_test \
 
 ## Troubleshooting
 
-Start with the actuator's mode, which says why the motor gets the PWM it gets:
+Start with the actuator's mode, which says why the motor gets its PWM:
 
 ```bash
 ros2 topic echo --qos-durability transient_local /autosdv/actuator_node/debug/mode
@@ -135,15 +130,14 @@ ros2 topic echo --qos-durability transient_local /autosdv/actuator_node/debug/mo
 
 ### Zero Wheel Speed
 
-1. Push the car on the floor, not on a stand, and watch the module's LED. If it stays off,
-   check the 5 V supply and the gap to the magnets.
-2. If the LED flashes, run `hall_edges.py`. If it counts nothing, the signal does not reach
-   pin 16.
-3. If it counts about 36 rising edges per metre, check that `velocity_report_node` runs and
-   that `pin` in `velocity_report.yaml` matches.
+1. Push the car on the floor, not a stand, and watch the module's LED. Off: check the 5 V
+   supply and the gap to the magnets.
+2. Flashing: run `hall_edges.py`. Counting nothing means the signal does not reach pin 16.
+3. About 36 rising edges per metre: check that `velocity_report_node` runs and that `pin` in
+   `velocity_report.yaml` matches.
 
-Stop the vehicle interface before running `hall_edges.py`, `gpio_read.py` or
-`gpio_speed.py`: only one program can hold the pin.
+Stop the vehicle interface before `hall_edges.py`, `gpio_read.py` or `gpio_speed.py`: only
+one program can hold the pin.
 
 ### Speed Oscillation
 

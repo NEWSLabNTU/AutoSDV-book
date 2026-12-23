@@ -1,11 +1,11 @@
 # Minimum Risk Manoeuvre
 
-A **minimum risk manoeuvre** (MRM) is the stop that Autoware makes on its own when it can no
-longer drive safely. It is active on every AutoSDV launch.
+A **minimum risk manoeuvre** (MRM) is the stop Autoware makes by itself when it can no
+longer drive safely, active on every AutoSDV launch.
 
 ## Vehicle Stop Mechanisms
 
-Several mechanisms can stop the car. Tell them apart first when a stop is unexplained.
+Several mechanisms can stop the car; tell them apart first when a stop is unexplained.
 
 | Mechanism | Decided by | Reacts to |
 |---|---|---|
@@ -19,7 +19,7 @@ This page covers the first.
 ## Trigger Chain
 
 An MRM starts when *autonomous mode is no longer available*, a yes-or-no value computed from
-a tree of diagnostics:
+a diagnostics tree:
 
 1. **Every module's diagnostics** feed `diagnostic_graph_aggregator`.
 2. **`diagnostic_graph_aggregator`** evaluates `/autoware/modes/autonomous`: map AND
@@ -29,17 +29,16 @@ a tree of diagnostics:
    availability message has arrived for `timeout_operation_mode_availability` (0.5 s).
 5. **An MRM operator** carries the stop out.
 
-**Any branch can stop the vehicle.** A perception node that stops publishing triggers an MRM
-as much as a localization failure does. Read the whole graph, not only the branch you suspect.
-
-The stop then reaches the car in two ways:
+**Any branch can stop the vehicle**: a silent perception node triggers an MRM as surely as a
+localization failure. Read the whole graph, not only the suspect branch. The stop reaches
+the car in two ways:
 
 | Behaviour | Path |
 |---|---|
 | Comfortable stop | the operator publishes a velocity limit on `/planning/scenario_planning/max_velocity_candidates`, and the planner slows down |
-| Emergency stop | the operator publishes `/system/emergency/control_cmd`, and `vehicle_cmd_gate` forwards it. The actuator also reads `/system/fail_safe/mrm_state` and brakes on it directly |
+| Emergency stop | the operator publishes `/system/emergency/control_cmd`, forwarded by `vehicle_cmd_gate`; the actuator also brakes directly on `/system/fail_safe/mrm_state` |
 
-The graph is a set of YAML files in
+The graph is YAML files in
 [`src/launcher/autosdv_launch/config/system/diagnostics/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/system/diagnostics):
 
 | Launch | Graph |
@@ -47,13 +46,13 @@ The graph is a set of YAML files in
 | default | `autoware-main.yaml`, unchanged from Autoware |
 | `pose_source:=mcl` | `mcl-main.yaml` |
 
-The stock graph requires a point cloud map and an NDT matcher, which `mcl` does not have. The
-launch file selects the graph by itself.
+The stock graph requires a point cloud map and an NDT matcher, which `mcl` lacks; the launch
+file selects the graph itself.
 
 ## MRM Monitoring
 
-`just tool preflight` reads the MRM state and names the graph units that block autonomous
-mode. Start there. RViz and `just tool tui` do not show the MRM state.
+Start with `just tool preflight`, which reads the MRM state and names the graph units
+blocking autonomous mode; RViz and `just tool tui` do not show it.
 
 | Topic | Shows |
 |---|---|
@@ -63,7 +62,7 @@ mode. Start there. RViz and `just tool tui` do not show the MRM state.
 
 ## MRM States
 
-`/system/fail_safe/mrm_state` is an `autoware_adapi_v1_msgs/msg/MrmState`. `ros2 topic echo`
+`/system/fail_safe/mrm_state` is an `autoware_adapi_v1_msgs/msg/MrmState`; `ros2 topic echo`
 prints numbers:
 
 | `state` | Meaning |
@@ -80,9 +79,9 @@ prints numbers:
 | 3 `COMFORTABLE_STOP` | gentle deceleration |
 | 4 `PULL_OVER` | leave the lane and stop |
 
-**Rapid switching between `NORMAL` and `MRM_OPERATING` is a symptom.** A diagnostic is going in
-and out of ERROR, usually because a topic is late now and then. Find that topic; do not tune
-the MRM parameters.
+**Rapid switching between `NORMAL` and `MRM_OPERATING` is a symptom** of a diagnostic flapping
+in and out of ERROR, usually an intermittently late topic. Find it; do not tune the MRM
+parameters.
 
 ## Vehicle Behaviour
 
@@ -92,33 +91,33 @@ the MRM parameters.
 | Comfortable stop | yes (`use_comfortable_stop: true`) | `min_acceleration` -1.0 m/s², jerk within ±0.3 m/s³ |
 | Emergency stop | always | `target_acceleration` -2.5 m/s², `target_jerk` -1.5 m/s³ |
 
-- **Expect an emergency stop, not a comfortable one.** The graph requires the same branches for
-  a comfortable stop as for autonomous mode, so a failed branch removes both.
-- **The car brakes harder or softer than the parameters say.** On an emergency stop, the
-  actuator applies the car's `brake_pwm` for at most 1.5 s, then neutral. It does not follow
-  the acceleration.
-- **A comfortable stop does not trigger the actuator's brake**, unless the vehicle interface
+- **Expect an emergency stop, not a comfortable one.** A comfortable stop needs the same
+  graph branches as autonomous mode, so a failed branch removes both.
+- **The car brakes harder or softer than the parameters say**: on an emergency stop the
+  actuator applies the car's `brake_pwm` for at most 1.5 s, then neutral, ignoring the
+  acceleration.
+- **A comfortable stop does not trigger the actuator's brake** unless the vehicle interface
   runs with `emergency_stop_on_any_mrm:=true`.
 - Autoware sets the hazard light status on an emergency
-  (`turning_hazard_on.emergency: true`). The car has no lamps.
+  (`turning_hazard_on.emergency: true`); the car has no lamps.
 - The emergency is not latched after its cause clears (`use_emergency_holding: false`).
 
 ## Parameter Locations
 
-The MRM parameters in effect are Autoware's values, in
+The MRM parameters in effect are Autoware's, in
 [`src/launcher/autosdv_launch/config/system/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/system):
 
 - `mrm_handler/mrm_handler.param.yaml`
 - `mrm_emergency_stop_operator/mrm_emergency_stop_operator.param.yaml`
 - `mrm_comfortable_stop_operator/mrm_comfortable_stop_operator.param.yaml`
 
-There is no launch argument for them. To change a value, edit the file there and restart the
-stack ([Parameter File Edits](customizing/settings.md#parameter-file-edits)). The files under
+No launch argument sets them: edit the file there and restart the stack
+([Parameter File Edits](customizing/settings.md#parameter-file-edits)). Files under
 `/opt/autoware` are not read.
 
 ## Localization Accuracy Check
 
-An uncertain pose also triggers an MRM. `localization_error_monitor` reports an error when the
+An uncertain pose also triggers an MRM: `localization_error_monitor` reports an error when the
 pose's error ellipse is too large:
 
 | Parameter | Value |
@@ -128,7 +127,7 @@ pose's error ellipse is too large:
 | `error_ellipse_size_lateral_direction` | 0.3 m |
 | `warn_ellipse_size_lateral_direction` | 0.25 m |
 
-The check is active for every `pose_source`. The values are in
+The check is active for every `pose_source`; the values are in
 [`src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml).
 
 !!! note "`mcl` has no check of the estimator itself"
@@ -138,8 +137,7 @@ The check is active for every `pose_source`. The values are in
 
 ## Stop Diagnosis
 
-`play_launch` writes one log per node. Start with the handler, then look for topics that timed
-out:
+`play_launch` writes one log per node. Start with the handler, then look for timed-out topics:
 
 ```bash
 grep "MRM State" play_log/latest/node/mrm_handler/err
@@ -152,20 +150,19 @@ grep -E "timeout|ERROR" play_log/latest/node/topic_state_monitor_*/err | tail
 | No route | the MRM starts when you request autonomous mode | set the initial pose, wait for localization, set the goal, wait for a trajectory, then engage |
 | No control command | `/control/command/control_cmd` is silent | check `/planning/scenario_planning/trajectory`: planning produced none, or it starts too far from the car |
 
-A late pose also causes tracking errors and rejected trajectories in other logs. Those are
-consequences. [`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) in the repository lists the messages of
-each failure.
+A late pose also causes tracking errors and rejected trajectories in other logs, as
+consequences. [`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) lists each failure's messages.
 
 ## MRM Without the System Component
 
-There is no switch for MRM alone. `launch_system:=false` removes the whole system component,
-with the diagnostic graph and the monitors:
+No switch turns off MRM alone; `launch_system:=false` removes the whole system component,
+diagnostic graph and monitors included:
 
 ```bash
 just launch vehicle_id:=car_b launch_system:=false
 ```
 
-Use it only on the bench, to run sensing or perception alone. **Do not drive with it.**
+Use it only on the bench, for sensing or perception alone. **Do not drive with it.**
 
 ## Related
 

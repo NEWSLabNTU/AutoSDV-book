@@ -1,18 +1,16 @@
 # Control Details
 
-The algorithms and parameters of the vehicle interface. It converts a target speed and a
-tire angle to PWM; following the trajectory is the job of Autoware's trajectory follower.
-
-Defaults are in
-[`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml). A
-car's own files override them; see [Per-Car Files](./overview.md#per-car-files).
+The vehicle interface's algorithms and parameters. It converts a target speed and tire
+angle to PWM; Autoware's trajectory follower follows the trajectory. Defaults are in
+[`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml),
+overridden by the car's own files ([Per-Car Files](./overview.md#per-car-files)).
 
 ## Longitudinal Control
 
 ### Modes
 
-At every tick (100 Hz) the actuator picks one mode, from the top of this table down. With
-$v^*$ the target speed and $v$ the measured speed:
+Each tick (100 Hz) the actuator picks the first matching mode, top down, with $v^*$ the
+target and $v$ the measured speed:
 
 | Mode | Condition | Motor PWM |
 |---|---|---|
@@ -37,7 +35,7 @@ its integral cannot drive the car on a stop command.
 | `min_pwm`, `max_pwm` | 360, 470 | motor clamp |
 | `init_pwm`, `brake_pwm` | 370, 340 | neutral and brake; [set per car](./hardware.md#motor-esc) |
 
-The parameters of the safety stops:
+Safety stop parameters:
 
 | Parameter | Default |
 |---|---|
@@ -54,7 +52,7 @@ The parameters of the safety stops:
 | `controller_max_faults` | 3 |
 | `neutral_write_timeout` | 0.5 s |
 
-`wheel_speed_check_enabled` is the only one that also takes effect while the node runs.
+Only `wheel_speed_check_enabled` also takes effect while the node runs.
 
 ### Speed Controller
 
@@ -65,13 +63,13 @@ $$
 \mathrm{PWM} = n + \mathrm{clip}_{\pm m}\left(K_p e + K_i \int e\,dt - K_d \dot v\right)
 $$
 
-- $v$ passes a low-pass filter first (factor 0.3, fixed in the code).
-- The derivative acts on the measured speed, not on the error, and is low-pass filtered.
-- The integral is limited to `integral_limit`, and stops while the output is saturated.
-- The output is at most $n$ + 55, so it does not reach `max_pwm`. The plug-in parameter
+- $v$ is low-pass filtered first (factor 0.3, fixed in the code).
+- The derivative acts on the measured speed, not the error, and is low-pass filtered.
+- The integral is limited to `integral_limit` and stops while the output saturates.
+- The output is at most $n$ + 55, short of `max_pwm`; the plug-in parameter
   `max_pwm_offset` raises that limit.
-- There is no feed-forward: without the compensation below, the integral carries the command
-  from neutral through the ESC's dead band.
+- No feed-forward: without the compensation below, the integral carries the command from
+  neutral through the ESC's dead band.
 - A safety stop resets the controller.
 
 | Parameter | Default | Meaning |
@@ -85,39 +83,36 @@ $$
 | `esc_deadzone_compensation` | `false` | see below |
 | `drive_floor_pwm` | 0 | lowest PWM while moving; 0 means `forward_hold_pwm` + 1 |
 
-Car C sets `ki_speed` 6.0, `esc_deadzone_compensation` `true` and `drive_floor_pwm` 397.
-Cars A and B run the defaults.
+Car C sets `ki_speed` 6.0, `esc_deadzone_compensation` `true` and `drive_floor_pwm` 397;
+cars A and B run the defaults.
 
 **Time step.** With `speed_controller_dt_source` at its default, `velocity_report`, the
-controller receives the time since the last speed report instead of the loop period. Speed
-reports arrive at 20 Hz and the loop runs at 100 Hz, so the integral grows about three times
-faster than `ki_speed` suggests. `loop` passes the loop period.
+controller gets the time since the last speed report instead of the loop period. Reports
+arrive at 20 Hz and the loop runs at 100 Hz, so the integral grows about three times faster
+than `ki_speed` suggests; `loop` passes the loop period.
 
 ### ESC Dead-Band Compensation
 
-Between `forward_hold_pwm` and `forward_start_pwm` a stopped car stays stopped and a
-moving car keeps moving. A PID that crosses this band lurches, backs off, coasts, and
-repeats. `esc_deadzone_compensation` avoids the cycle for a positive target:
-
-- From rest, the command starts at `forward_start_pwm`.
-- Once moving, the PID works upward from `drive_floor_pwm` and never goes below it.
-
-It needs both thresholds measured, and `drive_floor_pwm` strictly between them. Otherwise
-the actuator refuses to start.
+Between `forward_hold_pwm` and `forward_start_pwm` a stopped car stays stopped and a moving
+one keeps moving, so a PID crossing this band lurches, backs off, coasts and repeats.
+`esc_deadzone_compensation` avoids that for a positive target: from rest the command starts
+at `forward_start_pwm`; once moving, the PID works upward from `drive_floor_pwm`, never
+below. It needs both thresholds measured and `drive_floor_pwm` strictly between them, or the
+actuator refuses to start.
 
 ### ESC State and Reverse
 
-The actuator tracks the [ESC's state](./hardware.md#motor-esc) from the commands it
-sends, and publishes it on `/autosdv/actuator_node/debug/esc_state`: `locked`,
-`forward`, `arming`, `armed`, or `unmodelled` when the car's thresholds are not set.
+The actuator tracks the [ESC's state](./hardware.md#motor-esc) from its own commands and
+publishes it on `/autosdv/actuator_node/debug/esc_state`: `locked`, `forward`, `arming`,
+`armed`, or `unmodelled` without the car's thresholds.
 
-- It starts as `armed`, because an earlier manual test may have left the ESC so. The first
+- It starts `armed`, since an earlier manual test may have left the ESC so; the first
   forward drive clears it.
-- While `armed`, a command below `reverse_stop_pwm` is replaced by neutral unless the target
-  speed is negative.
-- It never runs the arming sequence, so the stack does not drive backward on purpose.
+- While `armed`, a command below `reverse_stop_pwm` becomes neutral unless the target speed
+  is negative.
+- It never runs the arming sequence, so the stack never drives backward on purpose.
 
-At startup it refuses a car file in which:
+At startup it refuses a car file where:
 
 - `brake_pwm` or `min_pwm` is at or below `reverse_arm_pwm`.
 - `init_pwm` is not between `reverse_stop_pwm` and `forward_start_pwm` - 1.
@@ -136,16 +131,16 @@ A threshold of 0 means not measured, and skips its checks.
 | `update(target_speed, measured_speed, dt)` | every tick in `active`; returns a PWM count |
 | `reset()` | after every safety stop |
 
-The actuator clamps the output and applies every safety stop around it. It refuses to start
-when the class cannot be loaded. `speed_controller_params` reaches the vehicle interface
-from `just sim rc` and the waypoint follower's launch files, not from `just launch`. On a
-car, edit `speed_controller.param.yaml` instead. To try a controller without a car, use the
+The actuator clamps the output and applies every safety stop around it, and refuses to
+start if the class cannot load. `speed_controller_params` reaches the vehicle interface from
+`just sim rc` and the waypoint follower's launch files, not `just launch`; on a car, edit
+`speed_controller.param.yaml`. Try a controller without a car in the
 [RC Simulator](../rc-simulator.md).
 
 ## Lateral Control
 
-Steering is open loop: the car has no steering angle sensor, and the actuator does not read
-the IMU. Each tick:
+Steering is open loop: no steering angle sensor, and the actuator does not read the IMU.
+Each tick:
 
 1. The commanded tire angle is clamped to `max_steer_angle`.
 2. It passes a low-pass filter (factor 0.3, fixed in the code).
@@ -162,9 +157,8 @@ the IMU. Each tick:
     pwm = init_steer + int(average_angle * tire_angle_to_steer_ratio)
     ```
 
-With `steer_deadband` set, an angle below `steer_deadband_min_angle` stays centred, and a
-larger one starts at the edge of the dead band. When control commands stop, the steering
-returns to the centre.
+With `steer_deadband` set, an angle below `steer_deadband_min_angle` stays centred and a
+larger one starts at the dead band's edge. When commands stop, the steering recentres.
 
 | Parameter | Default | File |
 |---|---|---|
@@ -180,13 +174,13 @@ returns to the centre.
 ## Parameters Without Effect
 
 `actuator.yaml` also sets `velocity_measurement_filter_alpha`,
-`velocity_command_filter_alpha`, `pwm_output_alpha` and `steering_speed`. The node loads
-them, but no output depends on them. Changing them does nothing.
+`velocity_command_filter_alpha`, `pwm_output_alpha` and `steering_speed`; the node loads
+them, but no output depends on them.
 
 ## Velocity Estimation
 
-`velocity_report_node` times the magnets on a rear wheel. The speed is the distance covered
-by the magnets of the last `speed_window` seconds, divided by the time they span:
+`velocity_report_node` times the magnets on a rear wheel: the distance covered by the last
+`speed_window` seconds' magnets, divided by the time they span:
 
 $$
 v = \frac{(N - 1)\,\pi d / M}{t_N - t_1}
@@ -195,9 +189,9 @@ $$
 with $d$ the wheel diameter, $M$ the magnets per turn, and $N$ the magnets counted, at
 least `min_edges`.
 
-- After a stop, the speed reads 0 until `min_edges` magnets have passed.
+- After a stop it reads 0 until `min_edges` magnets have passed.
 - It rises at most `max_accel`, so a wheel rocking on a magnet does not read as speed.
-- When magnets come later than expected, the reported speed drops at once.
+- Magnets arriving later than expected drop the reported speed at once.
 - After 0.5 s without a magnet it reads 0.
 
 | Parameter in `velocity_report.yaml` | Default | Meaning |
@@ -215,7 +209,7 @@ least `min_edges`.
 
 ## Debug Topics
 
-All are under `/autosdv/actuator_node/debug/`. `enable_debug_publishing` (default `true`)
+All under `/autosdv/actuator_node/debug/`; `enable_debug_publishing` (default `true`)
 controls the first three.
 
 | Topic | Content |
@@ -226,11 +220,10 @@ controls the first three.
 | `mode` | the mode, with the reason of a safety stop: `override_brake:command_timeout` |
 | `esc_state` | the ESC state |
 
-The reasons are `emergency`, `command_timeout`, `velocity_timeout`, `controller_fault` and
-`wheel_speed`. `gear_manager_node` reads `pwm_values`, so the gear status needs debug
-publishing on. `mode` and `esc_state` are published on change and kept for late
-subscribers; add `--qos-durability transient_local` to `ros2 topic echo` to see the
-current value.
+Reasons: `emergency`, `command_timeout`, `velocity_timeout`, `controller_fault`,
+`wheel_speed`. `gear_manager_node` reads `pwm_values`, so gear status needs debug publishing.
+`mode` and `esc_state` are published on change and latched; add
+`--qos-durability transient_local` to `ros2 topic echo` for the current value.
 
 ## Related
 

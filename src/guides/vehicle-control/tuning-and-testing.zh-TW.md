@@ -1,14 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: tuning-and-testing.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-23
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 調校與測試
 
-測試車輛介面的工具、該繪製哪些曲線，以及車子沒有回應時該檢查什麼。從第一次 PWM 量測到調校完成的速度控制器，操作程序請依照[車輛致動與速度控制](../../tutorial/09-drive-the-vehicle.md)進行。
+測試車輛介面的工具、該繪製哪些曲線，以及車子沒有回應時該檢查什麼。從第一次 PWM 量測到調校完成的速度控制器，操作程序：[車輛致動與速度控制](../../tutorial/09-drive-the-vehicle.md)。
 
 ## 測試工具
 
@@ -39,11 +39,11 @@ Translation Metadata:
 
 ### 單獨執行車輛介面
 
-`just control basic` 載入的參數檔與完整堆疊相同，包括該車的 `speed_controller.param.yaml`。它沒有 `vehicle_cmd_gate`，也沒有規劃，所以[速度限制](./overview.md#速度限制)不適用。
+`just control basic` 載入完整堆疊的參數檔（包括該車的 `speed_controller.param.yaml`），但沒有 `vehicle_cmd_gate` 與規劃，所以[速度限制](./overview.md#速度限制)不適用。
 
 ### 鍵盤視窗
 
-`just tool controller` 需要顯示器。點一下視窗讓它取得焦點。
+`just tool controller` 需要顯示器；點一下視窗讓它取得焦點。
 
 | 按鍵 | 作用 |
 |---|---|
@@ -54,7 +54,7 @@ Translation Metadata:
 | `x`、`c`、`v` | 檔位 DRIVE、REVERSE、PARK |
 | `z` | 閘門模式 AUTO 或 EXTERNAL |
 
-步進量與上限位於 [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml)。目標速度 **在你放開按鍵後仍會保持**：請按 Space 停止。這個視窗有兩種輸出預設：
+步進量與上限：[`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml)。目標速度 **在你放開按鍵後仍會保持**：請按 Space 停止。兩種輸出預設：
 
 | 預設 | 發佈到 | 搭配使用 |
 |---|---|---|
@@ -63,11 +63,11 @@ Translation Metadata:
 
 ### 軌跡重播
 
-`just control straight` 與 `just control circle` 會發佈 [`src/vehicle/control_test/trajectories/`]([[ autosdv_src ]]/src/vehicle/control_test/trajectories) 中依時間排定的曲線。請先啟動 `just control basic`。重播沒有距離、超速或失速的防護，唯一的限制就是曲線自己的速度。結束時會印出速度誤差的均方值。
+`just control straight` 與 `just control circle` 會發佈 [`src/vehicle/control_test/trajectories/`]([[ autosdv_src ]]/src/vehicle/control_test/trajectories) 中依時間排定的曲線，需先啟動 `just control basic`。沒有距離、超速或失速的防護：曲線的速度是唯一的限制。結束時印出速度誤差的均方值。
 
 ### 原始 PWM 鍵盤工具
 
-`keyboard_pwm_control.py --vehicle-id car_b` 會從該車的 `actuator.param.yaml` 讀取空檔、極限與中心。`--stop`、`--motor-max` 與 `--centre` 等選項可在單次執行中覆寫它們，`--motor-step` 則設定每次按鍵的計數。它不會套用致動器的任何安全停車。
+`keyboard_pwm_control.py --vehicle-id car_b` 會從該車的 `actuator.param.yaml` 讀取空檔、極限與中心；`--stop`、`--motor-max`、`--centre` 等選項可在單次執行中覆寫它們，`--motor-step` 設定每次按鍵的計數。致動器的安全停車都不適用。
 
 ### 速度步階測試
 
@@ -77,7 +77,7 @@ Translation Metadata:
 - `--` 之後的引數會交給 `step_test.py`，例如 `--profile 0:1,0.3:2,0:2`。
 - `-p dry_run:=true` 不會寫出 PWM。
 
-各項防護及其預設值在[步階測試](../../tutorial/09-drive-the-vehicle.md#步階測試)。
+防護與預設值：[步階測試](../../tutorial/09-drive-the-vehicle.md#步階測試)。
 
 ## 繪圖主題
 
@@ -89,9 +89,7 @@ Translation Metadata:
 | 馬達與轉向 PWM | `/autosdv/actuator_node/debug/pwm_values/data[0]`、`data[1]` |
 | P、I 與 D 項 | `/autosdv/actuator_node/debug/pid_values/data[4]`、`data[5]`、`data[6]` |
 
-與 `pwm_values` 並列的 `mode` 和 `esc_state` 是文字：請用 `ros2 topic echo` 讀取。如何由曲線決定參數的調整，參閱[響應曲線](../../tutorial/09-drive-the-vehicle.md#響應曲線)。
-
-錄製相同的訊號：
+與 `pwm_values` 並列的 `mode` 和 `esc_state` 是文字，請用 `ros2 topic echo` 讀取。由曲線決定參數調整：[響應曲線](../../tutorial/09-drive-the-vehicle.md#響應曲線)。錄製相同的訊號：
 
 ```bash
 ros2 bag record -o tmp/control_test \
@@ -102,7 +100,7 @@ ros2 bag record -o tmp/control_test \
 
 ## 疑難排解
 
-從致動器的模式開始，它說明馬達為什麼得到目前的 PWM：
+從致動器的模式開始，它說明馬達為什麼得到這個 PWM：
 
 ```bash
 ros2 topic echo --qos-durability transient_local /autosdv/actuator_node/debug/mode
@@ -123,11 +121,11 @@ ros2 topic echo --qos-durability transient_local /autosdv/actuator_node/debug/mo
 
 ### 輪速為零
 
-1. 在地面上推動車子，不要放在支架上，並觀察模組的 LED。如果它一直不亮，請檢查 5 V 供電與磁鐵的間隙。
-2. 如果 LED 會閃爍，執行 `hall_edges.py`。如果它什麼都沒計到，表示訊號沒有到達腳位 16。
-3. 如果它每公尺計到約 36 個上升緣，請檢查 `velocity_report_node` 是否在執行，以及 `velocity_report.yaml` 中的 `pin` 是否相符。
+1. 在地面上（不是支架上）推動車子並觀察模組的 LED。不亮：檢查 5 V 供電與磁鐵的間隙。
+2. 會閃爍：執行 `hall_edges.py`。什麼都沒計到表示訊號沒有到達腳位 16。
+3. 每公尺約 36 個上升緣：檢查 `velocity_report_node` 是否在執行，以及 `velocity_report.yaml` 中的 `pin` 是否相符。
 
-執行 `hall_edges.py`、`gpio_read.py` 或 `gpio_speed.py` 之前，請先停止車輛介面：只有一支程式能佔用該腳位。
+執行 `hall_edges.py`、`gpio_read.py` 或 `gpio_speed.py` 之前請先停止車輛介面：只有一支程式能佔用該腳位。
 
 ### 速度振盪
 

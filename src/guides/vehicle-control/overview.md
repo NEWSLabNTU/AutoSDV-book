@@ -1,7 +1,7 @@
 # Vehicle Control Overview
 
-The vehicle interface turns Autoware's control command into motor and steering PWM,
-and reports the car's speed, steering, gear and mode back to Autoware. It lives in
+The vehicle interface turns Autoware's control command into motor and steering PWM, and
+reports speed, steering, gear and mode back. It lives in
 [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a), in three packages:
 
 | Package | Holds |
@@ -10,7 +10,7 @@ and reports the car's speed, steering, gear and mode back to Autoware. It lives 
 | `autosdv_vehicle_launch` | `launch/vehicle_interface.launch.xml`, which starts the nodes below |
 | `autosdv_vehicle_interface` | the nodes and their parameters, `params/*.yaml` |
 
-To calibrate, drive and tune a car step by step, follow
+Step-by-step calibration, driving and tuning:
 [Vehicle Actuation and Speed Control](../../tutorial/09-drive-the-vehicle.md).
 
 ## Command Path
@@ -19,13 +19,10 @@ To calibrate, drive and tune a car step by step, follow
 
 1. Planning publishes a trajectory.
 2. Autoware's trajectory follower turns it into a target speed and a tire angle.
-3. `vehicle_cmd_gate` selects the command source, applies its limits, and publishes
+3. `vehicle_cmd_gate` selects the source, applies its limits and publishes
    `/control/command/control_cmd`.
-4. `actuator_node` converts the command to two PWM counts, 100 times a second, and
-   writes them to the PCA9685.
-
-The actuator uses the command's velocity and tire angle only. It ignores the
-acceleration field.
+4. `actuator_node` converts the command's velocity and tire angle (ignoring its
+   acceleration) to two PWM counts, 100 times a second, and writes them to the PCA9685.
 
 ## Nodes
 
@@ -57,11 +54,11 @@ All nodes run in the `/autosdv` namespace.
 | `/vehicle/status/turn_indicators_status` | `autoware_vehicle_msgs/msg/TurnIndicatorsReport` | out |
 | `/vehicle/status/hazard_lights_status` | `autoware_vehicle_msgs/msg/HazardLightsReport` | out |
 
-The actuator's debug topics are in [Control Details](./control-details.md#debug-topics).
+Actuator debug topics: [Control Details](./control-details.md#debug-topics).
 
 ## Launch
 
-The interface starts with the full stack. `launch_vehicle:=false` leaves it out:
+The interface starts with the full stack; `launch_vehicle:=false` leaves it out:
 
 ```bash
 just launch vehicle_id:=car_b launch_vehicle:=false
@@ -74,8 +71,8 @@ source install/setup.bash
 play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_id:=car_b
 ```
 
-Arguments of `vehicle_interface.launch.xml`. `just launch` forwards only `vehicle_id`,
-so the others apply to a direct launch or to a launch file that passes them on.
+Arguments of `vehicle_interface.launch.xml`. `just launch` forwards only `vehicle_id`; the
+others apply to a direct launch or a launch file that passes them on.
 
 | Argument | Default | Meaning |
 |---|---|---|
@@ -91,7 +88,7 @@ so the others apply to a direct launch or to a launch file that passes them on.
 
 ## Per-Car Files
 
-What differs between physical cars lives in
+What differs between physical cars is in
 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`:
 
 | File | Holds |
@@ -101,13 +98,13 @@ What differs between physical cars lives in
 | `autosdv.preset.yaml` | launch defaults: sensor kit, vehicle model, sensor suite, GNSS |
 | `autosdv_sensor_kit/` | sensor calibration and IMU bias |
 
-The actuator loads `actuator.yaml`, `vehicle_info.param.yaml`, `actuator_param_overrides`,
-the car's `actuator.param.yaml`, then its `speed_controller.param.yaml`. The last file
-wins.
+The actuator loads, last winning, `actuator.yaml`, `vehicle_info.param.yaml`,
+`actuator_param_overrides`, the car's `actuator.param.yaml`, then its
+`speed_controller.param.yaml`.
 
-`car_a`, `car_b` and `car_c` are physical cars. `sim` and `twin` are simulated ones.
-The actuator refuses to start without a `vehicle_id`, because the cars stop at different
-PWM counts and the wrong value drives a car instead of stopping it.
+`car_a`, `car_b` and `car_c` are physical cars; `sim` and `twin` simulated. The actuator
+refuses to start without a `vehicle_id`: the cars stop at different PWM counts, and the
+wrong value drives a car instead of stopping it.
 
 ## Control Modes
 
@@ -128,15 +125,14 @@ ros2 service call /control/control_mode_request \
 ```
 
 The mode is a status for Autoware. **The actuator does not read it**, so requesting
-`MANUAL` does not stop the motor. Neither does the mode follow the
-[selector switch](../../reference/hardware/wiring-diagrams.md#signals-and-data) that
-gives the wheels to the transmitter.
+`MANUAL` does not stop the motor, nor does the mode follow the
+[selector switch](../../reference/hardware/wiring-diagrams.md#signals-and-data) that gives
+the wheels to the transmitter.
 
 ## Safety Stops
 
-A safety stop always wins over the speed controller. It applies `brake_pwm` while the
-car moves faster than `brake_threshold` (0.2 m/s), for at most 1.5 s
-(`override_brake_duration`), then holds neutral.
+A safety stop always beats the speed controller: `brake_pwm` while faster than
+`brake_threshold` (0.2 m/s), for at most 1.5 s (`override_brake_duration`), then neutral.
 
 | Cause | Condition | Parameter in `actuator.yaml` |
 |---|---|---|
@@ -147,8 +143,8 @@ car moves faster than `brake_threshold` (0.2 m/s), for at most 1.5 s
 | Emergency from Autoware | `emergency_cmd` from `vehicle_cmd_gate`, or an emergency-stop or failed MRM | `enable_emergency_input` |
 | Controller fault | the plug-in raised an exception or returned a value that is not a number | `controller_fault_holdoff`, `controller_max_faults` |
 
-- Each stop clears when its cause does, except two. The wheel motion stop holds until the
-  command has been a stop for 1 s. The controller stays disabled after three faults,
+- Each stop clears with its cause, except two: the wheel motion stop holds until the
+  command has been a stop for 1 s, and after three faults the controller stays disabled
   until the node restarts.
 - The wheel motion check needs the car's `forward_start_pwm`. Car B allows 3 s.
 - On a normal exit the actuator writes neutral and centres the steering. **It cannot do so
@@ -161,10 +157,9 @@ Autoware's own stop mechanisms are in [Minimum Risk Manoeuvre](../mrm.md).
 ## Speed Limits
 
 `autosdv_speed_limit` limits what the planner asks for: 3 km/h as shipped, 10 km/h at
-most (`max_speed_kmh` in [`src/planning/autosdv_speed_limit/config/`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config)). It acts on planning,
-so a tool that publishes `/control/command/control_cmd` directly bypasses it.
-`vehicle_cmd_gate` runs with Autoware's limits (25 m/s), which do not constrain a car of
-this size; they are in
+most (`max_speed_kmh` in [`src/planning/autosdv_speed_limit/config/`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config)). A tool publishing
+`/control/command/control_cmd` directly bypasses it. `vehicle_cmd_gate` keeps Autoware's
+limits (25 m/s), no constraint for a car this size, in
 [`src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml). The actuator clamps the tire angle to `max_steer_angle`, 0.349 rad.
 
 ## Steering Feedback
@@ -179,10 +174,10 @@ this size; they are in
 Consequences:
 
 - **The lateral controller has no feedback.** Autoware's MPC reads this topic as the
-  current steering, so servo lag, dead band, saturation and linkage play are invisible to
-  it. A gain that looks stable in the controller's own state may not be stable on the car.
-- **It reads 0 in any bag recorded while disengaged**, because there is no command to
-  echo. A manually driven recording cannot validate the steering geometry.
+  current steering, blind to servo lag, dead band, saturation and linkage play; a gain
+  stable in the controller's own state may not be stable on the car.
+- **It reads 0 in any bag recorded while disengaged**, with no command to echo, so a
+  manually driven recording cannot validate the steering geometry.
 
 To compare the two:
 
@@ -191,8 +186,8 @@ ros2 topic echo /control/command/control_cmd --field lateral.steering_tire_angle
 ros2 topic echo /vehicle/status/steering_status --field steering_tire_angle
 ```
 
-The tire angle can be estimated from the yaw rate and the speed, but this is not wired in.
-The measurements and limits are in
+The tire angle could be estimated from yaw rate and speed, but this is not wired in.
+Measurements and limits:
 [`steering-status-has-no-feedback.md`]([[ autosdv_src ]]/docs/reports/steering-status-has-no-feedback.md).
 
 ## Related
