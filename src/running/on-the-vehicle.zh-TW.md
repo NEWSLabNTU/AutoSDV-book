@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: on-the-vehicle.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -23,11 +23,7 @@ just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
 play_launch launch --web-addr 0.0.0.0:8081 autosdv_launch autosdv.launch.yaml [ARGS]
 ```
 
-當 `$DISPLAY` 未設定時，它會加上 `rviz:=false`。網頁介面位於連接埠 8081，可從網路上連線。
-
-### `play_launch` 與 `ros2 launch` 的比較
-
-`play_launch` 接受與 `ros2 launch` 相同的參數，並在按下 Ctrl-C 時停止整個行程群組。它的選項與退回 `ros2 launch` 的方法：[play_launch](../tutorial/06-play-launch.md)。
+當 `$DISPLAY` 未設定時，它會加上 `rviz:=false`。網頁介面位於連接埠 8081，可從網路上連線。`play_launch` 接受與 `ros2 launch` 相同的參數；參閱 [play_launch](../tutorial/06-play-launch.md)。
 
 ## 參數語法
 
@@ -52,7 +48,7 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 
 | 參數 | 預設值 | 意義 |
 |----------|---------|---------|
-| `vehicle_id` | *（必填）* | `car_a`、`car_b` 或 `car_c`：[`src/param/autoware_individual_params/individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) 中的一個資料夾，存放該車的校正、致動器數值與預設組態 |
+| `vehicle_id` | *（必填）* | `car_a`、`car_b` 或 `car_c`：該車在 [`individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) 中的資料夾 |
 | `vehicle_model` | `autosdv_vehicle` | 車輛描述套件的前綴；也決定規劃的數值（`autosdv_vehicle` 帶有小型車的數值） |
 | `sensor_model` | `autosdv_sensor_kit` | 感測器套件描述套件的前綴 |
 
@@ -142,8 +138,6 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 | `use_sim_time` | `false` | 使用模擬時鐘 |
 | `rviz` | `true` | 啟動 RViz |
 | `rviz_config` | AutoSDV 的 `rviz/autosdv.rviz` | 要載入的 RViz 版面配置 |
-| `diagnostic_graph_aggregator_graph_path` | `""`（由 `pose_source` 決定） | 決定能否進入自動駕駛模式的診斷圖 |
-| `component_state_monitor_topic_path` | `""`（由 `pose_source` 決定） | 組件狀態監控器的主題清單 |
 
 ## 啟動範例
 
@@ -159,9 +153,4 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 ## 系統停止
 
 在啟動的終端機中按 Ctrl-C；之後 `ros2 node list` 應該什麼都不印出。如果仍有節點殘留，參閱[退回階梯](../tutorial/06-play-launch.md#退回階梯)。紀錄在 `play_log/latest/` 中。
-
-## 相關頁面
-
-- [指令參考](../reference/commands.md)：每一個 `just` recipe
-- [使用感測器](../guides/sensor-integration/using-sensors.md)：感測器組合、主題與座標系
-- [啟動與行駛除錯](../guides/customizing/debugging.md)：車輛無法進入自動駕駛或不移動
+車輛無法進入自動駕駛或不移動時，參閱[啟動與行駛除錯](../guides/customizing/debugging.md)。

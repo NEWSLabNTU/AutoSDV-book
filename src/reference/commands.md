@@ -1,6 +1,6 @@
 # Command Reference
 
-Every `just` recipe of the AutoSDV repository, run from the repository root.
+The `just` recipes of the AutoSDV repository, run from the repository root.
 
 ```bash
 just              # every recipe, modules expanded
@@ -8,9 +8,8 @@ just bag          # one module's recipes
 just bag play     # a module's recipe; `just bag::play` is the same
 ```
 
-Most recipes source the environment and wrap one command. They are in [`justfile`]([[ autosdv_src ]]/justfile)
-(whose top comments explain adding a module), `just/*.just` and [`demo/justfile`]([[ autosdv_src ]]/demo/justfile).
-`KEY:=VALUE` arguments go to the launch file.
+They are in [`justfile`]([[ autosdv_src ]]/justfile), `just/*.just` and
+[`demo/justfile`]([[ autosdv_src ]]/demo/justfile). `KEY:=VALUE` arguments go to the launch file.
 
 | Module | Covers |
 |--------|--------|
@@ -50,27 +49,16 @@ colcon build --base-paths src --symlink-install \
     --cmake-args -DCMAKE_BUILD_TYPE=Release --cargo-args --release
 ```
 
-First the recipe checks the Python environment, selects a CUDA toolkit the driver can run
-and that knows the GPU (`CUDA_HOME` overrides), and clears packages configured with
-another. To build one package by hand, keep these flags and add `--packages-select
-<package>`. Without `--cargo-args --release`, the CUDA NDT matcher is unoptimized and
-takes about 80 ms per scan instead of 5.
-
-### `just launch`
-
-```bash
-just launch vehicle_id:=car_b
-just launch "vehicle_id:=car_b use_gnss:=true"
-```
-
-Command and arguments: [On the Vehicle](../running/on-the-vehicle.md#launch-arguments).
+The recipe also selects a CUDA toolkit the driver can run (`CUDA_HOME` overrides). To
+build one package by hand, keep these flags and add `--packages-select <package>`. Without
+`--cargo-args --release`, the CUDA NDT matcher takes about 80 ms per scan instead of 5.
+Arguments of `just launch`: [On the Vehicle](../running/on-the-vehicle.md#launch-arguments).
 
 ### TensorRT Engines
 
 A perception node compiles its ONNX model into a TensorRT engine on first start, minutes
-per model; these recipes do it ahead of the first launch. `just build-engines` builds five:
-CenterPoint tiny, the YOLOX camera detector and three traffic light models. `just engines`
-(run by the setup program) first looks for a published set matching this board.
+per model; these recipes do it ahead of the first launch. `just engines` (run by the setup
+program) first looks for a published set matching this board.
 
 - Engines are specific to the GPU and TensorRT version: build on the target board, and
   again after an Autoware or JetPack upgrade.
@@ -91,9 +79,7 @@ Needs PlatformIO (`./setup.sh --run --only platformio`).
 | `just arbiter monitor` | USB serial log, one line per mode change |
 | `just arbiter clean` | remove the build output |
 
-The same logic on Zephyr with nano-ros has `nros-setup`
-(about 1 GB, once), `nros-build`, `nros-flash`, `nros-clean`, `nros-sim` (Wokwi) and
-`nros-qemu`.
+The same logic on Zephyr with nano-ros has the `nros-*` recipes; `just arbiter` lists them.
 
 ## `aruco-map`: Marker Maps
 
@@ -167,24 +153,15 @@ passes `pose_source:=cuda_ndt` and runs perception. Each launch recipe prints it
 
 ## `demo`: End-to-End Scenarios
 
-The run, its variants and reports: [COSS Park Scenario](../running/coss-park-scenario.md).
-
 | Recipe | Does |
 |--------|------|
-| `just demo check` | check the rosbag, map, build, `play_launch` and CUDA toolkit; exits non-zero if something is missing |
-| `just demo fetch-data` | download the rosbag if it is missing |
-| `just demo prepare` | `fetch-data`, then `just build` |
+| `just demo check` | check the prerequisites; exits non-zero if something is missing |
 | `just demo run [LABEL]` | the COSS replay, end to end |
-| `just demo run-headless`, `run-manual-init`, `run-raw-speed` | its variants |
 | `just demo stop` | stop the stack a run left up |
-| `just demo list-runs`, `clean` | list or delete the recorded runs |
-| `just demo report`, `yaw-bias`, `map-quality [RUN_DIR]` | reports on a run, by default the newest |
-| `just demo compare a=DIR b=DIR` | runs side by side |
-| `just demo bench`, `bench-offline`, `bench-nvtl-probe`, `bench-report` | matcher benchmarks |
-| `just demo exhibition VEHICLE_ID [MODEL]` | live perception on a car, without map, localization, planning or control |
+| `just demo report [RUN_DIR]` | the metrics of a run, by default the newest |
+| `just demo exhibition VEHICLE_ID [MODEL]` | live perception on a car, shown in RViz, without map, localization, planning or control; `MODEL` defaults to `centerpoint` |
 
-`exhibition` shows detections in RViz; `MODEL` defaults to `centerpoint`, and
-`centerpoint_tiny` needs less GPU.
+The variants, reports and benchmarks: [COSS Park Scenario](../running/coss-park-scenario.md).
 
 ## `map`: Map Construction and Validation
 
@@ -204,14 +181,8 @@ From mapping drive to map directory, in order; `BAG` and `MAP_DIR` are directori
 | `just map grid-from-pcd MAP_DIR [--z-min A --z-max B]` | build an occupancy grid from a height band of the point cloud map |
 | `just map grid-from-bag BAG MAP_DIR` | build one from a recorded drive |
 
-- `record --kind run --map MAP_DIR` records a drive on a map, with localization, planning
-  and control topics.
-- `check-lanelet` takes `--direction cw|ccw` and `--start-boundary [MIN,MAX]` to require more.
-- `check` also verifies the grid and lanelet2 map share a frame. Without z limits,
-  `grid-from-pcd` prints the height distribution and a suggested band. Further flags:
-  `--resolution`, `--min-points` (PCD), `--min-hits` (bag).
-
-What each step needs and writes: [Maps](../guides/maps.md).
+`record --kind run --map MAP_DIR` records a drive on a map, with localization, planning and
+control topics. What each step needs and writes: [Maps](../guides/maps.md).
 
 ## `sim`: Simulation
 
@@ -222,16 +193,7 @@ What each step needs and writes: [Maps](../guides/maps.md).
 | `just sim fit-coastdown CSV` | refit the simulator's rolling resistance and drag from a coast-down |
 | `just sim coss-park` | the logging simulation, the rosbag and a localization recording, started by fixed delays. Needs GNU `parallel`; prefer `just demo run` |
 
-Arguments of `just sim rc`:
-
-| Argument | Default | Meaning |
-|---|---|---|
-| `map` or `track` | a straight | a map directory |
-| `variant` | `nominal` | the vehicle model variant |
-| `rviz` | `true` with a display | start RViz |
-| `enable_object_recognition` | `false` | `true` passes dummy objects placed in RViz on to planning |
-
-The rest: [RC Simulator](../guides/rc-simulator.md#launch-arguments).
+Arguments of `just sim rc`: [RC Simulator](../guides/rc-simulator.md#launch-arguments).
 
 ### Deprecated Names
 
@@ -253,17 +215,15 @@ They still work and print the new name.
 | `just tool controller` | keyboard manual control, in a window (needs a display) |
 | `just tool zed` | the ZED node alone |
 
-**`tui`** also drives the system from the keyboard (initial pose and route from named
-poses, engage, stop, speed limit), so it works over SSH without RViz. The poses, COSS
-Park's, are in [`scripts/testing/drive/poses.json`]([[ autosdv_src ]]/scripts/testing/drive/poses.json).
-
-**`controller`** moves the car without the planner; speed and steering limits are in
-[`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml) (1 m/s as shipped).
+`tui` also sets the initial pose and route from named poses
+([`poses.json`]([[ autosdv_src ]]/scripts/testing/drive/poses.json)), engages and stops, so it
+works over SSH without RViz. `controller` moves the car without the planner; its limits are
+in [`keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml) (1 m/s as shipped).
 
 ## `twin`: Isaac Sim Digital Twin
 
-Car A in Isaac Sim 6.1, driven by AutoSDV's Autoware. Needs Isaac Sim (`ISAAC_ROOT`) and a
-scenario-world-bridge checkout (`SWB_ROOT`). Guide: [`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md).
+Car A in Isaac Sim 6.1. Needs Isaac Sim (`ISAAC_ROOT`) and a scenario-world-bridge checkout
+(`SWB_ROOT`). Guide: [`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md).
 
 | Recipe | Does |
 |--------|------|
@@ -272,14 +232,12 @@ scenario-world-bridge checkout (`SWB_ROOT`). Guide: [`docs/guides/isaac-twin.md`
 | `just twin drive [ROUTE]` | localize, set the goal, engage and wait for arrival |
 | `just twin record [NAME]` | record the run, with the topics of `just bag record-proof` |
 | `just twin down` | stop what `up` started |
-| `just twin generate`, `check` | write, or check, the files generated from the vehicle's specification |
-| `just twin vehicle-check` | test the simulated car alone on a flat plane |
 
 ## `waypoint`: Waypoint Follower
 
-Follows a route with a path tracker (pure pursuit by default) and ArUco localization
-instead of Autoware's planner. A route is a directory with `route.yaml`, `path.csv` and
-its marker map, selected by `route:=NAME` or `route_dir:=DIR`.
+Follows a route with a path tracker (pure pursuit by default) and ArUco localization instead
+of Autoware's planner. A route is a directory with `route.yaml`, `path.csv` and its marker
+map, selected by `route:=NAME` or `route_dir:=DIR`.
 
 | Recipe | Does |
 |--------|------|
@@ -289,7 +247,6 @@ its marker map, selected by `route:=NAME` or `route_dir:=DIR`.
 | `just waypoint engage`, `disengage` | start and stop driving |
 | `just waypoint restart-run` | start a new run from where the car is |
 | `just waypoint reinit` | localize again, with the car back in the start box |
-| `just waypoint health` | rates, CPU, memory, GPU and temperatures of the running stack |
 | `just waypoint camera-check [ROUTE_DIR] [SECONDS]` | quality of the marker fixes, in the start box |
 | `just waypoint loc-check [DIR]` | drive the route by hand and watch the localization |
 | `just waypoint make-uturn RADIUS`, `make-straight LENGTH` | generate a route; a dry run without `--write` |

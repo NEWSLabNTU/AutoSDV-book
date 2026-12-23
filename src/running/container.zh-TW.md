@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: container.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -99,14 +99,7 @@ just build
 
 接著，在任一個映像檔中，執行[第一次執行](../tutorial/01-first-run.md)中的模擬。載入地圖時，RViz 會有大約 90 秒是黑的。
 
-自己呼叫 `play_launch` 時，請加上 `--container-mode observable`：預設值（`isolated`）會為每個可組合節點啟動一個行程，可能耗盡 Docker 的記憶體。在記錄重播模擬上：
-
-| `--container-mode` | 行程數 | 記憶體 |
-|---|---|---|
-| `isolated`（預設） | 126 | 4.56 GiB |
-| `observable` | 49 | 2.05 GiB |
-
-模式說明：[play_launch](../tutorial/06-play-launch.md#容器模式)。
+自己呼叫 `play_launch` 時，請加上 `--container-mode observable`：預設值（`isolated`）會為每個可組合節點啟動一個行程，需要兩倍以上的記憶體（在記錄重播模擬上是 4.56 GiB 對 2.05 GiB）。模式說明：[play_launch](../tutorial/06-play-launch.md#容器模式)。
 
 ## Docker 記憶體
 
@@ -128,12 +121,7 @@ OUT_DIR=/srv/autosdv ./docker/desktop/export-images.sh          # 兩種架構
 ./docker/desktop/serve-images.sh /srv/autosdv                   # 印出位址
 ```
 
-`AUTOSDV_IMAGE` 或 `AUTOSDV_VARIANT` 可選擇另一個映像檔。匯出內容還包含 COSS Park 的錄製（`ROSBAG=0` 會略過）與一份 `READ-ME-FIRST.txt`。每位使用者載入適合自己機器的檔案，之後啟動腳本就不會拉取任何東西：
-
-| 機器 | 檔案 |
-|---|---|
-| Windows、Linux、Intel Mac | `AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz` |
-| Apple Silicon Mac | `AutoSDV-for-Apple-Silicon-Mac.tar.gz` |
+匯出內容還包含 COSS Park 的錄製（`ROSBAG=0` 會略過）。每位使用者載入適合自己機器的檔案（`AutoSDV-for-Apple-Silicon-Mac.tar.gz` 或 `AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz`），之後啟動腳本就不會拉取任何東西：
 
 ```bash
 docker load -i AutoSDV-for-Apple-Silicon-Mac.tar.gz

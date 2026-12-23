@@ -14,19 +14,12 @@ just demo run          # everything
 just demo stop         # stop the stack it leaves running
 ```
 
-`just demo run`, in order:
-
-1. fetches the rosbag if it is missing
-2. stops any logging simulation left from an earlier run
-3. launches `logging_simulator.launch.yaml` with `pose_source:=cuda_ndt`,
-   `use_gnss:=false`, and RViz when `$DISPLAY` is set
-4. waits until the matcher has loaded the 4.9 M-point map, up to 240 s
-5. starts the wheel speed scaler (factor 0.5) and remaps the bag's velocity topic
-   through it
-6. records the localization, vehicle status, diagnostics and TF topics to
-   `tmp/demo-runs/<label>_<stamp>/bag`
-7. replays the bag, and publishes the initial pose 8 s into it
-8. prints the metrics and **leaves the stack running** for inspection
+`just demo run` fetches the rosbag if it is missing, launches
+`logging_simulator.launch.yaml` with `pose_source:=cuda_ndt` and `use_gnss:=false`, waits
+for the map to load, scales the recorded wheel speed by 0.5, and replays the bag,
+publishing the initial pose 8 s into it. It records the localization topics to
+`tmp/demo-runs/<label>_<stamp>/bag`, prints the metrics and **leaves the stack running**
+for inspection.
 
 !!! warning "`just demo run` and `just demo stop` stop more than the demo"
 
@@ -41,7 +34,7 @@ just demo stop         # stop the stack it leaves running
 | `just demo run-manual-init` | no initial pose: set it yourself in RViz |
 | `just demo run-raw-speed` | the recorded wheel speed without the scaler: the pose lurches |
 
-Each takes an optional run-directory label. Environment variables of `just demo run`:
+Environment variables of `just demo run`:
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -64,6 +57,7 @@ just demo clean                       # delete the runs (several GB each)
 
 The input is fixed, so `compare` on runs before and after a change shows its effect.
 Metrics: [Results Report](../tutorial/03-logging-simulation.md#results-report).
+Interpreting them: [Localization Diagnostics](../guides/localization-diagnostics.md).
 
 ## Matcher Benchmarks
 
@@ -75,9 +69,3 @@ just demo bench-report <tsv>    # rebuild a report from runs already recorded
 ```
 
 Compare speeds with `bench-offline`: live runs see different scans.
-
-## Related
-
-- [Datasets and Rosbags](./datasets.md)
-- [Localization Diagnostics](../guides/localization-diagnostics.md)
-- [Command Reference](../reference/commands.md#demo-end-to-end-scenarios)

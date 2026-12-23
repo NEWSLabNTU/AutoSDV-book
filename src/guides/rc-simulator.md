@@ -57,15 +57,9 @@ a physical car, and cannot be changed from the command line.
   [Tutorial 9](../tutorial/09-drive-the-vehicle.md).
 - **The pose is exact**: no localization can go wrong.
 
-## Resource Use
-
-Without RViz on four CPU cores: about 2.6 GiB of memory and 1.6 cores.
-
 ## Troubleshooting
 
 | symptom | cause, or remedy |
 |---|---|
 | The simulation runs slower than real time | normal under load with `lockstep:=true`: the clock waits for the speed loop |
 | Timing is off after the computer was suspended or a node paused | a pause longer than 2 s ends the clock handshake for the rest of the run; restart the simulator |
-| A dummy object is ignored | add `enable_object_recognition:=true` |
-| The web UI does not open | port 8081 is taken; set `RC_SIM_WEB_ADDR` |

@@ -20,12 +20,8 @@ play_launch launch --web-addr 0.0.0.0:8081 autosdv_launch autosdv.launch.yaml [A
 ```
 
 It adds `rviz:=false` when `$DISPLAY` is unset. The web UI, on port 8081, is reachable
-from the network.
-
-### `play_launch` vs `ros2 launch`
-
-`play_launch` takes the same arguments as `ros2 launch` and stops the whole process group
-on Ctrl-C. Its options and the fallback to `ros2 launch`: [play_launch](../tutorial/06-play-launch.md).
+from the network. `play_launch` takes the same arguments as `ros2 launch`; see
+[play_launch](../tutorial/06-play-launch.md).
 
 ## Argument Syntax
 
@@ -50,7 +46,7 @@ Defaults are those of [`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`]
 
 | Argument | Default | Meaning |
 |----------|---------|---------|
-| `vehicle_id` | *(required)* | `car_a`, `car_b` or `car_c`: a folder in [`src/param/autoware_individual_params/individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) holding the car's calibration, actuator values and preset |
+| `vehicle_id` | *(required)* | `car_a`, `car_b` or `car_c`: the car's folder in [`individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) |
 | `vehicle_model` | `autosdv_vehicle` | Vehicle description package prefix; also selects the planning values (`autosdv_vehicle` carries the small-car ones) |
 | `sensor_model` | `autosdv_sensor_kit` | Sensor kit description package prefix |
 
@@ -144,8 +140,6 @@ Each defaults to `true`.
 | `use_sim_time` | `false` | Use the simulated clock |
 | `rviz` | `true` | Start RViz |
 | `rviz_config` | AutoSDV's `rviz/autosdv.rviz` | RViz layout to load |
-| `diagnostic_graph_aggregator_graph_path` | `""` (from `pose_source`) | Diagnostic graph that gates autonomous mode |
-| `component_state_monitor_topic_path` | `""` (from `pose_source`) | Topic list of the component state monitor |
 
 ## Example Launches
 
@@ -163,10 +157,5 @@ Each defaults to `true`.
 Press Ctrl-C in the launch terminal; `ros2 node list` should then print nothing. If nodes
 remain, see [the fallback ladder](../tutorial/06-play-launch.md#fallback-ladder). Logs are
 in `play_log/latest/`.
-
-## Related
-
-- [Command Reference](../reference/commands.md): every `just` recipe
-- [Using Sensors](../guides/sensor-integration/using-sensors.md): suites, topics and frames
-- [Engage and Drive Debugging](../guides/customizing/debugging.md): the car does not engage
-  or move
+If the car does not engage or move, see
+[Engage and Drive Debugging](../guides/customizing/debugging.md).

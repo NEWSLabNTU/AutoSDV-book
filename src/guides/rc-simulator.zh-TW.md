@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: rc-simulator.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -52,15 +52,9 @@ just sim rc map:=data/my_site      # 你自己的地圖目錄
 - **調校結果無法沿用。** 模擬器的控制器時間步長是迴路週期；車上的預設啟動則使用距離上一次速度回報的時間，使同一個 `ki_speed` 強了約三倍。請在車上調校車輛：[車輛致動與速度控制](../tutorial/09-drive-the-vehicle.md)。
 - **姿態是精確的**：沒有會出錯的定位。
 
-## 資源用量
-
-在四個 CPU 核心上、不開 RViz：約 2.6 GiB 記憶體與 1.6 個核心。
-
 ## 疑難排解
 
 | 症狀 | 原因或處理方式 |
 |---|---|
 | 模擬比真實時間慢 | 在 `lockstep:=true` 且有負載時屬正常：時鐘會等待速度迴路 |
 | 電腦休眠過或某個節點暫停過之後，時序不正確 | 超過 2 s 的暫停會讓時鐘交握在這次執行的剩餘期間終止；請重新啟動模擬器 |
-| 虛擬物件被忽略 | 加上 `enable_object_recognition:=true` |
-| 網頁介面打不開 | 連接埠 8081 已被佔用；請設定 `RC_SIM_WEB_ADDR` |

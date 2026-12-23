@@ -99,15 +99,9 @@ Then, in either image, run the simulations of [First Run](../tutorial/01-first-r
 RViz stays black for about 90 seconds while the map loads.
 
 Calling `play_launch` yourself, add `--container-mode observable`: the default
-(`isolated`) starts one process per composable node, which can exhaust Docker's memory.
-On the logging simulation:
-
-| `--container-mode` | processes | memory |
-|---|---|---|
-| `isolated` (default) | 126 | 4.56 GiB |
-| `observable` | 49 | 2.05 GiB |
-
-The modes: [play_launch](../tutorial/06-play-launch.md#container-mode).
+(`isolated`) starts one process per composable node and needs more than twice the memory
+(4.56 GiB against 2.05 GiB on the logging simulation). The modes:
+[play_launch](../tutorial/06-play-launch.md#container-mode).
 
 ## Docker Memory
 
@@ -131,14 +125,9 @@ OUT_DIR=/srv/autosdv ./docker/desktop/export-images.sh          # both architect
 ./docker/desktop/serve-images.sh /srv/autosdv                   # prints the address
 ```
 
-`AUTOSDV_IMAGE` or `AUTOSDV_VARIANT` selects another image. The export also holds the
-COSS Park recording (`ROSBAG=0` omits it) and a `READ-ME-FIRST.txt`. Each user loads the
-file for their machine, and the launcher then pulls nothing:
-
-| Machine | File |
-|---|---|
-| Windows, Linux, Intel Mac | `AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz` |
-| Apple Silicon Mac | `AutoSDV-for-Apple-Silicon-Mac.tar.gz` |
+The export also holds the COSS Park recording (`ROSBAG=0` omits it). Each user loads the
+file for their machine (`AutoSDV-for-Apple-Silicon-Mac.tar.gz` or
+`AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz`), and the launcher then pulls nothing:
 
 ```bash
 docker load -i AutoSDV-for-Apple-Silicon-Mac.tar.gz

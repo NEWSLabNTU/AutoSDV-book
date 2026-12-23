@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: datasets.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -38,14 +38,7 @@ just coss download-rosbag
 
 ## Leo Drive Bus-ODD 資料集
 
-一份含相機串流的 Autoware Foundation 資料集；工具在 [`scripts/leodrive-bus-launch`](https://github.com/jerry73204/leodrive-bus-launch/tree/02f76abfbf6f1ae698ebe4c47c06f6d0a63aa671) 子模組中。
-
-| 感測器 | 型號 | 數量 |
-|--------|-------|-------|
-| LiDAR | Velodyne VLP16 | 1（前） |
-| LiDAR | Velodyne VLP32C | 2（左、右） |
-| 相機 | Lucid Vision Triton 5.4 MP | 3 |
-| GNSS/INS | Applanix POS LV 120 | 1 |
+一份 Autoware Foundation 的資料集，錄自一台配備三具 Velodyne LiDAR、三台相機與一套 GNSS/INS 的巴士；工具在 [`scripts/leodrive-bus-launch`](https://github.com/jerry73204/leodrive-bus-launch/tree/02f76abfbf6f1ae698ebe4c47c06f6d0a63aa671) 子模組中。
 
 ```bash
 cd scripts/leodrive-bus-launch

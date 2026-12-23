@@ -33,15 +33,9 @@ Checksum, simulator course and replay command:
 
 ## Leo Drive Bus-ODD Dataset
 
-An Autoware Foundation dataset with camera streams; tools are in the
+An Autoware Foundation dataset from a bus with three Velodyne LiDARs, three cameras and a
+GNSS/INS; tools are in the
 [`scripts/leodrive-bus-launch`](https://github.com/jerry73204/leodrive-bus-launch/tree/02f76abfbf6f1ae698ebe4c47c06f6d0a63aa671) submodule.
-
-| Sensor | Model | Count |
-|--------|-------|-------|
-| LiDAR | Velodyne VLP16 | 1 (front) |
-| LiDAR | Velodyne VLP32C | 2 (left, right) |
-| Camera | Lucid Vision Triton 5.4 MP | 3 |
-| GNSS/INS | Applanix POS LV 120 | 1 |
 
 ```bash
 cd scripts/leodrive-bus-launch
