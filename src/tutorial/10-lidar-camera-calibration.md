@@ -1,36 +1,32 @@
 # 10. LiDAR-Camera Calibration
 
-Find where the camera sits relative to the LiDAR (the *extrinsic* calibration) by
-showing both sensors a calibration board, solving with
-[LCTK](https://github.com/NEWSLabNTU/LCTK), and writing the result into the car's sensor
-kit so the whole stack uses it. Then measure how much the answer depends on how many
-board positions you gave it.
+Find where the camera sits relative to the LiDAR (the *extrinsic* calibration): show both
+sensors a calibration board, solve with [LCTK](https://github.com/NEWSLabNTU/LCTK), and
+write the result into the car's sensor kit. Then measure how much the answer depends on
+the number of board positions.
 
 | | |
 |---|---|
-| **You will** | record a calibration collection on the car, run LCTK's assisted calibration on the bag, export the camera's pose into AutoSDV's sensor-kit YAML, verify it in TF, and compare calibrations from fewer placements |
 | **You need** | an AutoSDV car with a ZED X Mini and a LiDAR (Robin-W or VLP-16); a 600 mm solid calibration board with its ArUco sheet; a person to hold it; a laptop with Ubuntu 22.04 and ROS 2 Humble for LCTK |
 | **Time** | 30 minutes on the car to record; a few hours at a desk |
 | **Builds on** | [Tutorial 8](08-bring-up-sensors.md), [Runtime Inspection](../concepts/inspecting.md), [Camera](../guides/sensor-integration/camera.md), [LiDAR](../guides/sensor-integration/lidar.md) |
 
 ## Calibration Target and Frames
 
-Every sensor in AutoSDV has a pose relative to `sensor_kit_base_link`, stored in the
-car's `sensor_kit_calibration.yaml` and published on `/tf_static`. The LiDAR's pose is
-known; the camera's is what this chapter measures. LCTK solves the transform that takes a
-point in **LiDAR coordinates** into the **camera's optical frame**. Combining that with
-the LiDAR's pose and the ZED's fixed mounting-to-optical offset gives the camera link's
-pose, the number the YAML wants.
+Each sensor's pose relative to `sensor_kit_base_link` is stored in the car's
+`sensor_kit_calibration.yaml` and published on `/tf_static`. The LiDAR's pose is known;
+the camera's is measured here. LCTK solves the transform from **LiDAR coordinates** into
+the **camera's optical frame**; combined with the LiDAR's pose and the ZED's fixed
+mounting-to-optical offset, it gives the camera link's pose the YAML wants.
 
 ![Frame tree: sensor_kit_base_link to the LiDAR frame (known pose) and to zedxm_camera_link (computed), a fixed ZED offset to the optical frame, and the LCTK result from LiDAR to camera optical; axis triads show x forward, z up for the camera link and z forward, x right, y down for the optical frame](../figures/diagrams/calib-frames.webp)
 
 *Solid edges are TF parent-child relationships; the dashed edge is the calibration
 constraint, not a TF parent.*
 
-A **camera link** and its **optical frame** are not interchangeable: the link follows
-ROS's x-forward, z-up convention; the optical frame has z along the optical axis, x
-right and y down. Confusing the two produces a calibration that is wrong by a 90°
-rotation and looks almost right in a single image.
+The **camera link** follows ROS's x-forward, z-up convention; the **optical frame** has z
+along the optical axis, x right and y down. Confusing them gives a calibration off by a
+90° rotation that looks almost right in a single image.
 
 ## Step 0: LCTK Installation
 
@@ -50,8 +46,7 @@ The demo's status page is at <http://localhost:8000> and its assisted-capture re
 
 ## Step 1: Sensors-Only Launch
 
-On the car, start the sensors and the vehicle description (which publishes
-`/tf_static`), and nothing else, exactly as in
+On the car, start the sensors and the vehicle description only, as in
 [Tutorial 8, Step 3](08-bring-up-sensors.md#step-3-sensors-only-launch):
 
 ```bash
@@ -61,7 +56,7 @@ just launch "vehicle_id:=car_b launch_system:=false launch_map:=false \
   launch_control:=false launch_system_monitor:=false"
 ```
 
-Keep `launch_vehicle` on: turning it off also stops the vehicle's `/tf_static`.
+Keep `launch_vehicle` on; it publishes `/tf_static`.
 
 ### Topics and Frames
 
@@ -80,13 +75,10 @@ ros2 topic echo <camera-info-topic> --once
 | CameraInfo | `sensor_msgs/msg/CameraInfo` | the **same stream** as the image: K, distortion model and D |
 | static TF | `/tf_static` | connects the LiDAR frame and `sensor_kit_base_link` |
 
-Choose a cloud whose header names the LiDAR itself: the preprocessed
-`/sensing/lidar/concatenated/pointcloud` is already transformed into `base_link`, and a
-calibration against it solves a different chain. Pair the image with the CameraInfo of
-the same stream and resolution.
-
-Check in RViz that the cloud updates, the image is recognizable, and you can point at
-the LiDAR frame and the camera optical frame, by their axes, not only their names.
+Do not use `/sensing/lidar/concatenated/pointcloud`: it is already in `base_link`, so a
+calibration against it solves a different chain. In RViz, check that the cloud updates,
+the image is recognizable, and you can identify the LiDAR frame and the camera optical
+frame by their axes.
 
 ## Step 2: Board Collection Recording
 
@@ -96,21 +88,19 @@ the LiDAR frame and the camera optical frame, by their axes, not only their name
 less of the image but constrains the rotation better; a good collection has both, across
 the whole shared field of view.*
 
-A **Board Placement** is a distinct position and plane orientation of the board.
-Moving it, or turning it about the vertical axis, makes a new placement; holding still
-for more frames, or spinning it within its own plane, does not.
+A **Board Placement** is a distinct position and plane orientation of the board. Moving
+it, or turning it about the vertical axis, makes a new placement; holding still longer,
+or spinning it within its own plane, does not.
 
-1. **Plan nine positions** in a 3 × 3 layout (left, centre and right at near, middle
-   and far distance), all within the field of view both sensors share.
-2. **At each position**, face the board to the camera first, then try **two more yaw
-   angles** about the vertical axis. Different yaws are different placements, and the
-   more usable ones you record the more choice you have later.
+1. **Plan nine positions** in a 3 × 3 layout (left, centre and right at near, middle and
+   far distance), all within the field of view both sensors share.
+2. **At each position**, face the board to the camera, then try **two more yaw angles**
+   about the vertical axis.
 3. **Hold still** for up to 10 s at each orientation. Keep hands off the ArUco sheet and
-   the board face the LiDAR detector needs; avoid motion blur, glare and occlusion.
-4. **Record a background warm-up** once: at least 2 s *and* at least the detector's
-   warm-up frame count (20 frames in the solid-600 presets, longer than 2 s below
-   10 Hz) with the board out of the LiDAR's view and the scene still. The detector
-   learns the empty scene from it.
+   the board face; avoid motion blur, glare and occlusion.
+4. **Record a background warm-up** once, with the board out of the LiDAR's view and the
+   scene still, for at least 2 s *and* at least the detector's warm-up frame count (20
+   frames in the solid-600 presets). The detector learns the empty scene from it.
 
 ```bash
 ros2 bag record -o ~/calib/bag01 \
@@ -118,8 +108,8 @@ ros2 bag record -o ~/calib/bag01 \
 ```
 
 Record CameraInfo even when the images are compressed. Stop with Ctrl-C so the bag is
-finalized. Do not change the sensor mounting or the camera settings between bags, and
-never mix bags from different cars.
+finalized. Do not change the sensor mounting or camera settings between bags, and never
+mix bags from different cars.
 
 ![The camera's view of a board, far](../figures/labs/lab1/board-far.webp)
 
@@ -131,9 +121,9 @@ never mix bags from different cars.
 ros2 bag info ~/calib/bag01
 ```
 
-Check every topic has messages, not just a name. Then **stop the live sensor launch**
-(otherwise live and recorded messages mix on the same topics) and replay into RViz:
-every position and yaw should appear, with CameraInfo and TF.
+Check every topic has messages. Then **stop the live sensor launch** (live and recorded
+messages would mix) and replay into RViz: every position and yaw should appear, with
+CameraInfo and TF.
 
 ## Step 4: LCTK Session Configuration
 
@@ -171,12 +161,11 @@ assisted:
 ```
 
 LCTK derives the CameraInfo topic by replacing the image topic's last component with
-`camera_info`: `…/left/color/rect/image` reads `…/left/color/rect/camera_info`, which
-is what the ZED wrapper publishes. Use the **left** stream: the ZED offset in Step 7 is
-the left camera's. If your recording does not follow
-that, bridge or remap it. For compressed recordings, `image_topic` is the **raw output**
-of the bridge in the next step. Leave sensor `qos` unset: the default BEST_EFFORT
-subscription receives from either publisher reliability.
+`camera_info` (`…/left/color/rect/camera_info`, which the ZED wrapper publishes); if your
+recording differs, bridge or remap it. Use the **left** stream, since the ZED offset in
+Step 7 is the left camera's. For compressed recordings, `image_topic` is the **raw
+output** of the bridge in the next step. Leave sensor `qos` unset: the default
+BEST_EFFORT subscription receives from either publisher reliability.
 
 ```bash
 just check ~/calib/session
@@ -188,8 +177,8 @@ just check ~/calib/session
 ## Step 5: Assisted Calibration
 
 A **Detection Pair** is a synchronized camera and LiDAR detection of the board; a
-**Capture** is one LCTK keeps. Assisted mode keeps a Capture when the board has been
-still long enough and is a new placement. Three terminals, in this order:
+**Capture** is one LCTK keeps, when the board has been still long enough and is a new
+placement. Three terminals, in this order:
 
 ```bash
 # 1: the calibration graph
@@ -203,13 +192,12 @@ ros2 run image_transport republish compressed raw --ros-args \
 ros2 bag play ~/calib/bag01
 ```
 
-Captures accumulate across bags and replays as long as the graph keeps running; play one
-bag at a time. **Whenever you restart the graph, replay the warm-up first.**
+Captures accumulate across bags while the graph runs; play one bag at a time. **Whenever
+you restart the graph, replay the warm-up first.**
 
-Open <http://localhost:8080>. Watch for detection, synchronization and stillness
-problems; review each Capture and remove blurred, occluded or transitional ones. The
-point-cloud overlay in LCTK's RViz shows the LiDAR points projected onto the image;
-the board's edges should line up better as distinct placements accumulate.
+Open <http://localhost:8080>. Review each Capture and remove blurred, occluded or
+transitional ones. In LCTK's RViz, the overlay projects the LiDAR points onto the image;
+the board's edges should line up better as placements accumulate.
 
 !!! warning "The review page has no authentication"
     It listens on `127.0.0.1` by default. Do not expose it on an untrusted network: anyone
@@ -217,11 +205,11 @@ the board's edges should line up better as distinct placements accumulate.
 
 ## Step 6: Saving the Result
 
-Stop playback, wait until the Capture count stops changing, then **Export archive…**.
-The Detection Archive (`out/detections.json`) holds the retained Captures and the
-solved transform in `transform.rvec` / `transform.tvec`, in radians and metres, mapping
-LiDAR coordinates into the camera optical frame. Keep it, and the bags, with the commit
-of LCTK you used. Do not edit or invert an archive by hand.
+Stop playback, wait until the Capture count stops changing, then **Export archive…**. The
+Detection Archive (`out/detections.json`) holds the Captures and the solved transform in
+`transform.rvec` / `transform.tvec` (radians and metres, LiDAR coordinates into the camera
+optical frame). Keep it and the bags with the LCTK commit you used. Do not edit or invert
+an archive by hand.
 
 ## Step 7: Camera Pose Export to AutoSDV
 
@@ -232,8 +220,8 @@ src/param/autoware_individual_params/individual_params/config/<car>/autosdv_sens
 ```
 
 The LiDAR entries (`robin_w`, `vlp16`, …) must already be right; the camera entry is
-`zedxm_camera_link`. LCTK's exporter does the composition (LiDAR pose, archive
-transform, ZED optical offset) and updates only that entry. Preview first:
+`zedxm_camera_link`. LCTK's exporter composes LiDAR pose, archive transform and ZED
+optical offset, and updates only that entry. Preview first:
 
 ```bash
 ros2 run lctk_autoware_export export \
@@ -244,14 +232,14 @@ ros2 run lctk_autoware_export export \
   --dry-run
 ```
 
-Then run it again without `--dry-run`; it keeps a `.bak` of the YAML on the first
-write. `individual_params` is a submodule: commit and push there first, then the pin
+Then run it without `--dry-run`; it keeps a `.bak` of the YAML on the first write.
+`individual_params` is a submodule: commit and push there first, then the pin
 ([submodule lockstep](../guides/customizing/index.md#submodule-push-order)).
 
 ??? note "Doing the composition yourself"
-    The exercise is worth doing once. With $T_{\text{opt}\leftarrow\text{lidar}}$ from the
-    archive (Rodrigues `rvec`, `tvec`), $T_{\text{base}\leftarrow\text{lidar}}$ from the
-    YAML, and the ZED's fixed $T_{\text{link}\leftarrow\text{opt}}$:
+    With $T_{\text{opt}\leftarrow\text{lidar}}$ from the archive (Rodrigues `rvec`,
+    `tvec`), $T_{\text{base}\leftarrow\text{lidar}}$ from the YAML, and the ZED's fixed
+    $T_{\text{link}\leftarrow\text{opt}}$:
 
     $$
     T_{\text{base}\leftarrow\text{link}} =
@@ -261,46 +249,41 @@ write. `individual_params` is a submodule: commit and push there first, then the
     $$
 
     For the ZED X Mini's left stream, `zedxm_left_camera_frame_optical` relative to
-    `zedxm_camera_link` is x −0.010, y 0.025, z 0.016 m, roll −π/2, pitch 0,
-    yaw −π/2: the camera-link-to-centre offset, the left-camera offset and the optical
-    rotation of the ZED wrapper's `zed_macro.urdf.xacro`. If the cloud's frame is not the
-    YAML's LiDAR link, include the transform between them from the recorded TF. Write x,
-    y, z in metres and roll, pitch, yaw in radians, and compare with the exporter's
+    `zedxm_camera_link` is x −0.010, y 0.025, z 0.016 m, roll −π/2, pitch 0, yaw −π/2
+    (from the ZED wrapper's `zed_macro.urdf.xacro`). If the cloud's frame is not the
+    YAML's LiDAR link, include the transform between them from the recorded TF. Write
+    x, y, z in metres and roll, pitch, yaw in radians, and compare with the exporter's
     preview.
 
 ## Step 8: TF Verification
 
-Rebuild so the installed YAML is the edited one, then start the stack as in Step 1 (on
-the car, or on your computer with sensing off) and ask TF:
+Rebuild so the installed YAML is the edited one, start the stack as in Step 1 (on the
+car, or on your computer with sensing off), and ask TF:
 
 ```bash
 just build
 ros2 run tf2_ros tf2_echo sensor_kit_base_link zedxm_camera_link
 ```
 
-The translation and rotation should match the YAML (equivalent orientations can print as
-different Euler angles). In RViz, set the fixed frame to `sensor_kit_base_link`, add a
-TF display with names and axes, and check the camera's axes point where the camera
-does. A published frame verifies the configuration, not the accuracy; that is the next
-step.
+The result should match the YAML (equivalent orientations can print as different Euler
+angles). In RViz, with fixed frame `sensor_kit_base_link` and a TF display with names and
+axes, the camera's axes should point where the camera does. This verifies the
+configuration, not the accuracy; Step 9 measures that.
 
 ## Step 9: Experiment: Number of Placements
 
-A transform from one placement is not wrong in an obvious way; it is under-constrained.
-Measure the effect:
+A transform from one placement is under-constrained rather than obviously wrong. Measure
+the effect:
 
-1. From the full collection (save it first as `detections_all.json`), trim in the
-   review page to **six** well-spread placements and export; then remove placements
-   (all Captures of each) to keep **four**, **two** and **one**, exporting each. Each
-   smaller set is a subset of the previous one; wait for the estimate to recompute
-   before each export. **Load archive…** restores the full collection if you change
-   your mind.
-2. Record a **separate held-out collection** with the same rig: different placements,
-   never used for solving.
+1. Save the full collection as `detections_all.json`. In the review page trim to **six**
+   well-spread placements and export; then remove placements (all Captures of each) to
+   keep **four**, **two** and **one**, exporting each, and waiting for the estimate to
+   recompute before each export. **Load archive…** restores the full collection.
+2. Record a **separate held-out collection** with the same rig, with different
+   placements, never used for solving.
 3. For each candidate, project the held-out board corners from LiDAR coordinates through
-   the candidate's transform into the image, and compare with where the camera detected
-   them (below). Pool the errors as an RMS in pixels, **giving each placement equal
-   weight** so a long static hold does not dominate.
+   its transform into the image and compare with the camera's detections. Pool the errors
+   as an RMS in pixels, **giving each placement equal weight**.
 
 For a corner $\mathbf{p}_l$ in LiDAR coordinates, the candidate's rotation $R$ and
 translation $\mathbf{t}$, the camera matrix $K$ and the detected corner $(u^{*}, v^{*})$:
@@ -311,15 +294,13 @@ $$
 e = \left\lVert (u,v) - (u^{*},v^{*}) \right\rVert
 $$
 
-LCTK documents a command-line contract for this evaluator in its
-[extrinsic validation guide](https://github.com/NEWSLabNTU/LCTK/blob/main/book/src/user-guide/extrinsic-validation.md);
-writing one is a good exercise. Choose and freeze each candidate before looking at its
-error. A lower reprojection error compares candidates on that data; it does not prove a
-calibration correct.
+LCTK's [extrinsic validation guide](https://github.com/NEWSLabNTU/LCTK/blob/main/book/src/user-guide/extrinsic-validation.md)
+gives a command-line contract for this evaluator; writing one is a good exercise. Freeze
+each candidate before looking at its error. A lower reprojection error ranks candidates
+on that data; it does not prove a calibration correct.
 
-Other factors worth comparing the same way, holding the placement count fixed: yaw
-diversity at the same positions, near-only against near-and-far coverage, centre-only
-against the full field of view.
+Compare other factors the same way at a fixed placement count: yaw diversity, near-only
+against near-and-far, centre-only against the full field of view.
 
 ## Troubleshooting
 
