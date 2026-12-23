@@ -176,6 +176,10 @@ python3 -c "from autosdv_marker_survey.align import write_route_map; \
 It refuses an unaligned survey. Run it again after every new survey; any route taped from
 the same start box combines with the same survey.
 
+!!! note "What has been tested"
+    The commands as written were tested on recordings and on the bench; the survey and
+    alignment last ran on a car with an earlier version of them. Do not skip Step 3.
+
 ## Step 3: Manual Localization Check
 
 Before anything drives itself, drive by hand and watch where the localizer puts the car.

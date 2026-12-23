@@ -18,6 +18,10 @@ reasons to change them on a 1:10 car.
     shipped 3 km/h, and have someone on the transmitter for every autonomous run, ready
     to switch to manual.
 
+!!! note "What has been tested"
+    The chain from LiDAR points to the stop has been seen working on car A's simulated
+    twin only, not yet recorded on a real car: measure every distance here yourself.
+
 ## Step 1: Object-to-Stop Pipeline
 
 The car stops for a box because five stages agree that it is there and in the way:
