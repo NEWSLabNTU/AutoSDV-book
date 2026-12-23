@@ -1,16 +1,10 @@
 # Adding a New Sensor
 
-A checklist for giving AutoSDV a sensor it does not support yet. The
-[Integration Walkthrough](./integration-walkthrough.md) follows one sensor, the Robin-W,
-through the same files; read it first.
+A checklist for giving AutoSDV a sensor it does not support yet. Each step shows, as an
+example, how the **Seyond Robin-W** LiDAR is wired through the same file.
 
 In the paths below, `<kit>` is [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764) and `<car>` is
 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>`.
-
-## Requirements
-
-- the sensor, with its power, interface and data format known
-- a ROS 2 driver package, from the vendor or your own
 
 ## Integration Checklist
 
@@ -34,17 +28,29 @@ ros2 topic hz /<driver_topic>
 ros2 topic echo /<driver_topic> --once
 ```
 
+The Robin-W's driver is [`src/sensor_component/external/seyond_ros_driver/`](https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed). It
+publishes `sensor_msgs/PointCloud2` in the `PointXYZIRCAEDT` layout, whose per-point time
+offset lets the CUDA pipeline correct for the car's motion during a scan. Its network
+settings are in [LiDAR Sensors](./lidar.md).
+
 ### 2. Mounting Position
 
 Measure the sensor's position from `sensor_kit_base_link`: `x` forward, `y` left, `z` up,
-in metres. If its axes differ from x forward, y left, z up, work out the rotation too;
-see [Mounting Rotation](./integration-walkthrough.md#mounting-rotation).
+in metres. If the sensor's own axes differ, work out the rotation too. The Robin-W's do:
+
+| axis | Robin-W | ROS (REP-103) |
+|---|---|---|
+| X | up | forward |
+| Y | right | left |
+| Z | forward | up |
+
+A roll of 180° and a pitch of -90° turn one into the other; without them the cloud stands
+on end in RViz.
 
 ### 3. Calibration Entry
 
-Each car has its own calibration file. Add the sensor to **every** car's file and to
-`config/default`: the robot description is shared, so a car without the entry fails to
-start.
+Add the sensor to **every** car's calibration file and to `config/default`: the robot
+description is shared, so a car without the entry fails to start.
 
 **File**: `<car>/autosdv_sensor_kit/sensor_kit_calibration.yaml`
 
@@ -59,9 +65,13 @@ sensor_kit_base_link:
     yaw: 0.0
 ```
 
+Car B's Robin-W entry is `roll: 3.14159`, `pitch: -1.5708`, with the position still zero
+because it has not been measured on that car.
+
 ### 4. Robot Description
 
-**File**: `<kit>/autosdv_sensor_kit_description/urdf/sensor_kit.xacro`
+**File**: `<kit>/autosdv_sensor_kit_description/urdf/sensor_kit.xacro`, which creates the
+sensor's frame (`robin_w` for the Robin-W) from those six numbers:
 
 ```xml
 <joint name="your_sensor_joint" type="fixed">
@@ -87,7 +97,9 @@ sensor_kit_base_link:
 ### 5. Launch Entry
 
 **File**: `<kit>/autosdv_sensor_kit_launch/launch/<type>.launch.xml`, where `<type>` is
-`lidar`, `camera`, `imu` or `gnss`. For a LiDAR:
+`lidar`, `camera`, `imu` or `gnss`. It starts the driver of the selected model; for a
+LiDAR that is `lidar_model`, which comes from the car's `sensor_suite` (for example
+`robin_zed`):
 
 ```xml
 <group if="$(eval &quot;'$(var lidar_model)'=='your_sensor'&quot;)">
@@ -99,20 +111,23 @@ sensor_kit_base_link:
 ```
 
 The driver's `frame_id` must be the link name from step 4. The file runs inside the
-`/sensing/lidar` namespace, so a driver that publishes a relative topic `points` ends up
-on `/sensing/lidar/points`. Put the driver's own parameters in
-`<kit>/autosdv_sensor_kit_launch/config/`.
+`/sensing/lidar` namespace, so a relative topic `points` ends up on
+`/sensing/lidar/points`, and the Robin-W's `iv_points` on `/sensing/lidar/iv_points`. Put
+the driver's own parameters in `<kit>/autosdv_sensor_kit_launch/config/`.
 
 ### 6. Point Cloud Preprocessor
 
 LiDARs only. Autoware reads `/sensing/lidar/concatenated/pointcloud`, which the
-preprocessor makes from the raw topic, so it has to know that topic.
+preprocessor publishes in `base_link` from the raw topic it looks up by model.
 
 **File**: `<kit>/autosdv_sensor_kit_launch/launch/pointcloud_preprocessor.launch.py`
 
 ```python
 LIDAR_TOPICS = {
-    ...
+    "vlp32c": "/sensing/lidar/velodyne_points",
+    "vlp16": "/sensing/lidar/velodyne_points",
+    "cube1": "/sensing/lidar/bf_lidar/points_raw",
+    "robin-w": "/sensing/lidar/iv_points",
     "your_sensor": "/sensing/lidar/points",
 }
 ```

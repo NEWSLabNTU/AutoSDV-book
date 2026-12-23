@@ -195,7 +195,6 @@ plugins:
             Version Control: 版本控制
             Sensor Integration: 感測器整合
             Using Sensors: 使用感測器
-            Integration Walkthrough: 整合範例
             LiDAR Sensors: LiDAR 感測器
             Camera Sensors: 相機感測器
             IMU Sensors: IMU 感測器
@@ -377,4 +376,3 @@ nav:
       - Engage and Drive Debugging: guides/customizing/debugging.md
       - Extending Perception and Localization: guides/customizing/extending.md
     - Adding a Sensor: guides/sensor-integration/adding-sensor.md
-    - Integration Walkthrough: guides/sensor-integration/integration-walkthrough.md
