@@ -74,11 +74,5 @@ Arguments and values: [Sensor Selection](../../running/on-the-vehicle.md#sensor-
 
 The ZED publishes an image only while subscribed.
 
-## Related
-
-- Per sensor: [LiDAR](./lidar.md), [Camera](./camera.md), [IMU](./imu.md),
-  [GNSS](./gnss.md)
-- [Sensor Capability Matrix](../../reference/hardware/sensor-capability-matrix.md): LiDAR
-  models side by side
-- [Sensor Troubleshooting](./troubleshooting.md)
-- [Adding a Sensor](./adding-sensor.md)
+Per sensor: [LiDAR](./lidar.md), [Camera](./camera.md), [IMU](./imu.md), [GNSS](./gnss.md);
+faults: [Sensor Troubleshooting](./troubleshooting.md).

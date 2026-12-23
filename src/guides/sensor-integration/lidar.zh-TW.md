@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: lidar.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -17,6 +17,7 @@ Translation Metadata:
 | LiDAR 位址 | `172.168.1.10`（`launch/lidar.launch.xml` 中的 `robin_w_device_ip`），UDP 連接埠 8010 |
 | 電腦位址 | `172.168.1.100/24`，在 Jetson 的 `eno1` 上 |
 | 原始主題、座標系 | `/sensing/lidar/iv_points`、`robin_w` |
+| 水平視野 | 120°：驅動程式會丟棄 ±60° 以外的點 |
 | 設定 | `launch/seyond_robin_w.launch.xml` |
 
 ### 座標轉換
@@ -30,8 +31,6 @@ sensor_kit_base_link:
     pitch: -1.5708
     yaw: 0.0
 ```
-
-這個旋轉的說明見[整合範例](./integration-walkthrough.md)。
 
 ### Robin-W 驅動程式
 
@@ -47,14 +46,6 @@ systemctl is-active ptp4l phc2sys          # 兩者都應為：active
 ```
 
 LiDAR 開機約 2.5 分鐘後同步。它自己的 PTP 設定，以及一直無法同步時的處理：[`docs/guides/robin_w_ptp.md`]([[ autosdv_src ]]/docs/guides/robin_w_ptp.md)。
-
-### 垂直視野
-
-水平 120°：驅動程式會丟棄 ±60° 以外的點。垂直 **未經查證**：25° 與 70° 都曾被公布過，驅動程式也沒有設定限制。一份錄製就能確定，因為驅動程式會發佈每個點的仰角：
-
-```bash
-python3 scripts/sensor/inspect_rings.py <bag> --topic /sensing/lidar/iv_points
-```
 
 ## Velodyne VLP-16
 
@@ -80,7 +71,7 @@ python3 scripts/sensor/inspect_rings.py <bag> --topic /sensing/lidar/iv_points
 
 感測器在另一個位址時，請更改感測器的位址或 `sensor_ip`。
 
-隨附的 `vlp32c` 校正 yaw 為 -0.2210 rad（-12.66°），由重播推導而非量測（推導過程：[`docs/reports/cuda-ndt-coss-replay.md`]([[ autosdv_src ]]/docs/reports/cuda-ndt-coss-replay.md)）。它的位置沒有量測過。
+隨附的 `vlp32c` 校正（yaw -0.2210 rad）由重播推導而非量測；請量測你自己的感測器。
 
 ### Velodyne 驅動程式
 
@@ -96,10 +87,6 @@ python3 scripts/sensor/inspect_rings.py <bag> --topic /sensing/lidar/iv_points
 | 設定 | `config/cube1.param.yaml` |
 | 驅動程式 | `blickfeld_driver`，位於 [`src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/`]([[ autosdv_src ]]/src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5) |
 | 函式庫 | `./setup.sh --run --only blickfeld`；選擇這個步驟即表示接受該函式庫的授權條款 |
-
-!!! note
-
-    目前沒有車搭載 Cube1，因此它的啟動檔未經實機測試。
 
 ## 主機網路
 
@@ -149,4 +136,4 @@ ros2 launch nebula_ros velodyne_launch_all_hw.xml sensor_model:=VLP16 \
 
 ## 受限的視野
 
-掃描只有在含有結構的地方才能約束 NDT 姿態，而 Robin-W 與 Cube1 只看得到前方的錐形範圍。在走廊或建築物旁已經足夠；穿越空曠地面時，估計會倚賴 IMU 與輪速，在轉彎時最明顯。建圖也較困難，因為迴路閉合需要重疊的視野。參閱 [NDT 調校](../ndt-tuning.md)與[定位診斷](../localization-diagnostics.md)。
+Robin-W 與 Cube1 只看得到前方的錐形範圍。NDT 在走廊或建築物旁可以運作；穿越空曠地面時，姿態會倚賴 IMU 與輪速，在轉彎時最明顯，建圖時的迴路閉合也較困難。

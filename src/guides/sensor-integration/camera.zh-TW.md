@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: camera.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -64,8 +64,6 @@ ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）。`
 | `object_detection.max_range` | 20 m |
 | `object_detection.class.<class>.enabled` | people、vehicle、animal |
 | `object_detection.class.<class>.confidence_threshold` | 這三類皆為 40 |
-
-SDK 4 的名稱（`model`、`mc_people`、單一的 `confidence_threshold`）已不存在。
 
 ### 命名空間的變通做法
 

@@ -62,8 +62,6 @@ The driver loads these files in order, later overriding earlier:
 | `object_detection.class.<class>.enabled` | people, vehicle, animal |
 | `object_detection.class.<class>.confidence_threshold` | 40 for those three |
 
-The SDK 4 names (`model`, `mc_people`, a single `confidence_threshold`) no longer exist.
-
 ### Namespace Workaround
 
 The wrapper's `zed_camera.launch.py` ignores the namespace of an including XML launch

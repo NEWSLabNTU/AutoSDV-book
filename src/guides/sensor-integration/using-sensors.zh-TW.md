@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: using-sensors.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -75,9 +75,4 @@ just launch "vehicle_id:=car_a enable_zed_object_detection:=true"
 
 ZED 只在影像被訂閱時才發佈。
 
-## 相關頁面
-
-- 各感測器：[LiDAR](./lidar.md)、[相機](./camera.md)、[IMU](./imu.md)、[GNSS](./gnss.md)
-- [感測器能力對照表](../../reference/hardware/sensor-capability-matrix.md)：並排比較各款 LiDAR
-- [感測器疑難排解](./troubleshooting.md)
-- [新增感測器](./adding-sensor.md)
+各感測器：[LiDAR](./lidar.md)、[相機](./camera.md)、[IMU](./imu.md)、[GNSS](./gnss.md)；故障：[感測器疑難排解](./troubleshooting.md)。

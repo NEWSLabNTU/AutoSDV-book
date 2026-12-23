@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: sensor-capability-matrix.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -17,11 +17,11 @@ Translation Metadata:
 | `lidar_model` | `robin-w` | `vlp16` | `vlp32c` | `cube1` |
 | 類型 | 固態 | 旋轉式 | 旋轉式 | 固態 |
 | 水平視野 | 120° | 360° | 360° | 70° |
-| 垂直視野 | 未經查證：25° 或 70° | 30°，Hi-Res 版本為 20° | 40° | 30° |
+| 垂直視野 | | 30°，Hi-Res 版本為 20° | 40° | 30° |
 | 掃描線 | 192 | 16 | 32 | |
 | 距離 | 200 m | 設定為 300 m | 設定為 300 m | 150 m |
 
-「設定為」是參數檔的 `max_range`，不是量測值；其他距離與 Cube1 的視野是廠商數據。Robin-W 的垂直視野：[LiDAR 感測器](../../guides/sensor-integration/lidar.md#垂直視野)。
+「設定為」是參數檔的 `max_range`，不是量測值；其他距離與 Cube1 的視野是廠商數據。
 
 ## LiDAR 驅動程式輸出
 
@@ -40,10 +40,3 @@ Translation Metadata:
 | 去畸變，`pointcloud_backend:=cuda` | 是 | 是 | 是 | 否，啟動時拒絕 |
 | 供 `pose_source:=mcl` 使用的 2D 掃描 | 否 | 是 | 是 | 否 |
 
-## 依需求選擇
-
-| 你需要 | 使用 |
-|---|---|
-| 從頭到尾使用 CUDA 的感測與定位 | `robin-w`、`vlp16` 或 `vlp32c` |
-| 對佔據網格進行 2D MCL | `vlp16` 或 `vlp32c`，或一顆 2D LiDAR |
-| 用於建圖的全周視野 | `vlp16` 或 `vlp32c` |

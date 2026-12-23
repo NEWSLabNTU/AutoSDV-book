@@ -29,29 +29,16 @@ Every CUDA stage must load into one component container, `pointcloud_container`.
 `cuda_blackboard` passes an id naming a device pointer inside one process; a stage in
 another process finds nothing behind it. Hence each switch covers a whole stage.
 
-## Data Copies
-
-With both backends on `cuda`, the cloud still crosses between host and GPU three times:
-
-1. to the GPU at the sensing preprocessor's input (the drivers run on the CPU)
-2. to the host at the passthrough node that transforms the cloud to `base_link`
-3. to the host at the matcher's input (`cuda_ndt_matcher` is a separate process)
-
 ## Added Filters
 
 Autoware 1.5.0 lacks a standalone CUDA crop box and a CUDA random downsample. AutoSDV adds
 both in the submodule [`src/sensing/cuda_pointcloud_filters`](https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7), which skips itself without a
 CUDA toolkit. They are submitted upstream as
 [autoware_universe#13301](https://github.com/autowarefoundation/autoware_universe/pull/13301);
-the submodule goes once AutoSDV ships an Autoware release containing them. Fix bugs in the
-upstream branch first, then mirror them here.
+the submodule goes once AutoSDV ships an Autoware release containing them.
 
 ## Measurements
 
-| Switch | Result |
-|---|---|
-| `pose_source:=cuda_ndt` | 1.3-1.6 times as fast as the CPU matcher, 57 % less CPU on Jetson |
-| `localization_pointcloud_backend:=cuda` | same pose quality as the CPU chain, at 10 Hz; speed not measured |
-| `pointcloud_backend:=cuda` | not measured on AutoSDV |
-
+`pose_source:=cuda_ndt` is 1.3-1.6 times as fast as the CPU matcher, with 57 % less CPU on
+Jetson; `localization_pointcloud_backend:=cuda` gives the same pose quality as the CPU chain.
 Full data flow and measurements: [`docs/design/cuda-pipeline-data-flow.md`]([[ autosdv_src ]]/docs/design/cuda-pipeline-data-flow.md).

@@ -11,13 +11,12 @@ Configuration: [LiDAR Sensors](../../guides/sensor-integration/lidar.md); suites
 | `lidar_model` | `robin-w` | `vlp16` | `vlp32c` | `cube1` |
 | Type | solid-state | spinning | spinning | solid-state |
 | Horizontal field of view | 120° | 360° | 360° | 70° |
-| Vertical field of view | unverified: 25° or 70° | 30°, or 20° for the Hi-Res version | 40° | 30° |
+| Vertical field of view | | 30°, or 20° for the Hi-Res version | 40° | 30° |
 | Scan lines | 192 | 16 | 32 | |
 | Range | 200 m | 300 m as configured | 300 m as configured | 150 m |
 
 "As configured" is the parameter file's `max_range`, not a measurement; the other ranges and
-the Cube1's fields of view are vendor figures. The Robin-W's vertical field of view:
-[LiDAR Sensors](../../guides/sensor-integration/lidar.md#vertical-field-of-view).
+the Cube1's fields of view are vendor figures.
 
 ## LiDAR Driver Output
 
@@ -36,10 +35,3 @@ the Cube1's fields of view are vendor figures. The Robin-W's vertical field of v
 | Deskewing, `pointcloud_backend:=cuda` | yes | yes | yes | no, refused at launch |
 | 2-D scan for `pose_source:=mcl` | no | yes | yes | no |
 
-## Selection by Requirement
-
-| You need | Use |
-|---|---|
-| CUDA sensing and localization end to end | `robin-w`, `vlp16` or `vlp32c` |
-| 2-D MCL against an occupancy grid | `vlp16` or `vlp32c`, or a 2-D LiDAR |
-| a view all around, for mapping | `vlp16` or `vlp32c` |

@@ -14,6 +14,7 @@ otherwise.
 | LiDAR address | `172.168.1.10` (`robin_w_device_ip` in `launch/lidar.launch.xml`), UDP port 8010 |
 | Computer address | `172.168.1.100/24`, on `eno1` on the Jetson |
 | Raw topic, frame | `/sensing/lidar/iv_points`, `robin_w` |
+| Horizontal field of view | 120°: the driver discards points outside ±60° |
 | Settings | `launch/seyond_robin_w.launch.xml` |
 
 ### Coordinate Transformation
@@ -28,8 +29,6 @@ sensor_kit_base_link:
     pitch: -1.5708
     yaw: 0.0
 ```
-
-The rotation is explained in [Integration Walkthrough](./integration-walkthrough.md).
 
 ### Robin-W Driver
 
@@ -50,16 +49,6 @@ systemctl is-active ptp4l phc2sys          # both: active
 
 The LiDAR synchronizes about 2.5 minutes after power-on. Its own PTP settings, and what to
 do when it never synchronizes: [`docs/guides/robin_w_ptp.md`]([[ autosdv_src ]]/docs/guides/robin_w_ptp.md).
-
-### Vertical Field of View
-
-Horizontally 120°: the driver discards points outside ±60°. Vertically **unverified**: 25°
-and 70° have both been published, and the driver sets no limit. A recording settles it, as
-the driver publishes each point's elevation:
-
-```bash
-python3 scripts/sensor/inspect_rings.py <bag> --topic /sensing/lidar/iv_points
-```
 
 ## Velodyne VLP-16
 
@@ -88,9 +77,8 @@ elevation off by a third or more.
 
 For a unit at another address, change the sensor's address or `sensor_ip`.
 
-The shipped `vlp32c` calibration yaw, -0.2210 rad (-12.66°), was derived from a replay, not
-measured (working: [`docs/reports/cuda-ndt-coss-replay.md`]([[ autosdv_src ]]/docs/reports/cuda-ndt-coss-replay.md)).
-Its position is not measured.
+The shipped `vlp32c` calibration (yaw -0.2210 rad) was derived from a replay, not measured;
+measure your own unit's.
 
 ### Velodyne Driver
 
@@ -107,10 +95,6 @@ publishes `PointXYZIRCAEDT`.
 | Settings | `config/cube1.param.yaml` |
 | Driver | `blickfeld_driver`, in [`src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/`]([[ autosdv_src ]]/src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5) |
 | Library | `./setup.sh --run --only blickfeld`; selecting the step accepts the library's licence |
-
-!!! note
-
-    No current car carries a Cube1, so its launch file is untested on hardware.
 
 ## Host Network
 
@@ -168,8 +152,6 @@ enabling it there. See
 
 ## Restricted Field of View
 
-A scan constrains the NDT pose only where it contains structure, and the Robin-W and Cube1
-see only a forward cone. That suffices in a corridor or beside buildings; across open
-ground the estimate leans on the IMU and wheel speed, most visibly in turns. Mapping is
-harder too, since closing a loop needs overlapping views. See [NDT Tuning](../ndt-tuning.md) and
-[Localization Diagnostics](../localization-diagnostics.md).
+The Robin-W and Cube1 see only a forward cone. NDT works in a corridor or beside
+buildings; across open ground the pose leans on the IMU and wheel speed, most visibly in
+turns, and closing a mapping loop is harder.

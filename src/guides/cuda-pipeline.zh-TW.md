@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: cuda-pipeline.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -30,24 +30,11 @@ just launch "vehicle_id:=car_b pointcloud_backend:=cuda localization_pointcloud_
 
 每個 CUDA 階段都必須載入同一個組件容器 `pointcloud_container`。`cuda_blackboard` 傳遞的 id 指向某一個行程內的裝置指標；另一個行程中的階段會發現它背後什麼都沒有。因此每個開關涵蓋一整個階段。
 
-## 資料複製
-
-兩個後端都設為 `cuda` 時，點雲仍會在主機與 GPU 之間跨越三次：
-
-1. 在感測前處理器的輸入端複製到 GPU（驅動程式在 CPU 上執行）
-2. 在把點雲轉換到 `base_link` 的直通節點複製到主機
-3. 在匹配器的輸入端複製到主機（`cuda_ndt_matcher` 是另一個行程）
-
 ## 新增的濾波器
 
-Autoware 1.5.0 沒有獨立的 CUDA 裁切盒與 CUDA 隨機降採樣。AutoSDV 在子模組 [`src/sensing/cuda_pointcloud_filters`](https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7) 中加入兩者，沒有 CUDA 工具鏈時會自行略過。它們已提交到上游 [autoware_universe#13301](https://github.com/autowarefoundation/autoware_universe/pull/13301)；AutoSDV 隨附含有它們的 Autoware 版本後，子模組就會移除。請先在上游分支修正錯誤，再同步到這裡。
+Autoware 1.5.0 沒有獨立的 CUDA 裁切盒與 CUDA 隨機降採樣。AutoSDV 在子模組 [`src/sensing/cuda_pointcloud_filters`](https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7) 中加入兩者，沒有 CUDA 工具鏈時會自行略過。它們已提交到上游 [autoware_universe#13301](https://github.com/autowarefoundation/autoware_universe/pull/13301)；AutoSDV 隨附含有它們的 Autoware 版本後，子模組就會移除。
 
 ## 量測結果
 
-| 開關 | 結果 |
-|---|---|
-| `pose_source:=cuda_ndt` | 速度是 CPU 匹配器的 1.3-1.6 倍，在 Jetson 上的 CPU 用量少 57 % |
-| `localization_pointcloud_backend:=cuda` | 姿態品質與 CPU 鏈相同，10 Hz；速度未量測 |
-| `pointcloud_backend:=cuda` | 未在 AutoSDV 上量測 |
-
+`pose_source:=cuda_ndt` 的速度是 CPU 匹配器的 1.3-1.6 倍，在 Jetson 上的 CPU 用量少 57 %；`localization_pointcloud_backend:=cuda` 的姿態品質與 CPU 鏈相同。
 完整的資料流與量測結果：[`docs/design/cuda-pipeline-data-flow.md`]([[ autosdv_src ]]/docs/design/cuda-pipeline-data-flow.md)。
