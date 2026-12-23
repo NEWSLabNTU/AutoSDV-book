@@ -19,7 +19,7 @@ This is what [step 1](./01-first-run.md) ran for you.
 
 ## Requirements
 
-**The map is already there.** `data/COSS-map-planning` is committed to the
+**The map is already there.** [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning) is committed to the
 repository, so cloning it gave you the point cloud, the lanelet2 map and the
 occupancy grid. Nothing to download, nothing to configure.
 

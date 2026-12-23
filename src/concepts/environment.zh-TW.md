@@ -65,7 +65,7 @@ AutoSDV 在儲存庫根目錄附了一個 `.envrc` 檔案。
 從此以後，在任何終端機進入 `~/AutoSDV` 都會載入這三層，並且同時設定：
 
 - **中介軟體**：`RMW_IMPLEMENTATION` 設為 CycloneDDS，並使用儲存庫的
-  `cyclonedds.xml`，讓 ROS 2 的流量留在這台電腦上；
+  [`cyclonedds.xml`]([[ autosdv_src ]]/cyclonedds.xml)，讓 ROS 2 的流量留在這台電腦上；
 - **CUDA 工具鏈**：加入 `PATH`，供 GPU 套件使用。
 
 第一次 `just build` 之後，direnv 會注意到新的 `install/setup.bash` 並自行重新

@@ -11,7 +11,7 @@ Translation Metadata:
 `ros2 topic hz` 告訴你某個主題正在發佈。它不會告訴你上面那個姿態是對的，而定位典型的
 失敗，正是一套持續發佈著自信卻錯誤姿態的系統。
 
-AutoSDV 在 `scripts/testing/localization/` 中提供十九個腳本，另有兩個在它的 `mapcheck/`
+AutoSDV 在 [`scripts/testing/localization/`]([[ autosdv_src ]]/scripts/testing/localization) 中提供十九個腳本，另有兩個在它的 `mapcheck/`
 子目錄下，回答 `ros2` 無法回答的問題。
 本頁說明每個腳本回答什麼、以及它是為哪個問題而存在。至於拿到答案後要做什麼，見
 [NDT 調校](./ndt-tuning.md)。
@@ -312,4 +312,4 @@ python3 scripts/testing/localization/mapcheck/map_agreement.py --run <run_dir>
 - [地圖](./maps.md)：在怪罪匹配器之前先驗證地圖
 - [執行時檢視](../concepts/inspecting.md)：這些工具所建立於其上的通用 `ros2` 工具
 - 這些腳本自己的參考文件是儲存庫中的
-  [`scripts/testing/localization/README.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/main/scripts/testing/localization/README.md)
+  [`scripts/testing/localization/README.md`]([[ autosdv_src ]]/scripts/testing/localization/README.md)

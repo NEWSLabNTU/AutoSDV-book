@@ -18,7 +18,7 @@ Translation Metadata:
 **AutoSDV 不是這樣做的。** Autoware 以 **Debian 套件**的形式安裝到
 `/opt/autoware/1.5.0`。你的磁碟上沒有 Autoware 的原始碼樹，機器上也不會編譯任何
 Autoware 的程式碼：在 Orin 上從原始碼建置要花掉數小時，那不該由學生或車輛整合
-人員來付出。相對地，你使用的是已經替你建好的版本，它鎖定在 `versions.yaml`。
+人員來付出。相對地，你使用的是已經替你建好的版本，它鎖定在 [`versions.yaml`]([[ autosdv_src ]]/versions.yaml)。
 
 **但 AutoSDV 本身仍然要編譯。** `src/` 底下的一切都是一個 colcon 工作空間，
 由 `just build` 建置。

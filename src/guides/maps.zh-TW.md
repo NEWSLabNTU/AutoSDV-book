@@ -39,7 +39,7 @@ just launch "vehicle_id:=car_b map_path:=data/my_site"
 可以是局部的（`Local`），但整個目錄裡的每個檔案都必須是同一個。
 
 這也是為什麼一個目錄裝的東西比它的名字所暗示的還多。
-`data/COSS-map-planning` 聽起來像是一張規劃用地圖，但它四樣都有：
+[`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning) 聽起來像是一張規劃用地圖，但它四樣都有：
 
 ```text
 data/COSS-map-planning/
@@ -250,4 +250,4 @@ just map grid-from-bag <bag> <map_dir>
 - [定位方法](./localization-methods.md)
 - [指令參考](../reference/commands.md)：每一個 `just map` recipe
 - [NDT 調校](./ndt-tuning.md)：在地圖已經存在、NDT 已經跑在上面之後
-- 儲存庫中的 `docs/design/map-handling-per-localization-method.md`
+- 儲存庫中的 [`docs/design/map-handling-per-localization-method.md`]([[ autosdv_src ]]/docs/design/map-handling-per-localization-method.md)

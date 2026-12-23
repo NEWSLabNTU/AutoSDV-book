@@ -22,17 +22,17 @@ Translation Metadata:
 | `just tool controller` | 收到命令時 | 發佈速度、輪胎角度與檔位的鍵盤視窗 |
 | `just control straight` | 是 | 以 0.8 m/s 重播約 10 m 的直線，然後停止 |
 | `just control circle` | 是 | 以 0.6 m/s 與 15° 輪胎角度重播約一圈，然後停止 |
-| `scripts/control/keyboard_pwm_control.py` | 直接 | 用鍵盤設定原始的馬達與轉向 PWM，不需要 ROS |
-| `scripts/testing/speed_control/run_trial.sh` | 直接 | 執行有防護的速度步階測試並記錄 |
+| [`scripts/control/keyboard_pwm_control.py`]([[ autosdv_src ]]/scripts/control/keyboard_pwm_control.py) | 直接 | 用鍵盤設定原始的馬達與轉向 PWM，不需要 ROS |
+| [`scripts/testing/speed_control/run_trial.sh`]([[ autosdv_src ]]/scripts/testing/speed_control/run_trial.sh) | 直接 | 執行有防護的速度步階測試並記錄 |
 | `just waypoint steer-hold` | 是 | 車子緩慢行駛時，把轉向保持在固定的偏移量 |
 | `just waypoint steer-fit` | 否 | 由量測到的圓計算轉向比例 |
 | `just calibration vehicle car_b` | 收到命令時 | 啟動不含規劃器的車輛堆疊，供速度步階使用 |
 | `just calibration speed-steps` | 執行 `just waypoint engage` 之後 | 經由正常的命令路徑下達速度步階（0、0.3、0.6、0 m/s） |
 | `just calibration record` | 否 | 把馬達擬合所需的資料錄到 `rosbags/calibration_<time>` |
 | `just calibration fit-motor` | 否 | 由該錄製檔擬合馬達的死區、增益與時間常數 |
-| `scripts/testing/speed_control/hall_edges.py` | 否 | 計算霍爾感測器的邊緣數並量測其寬度 |
-| `scripts/control/gpio_read.py` | 否 | 即時顯示霍爾感測器腳位的電位與邊緣 |
-| `scripts/control/gpio_speed.py` | 否 | 不需要 ROS 即可顯示輪速 |
+| [`scripts/testing/speed_control/hall_edges.py`]([[ autosdv_src ]]/scripts/testing/speed_control/hall_edges.py) | 否 | 計算霍爾感測器的邊緣數並量測其寬度 |
+| [`scripts/control/gpio_read.py`]([[ autosdv_src ]]/scripts/control/gpio_read.py) | 否 | 即時顯示霍爾感測器腳位的電位與邊緣 |
+| [`scripts/control/gpio_speed.py`]([[ autosdv_src ]]/scripts/control/gpio_speed.py) | 否 | 不需要 ROS 即可顯示輪速 |
 | `just tool plotjuggler` | 否 | 啟動 PlotJuggler，用於即時主題與 CSV 檔案 |
 | `just tool preflight` | 否 | 檢查執行中的堆疊，並指出是什麼讓它無法接合自動駕駛或移動 |
 | `just tool tui` | 收到命令時 | 終端機監控程式，可顯示姿態與速度、設定路線並接合自動駕駛 |
@@ -54,7 +54,7 @@ Translation Metadata:
 | `x`、`c`、`v` | 檔位 DRIVE、REVERSE、PARK |
 | `z` | 閘門模式 AUTO 或 EXTERNAL |
 
-步進量與上限位於 `src/vehicle/control_test/config/keyboard_control.yaml`。目標速度 **在你放開按鍵後仍會保持**：請按 Space 停止。這個視窗有兩種輸出預設：
+步進量與上限位於 [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml)。目標速度 **在你放開按鍵後仍會保持**：請按 Space 停止。這個視窗有兩種輸出預設：
 
 | 預設 | 發佈到 | 搭配使用 |
 |---|---|---|
@@ -63,7 +63,7 @@ Translation Metadata:
 
 ### 軌跡重播
 
-`just control straight` 與 `just control circle` 會發佈 `src/vehicle/control_test/trajectories/` 中依時間排定的曲線。請先啟動 `just control basic`。重播沒有距離、超速或失速的防護，唯一的限制就是曲線自己的速度。結束時會印出速度誤差的均方值。
+`just control straight` 與 `just control circle` 會發佈 [`src/vehicle/control_test/trajectories/`]([[ autosdv_src ]]/src/vehicle/control_test/trajectories) 中依時間排定的曲線。請先啟動 `just control basic`。重播沒有距離、超速或失速的防護，唯一的限制就是曲線自己的速度。結束時會印出速度誤差的均方值。
 
 ### 原始 PWM 鍵盤工具
 

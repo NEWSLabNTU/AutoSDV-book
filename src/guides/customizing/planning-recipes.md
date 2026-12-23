@@ -15,8 +15,8 @@ Each recipe names the file to edit. They are in two places, and
 
 | file | folder |
 |---|---|
-| `velocity_smoother`, `trajectory_checker`, `goal_planner` `.param.yaml` | `src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`, the car's own values (a submodule) |
-| `obstacle_stop`, `static_obstacle_avoidance` `.param.yaml` | `src/launcher/autosdv_launch/config/planning/`, Autoware's values |
+| `velocity_smoother`, `trajectory_checker`, `goal_planner` `.param.yaml` | [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning), the car's own values (a submodule) |
+| `obstacle_stop`, `static_obstacle_avoidance` `.param.yaml` | [`src/launcher/autosdv_launch/config/planning/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/planning), Autoware's values |
 
 Parameters are read when a node starts: edit, then restart the stack. `ros2 param set` on a running node changed the
 result for some parameters and not for others; do not rely on it.
@@ -52,7 +52,7 @@ curvature limits:
 | layer | where it is set | when it applies |
 |---|---|---|
 | per-lanelet `speed_limit` | the map (`lanelet2_map.osm`) | at launch |
-| overall limit | `src/planning/autosdv_speed_limit/config/speed_limit.yaml`, `max_speed_kmh` (at most 10), published on `/planning/scenario_planning/max_velocity_default` | within about a second of saving |
+| overall limit | [`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml), `max_speed_kmh` (at most 10), published on `/planning/scenario_planning/max_velocity_default` | within about a second of saving |
 | velocity smoother | `velocity_smoother.param.yaml` | at launch |
 
 `autosdv.launch.yaml` starts the overall limit's node (off with `use_speed_limit:=false`). The
@@ -166,7 +166,7 @@ ros2 service call /api/operation_mode/change_to_autonomous autoware_adapi_v1_msg
 
 Replace `X`, `Y`, `QZ`, `QW` with numbers; the [ladder's](debugging.md#engage-failure-ladder)
 state topics say when each step has taken effect. For Python,
-`scripts/testing/rc_sim/smoke.py` makes the route and engage calls and waits on the
+[`scripts/testing/rc_sim/smoke.py`]([[ autosdv_src ]]/scripts/testing/rc_sim/smoke.py) makes the route and engage calls and waits on the
 state topics.
 
 **Further reading.** F. Poggenhans et al., "Lanelet2: A high-definition map framework for

@@ -58,7 +58,7 @@ Translation Metadata:
 
 ### COSS Park 地圖與錄製資料
 
-兩種模擬使用同一個場地：**COSS Park**，位於 `data/COSS-map-planning`。別被目錄名稱誤導：它同時包含道路網、點雲地圖 *以及* 一張佔據網格，而每種模擬各用其中一種。[第 5 章](./05-map-and-rosbag.md)會打開它來看。
+兩種模擬使用同一個場地：**COSS Park**，位於 [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning)。別被目錄名稱誤導：它同時包含道路網、點雲地圖 *以及* 一張佔據網格，而每種模擬各用其中一種。[第 5 章](./05-map-and-rosbag.md)會打開它來看。
 
 錄製資料是在那裡實際行駛的 157 秒。在你觀看之前值得知道：**車輛在前 116 秒是停著的**，接著行駛 41 秒，最高 1.58 m/s。兩分鐘的靜止車輛是正確的行為，不是壞掉的重播。
 

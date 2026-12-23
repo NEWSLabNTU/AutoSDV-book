@@ -14,7 +14,7 @@ Translation Metadata:
 
 ## 進入點：`autosdv_launch`
 
-執行 AutoSDV 的每一種方式都從同一個套件開始：`src/launcher/autosdv_launch`。它的 `launch/` 資料夾存放進入點檔案：
+執行 AutoSDV 的每一種方式都從同一個套件開始：[`src/launcher/autosdv_launch`]([[ autosdv_src ]]/src/launcher/autosdv_launch)。它的 `launch/` 資料夾存放進入點檔案：
 
 | 進入點啟動檔 | 啟動什麼 | 由誰使用 |
 |---|---|---|
@@ -47,8 +47,8 @@ Translation Metadata:
 
 Autoware 以名為 `tier4_<component>_component.launch.xml` 的檔案啟動每個組件，這些檔案來自它的啟動套件 `autoware_launch`。AutoSDV 帶有整個套件的複本：`autosdv_launch/launch/` 與 `autosdv_launch/config/` 在相同的路徑上有相同的檔案。所以，若要找出是什麼啟動了某個組件，或由哪個檔案設定它，請看 `autosdv_launch`；[Autoware 文件](https://autowarefoundation.github.io/autoware-documentation/main/)描述的是同樣的配置方式。
 
-- **AutoSDV 的修改都有標記。**修改過的檔案以一行註解開頭，寫明 Autoware 的檔案與修改內容。`scripts/launch/diff-autoware-launch.sh` 會列出修改過、未修改與新增的檔案。
-- **組件背後的節點是 Autoware 的。**每個組件檔案都引入一個來自 `/opt/autoware/1.5.0` 的套件，例如 `tier4_planning_launch`。定位是例外：`tier4_localization_launch` 是 AutoSDV 的，位於 `src/localization/`，因為它加入了 `cuda_ndt` 與 `mcl`。
+- **AutoSDV 的修改都有標記。**修改過的檔案以一行註解開頭，寫明 Autoware 的檔案與修改內容。[`scripts/launch/diff-autoware-launch.sh`]([[ autosdv_src ]]/scripts/launch/diff-autoware-launch.sh) 會列出修改過、未修改與新增的檔案。
+- **組件背後的節點是 Autoware 的。**每個組件檔案都引入一個來自 `/opt/autoware/1.5.0` 的套件，例如 `tier4_planning_launch`。定位是例外：`tier4_localization_launch` 是 AutoSDV 的，位於 [`src/localization/`]([[ autosdv_src ]]/src/localization)，因為它加入了 `cuda_ndt` 與 `mcl`。
 - **車輛的硬體以名稱接入。**Autoware 以 `<sensor_model>_launch` 尋找感測器套件，以 `<vehicle_model>_launch` 尋找車輛；AutoSDV 的是 `autosdv_sensor_kit_launch` 與 `autosdv_vehicle_launch`，由該車的預設組態選定。
 - **規劃的數值跟隨車輛。**對七個規劃檔，規劃組件會先查看車輛的描述套件 `autosdv_vehicle_description/config/planning/`，找不到才用 `autosdv_launch/config/planning/`。前者存放的是適合無法倒車的小型車的數值。只要 `vehicle_model` 是 `autosdv_vehicle` 就會套用：在每台車上與每種模擬器中都是如此。
 

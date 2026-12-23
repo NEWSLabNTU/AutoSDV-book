@@ -14,7 +14,7 @@ just launch "vehicle_id:=car_b perception_preset:=camera_lidar_fusion use_traffi
 | `localization_preset` | `default` | `config/localization/preset/<name>_preset.yaml` |
 | `vehicle_id` | *(required)* | the car's `autosdv.preset.yaml`; see [Per-Car Defaults](sensor-integration/using-sensors.md#per-car-defaults) |
 
-`config/` is in `src/launcher/autosdv_launch/`.
+`config/` is in [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch).
 
 ## Perception Presets
 

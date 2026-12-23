@@ -18,7 +18,7 @@ GNSS 接收器的設定。每台車的 GNSS 預設都是關閉的；以 `use_gns
 
 `autoware_gnss_poser` 會把定位解轉成地圖座標系中的姿態，發佈在 `/sensing/gnss/pose` 與 `/sensing/gnss/pose_with_covariance`。
 
-啟動檔是 `src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/` 中的 `gnss.launch.xml` 與 `ntrip.launch.xml`。
+啟動檔是 [`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch/launch) 中的 `gnss.launch.xml` 與 `ntrip.launch.xml`。
 
 ## u-blox ZED-F9R
 

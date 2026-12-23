@@ -12,7 +12,7 @@ more in `colcon build`.
 into `/opt/autoware/1.5.0`. There is no Autoware source tree on your disk and
 nothing of Autoware is compiled on your machine: a source build on an Orin
 costs hours that a student or a vehicle integrator should not pay. In exchange
-you take the version that was built for you, pinned in `versions.yaml`.
+you take the version that was built for you, pinned in [`versions.yaml`]([[ autosdv_src ]]/versions.yaml).
 
 **AutoSDV itself is still compiled.** Everything under `src/` is a colcon
 workspace and `just build` builds it.

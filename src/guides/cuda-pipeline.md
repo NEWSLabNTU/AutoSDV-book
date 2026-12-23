@@ -43,7 +43,7 @@ With both backends on `cuda`, the cloud still crosses between host and GPU three
 ## Added Filters
 
 Autoware 1.5.0 has no standalone CUDA crop box and no CUDA random downsample. AutoSDV adds
-both in the submodule `src/sensing/cuda_pointcloud_filters`, which skips itself when no
+both in the submodule [`src/sensing/cuda_pointcloud_filters`](https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7), which skips itself when no
 CUDA toolkit is found.
 
 They are submitted upstream as
@@ -59,5 +59,5 @@ a bug in the upstream branch first, then mirror it here.
 | `localization_pointcloud_backend:=cuda` | same pose quality as the CPU chain, at 10 Hz. Speed not measured |
 | `pointcloud_backend:=cuda` | not measured on AutoSDV |
 
-The full data flow and the measurements are in `docs/design/cuda-pipeline-data-flow.md` in
+The full data flow and the measurements are in [`docs/design/cuda-pipeline-data-flow.md`]([[ autosdv_src ]]/docs/design/cuda-pipeline-data-flow.md) in
 the AutoSDV repository.

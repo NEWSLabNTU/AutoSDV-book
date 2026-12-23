@@ -21,8 +21,8 @@ Translation Metadata:
 
 ## 自動設定的內容
 
-在繼續之前，請了解 `./setup.sh` 已安裝的內容。權威的清單是步驟註冊表本身，
-也就是 `setup/autosdv_setup/registry.py`；`./setup.sh --list` 會把它印出來，
+在繼續之前，請了解 [`./setup.sh`]([[ autosdv_src ]]/setup.sh) 已安裝的內容。權威的清單是步驟註冊表本身，
+也就是 [`setup/autosdv_setup/registry.py`]([[ autosdv_src ]]/setup/autosdv_setup/registry.py)；`./setup.sh --list` 會把它印出來，
 每個步驟都附上理由。摘要如下：
 
 - ROS 2 Humble (`ros-humble-desktop`) 與開發工具 (colcon、rosdep、vcstool)
@@ -54,7 +54,7 @@ TensorRT 引擎預先編譯，以及 TurboVNC/VirtualGL。
 
 !!! warning "請完全對上被鎖定的版本"
 
-    AutoSDV 的版本鎖定記錄在儲存庫根目錄的 `versions.yaml`：
+    AutoSDV 的版本鎖定記錄在儲存庫根目錄的 [`versions.yaml`]([[ autosdv_src ]]/versions.yaml)：
 
     ```bash
     ./scripts/version/get-version.sh autoware.version   # 1.5.0

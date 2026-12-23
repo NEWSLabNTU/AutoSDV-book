@@ -4,7 +4,7 @@ A checklist for giving AutoSDV a sensor it does not support yet. The
 [Integration Walkthrough](./integration-walkthrough.md) follows one sensor, the Robin-W,
 through the same files; read it first.
 
-In the paths below, `<kit>` is `src/sensor_kit/autosdv_sensor_kit_launch` and `<car>` is
+In the paths below, `<kit>` is [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764) and `<car>` is
 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>`.
 
 ## Requirements

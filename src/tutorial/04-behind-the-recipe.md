@@ -104,7 +104,7 @@ and it is faster than launching to find out.
 just demo run
 ```
 
-The recipe is `demo/justfile`, which calls `demo/scripts/run-coss-ndt.sh`. Its
+The recipe is [`demo/justfile`]([[ autosdv_src ]]/demo/justfile), which calls [`demo/scripts/run-coss-ndt.sh`]([[ autosdv_src ]]/demo/scripts/run-coss-ndt.sh). Its
 core is this:
 
 ```bash

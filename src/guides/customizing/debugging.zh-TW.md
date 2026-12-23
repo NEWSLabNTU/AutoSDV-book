@@ -35,10 +35,10 @@ Translation Metadata:
 | `play_log/latest/node/<name>/{out,err,cmdline}` | 事後查看節點的輸出與命令列 |
 | `just tool preflight` | 讀取執行中的堆疊並逐步走過下方的階梯，每一步顯示 PASS / WARN / FAIL 與提示；只要有任何 FAIL 就以 1 結束。它只讀取：不呼叫服務，也不發佈任何東西。`--window 5` 會取樣頻率 5 s，而不是 3 s |
 | `just tool rviz` | 在第二個終端機以 AutoSDV 的版面開啟 RViz |
-| `just tool tui` | 終端機監控器：定位、路線、操作模式、姿態、速度、NDT 統計；能使用 `scripts/testing/drive/poses.json` 中的姿態來初始化、設定路線與啟用自動駕駛 |
+| `just tool tui` | 終端機監控器：定位、路線、操作模式、姿態、速度、NDT 統計；能使用 [`scripts/testing/drive/poses.json`]([[ autosdv_src ]]/scripts/testing/drive/poses.json) 中的姿態來初始化、設定路線與啟用自動駕駛 |
 | `just tool plotjuggler` | 把主題對時間作圖 |
-| `scripts/testing/localization/` | NDT 診斷，即時與離線；它的 `README.md` 說明每個數字的意義 |
-| AutoSDV 的 `docs/guides/mrm_troubleshooting.md` | 緊急停車（MRM）：原因，以及閱讀日誌的流程 |
+| [`scripts/testing/localization/`]([[ autosdv_src ]]/scripts/testing/localization) | NDT 診斷，即時與離線；它的 [`README.md`]([[ autosdv_src ]]/README.md) 說明每個數字的意義 |
+| AutoSDV 的 [`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) | 緊急停車（MRM）：原因，以及閱讀日誌的流程 |
 
 ![play_launch 網頁介面](../../figures/guides/customizing/play-launch-webui.webp)
 
@@ -83,7 +83,7 @@ Translation Metadata:
 | 工作站上沒有任何節點啟動 | `net.core.rmem_max` 對 DDS 設定檔來說太小 | `sysctl net.core.rmem_max` |
 | 第二個終端機看不到主題 | 兩個終端機使用不同的中介軟體 | 在兩邊執行 `echo $RMW_IMPLEMENTATION`；進入複製目錄，讓 direnv 設定它 |
 | 在有迴轉的路線上，車輛進入自動駕駛後不久就停住不再走；診斷指出 `trajectory_validation_relative_angle` | 速度平滑器稀疏的重新取樣把迴轉變成弦線（已在 RC 規劃檔中修正；換用另一個 `vehicle_model` 時會回到 Autoware 的數值） | [迴轉](planning-recipes.md#路線迴轉與-ad-api-腳本) |
-| 轉向看起來無力，轉彎比規劃的更寬 | 預設的 `tire_angle_to_steer_ratio` 在 0.05 rad 就讓伺服飽和；每台車都需要在自己的 `actuator.param.yaml` 中有量測得到的數值 | AutoSDV 的 `docs/known-config-defects.md` §8 |
-| ZED 節點停在 `CAMERA OPENING` | `DISPLAY` 是空的或已失效 | AutoSDV 的 `docs/guides/zed_camera.md` |
+| 轉向看起來無力，轉彎比規劃的更寬 | 預設的 `tire_angle_to_steer_ratio` 在 0.05 rad 就讓伺服飽和；每台車都需要在自己的 `actuator.param.yaml` 中有量測得到的數值 | AutoSDV 的 [`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md) §8 |
+| ZED 節點停在 `CAMERA OPENING` | `DISPLAY` 是空的或已失效 | AutoSDV 的 [`docs/guides/zed_camera.md`]([[ autosdv_src ]]/docs/guides/zed_camera.md) |
 | 第一次啟動要花好幾分鐘，或感知引擎每次啟動都重新建置 | 缺少 TensorRT 引擎，或模型目錄不可寫入 | `just setup-autoware-data`，然後 `just build-engines` |
 | 對執行中的堆疊編輯參數沒有效果 | 參數在啟動時讀取 | 重新啟動堆疊（速限檔是唯一的例外） |

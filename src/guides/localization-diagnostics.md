@@ -4,7 +4,7 @@
 on it is right, and localization's characteristic failure is a stack that keeps
 publishing a confident pose that is wrong.
 
-AutoSDV ships nineteen scripts in `scripts/testing/localization/`, plus two more
+AutoSDV ships nineteen scripts in [`scripts/testing/localization/`]([[ autosdv_src ]]/scripts/testing/localization), plus two more
 under its `mapcheck/` subdirectory, that answer the questions `ros2` cannot.
 This page says what each one answers and which question it is for. For what to
 do with the answers, see [NDT Tuning](./ndt-tuning.md).
@@ -362,5 +362,5 @@ several observer poses:
 - [Runtime Inspection](../concepts/inspecting.md): the generic `ros2`
   tools these sit on top of
 - The scripts' own reference is
-  [`scripts/testing/localization/README.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/main/scripts/testing/localization/README.md)
+  [`scripts/testing/localization/README.md`]([[ autosdv_src ]]/scripts/testing/localization/README.md)
   in the repository

@@ -37,7 +37,7 @@ git submodule update --init --recursive
 
 ## 子模組檢視
 
-讓我們以 `src/sensor_kit/autosdv_sensor_kit_launch` 子模組為例進行檢查。開啟 `.gitmodules`，您可以看到下方的區段。它告訴我們子模組的目錄位置以及上游 URL。
+讓我們以 [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764) 子模組為例進行檢查。開啟 `.gitmodules`，您可以看到下方的區段。它告訴我們子模組的目錄位置以及上游 URL。
 
 ```
 [submodule "src/sensor_kit/autosdv_sensor_kit_launch"]

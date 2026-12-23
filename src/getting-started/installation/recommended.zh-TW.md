@@ -126,7 +126,7 @@ source install/setup.bash               # 第一次建置之後
 相依套件就是在這兩行裡解析的，見
 [環境設定](../../concepts/environment.md)。
 
-### 命令列上的 `setup.sh`
+### 命令列上的 [`setup.sh`]([[ autosdv_src ]]/setup.sh)
 
 ```bash
 ./setup.sh --status                      # 裝了什麼，會實際檢查機器

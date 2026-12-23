@@ -44,7 +44,7 @@ Translation Metadata:
 | 舒適停車 | operator 在 `/planning/scenario_planning/max_velocity_candidates` 上發佈速度限制，由規劃器減速 |
 | 緊急停車 | operator 發佈 `/system/emergency/control_cmd`，由 `vehicle_cmd_gate` 轉送。致動器也會讀取 `/system/fail_safe/mrm_state`，並直接據此煞車 |
 
-診斷圖是一組 YAML 檔案，位於 `src/launcher/autosdv_launch/config/system/diagnostics/`：
+診斷圖是一組 YAML 檔案，位於 [`src/launcher/autosdv_launch/config/system/diagnostics/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/system/diagnostics)：
 
 | 啟動 | 診斷圖 |
 |---|---|
@@ -99,7 +99,7 @@ Translation Metadata:
 
 ## 參數位置
 
-實際生效的 MRM 參數採用 Autoware 的值，位於 `src/launcher/autosdv_launch/config/system/`：
+實際生效的 MRM 參數採用 Autoware 的值，位於 [`src/launcher/autosdv_launch/config/system/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/system)：
 
 - `mrm_handler/mrm_handler.param.yaml`
 - `mrm_emergency_stop_operator/mrm_emergency_stop_operator.param.yaml`
@@ -118,7 +118,7 @@ Translation Metadata:
 | `error_ellipse_size_lateral_direction` | 0.3 m |
 | `warn_ellipse_size_lateral_direction` | 0.25 m |
 
-這項檢查對每一種 `pose_source` 都有效。這些值位於 `src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml`。
+這項檢查對每一種 `pose_source` 都有效。這些值位於 [`src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml)。
 
 !!! note "`mcl` 沒有對估計器本身的檢查"
 
@@ -139,7 +139,7 @@ grep -E "timeout|ERROR" play_log/latest/node/topic_state_monitor_*/err | tail
 | 沒有路線 | 在你要求自動駕駛模式時 MRM 開始 | 設定初始姿態，等待定位，設定目標，等待軌跡，然後接合自動駕駛 |
 | 沒有控制命令 | `/control/command/control_cmd` 沒有訊息 | 檢查 `/planning/scenario_planning/trajectory`：規劃沒有產生軌跡，或它的起點離車子太遠 |
 
-延遲的姿態也會在其他日誌中造成追蹤誤差與被拒絕的軌跡。那些是結果。儲存庫中的 `docs/guides/mrm_troubleshooting.md` 列出每種失效的訊息。
+延遲的姿態也會在其他日誌中造成追蹤誤差與被拒絕的軌跡。那些是結果。儲存庫中的 [`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) 列出每種失效的訊息。
 
 ## 停用系統組件與 MRM
 

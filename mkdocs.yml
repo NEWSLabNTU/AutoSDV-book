@@ -53,6 +53,9 @@ theme:
     - toc.follow
 
 extra:
+  # GitHub links to AutoSDV files are pinned to this release; links into submodules
+  # are pinned to the commit the release records (scripts/link-autosdv-paths.py).
+  autosdv_src: https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0
   version:
     provider: mike
     default:

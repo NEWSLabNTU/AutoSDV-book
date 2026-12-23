@@ -76,9 +76,9 @@ just coss play-rosbag        # --clock 不是選配，而這個 recipe 知道這
 
 | `pose_source` | 參數檔 |
 |---|---|
-| `ndt` | `src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml` |
-| `cuda_ndt` | `src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml` |
-| 兩者皆同，搭配 `localization_preset:=indoor` | `src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml` |
+| `ndt` | [`src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml) |
+| `cuda_ndt` | [`src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml`](https://github.com/NEWSLabNTU/cuda_ndt_matcher/blob/6cd9cca6927c58c5c86f8879f775779c830fbff0/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml) |
+| 兩者皆同，搭配 `localization_preset:=indoor` | [`src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml) |
 
 輸入前處理鏈（crop box、voxel grid、random downsample）以同樣方式分開，位於前兩個檔案
 旁邊的 `pointcloud_preprocessor/` 目錄下。室內 preset 會以同一個 `indoor/` 目錄中的檔案
@@ -273,7 +273,7 @@ The number of iterations: 15, Limit: 15.
 把它還原成 30 既正確又*更快*。匹配器大約四次迭代就收斂，只有最初幾幀需要更多，所以那個
 過低的上限讓它永遠磨完全部 15 次，而不是接受那一幀能讓後面全部變容易的結果。現在兩邊
 都是 30；量測比較表在
-[儲存庫的調校指南](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/guides/ndt-tuning.md#incident-a-max_iterations-cap-that-published-nothing)。
+[儲存庫的調校指南]([[ autosdv_src ]]/docs/guides/ndt-tuning.md#incident-a-max_iterations-cap-that-published-nothing)。
 
 ## 不可調校的設定
 
@@ -366,6 +366,6 @@ python3 scripts/testing/localization/mapcheck/map_agreement.py --run <run_dir>
 - [地圖](./maps.md)：每種方法需要什麼，以及如何建立
 - [記錄重播模擬](../tutorial/03-logging-simulation.md)：本頁所調校的那個重播，從頭講起
 - 本頁背後的量測結果放在儲存庫中：
-  [`docs/reports/cuda-ndt-coss-replay.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/cuda-ndt-coss-replay.md)
+  [`docs/reports/cuda-ndt-coss-replay.md`]([[ autosdv_src ]]/docs/reports/cuda-ndt-coss-replay.md)
   與
-  [`docs/reports/localization-open-questions.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/localization-open-questions.md)
+  [`docs/reports/localization-open-questions.md`]([[ autosdv_src ]]/docs/reports/localization-open-questions.md)

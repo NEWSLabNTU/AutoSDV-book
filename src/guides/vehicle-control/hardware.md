@@ -68,7 +68,7 @@ So a stopping brake must stay above `reverse_arm_pwm`, or every stop arms revers
 The values come from each car's
 [`actuator.param.yaml`](./overview.md#per-car-files), and that file is the authority. The
 state machine and its measurements are in
-[`esc-pwm-model.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/design/esc-pwm-model.md).
+[`esc-pwm-model.md`]([[ autosdv_src ]]/docs/design/esc-pwm-model.md).
 To measure a car, follow
 [ESC PWM Points](../../tutorial/09-drive-the-vehicle.md#step-2-esc-pwm-points).
 
@@ -86,7 +86,7 @@ To measure a car, follow
   a car whose higher counts turn right has a negative ratio.
 - **Do not use the default ratio on a car.** At -1000 counts/rad with a window of 50 counts,
   every command above 0.05 rad (about 3°) is full lock. See
-  [known configuration defects, item 8](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/known-config-defects.md).
+  [known configuration defects, item 8]([[ autosdv_src ]]/docs/known-config-defects.md).
 - **On car C the wheels follow the servo only while the car rolls.** Its servo also has a dead
   band around the centre, where the wheels do not move.
 - The steering limit (`max_steer_angle`, 0.349 rad), `wheel_base` (0.319 m) and

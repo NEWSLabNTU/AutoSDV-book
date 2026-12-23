@@ -21,7 +21,7 @@ just launch "vehicle_id:=car_b perception_preset:=camera_lidar_fusion use_traffi
 | `localization_preset` | `default` | `config/localization/preset/<name>_preset.yaml` |
 | `vehicle_id` | *（必填）* | 該車的 `autosdv.preset.yaml`；參閱[各車預設值](sensor-integration/using-sensors.md#各車預設值) |
 
-`config/` 位於 `src/launcher/autosdv_launch/` 中。
+`config/` 位於 [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch) 中。
 
 ## 感知預設組態
 

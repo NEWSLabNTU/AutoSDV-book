@@ -143,7 +143,7 @@ files, which is what makes the rehearsal meaningful.
 
 On each lanelet the car drives at the lower of two limits: the lanelet's own
 `speed_limit` from Vector Map Builder, and an **overall limit** read from
-`src/planning/autosdv_speed_limit/config/speed_limit.yaml`:
+[`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml):
 
 ```yaml
 max_speed_kmh: 3.0
@@ -209,15 +209,15 @@ seen as an obstacle. Then:
 The files are in two places:
 
 - **small-car files**, seven planning files that differ from Autoware's:
-  `src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`.
+  [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning).
   Its README says why each one changed. The files of the same names in
-  `src/launcher/autosdv_launch/config/planning/` are not read on the car;
-- **everything else**: `src/launcher/autosdv_launch/config/`, laid out exactly like
+  [`src/launcher/autosdv_launch/config/planning/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/planning) are not read on the car;
+- **everything else**: [`src/launcher/autosdv_launch/config/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config), laid out exactly like
   Autoware's own `autoware_launch/config/`.
 
 Change one value at a time, and judge it by a recorded lap. Parameter files are read at
 start-up, so restart the stack after an edit.
-AutoSDV's `docs/guides/planning-rc-tuning.md` lists the parameters behind each kind of
+AutoSDV's [`docs/guides/planning-rc-tuning.md`]([[ autosdv_src ]]/docs/guides/planning-rc-tuning.md) lists the parameters behind each kind of
 stop, with their values.
 
 !!! warning "Not a tuning"

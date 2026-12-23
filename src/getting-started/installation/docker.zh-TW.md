@@ -10,7 +10,7 @@ Translation Metadata:
 
 !!! danger "此映像檔無法建置，請勿從這裡開始。"
 
-    `docker/jetson/` 中的 Dockerfile 無法針對目前的儲存庫建置。
+    [`docker/jetson/`]([[ autosdv_src ]]/docker/jetson) 中的 Dockerfile 無法針對目前的儲存庫建置。
 
     **如果你想要的是容器，你要找的是[桌面容器](../../running/container.md)**，也就是
     desktop 映像檔。它已為兩種架構建置並發佈，可以在任何筆電上執行模擬。它是另一
@@ -45,7 +45,7 @@ Translation Metadata:
 | `Dockerfile` | 上述的映像檔定義 |
 | `Makefile` | `build`、`run`、`run-rocker`、`save` 目標；將本機 commit hash 作為建置參數傳入 |
 | `nvidia-l4t-apt-source.list` | 映像檔內使用的 L4T apt 來源 |
-| `README.md` | 原本的說明 |
+| [`README.md`]([[ autosdv_src ]]/README.md) | 原本的說明 |
 
 ## 替代方案
 

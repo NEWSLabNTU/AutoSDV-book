@@ -47,7 +47,7 @@ WSL。虛擬機在核心數與記憶體夠的情況下可以跑模擬，但拿�
 請保留 **20 GB** 可用空間：rosbag 的下載檔與解開後的副本會並存一段時間，而
 `play_log/` 下的執行紀錄也會累積。如果你打算自己錄製 rosbag，請準備 40 GB。
 
-地圖不需要下載：`data/COSS-map-planning` 就在儲存庫裡。唯一要下載的大檔是 rosbag，
+地圖不需要下載：[`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning) 就在儲存庫裡。唯一要下載的大檔是 rosbag，
 見[資料集與 Rosbag](../running/datasets.md)。
 
 ## GPU
@@ -99,4 +99,4 @@ just demo check
 ---
 
 這一頁背後的實測數字（各工作負載的記憶體與 CPU、建置尖峰與如何限制它、磁碟的
-逐項明細）放在儲存庫裡的 `docs/reports/host-resource-measurements.md`。
+逐項明細）放在儲存庫裡的 [`docs/reports/host-resource-measurements.md`]([[ autosdv_src ]]/docs/reports/host-resource-measurements.md)。

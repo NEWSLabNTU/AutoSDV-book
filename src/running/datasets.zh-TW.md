@@ -17,7 +17,7 @@ Translation Metadata:
 | 路徑 | `data/rosbags/outdoor_20251226_153115` |
 | 內容 | 在 COSS Park 的 157 s：停著 115.7 s，接著是 41 s、最高 1.58 m/s 的行駛 |
 | 大小 | 下載 1.6 GiB，解壓縮後 2.8 GiB，過程中約需 4.4 GiB |
-| 地圖 | `data/COSS-map-planning`，在儲存庫中 |
+| 地圖 | [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning)，在儲存庫中 |
 
 ```bash
 just coss download-rosbag
@@ -38,7 +38,7 @@ just coss download-rosbag
 
 ## Leo Drive Bus-ODD 資料集
 
-一份 Autoware Foundation 的資料集，含有相機串流。工具在 `scripts/leodrive-bus-launch` 子模組中。
+一份 Autoware Foundation 的資料集，含有相機串流。工具在 [`scripts/leodrive-bus-launch`](https://github.com/jerry73204/leodrive-bus-launch/tree/02f76abfbf6f1ae698ebe4c47c06f6d0a63aa671) 子模組中。
 
 | 感測器 | 型號 | 數量 |
 |--------|-------|-------|
@@ -63,7 +63,7 @@ just bag play                   # 最新的 rosbags/outdoor_*，加上 --clock
 just bag map car_b              # 由最新的錄製產生 GLIM 點雲地圖
 ```
 
-`just bag record` 錄製 `scripts/rosbag/outdoor_topics.txt` 中的主題，另加 `/clock`：
+`just bag record` 錄製 [`scripts/rosbag/outdoor_topics.txt`]([[ autosdv_src ]]/scripts/rosbag/outdoor_topics.txt) 中的主題，另加 `/clock`：
 
 | 群組 | 主題 |
 |---|---|

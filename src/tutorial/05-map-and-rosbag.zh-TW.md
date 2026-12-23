@@ -11,7 +11,7 @@ Translation Metadata:
 你現在已經用了同樣兩份資料三次。本頁說明它們究竟是什麼：一部分是因為有趣，一部分
 是因為其中一份的名稱會誤導人，若沒人解釋，之後會讓你困惑。
 
-## 地圖目錄：`data/COSS-map-planning`
+## 地圖目錄：[`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning)
 
 這個名稱是歷史遺留。這個目錄裝的是**該場地的完整地圖**，而三個不同的組件各自從中
 取用不同的檔案：

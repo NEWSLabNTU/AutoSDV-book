@@ -13,7 +13,7 @@ substitutions); the ROS 2 tutorials teach them:
 
 ## Entry Point: `autosdv_launch`
 
-Every way of running AutoSDV starts in one package, `src/launcher/autosdv_launch`.
+Every way of running AutoSDV starts in one package, [`src/launcher/autosdv_launch`]([[ autosdv_src ]]/src/launcher/autosdv_launch).
 Its `launch/` folder holds the entry files:
 
 | entry launch file | starts | from |
@@ -63,11 +63,11 @@ same paths. So to find what starts a component or which file configures it, look
 describes the same layout.
 
 - **What AutoSDV changed is marked.** A changed file starts with a comment that names the
-  Autoware file and the change. `scripts/launch/diff-autoware-launch.sh` lists the changed,
+  Autoware file and the change. [`scripts/launch/diff-autoware-launch.sh`]([[ autosdv_src ]]/scripts/launch/diff-autoware-launch.sh) lists the changed,
   the unchanged and the added files.
 - **The nodes behind the components are Autoware's.** Each component file includes a
   package such as `tier4_planning_launch` from `/opt/autoware/1.5.0`. Localization is the
-  exception: `tier4_localization_launch` is AutoSDV's, in `src/localization/`, because it
+  exception: `tier4_localization_launch` is AutoSDV's, in [`src/localization/`]([[ autosdv_src ]]/src/localization), because it
   adds `cuda_ndt` and `mcl`.
 - **The car's hardware is plugged in by name.** Autoware finds the sensor kit as
   `<sensor_model>_launch` and the vehicle as `<vehicle_model>_launch`; AutoSDV's are

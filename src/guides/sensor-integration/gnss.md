@@ -13,7 +13,7 @@ Configuration of the GNSS receivers. GNSS is off on every car by default; turn i
 `/sensing/gnss/pose` and `/sensing/gnss/pose_with_covariance`.
 
 The launch files are `gnss.launch.xml` and `ntrip.launch.xml` in
-`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/`.
+[`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch/launch).
 
 ## u-blox ZED-F9R
 

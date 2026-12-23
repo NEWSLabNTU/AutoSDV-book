@@ -8,7 +8,7 @@ Translation Metadata:
 
 # 15. ArUco 定位與路徑點追蹤
 
-在大廳四周放置印好的 ArUco 標記板，用一次行駛把它們測繪成地圖，然後讓車子只靠這些標記板定位，自行駛完一條用膠帶貼出的迴轉路線。本章離開 Autoware 的規劃，改用 AutoSDV 自己的路徑點追蹤器（`src/planning/autosdv_waypoint_follower`）：以純追蹤（pure pursuit）跟隨一串路徑點，並以相機標記取代 LiDAR 地圖。它不需要點雲地圖，也不需要 lanelet，所以在任何大廳都能很快架設起來。
+在大廳四周放置印好的 ArUco 標記板，用一次行駛把它們測繪成地圖，然後讓車子只靠這些標記板定位，自行駛完一條用膠帶貼出的迴轉路線。本章離開 Autoware 的規劃，改用 AutoSDV 自己的路徑點追蹤器（[`src/planning/autosdv_waypoint_follower`]([[ autosdv_src ]]/src/planning/autosdv_waypoint_follower)）：以純追蹤（pure pursuit）跟隨一串路徑點，並以相機標記取代 LiDAR 地圖。它不需要點雲地圖，也不需要 lanelet，所以在任何大廳都能很快架設起來。
 
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay loop muted playsinline controls poster="../../../figures/labs/lab2/uturn-phone.poster.webp" style="width: 100%; border-radius: 8px;">
@@ -131,7 +131,7 @@ just aruco-map survey 19 vehicle_id:=car_c --align
 | `align_report.txt` | 對齊行駛有多直，以及這對航向的意義 |
 | `survey_data.npz` | 錄製資料：`just aruco-map solve DIR` 不需要車子就能重新求解 |
 
-繼續之前請閱讀 `survey_report.yaml`：被標出的標記板值得再經過一次。用錯 `marker_size` 做的測繪，不需要車子就能修正：`just aruco-map solve DIR marker_size:=0.48`。測繪座標系的完整說明在 AutoSDV 的 `docs/guides/aruco-map.md`。
+繼續之前請閱讀 `survey_report.yaml`：被標出的標記板值得再經過一次。用錯 `marker_size` 做的測繪，不需要車子就能修正：`just aruco-map solve DIR marker_size:=0.48`。測繪座標系的完整說明在 AutoSDV 的 [`docs/guides/aruco-map.md`]([[ autosdv_src ]]/docs/guides/aruco-map.md)。
 
 ### 測繪結果與路線合併
 

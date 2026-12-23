@@ -17,8 +17,8 @@ Translation Metadata:
 
 | 檔案 | 資料夾 |
 |---|---|
-| `velocity_smoother`、`trajectory_checker`、`goal_planner` 的 `.param.yaml` | `src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`，車輛自己的數值（一個子模組） |
-| `obstacle_stop`、`static_obstacle_avoidance` 的 `.param.yaml` | `src/launcher/autosdv_launch/config/planning/`，Autoware 的數值 |
+| `velocity_smoother`、`trajectory_checker`、`goal_planner` 的 `.param.yaml` | [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning)，車輛自己的數值（一個子模組） |
+| `obstacle_stop`、`static_obstacle_avoidance` 的 `.param.yaml` | [`src/launcher/autosdv_launch/config/planning/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/planning)，Autoware 的數值 |
 
 參數在節點啟動時讀取：編輯之後，請重新啟動堆疊。對執行中的節點使用 `ros2 param set`，對某些參數會改變結果，對其他的則不會；不要依賴它。
 
@@ -49,7 +49,7 @@ Translation Metadata:
 | 層級 | 在哪裡設定 | 何時生效 |
 |---|---|---|
 | 每個 lanelet 的 `speed_limit` | 地圖（`lanelet2_map.osm`） | 啟動時 |
-| 整體限制 | `src/planning/autosdv_speed_limit/config/speed_limit.yaml` 的 `max_speed_kmh`（最多 10），發佈在 `/planning/scenario_planning/max_velocity_default` | 儲存後約一秒內 |
+| 整體限制 | [`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml) 的 `max_speed_kmh`（最多 10），發佈在 `/planning/scenario_planning/max_velocity_default` | 儲存後約一秒內 |
 | 速度平滑器 | `velocity_smoother.param.yaml` | 啟動時 |
 
 `autosdv.launch.yaml` 會啟動整體限制的節點（以 `use_speed_limit:=false` 關閉）。路徑規劃模擬器與 RC 模擬器不會，所以在那裡只有 lanelet 的限制與 RViz 會限制速度。
@@ -122,7 +122,7 @@ ros2 service call /api/routing/set_route_points autoware_adapi_v1_msgs/srv/SetRo
 ros2 service call /api/operation_mode/change_to_autonomous autoware_adapi_v1_msgs/srv/ChangeOperationMode "{}"
 ```
 
-把 `X`、`Y`、`QZ`、`QW` 換成數字；[階梯](debugging.md#無法進入自動駕駛的檢查階梯)中的狀態主題會告訴你每一步何時生效。若要使用 Python，`scripts/testing/rc_sim/smoke.py` 會進行設定路線與啟用自動駕駛的呼叫，並等待狀態主題。
+把 `X`、`Y`、`QZ`、`QW` 換成數字；[階梯](debugging.md#無法進入自動駕駛的檢查階梯)中的狀態主題會告訴你每一步何時生效。若要使用 Python，[`scripts/testing/rc_sim/smoke.py`]([[ autosdv_src ]]/scripts/testing/rc_sim/smoke.py) 會進行設定路線與啟用自動駕駛的呼叫，並等待狀態主題。
 
 **延伸閱讀。**F. Poggenhans et al., "Lanelet2: A high-definition map framework for the future of automated driving", ITSC 2018；J. Kong et al., "Kinematic and dynamic vehicle models for autonomous driving control design", IV 2015；Autoware [MPC 橫向控制器](https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/)。
 

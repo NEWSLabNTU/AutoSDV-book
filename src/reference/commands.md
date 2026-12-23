@@ -8,8 +8,8 @@ just bag          # one module's recipes
 just bag play     # a module's recipe; `just bag::play` is the same
 ```
 
-Most recipes source the environment and wrap one command. The recipes are in `justfile`,
-`just/*.just` and `demo/justfile`. Arguments written `KEY:=VALUE` go to the launch file.
+Most recipes source the environment and wrap one command. The recipes are in [`justfile`]([[ autosdv_src ]]/justfile),
+`just/*.just` and [`demo/justfile`]([[ autosdv_src ]]/demo/justfile). Arguments written `KEY:=VALUE` go to the launch file.
 How to add a module is explained by the comments at the top of `justfile`.
 
 | Module | Covers |
@@ -36,7 +36,7 @@ How to add a module is explained by the comments at the top of `justfile`.
 | `just clean` | delete `build/`, `install/` and `log/`, after a prompt |
 | `just launch "ARGS"` | launch the full system; `vehicle_id:=<car>` is required |
 | `just checkout` | set every submodule to its recorded commit, moving those that differ |
-| `just setup` | run `./setup.sh`, the interactive installer |
+| `just setup` | run [`./setup.sh`]([[ autosdv_src ]]/setup.sh), the interactive installer |
 | `just setup-autoware-data` | mirror Autoware's model tree into `data/autoware_data`, which is writable |
 | `just engines` | fetch TensorRT engines published for this board, else build them |
 | `just build-engines` | build the TensorRT engines here |
@@ -121,7 +121,7 @@ Pass `vehicle_id:=<car>` for the car's calibration.
 
 | Recipe | Does |
 |--------|------|
-| `just bag record` | record the topics of `scripts/rosbag/outdoor_topics.txt` to `rosbags/outdoor_<date>_<time>` |
+| `just bag record` | record the topics of [`scripts/rosbag/outdoor_topics.txt`]([[ autosdv_src ]]/scripts/rosbag/outdoor_topics.txt) to `rosbags/outdoor_<date>_<time>` |
 | `just bag record-proof [OUT]` | record a run with the topic list the digital twin also records |
 | `just bag play` | play the newest `rosbags/outdoor_*`, with `--clock` |
 | `just bag map VEHICLE_ID [BAG] [ARGS]` | build a point cloud map with GLIM, from the newest recording unless `BAG` is given |
@@ -264,15 +264,15 @@ They still work, and print the new name.
 
 **`tui`** also drives the system from the keyboard: it sets the initial pose and the route
 from named poses, engages, stops and limits the speed, so it works over SSH without RViz.
-The poses are in `scripts/testing/drive/poses.json` and are those of COSS Park.
+The poses are in [`scripts/testing/drive/poses.json`]([[ autosdv_src ]]/scripts/testing/drive/poses.json) and are those of COSS Park.
 
 **`controller`** moves the car without the planner. Its speed and steering limits are in
-`src/vehicle/control_test/config/keyboard_control.yaml` (1 m/s as shipped).
+[`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml) (1 m/s as shipped).
 
 ## `twin`: Isaac Sim Digital Twin
 
 Car A in Isaac Sim 6.1, driven by AutoSDV's Autoware. Needs Isaac Sim (`ISAAC_ROOT`) and a
-checkout of scenario-world-bridge (`SWB_ROOT`). The guide is `docs/guides/isaac-twin.md` in
+checkout of scenario-world-bridge (`SWB_ROOT`). The guide is [`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md) in
 the AutoSDV repository.
 
 | Recipe | Does |

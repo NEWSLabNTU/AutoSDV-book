@@ -10,7 +10,7 @@ Translation Metadata:
 
 讓 AutoSDV 支援一種它尚未支援的感測器的檢查清單。[整合範例](./integration-walkthrough.md)會跟著一種感測器（Robin-W）走過相同的檔案；請先閱讀它。
 
-在以下路徑中，`<kit>` 是 `src/sensor_kit/autosdv_sensor_kit_launch`，`<car>` 是 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>`。
+在以下路徑中，`<kit>` 是 [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764)，`<car>` 是 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>`。
 
 ## 需求
 

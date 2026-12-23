@@ -104,7 +104,7 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 just demo run
 ```
 
-recipe 位於 `demo/justfile`，它呼叫 `demo/scripts/run-coss-ndt.sh`。它的核心是：
+recipe 位於 [`demo/justfile`]([[ autosdv_src ]]/demo/justfile)，它呼叫 [`demo/scripts/run-coss-ndt.sh`]([[ autosdv_src ]]/demo/scripts/run-coss-ndt.sh)。它的核心是：
 
 ```bash
 play_launch launch --web-addr 0.0.0.0:8081 \

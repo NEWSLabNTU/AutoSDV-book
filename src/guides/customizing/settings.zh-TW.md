@@ -12,7 +12,7 @@ Translation Metadata:
 
 ## 啟動樹
 
-`just launch` 會啟動 `src/launcher/autosdv_launch/launch/autosdv.launch.yaml`。它的 include 樹如下：
+`just launch` 會啟動 [`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/launch/autosdv.launch.yaml)。它的 include 樹如下：
 
 ```
 autosdv.launch.yaml
@@ -34,11 +34,11 @@ autosdv.launch.yaml
 └─ autosdv_system_monitor                                         web monitor (launch_system_monitor)
 ```
 
-除非指名了套件，否則路徑都相對於 `src/launcher/autosdv_launch/`。`components/` 中的檔案決定每個 Autoware 模組讀取哪個參數檔。
+除非指名了套件，否則路徑都相對於 [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch)。`components/` 中的檔案決定每個 Autoware 模組讀取哪個參數檔。
 
 ## `autoware_launch` 的 fork
 
-`autosdv_launch` 是 Autoware 1.5.0 的 `autoware_launch` 的 fork。它的 `config/` 與 `launch/` 在相同的子路徑上保有每一個上游檔案，所以堆疊從不讀取 `/opt/autoware/1.5.0/share/autoware_launch`；當 Autoware 文件的某一頁提到 `autoware_launch/config/` 之下的檔案時，要編輯的就是 `src/launcher/autosdv_launch/config/` 之下的同名檔案。
+`autosdv_launch` 是 Autoware 1.5.0 的 `autoware_launch` 的 fork。它的 `config/` 與 `launch/` 在相同的子路徑上保有每一個上游檔案，所以堆疊從不讀取 `/opt/autoware/1.5.0/share/autoware_launch`；當 Autoware 文件的某一頁提到 `autoware_launch/config/` 之下的檔案時，要編輯的就是 [`src/launcher/autosdv_launch/config/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config) 之下的同名檔案。
 
 | 檔案種類 | 如何辨認 |
 |---|---|
@@ -64,7 +64,7 @@ autosdv.launch.yaml
 
 另有兩個地方，各自只存放一種數值：
 
-- **各車數值：**`vehicle_id:=car_b` 選定 `src/param/autoware_individual_params/individual_params/config/car_b/`：校正、致動器的 PWM 點、速度控制器與預設組態。只有在有量測依據、且是該車特有的理由時才更改它。
+- **各車數值：**`vehicle_id:=car_b` 選定 [`src/param/autoware_individual_params/individual_params/config/car_b/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config/car_b)：校正、致動器的 PWM 點、速度控制器與預設組態。只有在有量測依據、且是該車特有的理由時才更改它。
 - **車輛幾何：**`autosdv_vehicle_description/config/` 中的 `vehicle_info.param.yaml`，由規劃、控制與致動器讀取。
 
 ### 優先順序
@@ -80,7 +80,7 @@ autosdv.launch.yaml
 
 ## RC 規劃檔
 
-Autoware 的規劃數值是依全尺寸車輛設定的。1/10 比例的車需要更改的七個檔案位於 `src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`，子路徑與它們在 `autosdv_launch/config/planning/` 中的相同：
+Autoware 的規劃數值是依全尺寸車輛設定的。1/10 比例的車需要更改的七個檔案位於 [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning)，子路徑與它們在 `autosdv_launch/config/planning/` 中的相同：
 
 | 檔案 | AutoSDV 改了什麼 |
 |---|---|
@@ -92,7 +92,7 @@ Autoware 的規劃數值是依全尺寸車輛設定的。1/10 比例的車需要
 | `velocity_smoother.param.yaml` | 遠處的重新取樣間隔由 4.0 改為 0.5 m |
 | `trajectory_checker.param.yaml` | 曲率限制由 1.0 改為 1.2，配合車輛 0.88 m 的迴轉半徑 |
 
-每一行修改都標有 `AutoSDV rc:`，而該資料夾的 `README.md` 說明每一項的理由。
+每一行修改都標有 `AutoSDV rc:`，而該資料夾的 [`README.md`]([[ autosdv_src ]]/README.md) 說明每一項的理由。
 
 **由車輛模型選定它們。**對這七個檔案中的每一個，如果套件 `<vehicle_model>_description` 有該檔案，規劃組件就採用它，否則採用 `autosdv_launch/config/` 中的那一個：
 
@@ -106,7 +106,7 @@ Autoware 的規劃數值是依全尺寸車輛設定的。1/10 比例的車需要
 
 **控制沒有 RC 檔案。**`autosdv_launch/config/control/` 中的 MPC、緊急煞車、控制驗證器與車道偏離檔案，保有 Autoware 的數值。只有一個控制檔案有修改：`trajectory_follower/longitudinal/pid.param.yaml`，其中關閉了 `enable_keep_stopped_until_steer_convergence`，因為車上沒有可供收斂的轉向感測器。
 
-AutoSDV 的 `docs/guides/planning-rc-tuning.md` 列出在室內最常讓車停下或變慢的參數，以及每一個所在的檔案。
+AutoSDV 的 [`docs/guides/planning-rc-tuning.md`]([[ autosdv_src ]]/docs/guides/planning-rc-tuning.md) 列出在室內最常讓車停下或變慢的參數，以及每一個所在的檔案。
 
 ## 追蹤範例：`ndt_param_file`
 
@@ -115,7 +115,7 @@ AutoSDV 的 `docs/guides/planning-rc-tuning.md` 列出在室內最常讓車停�
 1. `config/localization/preset/indoor_preset.yaml` 把 `ndt_param_file` 設為 `config/localization/indoor/ndt_scan_matcher_builtin.param.yaml`。
 2. `autosdv.launch.yaml` 把它轉送給 `autoware.launch.xml`。
 3. `autoware.launch.xml` 把它轉送給 `components/tier4_localization_component.launch.xml`。
-4. 該組件把它當作 `ndt_scan_matcher/ndt_scan_matcher_param_path`，傳給 `tier4_localization_launch`（AutoSDV 的 fork，位於 `src/localization/tier4_localization_launch/`）的 `localization.launch.xml`。
+4. 該組件把它當作 `ndt_scan_matcher/ndt_scan_matcher_param_path`，傳給 `tier4_localization_launch`（AutoSDV 的 fork，位於 [`src/localization/tier4_localization_launch/`](https://github.com/NEWSLabNTU/tier4_localization_launch/tree/42317426ec2721235897c432ab92d5da8bda0de2)）的 `localization.launch.xml`。
 5. 其中的 `launch/pose_twist_estimator/ndt_scan_matcher.launch.xml` 把它以 `param_file` 交給 Autoware 的 `autoware_ndt_scan_matcher` 啟動檔。
 6. 節點 `/localization/pose_estimator/ndt_scan_matcher` 載入它。
 
@@ -150,7 +150,7 @@ ros2 param get /localization/pose_estimator/ndt_scan_matcher \
 ros2 param dump /localization/pose_estimator/ndt_scan_matcher > tmp/ndt_params.yaml
 ```
 
-參數在節點啟動時讀取：編輯參數檔之後，請重新啟動堆疊。唯一的例外是整體速限 `src/planning/autosdv_speed_limit/config/speed_limit.yaml`，它會在儲存後一秒內重新讀取。
+參數在節點啟動時讀取：編輯參數檔之後，請重新啟動堆疊。唯一的例外是整體速限 [`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml)，它會在儲存後一秒內重新讀取。
 
 ## 參數檔編輯
 
@@ -182,7 +182,7 @@ ros2 param dump /localization/pose_estimator/ndt_scan_matcher > tmp/ndt_params.y
 
 ### 車輛描述中的檔案
 
-直接編輯七個[RC 規劃檔](#rc-規劃檔)之一，並在該行標上 `AutoSDV rc:`。該資料夾屬於子模組 `src/vehicle/autosdv_vehicle_launch`，所以在記錄它的新釘選之前，先推送子模組：[子模組推送順序](index.md#子模組推送順序)。
+直接編輯七個[RC 規劃檔](#rc-規劃檔)之一，並在該行標上 `AutoSDV rc:`。該資料夾屬於子模組 [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a)，所以在記錄它的新釘選之前，先推送子模組：[子模組推送順序](index.md#子模組推送順序)。
 
 若要讓另一個規劃檔成為車輛專屬：
 

@@ -10,7 +10,7 @@ Translation Metadata:
 
 ZED SDK 提供 ZED 立體相機與 ZED Link 擷取卡的驅動與 API。**這一步由你手動安裝。**
 Stereolabs 並未提供 apt 套件庫，唯一的官方安裝檔是自解壓安裝程式，且會要求你接受
-專有授權；因此 `setup.sh` 只檢查它是否存在、並告訴你該下載什麼，而不會代你回答
+專有授權；因此 [`setup.sh`]([[ autosdv_src ]]/setup.sh) 只檢查它是否存在、並告訴你該下載什麼，而不會代你回答
 授權問題。
 
 ## 使用情境
@@ -32,7 +32,7 @@ Stereolabs 並未提供 apt 套件庫，唯一的官方安裝檔是自解壓安�
 | ZED ROS 2 wrapper | 5.4.1（我們的 `ntust-workshop` 分支，rebase 到 `v5.4.1`） |
 
 `zed_components` 是對著 SDK 自己的標頭檔編譯的，所以 SDK 與 wrapper 版本不一致
-會造成建置或執行失敗，而不是功能降級。這一對版本記錄在 `versions.yaml` 的 `zed:`
+會造成建置或執行失敗，而不是功能降級。這一對版本記錄在 [`versions.yaml`]([[ autosdv_src ]]/versions.yaml) 的 `zed:`
 之下；要升就兩個一起升。
 
 ## 先備條件
@@ -96,7 +96,7 @@ amd64 版安裝檔附帶 TensorRT 10.9，而 Autoware 的感知引擎需要**恰
 重建全部五個模型。
 
 兩者可以並存，AutoSDV 已經替你安排好：`tensorrt-runtime` 步驟把 Autoware 的
-TensorRT 裝在獨立前綴下，`scripts/env.sh` 只為 AutoSDV 的程序把它排在系統版本
+TensorRT 裝在獨立前綴下，[`scripts/env.sh`]([[ autosdv_src ]]/scripts/env.sh) 只為 AutoSDV 的程序把它排在系統版本
 前面。這也正是該步驟不去降級系統函式庫的原因：那樣會弄壞 ZED SDK。
 
 ```bash

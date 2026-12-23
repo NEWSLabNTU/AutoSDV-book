@@ -123,7 +123,7 @@ source install/setup.bash               # after the first build
 Those two lines are where package dependencies are resolved; see
 [Environment Setup](../../concepts/environment.md).
 
-### `setup.sh` on the Command Line
+### [`setup.sh`]([[ autosdv_src ]]/setup.sh) on the Command Line
 
 ```bash
 ./setup.sh --status                      # what is installed, checked against the machine

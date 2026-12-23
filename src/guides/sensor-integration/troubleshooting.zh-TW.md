@@ -23,7 +23,7 @@ Translation Metadata:
 | CPU 負載高 | 物件偵測或感知 | `enable_zed_object_detection:=false`、`launch_perception:=false` 或 `launch_system_monitor:=false` |
 | 序列裝置或相機出現 permission denied | 你的使用者不在群組中 | `sudo usermod -aG dialout,video $USER`，然後登出再登入 |
 
-在 Jetson 上，請用 `tegrastats` 或 `scripts/profiling/jetson_gpu_sampler.py` 查看 GPU 負載；`nvidia-smi` 不會回報它。
+在 Jetson 上，請用 `tegrastats` 或 [`scripts/profiling/jetson_gpu_sampler.py`]([[ autosdv_src ]]/scripts/profiling/jetson_gpu_sampler.py) 查看 GPU 負載；`nvidia-smi` 不會回報它。
 
 ## LiDAR
 

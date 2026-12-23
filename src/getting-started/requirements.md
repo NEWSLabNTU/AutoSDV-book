@@ -44,7 +44,7 @@ Keep **20 GB** free: the rosbag's download and its unpacked copy coexist for a
 while, and run logs accumulate under `play_log/`. Make it 40 GB if you intend to
 record your own bags.
 
-The map needs no download: `data/COSS-map-planning` is in the repository. The
+The map needs no download: [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning) is in the repository. The
 rosbag is the only large fetch; see
 [Datasets and Rosbags](../running/datasets.md).
 
@@ -103,4 +103,4 @@ a fix on the page it points to.
 
 The measured figures behind this page (per-workload memory and CPU, the build
 peak and how to cap it, the disk itemisation) are kept in the repository, in
-`docs/reports/host-resource-measurements.md`.
+[`docs/reports/host-resource-measurements.md`]([[ autosdv_src ]]/docs/reports/host-resource-measurements.md).

@@ -18,7 +18,7 @@ on port 8081.
 | high CPU load | object detection, or perception | `enable_zed_object_detection:=false`, `launch_perception:=false` or `launch_system_monitor:=false` |
 | permission denied on a serial device or camera | your user is not in the group | `sudo usermod -aG dialout,video $USER`, then log out and in |
 
-On a Jetson, use `tegrastats` or `scripts/profiling/jetson_gpu_sampler.py` for the GPU load;
+On a Jetson, use `tegrastats` or [`scripts/profiling/jetson_gpu_sampler.py`]([[ autosdv_src ]]/scripts/profiling/jetson_gpu_sampler.py) for the GPU load;
 `nvidia-smi` does not report it.
 
 ## LiDAR

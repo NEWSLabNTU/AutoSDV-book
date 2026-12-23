@@ -10,11 +10,11 @@ Translation Metadata:
 
 本頁跟著 **Seyond Robin-W LiDAR** 走過讓它成為 AutoSDV 一部分的每一個檔案。其他每種感測器都使用相同的位置；若要加入你自己的感測器，請接著閱讀[新增感測器](./adding-sensor.md)。
 
-在以下路徑中，`<kit>` 是 `src/sensor_kit/autosdv_sensor_kit_launch`，`<car>` 是 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>`。
+在以下路徑中，`<kit>` 是 [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764)，`<car>` 是 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>`。
 
 | 項目 | 位置 |
 |---|---|
-| 驅動程式 | `src/sensor_component/external/seyond_ros_driver/` |
+| 驅動程式 | [`src/sensor_component/external/seyond_ros_driver/`](https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed) |
 | 安裝位置，各車不同 | `<car>/autosdv_sensor_kit/sensor_kit_calibration.yaml` |
 | 座標系 | `<kit>/autosdv_sensor_kit_description/urdf/sensor_kit.xacro` |
 | 驅動程式啟動 | `<kit>/autosdv_sensor_kit_launch/launch/lidar.launch.xml` |

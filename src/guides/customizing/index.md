@@ -25,7 +25,7 @@ you have worked through the [Tutorial](../../tutorial/00-what-you-will-build.md)
 | `data/`, `play_log/`, `tmp/`, `build/`, `install/` | data, logs and build output | data yes; the rest is generated |
 
 Every AutoSDV change to Autoware's behaviour lives under `src/`. Launch and parameter files
-are in `src/launcher/autosdv_launch/`,
+are in [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch),
 [a fork of `autoware_launch`](settings.md#the-autoware_launch-fork) with the same layout;
 patched packages are submodules. A bug you reproduce against
 `/opt/autoware/1.5.0` is therefore an upstream bug, and worth reporting upstream.
@@ -86,9 +86,9 @@ git submodule status --recursive | grep '^+'
 ```
 
 Most project work needs no submodule change: launch files and Autoware's parameter files
-are in-tree under `src/launcher/`. The exceptions are the seven
-[RC planning files](settings.md#rc-planning-files), in `src/vehicle/autosdv_vehicle_launch`,
-and the per-car values, in `src/param/autoware_individual_params`. More on submodules: [Version Control](../version-control.md).
+are in-tree under [`src/launcher/`]([[ autosdv_src ]]/src/launcher). The exceptions are the seven
+[RC planning files](settings.md#rc-planning-files), in [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a),
+and the per-car values, in [`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d). More on submodules: [Version Control](../version-control.md).
 
 ### Custom Packages
 
@@ -128,8 +128,8 @@ without it two runs of the same bag differ.
 | how good is the pose on a replay? | `just map replay car_b MAP_DIR BAG` ends with a localization report; live: `python3 scripts/testing/localization/ndt_quality_report.py --seconds 120` |
 | which NDT signal moved first when it failed? | `python3 scripts/testing/localization/ndt_timeseries.py --seconds 300 -o tmp/ndt` |
 | how do several runs compare? | `python3 scripts/testing/localization/compare_ndt_runs.py a=<bag_dir> b=<bag_dir>`; the bags must contain `/localization/pose_estimator/pose`, which the topic lists of `just map` do not include |
-| what did it cost on the Jetson? | `scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv`; `scripts/profiling/host_resource_sampler.py`; `scripts/profiling/README.md` |
-| what did the car do? | a bag of the run: `just map record --vehicle-id car_b --kind run --map MAP_DIR`; its topic list is `src/map/autosdv_map_tools/config/record/run_topics.txt` |
+| what did it cost on the Jetson? | `scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv`; [`scripts/profiling/host_resource_sampler.py`]([[ autosdv_src ]]/scripts/profiling/host_resource_sampler.py); [`scripts/profiling/README.md`]([[ autosdv_src ]]/scripts/profiling/README.md) |
+| what did the car do? | a bag of the run: `just map record --vehicle-id car_b --kind run --map MAP_DIR`; its topic list is [`src/map/autosdv_map_tools/config/record/run_topics.txt`]([[ autosdv_src ]]/src/map/autosdv_map_tools/config/record/run_topics.txt) |
 
 **Write down the commit hash and the exact command line of every measured run.** A
 result you cannot reproduce from those two is not a result.

@@ -82,9 +82,9 @@ Editing the wrong one is the most common way to change nothing at all.
 
 | `pose_source` | Parameter file |
 |---|---|
-| `ndt` | `src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml` |
-| `cuda_ndt` | `src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml` |
-| either, with `localization_preset:=indoor` | `src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml` |
+| `ndt` | [`src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml) |
+| `cuda_ndt` | [`src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml`](https://github.com/NEWSLabNTU/cuda_ndt_matcher/blob/6cd9cca6927c58c5c86f8879f775779c830fbff0/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml) |
+| either, with `localization_preset:=indoor` | [`src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml) |
 
 The input preprocessing chain (crop box, voxel grid, random downsample) is
 split the same way, under a `pointcloud_preprocessor/` directory beside each of
@@ -309,7 +309,7 @@ Restoring 30 was both correct and *faster*. The matcher converges in about four
 iterations and needs more only on the first few frames, so the low cap kept it
 grinding through all 15 forever instead of accepting the one frame that would
 have made the rest easy. Both values are now 30; the measured comparison is in
-[the repository's tuning guide](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/guides/ndt-tuning.md#incident-a-max_iterations-cap-that-published-nothing).
+[the repository's tuning guide]([[ autosdv_src ]]/docs/guides/ndt-tuning.md#incident-a-max_iterations-cap-that-published-nothing).
 
 ## Non-Tunable Settings
 
@@ -422,6 +422,6 @@ Validate before believing:
 - [Logging Simulation](../tutorial/03-logging-simulation.md): the replay this
   page tunes against, from the beginning
 - The measured results behind this page live in the repository:
-  [`docs/reports/cuda-ndt-coss-replay.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/cuda-ndt-coss-replay.md)
+  [`docs/reports/cuda-ndt-coss-replay.md`]([[ autosdv_src ]]/docs/reports/cuda-ndt-coss-replay.md)
   and
-  [`docs/reports/localization-open-questions.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/localization-open-questions.md)
+  [`docs/reports/localization-open-questions.md`]([[ autosdv_src ]]/docs/reports/localization-open-questions.md)

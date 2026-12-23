@@ -54,7 +54,7 @@ yolo export model=best.pt format=onnx simplify=True dynamic=False imgsz=512
 
 Copy the `.onnx` to the car. The ZED node loads its parameter files in order, the last
 one winning; AutoSDV's own
-`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/config/zed_object_detection.yaml`
+[`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/config/zed_object_detection.yaml`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/blob/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch/config/zed_object_detection.yaml)
 comes last, so the ZED driver itself needs no change:
 
 ```yaml
@@ -115,7 +115,7 @@ just launch "vehicle_id:=car_b \
 ```
 
 The channel name must exist in
-`src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml`.
+[`src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml).
 `camera_vru` may start tracks and trusts class and existence, but not size or orientation.
 For a channel of your own, add an entry to that file
 ([Parameter File Edits](settings.md#parameter-file-edits)).
@@ -174,7 +174,7 @@ from `autosdv.launch.yaml` in your fork.
 Localization has a plug-in point: a package that provides
 `launch/pose_estimator.launch.xml` can replace NDT. The CUDA matcher uses it; copy its
 interface from
-`src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml`,
+[`src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml`](https://github.com/NEWSLabNTU/cuda_ndt_matcher/blob/6cd9cca6927c58c5c86f8879f775779c830fbff0/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml),
 which declares the arguments your launch file receives (`input_pointcloud`,
 `input_initial_pose_topic`, `output_pose_with_covariance_topic`, …). Your estimator must
 publish `geometry_msgs/msg/PoseWithCovarianceStamped` on the

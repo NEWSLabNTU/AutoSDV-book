@@ -8,7 +8,7 @@ Translation Metadata:
 
 # 車輛控制總覽
 
-車輛介面把 Autoware 的控制命令轉換成馬達與轉向的 PWM，並把車輛的速度、轉向、檔位與模式回報給 Autoware。它位於 `src/vehicle/autosdv_vehicle_launch`，分成三個套件：
+車輛介面把 Autoware 的控制命令轉換成馬達與轉向的 PWM，並把車輛的速度、轉向、檔位與模式回報給 Autoware。它位於 [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a)，分成三個套件：
 
 | 套件 | 內容 |
 |---|---|
@@ -146,7 +146,7 @@ Autoware 自己的停車機制在[最小風險操作](../mrm.md)。
 
 ## 速度限制
 
-`autosdv_speed_limit` 限制規劃器所要求的速度：隨附設定為 3 km/h，最高 10 km/h（`src/planning/autosdv_speed_limit/config/` 中的 `max_speed_kmh`）。它作用於規劃，所以直接發佈 `/control/command/control_cmd` 的工具會繞過它。`vehicle_cmd_gate` 以 Autoware 的限制（25 m/s）執行，對這種尺寸的車沒有約束作用；這些限制位於 `src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml`。致動器會把輪胎角度限制在 `max_steer_angle`，即 0.349 rad。
+`autosdv_speed_limit` 限制規劃器所要求的速度：隨附設定為 3 km/h，最高 10 km/h（[`src/planning/autosdv_speed_limit/config/`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config) 中的 `max_speed_kmh`）。它作用於規劃，所以直接發佈 `/control/command/control_cmd` 的工具會繞過它。`vehicle_cmd_gate` 以 Autoware 的限制（25 m/s）執行，對這種尺寸的車沒有約束作用；這些限制位於 [`src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml)。致動器會把輪胎角度限制在 `max_steer_angle`，即 0.349 rad。
 
 ## 轉向回饋
 
@@ -166,7 +166,7 @@ ros2 topic echo /control/command/control_cmd --field lateral.steering_tire_angle
 ros2 topic echo /vehicle/status/steering_status --field steering_tire_angle
 ```
 
-輪胎角度可以由橫擺角速度與速度估計，但目前沒有接上這項功能。量測結果與限制在 [`steering-status-has-no-feedback.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/reports/steering-status-has-no-feedback.md)。
+輪胎角度可以由橫擺角速度與速度估計，但目前沒有接上這項功能。量測結果與限制在 [`steering-status-has-no-feedback.md`]([[ autosdv_src ]]/docs/reports/steering-status-has-no-feedback.md)。
 
 ## 相關頁面
 

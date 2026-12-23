@@ -10,7 +10,7 @@ Translation Metadata:
 
 車輛介面的演算法與參數。它把目標速度與輪胎角度轉換成 PWM；追隨軌跡則是 Autoware 軌跡追隨器的工作。
 
-預設值位於 `src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`。各車自己的檔案會覆寫它們；參閱[各車檔案](./overview.md#各車檔案)。
+預設值位於 [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml)。各車自己的檔案會覆寫它們；參閱[各車檔案](./overview.md#各車檔案)。
 
 ## 縱向控制
 

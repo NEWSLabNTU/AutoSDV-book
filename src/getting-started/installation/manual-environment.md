@@ -13,8 +13,8 @@ Use manual setup if you need:
 
 ## Automated Setup Contents
 
-Before proceeding, understand what `./setup.sh` already installs. The
-authoritative list is the step registry itself, `setup/autosdv_setup/registry.py`,
+Before proceeding, understand what [`./setup.sh`]([[ autosdv_src ]]/setup.sh) already installs. The
+authoritative list is the step registry itself, [`setup/autosdv_setup/registry.py`]([[ autosdv_src ]]/setup/autosdv_setup/registry.py),
 and `./setup.sh --list` prints it, each step with its reason. In summary:
 
 - ROS 2 Humble (`ros-humble-desktop`) and the development tools (colcon, rosdep,
@@ -50,7 +50,7 @@ instead.
 
 !!! warning "Match the pinned version exactly"
 
-    AutoSDV's pin is recorded in `versions.yaml` at the repository root:
+    AutoSDV's pin is recorded in [`versions.yaml`]([[ autosdv_src ]]/versions.yaml) at the repository root:
 
     ```bash
     ./scripts/version/get-version.sh autoware.version   # 1.5.0

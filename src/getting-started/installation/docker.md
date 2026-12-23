@@ -2,7 +2,7 @@
 
 !!! danger "This image does not build. Do not start here."
 
-    The Dockerfile in `docker/jetson/` cannot be built against the current
+    The Dockerfile in [`docker/jetson/`]([[ autosdv_src ]]/docker/jetson) cannot be built against the current
     repository.
 
     **If you want a container, you want
@@ -40,7 +40,7 @@ The files are still in the repository under `docker/`:
 | `Dockerfile` | the image definition described above |
 | `Makefile` | `build`, `run`, `run-rocker`, `save` targets; passes the local commit hash as a build arg |
 | `nvidia-l4t-apt-source.list` | the L4T apt source used inside the image |
-| `README.md` | the original instructions |
+| [`README.md`]([[ autosdv_src ]]/README.md) | the original instructions |
 
 ## Alternatives
 

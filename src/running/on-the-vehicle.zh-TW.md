@@ -49,13 +49,13 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 
 ## 啟動參數
 
-預設值取自 `src/launcher/autosdv_launch/launch/autosdv.launch.yaml`。
+預設值取自 [`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/launch/autosdv.launch.yaml)。
 
 ### 選擇車輛
 
 | 參數 | 預設值 | 意義 |
 |----------|---------|---------|
-| `vehicle_id` | *（必填）* | 車輛：`car_a`、`car_b` 或 `car_c`，是 `src/param/autoware_individual_params/individual_params/config/` 中的一個資料夾，內含該車的校正、致動器數值與預設組態 |
+| `vehicle_id` | *（必填）* | 車輛：`car_a`、`car_b` 或 `car_c`，是 [`src/param/autoware_individual_params/individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) 中的一個資料夾，內含該車的校正、致動器數值與預設組態 |
 | `vehicle_model` | `autosdv_vehicle` | 車輛描述套件的前綴。它也決定規劃的數值：`autosdv_vehicle` 帶有適合小型車的數值 |
 | `sensor_model` | `autosdv_sensor_kit` | 感測器套件描述套件的前綴 |
 
@@ -84,7 +84,7 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 | `cuda_ndt_param_file` | `""`（匹配器的 `cuda_scan_matcher.param.yaml`） | `pose_source:=cuda_ndt` 的參數；Autoware 格式的 NDT 檔案也可以用 |
 | `localization_preset` | `default` | `default`、`eagleye` 或 `indoor`；參閱[預設組態](../guides/presets.md#定位預設組態) |
 | `use_mapless_mode` | `false` | 在沒有地圖或定位的情況下運作 |
-| `map_path` | `./data/COSS-map-planning` | 地圖目錄 |
+| `map_path` | [`./data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning) | 地圖目錄 |
 | `occupancy_grid_file` | `occupancy_grid.yaml` | `map_path` 中的網格檔名（僅 `mcl`） |
 | `mcl_random_seed` | `-1` | 粒子濾波器的亂數種子；`-1` 表示不具確定性（僅 `mcl`） |
 | `input_pointcloud` | `/sensing/lidar/concatenated/pointcloud` | 供應 `ndt` 與 `cuda_ndt` 的點雲 |

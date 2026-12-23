@@ -58,7 +58,7 @@ folder, and unloads it when you leave. Set it up once:
 From then on, entering `~/AutoSDV` in any terminal loads the three layers, and also:
 
 - **the middleware**: `RMW_IMPLEMENTATION` is set to CycloneDDS, with the
-  repository's `cyclonedds.xml`, which keeps ROS 2 traffic on this computer;
+  repository's [`cyclonedds.xml`]([[ autosdv_src ]]/cyclonedds.xml), which keeps ROS 2 traffic on this computer;
 - **the CUDA toolkit** on `PATH`, for the GPU packages.
 
 After the first `just build`, direnv notices the new `install/setup.bash` and

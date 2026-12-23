@@ -10,7 +10,7 @@ Translation Metadata:
 
 ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）的設定。`camera_model:=none` 不啟動任何相機；搭配 `imu_source:=zed` 時，ZED 仍會執行，但只為了它的 IMU。
 
-除非路徑另有說明，這裡提到的檔案都在 `src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/` 中。
+除非路徑另有說明，這裡提到的檔案都在 [`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch) 中。
 
 ## ZED X Mini
 
@@ -18,7 +18,7 @@ ZED X Mini（`camera_model:=zedxm`）與 USB 相機（`camera_model:=usb`）的�
 |---|---|
 | 連接 | 以 GMSL 連到 Jetson 中的 ZED Link Duo 擷取卡 |
 | 軟體 | ZED SDK 5.4.1；參閱 [ZED SDK 安裝](../../getting-started/installation/zed-sdk.md) |
-| 驅動程式 | `zed_components`，位於子模組 `src/sensor_component/external/zed-ros2-wrapper/` 中 |
+| 驅動程式 | `zed_components`，位於子模組 [`src/sensor_component/external/zed-ros2-wrapper/`](https://github.com/NEWSLabNTU/zed-ros2-wrapper/tree/bb8c6758a0689ae7a54ee4dfb1162851ecb05472) 中 |
 | 啟動檔 | `launch/zed_with_object_detection.launch.xml` |
 | 安裝座標系 | `zedxm_camera_link`，取自該車的 `sensor_kit_calibration.yaml` |
 

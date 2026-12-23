@@ -8,7 +8,7 @@ Translation Metadata:
 
 # COSS 公園場景
 
-以一道指令，讓定位堆疊對著錄製的行駛資料重播，並在最後產生指標報告。它不需要車輛。錄製資料是 [COSS Park 測試 bag](datasets.md#coss-park-測試-bag)；地圖是儲存庫中的 `data/COSS-map-planning`。
+以一道指令，讓定位堆疊對著錄製的行駛資料重播，並在最後產生指標報告。它不需要車輛。錄製資料是 [COSS Park 測試 bag](datasets.md#coss-park-測試-bag)；地圖是儲存庫中的 [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning)。
 
 若要親手執行同樣的重播，並了解它呈現什麼，請依照[記錄重播模擬](../tutorial/03-logging-simulation.md)進行。
 

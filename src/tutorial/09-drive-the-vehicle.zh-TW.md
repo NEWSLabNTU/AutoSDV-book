@@ -27,7 +27,7 @@ Autoware 的控制器終止於一個主題 `/control/command/control_cmd`：一�
 - **轉向是完全的開迴路。** 車上沒有轉向角感測器。致動器把輪胎角度換算成伺服計數，`pwm = init_steer + int(average_angle * tire_angle_to_steer_ratio)`，並限制在 `min_steer..max_steer` 之內，而 `steering_status` 會把 **命令** 當作量測值重新發佈。因此不論對錯，Autoware 的控制器看到的永遠正是它所要求的角度。
 - **致動器會自行停車**：當命令中斷 0.3 s（`control_cmd_timeout`）或速度回報中斷 0.5 s（`velocity_timeout`）時，它會先煞車，再回到空檔，轉向置中。
 
-預設值位於 `src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`。各實體車之間的差異則存放在 Autoware 的實例層 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/autosdv_vehicle/`，它在預設值之後載入，所以以該車的值為準：
+預設值位於 [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml)。各實體車之間的差異則存放在 Autoware 的實例層 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/autosdv_vehicle/`，它在預設值之後載入，所以以該車的值為準：
 
 | 檔案 | 內容 |
 |---|---|
@@ -107,7 +107,7 @@ $$
 
 正負號取自上表的方向一列。以 car A 為例，它在 95 個計數時繞出 $R = 0.815$ m：$\bar\delta = 0.381$ rad，比例為 $-249$。
 
-**不要更動** `src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml` 中的幾何：`wheel_base`、`wheel_tread` 與 `max_steer_angle`（0.349 rad）由所有車輛共用，也是規劃器決定每條軌跡尺寸時的依據。致動器會從那裡讀取它們；不要把它們複製到各車的檔案中。
+**不要更動** [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/vehicle_info.param.yaml) 中的幾何：`wheel_base`、`wheel_tread` 與 `max_steer_angle`（0.349 rad）由所有車輛共用，也是規劃器決定每條軌跡尺寸時的依據。致動器會從那裡讀取它們；不要把它們複製到各車的檔案中。
 
 ## 步驟 4：各車參數檔
 
@@ -153,7 +153,7 @@ just tool controller                     # 終端機 2：鍵盤視窗（需要�
 | Enter | 轉向置中 |
 | Space | 停止（目標為 0） |
 
-步進量與上限來自 `src/vehicle/control_test/config/keyboard_control.yaml`。檢查三件事：
+步進量與上限來自 [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml)。檢查三件事：
 
 - **Left 會左轉。** 如果 Left 讓車子右轉，表示 `tire_angle_to_steer_ratio` 的正負號錯了（步驟 3）。
 - **Enter 會直行。** 如果不會，表示 `init_steer` 偏離了中心。

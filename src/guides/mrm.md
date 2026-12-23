@@ -40,7 +40,7 @@ The stop then reaches the car in two ways:
 | Emergency stop | the operator publishes `/system/emergency/control_cmd`, and `vehicle_cmd_gate` forwards it. The actuator also reads `/system/fail_safe/mrm_state` and brakes on it directly |
 
 The graph is a set of YAML files in
-`src/launcher/autosdv_launch/config/system/diagnostics/`:
+[`src/launcher/autosdv_launch/config/system/diagnostics/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/system/diagnostics):
 
 | Launch | Graph |
 |---|---|
@@ -106,7 +106,7 @@ the MRM parameters.
 ## Parameter Locations
 
 The MRM parameters in effect are Autoware's values, in
-`src/launcher/autosdv_launch/config/system/`:
+[`src/launcher/autosdv_launch/config/system/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/system):
 
 - `mrm_handler/mrm_handler.param.yaml`
 - `mrm_emergency_stop_operator/mrm_emergency_stop_operator.param.yaml`
@@ -129,7 +129,7 @@ pose's error ellipse is too large:
 | `warn_ellipse_size_lateral_direction` | 0.25 m |
 
 The check is active for every `pose_source`. The values are in
-`src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml`.
+[`src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml).
 
 !!! note "`mcl` has no check of the estimator itself"
 
@@ -153,7 +153,7 @@ grep -E "timeout|ERROR" play_log/latest/node/topic_state_monitor_*/err | tail
 | No control command | `/control/command/control_cmd` is silent | check `/planning/scenario_planning/trajectory`: planning produced none, or it starts too far from the car |
 
 A late pose also causes tracking errors and rejected trajectories in other logs. Those are
-consequences. `docs/guides/mrm_troubleshooting.md` in the repository lists the messages of
+consequences. [`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) in the repository lists the messages of
 each failure.
 
 ## MRM Without the System Component

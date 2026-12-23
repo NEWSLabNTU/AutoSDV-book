@@ -3,7 +3,7 @@
 The localization stack replayed against a recorded drive, from one command, with a metrics
 report at the end. It needs no vehicle. The recording is the
 [COSS Park test bag](datasets.md#coss-park-test-bag); the map is
-`data/COSS-map-planning`, in the repository.
+[`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning), in the repository.
 
 To run the same replay by hand and learn what it shows, follow
 [Logging Simulation](../tutorial/03-logging-simulation.md).

@@ -5,7 +5,7 @@ Configuration of the ZED X Mini (`camera_model:=zedxm`) and of USB cameras
 ZED then runs for its IMU alone.
 
 Files named here are in
-`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/` unless a path says
+[`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch) unless a path says
 otherwise.
 
 ## ZED X Mini
@@ -14,7 +14,7 @@ otherwise.
 |---|---|
 | Connection | GMSL to a ZED Link Duo capture card in the Jetson |
 | Software | ZED SDK 5.4.1; see [ZED SDK Installation](../../getting-started/installation/zed-sdk.md) |
-| Driver | `zed_components`, in the submodule `src/sensor_component/external/zed-ros2-wrapper/` |
+| Driver | `zed_components`, in the submodule [`src/sensor_component/external/zed-ros2-wrapper/`](https://github.com/NEWSLabNTU/zed-ros2-wrapper/tree/bb8c6758a0689ae7a54ee4dfb1162851ecb05472) |
 | Launch file | `launch/zed_with_object_detection.launch.xml` |
 | Mount frame | `zedxm_camera_link`, from the car's `sensor_kit_calibration.yaml` |
 

@@ -8,7 +8,7 @@ One LiDAR runs at a time. The car's sensor suite selects it, and `lidar_model` o
 the suite: `robin-w`, `vlp16`, `vlp32c` or `cube1`.
 
 Files named here are in
-`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/` unless a path says
+[`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch) unless a path says
 otherwise.
 
 ## Robin-W
@@ -38,7 +38,7 @@ sensor_kit_base_link:
 ### Robin-W Driver
 
 The driver is the package `seyond`, in the submodule
-`src/sensor_component/external/seyond_ros_driver/`. It publishes `PointXYZIRCAEDT`, which
+[`src/sensor_component/external/seyond_ros_driver/`](https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed). It publishes `PointXYZIRCAEDT`, which
 carries the per-point time that deskewing needs. The layout is the CMake option
 `POINT_TYPE`: a driver built with `PointXYZIRC` cannot be deskewed, and with
 `pointcloud_backend:=cuda` the preprocessor rejects its cloud at run time.
@@ -54,7 +54,7 @@ systemctl is-active ptp4l phc2sys          # both: active
 ```
 
 After power-on the LiDAR needs about 2.5 minutes to synchronize. The LiDAR's own PTP
-settings, and what to do when it never synchronizes, are in `docs/guides/robin_w_ptp.md`
+settings, and what to do when it never synchronizes, are in [`docs/guides/robin_w_ptp.md`]([[ autosdv_src ]]/docs/guides/robin_w_ptp.md)
 in the AutoSDV repository.
 
 ### Vertical Field of View
@@ -95,7 +95,7 @@ wrong file every point's elevation is off by a third or more.
 If your unit is at another address, change the sensor's address or `sensor_ip`.
 
 The calibration entry shipped for `vlp32c` has a yaw of -0.2210 rad (-12.66°), derived from
-a replay rather than measured; `docs/reports/cuda-ndt-coss-replay.md` in the AutoSDV
+a replay rather than measured; [`docs/reports/cuda-ndt-coss-replay.md`]([[ autosdv_src ]]/docs/reports/cuda-ndt-coss-replay.md) in the AutoSDV
 repository has the working. Its position is not measured.
 
 ### Velodyne Driver
@@ -111,7 +111,7 @@ to install or build. It publishes `PointXYZIRCAEDT`.
 | Computer address | `192.168.26.1/24` |
 | Raw topic, frame | `/sensing/lidar/bf_lidar/points_raw`, `cube1` |
 | Settings | `config/cube1.param.yaml` |
-| Driver | `blickfeld_driver`, in `src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/` |
+| Driver | `blickfeld_driver`, in [`src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/`]([[ autosdv_src ]]/src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5) |
 | Library | `./setup.sh --run --only blickfeld`; selecting the step accepts the library's licence |
 
 !!! note
@@ -164,7 +164,7 @@ cloud:
 | Argument | Default | Meaning |
 |---|---|---|
 | `publish_scan` | `false` | publish the scan |
-| `scan_ring` | none | the ring to extract. Measure it with `scripts/sensor/inspect_rings.py` |
+| `scan_ring` | none | the ring to extract. Measure it with [`scripts/sensor/inspect_rings.py`]([[ autosdv_src ]]/scripts/sensor/inspect_rings.py) |
 | `scan_input_topic` | `/sensing/lidar/top/pointcloud_raw_ex` | set it to your LiDAR's raw topic |
 | `scan_topic` | `/scan_raw` | the output |
 

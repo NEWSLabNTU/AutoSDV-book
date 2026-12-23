@@ -42,7 +42,7 @@ Robin-W 驅動程式必須以其預設的 `POINT_TYPE` 建置；參閱 [Robin-W 
 
 ## 新增的濾波器
 
-Autoware 1.5.0 沒有獨立的 CUDA 裁切盒，也沒有 CUDA 隨機降採樣。AutoSDV 在子模組 `src/sensing/cuda_pointcloud_filters` 中加入了這兩者；找不到 CUDA 工具鏈時，它會自行略過。
+Autoware 1.5.0 沒有獨立的 CUDA 裁切盒，也沒有 CUDA 隨機降採樣。AutoSDV 在子模組 [`src/sensing/cuda_pointcloud_filters`](https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7) 中加入了這兩者；找不到 CUDA 工具鏈時，它會自行略過。
 
 它們已提交到上游，即 [autoware_universe#13301](https://github.com/autowarefoundation/autoware_universe/pull/13301)；一旦 AutoSDV 隨附的 Autoware 版本包含它們，這個子模組就會移除。修正錯誤時，請先在上游分支修正，再同步到這裡。
 
@@ -54,4 +54,4 @@ Autoware 1.5.0 沒有獨立的 CUDA 裁切盒，也沒有 CUDA 隨機降採樣�
 | `localization_pointcloud_backend:=cuda` | 姿態品質與 CPU 鏈相同，10 Hz。速度未量測 |
 | `pointcloud_backend:=cuda` | 未在 AutoSDV 上量測 |
 
-完整的資料流與量測結果在 AutoSDV 儲存庫的 `docs/design/cuda-pipeline-data-flow.md` 中。
+完整的資料流與量測結果在 AutoSDV 儲存庫的 [`docs/design/cuda-pipeline-data-flow.md`]([[ autosdv_src ]]/docs/design/cuda-pipeline-data-flow.md) 中。

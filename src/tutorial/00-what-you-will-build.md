@@ -70,7 +70,7 @@ You do **not** need a vehicle, a LiDAR, a camera, or a GPU.
 
 ### COSS Park Map and Recording
 
-Both simulations use the same site: **COSS Park**, in `data/COSS-map-planning`.
+Both simulations use the same site: **COSS Park**, in [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning).
 Do not be misled by the directory's name: it holds the road network *and* the
 point cloud map *and* an occupancy grid, and each simulation uses a different
 one. [Step 5](./05-map-and-rosbag.md) opens it up.

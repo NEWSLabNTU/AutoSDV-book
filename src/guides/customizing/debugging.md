@@ -37,10 +37,10 @@ map's origin; otherwise pass the start pose, as in
 | `play_log/latest/node/<name>/{out,err,cmdline}` | a node's output and command line after the fact |
 | `just tool preflight` | reads the running stack and walks the ladder below, PASS / WARN / FAIL with a hint per step; exits 1 on any FAIL. Only reads: no service calls, nothing published. `--window 5` samples rates for 5 s instead of 3 |
 | `just tool rviz` | RViz with AutoSDV's layout, in a second terminal |
-| `just tool tui` | terminal monitor: localization, route, operation mode, pose, speed, NDT statistics; can initialize, route and engage from poses in `scripts/testing/drive/poses.json` |
+| `just tool tui` | terminal monitor: localization, route, operation mode, pose, speed, NDT statistics; can initialize, route and engage from poses in [`scripts/testing/drive/poses.json`]([[ autosdv_src ]]/scripts/testing/drive/poses.json) |
 | `just tool plotjuggler` | plot topics against time |
-| `scripts/testing/localization/` | NDT diagnostics, live and offline; its `README.md` says what each number means |
-| AutoSDV's `docs/guides/mrm_troubleshooting.md` | emergency stops (MRM): causes and a log-reading workflow |
+| [`scripts/testing/localization/`]([[ autosdv_src ]]/scripts/testing/localization) | NDT diagnostics, live and offline; its [`README.md`]([[ autosdv_src ]]/README.md) says what each number means |
+| AutoSDV's [`docs/guides/mrm_troubleshooting.md`]([[ autosdv_src ]]/docs/guides/mrm_troubleshooting.md) | emergency stops (MRM): causes and a log-reading workflow |
 
 ![The play_launch web UI](../../figures/guides/customizing/play-launch-webui.webp)
 
@@ -96,7 +96,7 @@ lanelet *before* the start's ("one goal per lap" in the `README.md` of the
 | no node starts on a workstation | `net.core.rmem_max` too small for the DDS profile | `sysctl net.core.rmem_max` |
 | a second terminal sees no topics | different middleware in the two terminals | `echo $RMW_IMPLEMENTATION` in both; enter the clone so direnv sets it |
 | car stops for good shortly after engaging on a route with a U-turn; diagnostics name `trajectory_validation_relative_angle` | the velocity smoother's sparse resampling turns the U-turn into chords (fixed in the RC planning files; Autoware's value returns with another `vehicle_model`) | [U-turns](planning-recipes.md#routes-u-turns-and-ad-api-scripting) |
-| steering looks weak, turns wider than planned | the default `tire_angle_to_steer_ratio` saturates the servo at 0.05 rad; every car needs its own measured value in its `actuator.param.yaml` | AutoSDV's `docs/known-config-defects.md` §8 |
-| ZED node hangs at `CAMERA OPENING` | an empty or dead `DISPLAY` | AutoSDV's `docs/guides/zed_camera.md` |
+| steering looks weak, turns wider than planned | the default `tire_angle_to_steer_ratio` saturates the servo at 0.05 rad; every car needs its own measured value in its `actuator.param.yaml` | AutoSDV's [`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md) §8 |
+| ZED node hangs at `CAMERA OPENING` | an empty or dead `DISPLAY` | AutoSDV's [`docs/guides/zed_camera.md`]([[ autosdv_src ]]/docs/guides/zed_camera.md) |
 | first launch takes many minutes, or perception engines rebuild every launch | TensorRT engines missing, or the model directory not writable | `just setup-autoware-data`, then `just build-engines` |
 | a parameter edit has no effect on a running stack | parameters are read at start-up | restart the stack (the speed-limit file is the one exception) |

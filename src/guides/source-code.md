@@ -55,7 +55,7 @@ Here you can visit the GitHub repository:
 
 ## Per-Car Parameter Package
 
-`src/param/autoware_individual_params` holds the values that differ from car to car, one
+[`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d) holds the values that differ from car to car, one
 folder for each `vehicle_id`:
 
 `AutoSDV/src/param/autoware_individual_params/individual_params/config/`

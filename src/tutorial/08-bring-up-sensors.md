@@ -265,7 +265,7 @@ bag small; the raw image runs to hundreds of megabytes a minute.
 
 !!! warning "`just bag record` records a fixed list"
 
-    `just bag record` reads its topics from `scripts/rosbag/outdoor_topics.txt`. Read that
+    `just bag record` reads its topics from [`scripts/rosbag/outdoor_topics.txt`]([[ autosdv_src ]]/scripts/rosbag/outdoor_topics.txt). Read that
     file before relying on it: if your car's LiDAR topic or `/tf_static` is not in it,
     the bag will not contain them.
 
@@ -290,12 +290,12 @@ Switch the upper battery off before removing it.
 | no `/sensing/lidar/iv_points` (Robin-W) | the LiDAR is not reachable | `ping 172.168.1.10`; check the Ethernet cable and the computer's address on that link; read the driver's log in the web UI |
 | no `/sensing/lidar/velodyne_points` (VLP-16) | the LiDAR is not reachable, or not sending to this computer | `ping 192.168.10.11` (`sensor_ip` in `VLP16.param.yaml`); check the interface box's power and cable |
 | raw LiDAR topic fine, `concatenated/pointcloud` silent | the passthrough cannot transform to `base_link` | `tf2_echo base_link robin_w` (or `vlp16`); if it fails, `launch_vehicle` is off or the description failed to load |
-| Robin-W `ros2 topic delay` shows years, or the clock reads December 2022 | the LiDAR has not synchronised its clock to the computer yet | wait about 2.5 minutes after power-on; if it persists, see `docs/guides/robin_w_ptp.md` in the AutoSDV repository |
+| Robin-W `ros2 topic delay` shows years, or the clock reads December 2022 | the LiDAR has not synchronised its clock to the computer yet | wait about 2.5 minutes after power-on; if it persists, see [`docs/guides/robin_w_ptp.md`]([[ autosdv_src ]]/docs/guides/robin_w_ptp.md) in the AutoSDV repository |
 | cloud empty in RViz but `ros2 topic hz` shows 10 Hz | RViz subscribes Reliable, the publisher is Best Effort | set the display's Reliability Policy to Best Effort |
 | cloud in RViz is a vertical wall or tilted | wrong rotation for the LiDAR frame | check the sensor's `roll`, `pitch`, `yaw` in your car's `sensor_kit_calibration.yaml` |
 | ZED hangs at `=== CAMERA OPENING ===` | an empty or dead `DISPLAY`, or VirtualGL in `LD_PRELOAD`, reaches the camera process | the sensor kit clears both for its ZED container; when running the ZED another way, `unset DISPLAY` first |
 | ZED log: `CAMERA STREAM FAILED TO START` or `(Argus) Error Timeout` | the ZED X daemon is stuck | `sudo service zed_x_daemon restart`, wait 25 s, launch again |
-| `/sensing/camera/zedxm/imu/data` at 100 Hz, `/sensing/imu/imu_data` silent | no TF to `zedxm_imu_link`, or a QoS mismatch | `tf2_echo base_link zedxm_imu_link`; `ros2 topic info -v /sensing/camera/zedxm/imu/data` should show `RELIABLE`; see `docs/guides/zed_camera.md` |
+| `/sensing/camera/zedxm/imu/data` at 100 Hz, `/sensing/imu/imu_data` silent | no TF to `zedxm_imu_link`, or a QoS mismatch | `tf2_echo base_link zedxm_imu_link`; `ros2 topic info -v /sensing/camera/zedxm/imu/data` should show `RELIABLE`; see [`docs/guides/zed_camera.md`]([[ autosdv_src ]]/docs/guides/zed_camera.md) |
 | RViz over VNC shows a black window or crashes | the VNC desktop has no GPU behind it | use TurboVNC with VirtualGL (`./setup.sh --run --only turbovnc-virtualgl turbovnc-xstartup`, once per car), start `vncserver :2`, run `vglrun -d :1 rviz2` |
 | `velocity_status` stays 0 while turning the wheel | the hall sensor sees no magnet, or is on another pin | turning the wheel slowly, the LED on the KY-003 should blink once per magnet; the pin is `pin` in `velocity_report.yaml` (BOARD numbering) |
 | bag has no LiDAR | `just bag record` used a list without your LiDAR | record with the explicit command in Step 8 |

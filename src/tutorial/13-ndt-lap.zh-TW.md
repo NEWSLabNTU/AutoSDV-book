@@ -115,7 +115,7 @@ just sim rc map:=$HOME/maps/corridor
 
 ## 速限
 
-在每個 lanelet 上，車子以兩個限制中較低的那個行駛：lanelet 自己在 Vector Map Builder 中設定的 `speed_limit`，以及從 `src/planning/autosdv_speed_limit/config/speed_limit.yaml` 讀取的 **整體速限**：
+在每個 lanelet 上，車子以兩個限制中較低的那個行駛：lanelet 自己在 Vector Map Builder 中設定的 `speed_limit`，以及從 [`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml) 讀取的 **整體速限**：
 
 ```yaml
 max_speed_kmh: 3.0
@@ -167,10 +167,10 @@ Autoware 的規劃與控制參數是為道路車輛設定的；用在走廊中�
 
 這些檔案位於兩個地方：
 
-- **小車用檔案**，七個與 Autoware 不同的規劃檔案：`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`。它的 README 說明每一個為何變更。`src/launcher/autosdv_launch/config/planning/` 中的同名檔案不會在車上被讀取；
-- **其他所有檔案**：`src/launcher/autosdv_launch/config/`，配置與 Autoware 自己的 `autoware_launch/config/` 完全相同。
+- **小車用檔案**，七個與 Autoware 不同的規劃檔案：[`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning)。它的 README 說明每一個為何變更。[`src/launcher/autosdv_launch/config/planning/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/planning) 中的同名檔案不會在車上被讀取；
+- **其他所有檔案**：[`src/launcher/autosdv_launch/config/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config)，配置與 Autoware 自己的 `autoware_launch/config/` 完全相同。
 
-一次只改一個值，並以錄製下來的一圈來評斷。參數檔在啟動時讀取，所以編輯之後請重新啟動堆疊。AutoSDV 的 `docs/guides/planning-rc-tuning.md` 列出每一種停車背後的參數與其數值。
+一次只改一個值，並以錄製下來的一圈來評斷。參數檔在啟動時讀取，所以編輯之後請重新啟動堆疊。AutoSDV 的 [`docs/guides/planning-rc-tuning.md`]([[ autosdv_src ]]/docs/guides/planning-rc-tuning.md) 列出每一種停車背後的參數與其數值。
 
 !!! warning "這不算調校"
     緊急檢查保護著車子與走廊。如果一個值實際上等於停用某項檢查，那就不是調校。

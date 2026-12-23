@@ -46,7 +46,7 @@ SDK 會自行執行類似 YOLO 的 ONNX 模型（`CUSTOM_YOLOLIKE_BOX_OBJECTS`�
 yolo export model=best.pt format=onnx simplify=True dynamic=False imgsz=512
 ```
 
-把 `.onnx` 複製到車上。ZED 節點依序載入它的參數檔，以最後一個為準；AutoSDV 自己的 `src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/config/zed_object_detection.yaml` 排在最後，因此不需要修改 ZED 驅動程式：
+把 `.onnx` 複製到車上。ZED 節點依序載入它的參數檔，以最後一個為準；AutoSDV 自己的 [`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/config/zed_object_detection.yaml`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/blob/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch/config/zed_object_detection.yaml) 排在最後，因此不需要修改 ZED 驅動程式：
 
 ```yaml
     object_detection:
@@ -96,7 +96,7 @@ just launch "vehicle_id:=car_b \
   input/detection08/channel:=camera_vru"
 ```
 
-通道名稱必須存在於 `src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml`。`camera_vru` 可以開始新的追蹤，並信任類別與存在機率，但不信任尺寸或方向。若要用你自己的通道，請在該檔案中加入一個條目（[參數檔編輯](settings.md#參數檔編輯)）。
+通道名稱必須存在於 [`src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml)。`camera_vru` 可以開始新的追蹤，並信任類別與存在機率，但不信任尺寸或方向。若要用你自己的通道，請在該檔案中加入一個條目（[參數檔編輯](settings.md#參數檔編輯)）。
 
 拼錯的參數會被默默忽略。啟動之前，先以相同的參數做一次 `play_launch dump`，並閱讀追蹤器自己的條目：
 
@@ -136,7 +136,7 @@ ros2 launch my_pkg my_node.launch.xml
 
 ## 替換姿態估測器
 
-定位有一個接入點：提供 `launch/pose_estimator.launch.xml` 的套件可以取代 NDT。CUDA 匹配器就使用它；請從 `src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml` 複製它的介面，其中宣告了你的啟動檔會收到的參數（`input_pointcloud`、`input_initial_pose_topic`、`output_pose_with_covariance_topic`、…）。你的估測器必須在它得到的 `output_pose_with_covariance_topic` 上發佈 `geometry_msgs/msg/PoseWithCovarianceStamped`；EKF 會融合它。以下列方式選用：
+定位有一個接入點：提供 `launch/pose_estimator.launch.xml` 的套件可以取代 NDT。CUDA 匹配器就使用它；請從 [`src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml`](https://github.com/NEWSLabNTU/cuda_ndt_matcher/blob/6cd9cca6927c58c5c86f8879f775779c830fbff0/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml) 複製它的介面，其中宣告了你的啟動檔會收到的參數（`input_pointcloud`、`input_initial_pose_topic`、`output_pose_with_covariance_topic`、…）。你的估測器必須在它得到的 `output_pose_with_covariance_topic` 上發佈 `geometry_msgs/msg/PoseWithCovarianceStamped`；EKF 會融合它。以下列方式選用：
 
 ```bash
 pose_source:=ndt pose_source_package:=my_pose_estimator

@@ -63,7 +63,7 @@ AutoSDV 遵循[超專案](https://en.wikibooks.org/wiki/Git/Submodules_and_Super
 
 ## 各車參數套件
 
-`src/param/autoware_individual_params` 存放各車之間不同的值，每個 `vehicle_id` 一個資料夾：
+[`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d) 存放各車之間不同的值，每個 `vehicle_id` 一個資料夾：
 
 `AutoSDV/src/param/autoware_individual_params/individual_params/config/`
 

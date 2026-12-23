@@ -4,7 +4,7 @@ You have now used the same two data sets three times. This page says what they
 actually are, partly because it is interesting, and partly because one of them
 has a misleading name that will confuse you later if nobody explains it.
 
-## Map Directory: `data/COSS-map-planning`
+## Map Directory: [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning)
 
 The name is a historical accident. The directory holds **the complete map of the
 site**, and three different components each take a different file out of it:

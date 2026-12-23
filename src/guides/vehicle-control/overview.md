@@ -2,7 +2,7 @@
 
 The vehicle interface turns Autoware's control command into motor and steering PWM,
 and reports the car's speed, steering, gear and mode back to Autoware. It lives in
-`src/vehicle/autosdv_vehicle_launch`, in three packages:
+[`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a), in three packages:
 
 | Package | Holds |
 |---|---|
@@ -161,11 +161,11 @@ Autoware's own stop mechanisms are in [Minimum Risk Manoeuvre](../mrm.md).
 ## Speed Limits
 
 `autosdv_speed_limit` limits what the planner asks for: 3 km/h as shipped, 10 km/h at
-most (`max_speed_kmh` in `src/planning/autosdv_speed_limit/config/`). It acts on planning,
+most (`max_speed_kmh` in [`src/planning/autosdv_speed_limit/config/`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config)). It acts on planning,
 so a tool that publishes `/control/command/control_cmd` directly bypasses it.
 `vehicle_cmd_gate` runs with Autoware's limits (25 m/s), which do not constrain a car of
 this size; they are in
-`src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml`. The actuator clamps the tire angle to `max_steer_angle`, 0.349 rad.
+[`src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml). The actuator clamps the tire angle to `max_steer_angle`, 0.349 rad.
 
 ## Steering Feedback
 
@@ -193,7 +193,7 @@ ros2 topic echo /vehicle/status/steering_status --field steering_tire_angle
 
 The tire angle can be estimated from the yaw rate and the speed, but this is not wired in.
 The measurements and limits are in
-[`steering-status-has-no-feedback.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/reports/steering-status-has-no-feedback.md).
+[`steering-status-has-no-feedback.md`]([[ autosdv_src ]]/docs/reports/steering-status-has-no-feedback.md).
 
 ## Related
 

@@ -16,7 +16,7 @@ just bag          # 單一模組的 recipe
 just bag play     # 模組中的 recipe；`just bag::play` 相同
 ```
 
-大多數 recipe 會載入環境並包裝一道指令。它們位於 `justfile`、`just/*.just` 與 `demo/justfile`。寫成 `KEY:=VALUE` 的參數會傳給啟動檔。如何新增模組，見 `justfile` 開頭的註解。
+大多數 recipe 會載入環境並包裝一道指令。它們位於 [`justfile`]([[ autosdv_src ]]/justfile)、`just/*.just` 與 [`demo/justfile`]([[ autosdv_src ]]/demo/justfile)。寫成 `KEY:=VALUE` 的參數會傳給啟動檔。如何新增模組，見 `justfile` 開頭的註解。
 
 | 模組 | 涵蓋 |
 |--------|--------|
@@ -42,7 +42,7 @@ just bag play     # 模組中的 recipe；`just bag::play` 相同
 | `just clean` | 詢問後刪除 `build/`、`install/` 與 `log/` |
 | `just launch "ARGS"` | 啟動完整系統；`vehicle_id:=<car>` 是必填的 |
 | `just checkout` | 把每個子模組設為它記錄的提交，並移動不相符的那些 |
-| `just setup` | 執行互動式安裝程式 `./setup.sh` |
+| `just setup` | 執行互動式安裝程式 [`./setup.sh`]([[ autosdv_src ]]/setup.sh) |
 | `just setup-autoware-data` | 把 Autoware 的模型樹鏡射到可寫入的 `data/autoware_data` |
 | `just engines` | 取回為這塊板子發佈的 TensorRT 引擎，沒有就建置 |
 | `just build-engines` | 在本機建置 TensorRT 引擎 |
@@ -112,7 +112,7 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 
 | Recipe | 作用 |
 |--------|------|
-| `just bag record` | 把 `scripts/rosbag/outdoor_topics.txt` 中的主題錄到 `rosbags/outdoor_<date>_<time>` |
+| `just bag record` | 把 [`scripts/rosbag/outdoor_topics.txt`]([[ autosdv_src ]]/scripts/rosbag/outdoor_topics.txt) 中的主題錄到 `rosbags/outdoor_<date>_<time>` |
 | `just bag record-proof [OUT]` | 以數位分身也會錄製的主題清單錄製一次執行 |
 | `just bag play` | 以 `--clock` 播放最新的 `rosbags/outdoor_*` |
 | `just bag map VEHICLE_ID [BAG] [ARGS]` | 以 GLIM 建立點雲地圖；除非給了 `BAG`，否則使用最新的錄製 |
@@ -238,13 +238,13 @@ just launch "vehicle_id:=car_b use_gnss:=true"
 | `just tool controller` | 鍵盤手動控制，在一個視窗中（需要顯示器） |
 | `just tool zed` | 只有 ZED 節點 |
 
-**`tui`** 也能從鍵盤操作系統：它以具名的姿態設定初始姿態與路線、啟用自動駕駛、停車並限制速度，所以不用 RViz 也能透過 SSH 使用。這些姿態位於 `scripts/testing/drive/poses.json`，是 COSS Park 的。
+**`tui`** 也能從鍵盤操作系統：它以具名的姿態設定初始姿態與路線、啟用自動駕駛、停車並限制速度，所以不用 RViz 也能透過 SSH 使用。這些姿態位於 [`scripts/testing/drive/poses.json`]([[ autosdv_src ]]/scripts/testing/drive/poses.json)，是 COSS Park 的。
 
-**`controller`** 不經規劃器就移動車輛。它的速度與轉向限制位於 `src/vehicle/control_test/config/keyboard_control.yaml`（隨附值為 1 m/s）。
+**`controller`** 不經規劃器就移動車輛。它的速度與轉向限制位於 [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml)（隨附值為 1 m/s）。
 
 ## `twin`：Isaac Sim 數位分身
 
-Isaac Sim 6.1 中的車 A，由 AutoSDV 的 Autoware 駕駛。需要 Isaac Sim（`ISAAC_ROOT`）與一份 scenario-world-bridge 的取出（`SWB_ROOT`）。說明見 AutoSDV 儲存庫中的 `docs/guides/isaac-twin.md`。
+Isaac Sim 6.1 中的車 A，由 AutoSDV 的 Autoware 駕駛。需要 Isaac Sim（`ISAAC_ROOT`）與一份 scenario-world-bridge 的取出（`SWB_ROOT`）。說明見 AutoSDV 儲存庫中的 [`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)。
 
 | Recipe | 作用 |
 |--------|------|

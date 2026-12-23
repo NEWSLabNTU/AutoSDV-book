@@ -33,7 +33,7 @@ common frame, georeferenced (`TransverseMercator`, `MGRS`, …) or local
 (`Local`), but the same one for every file in the directory.
 
 Which is also why a directory holds more than its name suggests.
-`data/COSS-map-planning` sounds like a planning map, and holds all four:
+[`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning) sounds like a planning map, and holds all four:
 
 ```text
 data/COSS-map-planning/
@@ -295,4 +295,4 @@ is what the [simulation guides](../tutorial/02-planning-simulation.md) use.
 - [Localization Methods](./localization-methods.md)
 - [Command Reference](../reference/commands.md#map-map-construction-and-validation): every `just map` recipe
 - [NDT Tuning](./ndt-tuning.md): once the map exists and NDT is running on it
-- `docs/design/map-handling-per-localization-method.md` in the repository
+- [`docs/design/map-handling-per-localization-method.md`]([[ autosdv_src ]]/docs/design/map-handling-per-localization-method.md) in the repository

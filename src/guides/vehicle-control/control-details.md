@@ -4,7 +4,7 @@ The algorithms and parameters of the vehicle interface. It converts a target spe
 tire angle to PWM; following the trajectory is the job of Autoware's trajectory follower.
 
 Defaults are in
-`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`. A
+[`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml). A
 car's own files override them; see [Per-Car Files](./overview.md#per-car-files).
 
 ## Longitudinal Control

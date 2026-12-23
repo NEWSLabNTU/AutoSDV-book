@@ -208,7 +208,7 @@ ros2 bag info ~/AutoSDV/rosbags/sensors_check
 
 !!! warning "`just bag record` 錄製的是固定清單"
 
-    `just bag record` 從 `scripts/rosbag/outdoor_topics.txt` 讀取它的主題。依賴它之前請先閱讀該檔案：如果你那台車的 LiDAR 主題或 `/tf_static` 不在其中，bag 就不會包含它們。
+    `just bag record` 從 [`scripts/rosbag/outdoor_topics.txt`]([[ autosdv_src ]]/scripts/rosbag/outdoor_topics.txt) 讀取它的主題。依賴它之前請先閱讀該檔案：如果你那台車的 LiDAR 主題或 `/tf_static` 不在其中，bag 就不會包含它們。
 
 ## 步驟 9：關機
 
@@ -230,12 +230,12 @@ ros2 node list          # 應該什麼都不印出
 | 沒有 `/sensing/lidar/iv_points`（Robin-W） | 連不到 LiDAR | `ping 172.168.1.10`；檢查乙太網路線與電腦在該連線上的位址；在網頁介面中閱讀驅動程式的紀錄 |
 | 沒有 `/sensing/lidar/velodyne_points`（VLP-16） | 連不到 LiDAR，或它沒有把資料送到這台電腦 | `ping 192.168.10.11`（`VLP16.param.yaml` 中的 `sensor_ip`）；檢查介面盒的電源與線路 |
 | LiDAR 原始主題正常，`concatenated/pointcloud` 沒有動靜 | 直通節點無法轉換到 `base_link` | `tf2_echo base_link robin_w`（或 `vlp16`）；如果失敗，表示 `launch_vehicle` 已關閉，或車輛描述載入失敗 |
-| Robin-W 的 `ros2 topic delay` 顯示數年，或時鐘顯示為 2022 年 12 月 | LiDAR 的時鐘尚未與電腦同步 | 開機後等待約 2.5 分鐘；如果持續發生，請參閱 AutoSDV 儲存庫中的 `docs/guides/robin_w_ptp.md` |
+| Robin-W 的 `ros2 topic delay` 顯示數年，或時鐘顯示為 2022 年 12 月 | LiDAR 的時鐘尚未與電腦同步 | 開機後等待約 2.5 分鐘；如果持續發生，請參閱 AutoSDV 儲存庫中的 [`docs/guides/robin_w_ptp.md`]([[ autosdv_src ]]/docs/guides/robin_w_ptp.md) |
 | RViz 中的點雲是空的，但 `ros2 topic hz` 顯示 10 Hz | RViz 以 Reliable 訂閱，發佈者是 Best Effort | 把顯示項的 Reliability Policy 設為 Best Effort |
 | RViz 中的點雲是一面垂直的牆或是傾斜的 | LiDAR 座標系的旋轉錯誤 | 檢查你那台車的 `sensor_kit_calibration.yaml` 中該感測器的 `roll`、`pitch`、`yaw` |
 | ZED 停在 `=== CAMERA OPENING ===` | 空的或失效的 `DISPLAY`，或 `LD_PRELOAD` 中的 VirtualGL，傳到了相機行程 | 感測器套件會為它的 ZED 容器清除這兩者；以其他方式執行 ZED 時，請先 `unset DISPLAY` |
 | ZED 紀錄：`CAMERA STREAM FAILED TO START` 或 `(Argus) Error Timeout` | ZED X 的常駐程式卡住了 | `sudo service zed_x_daemon restart`，等待 25 秒，再重新啟動 |
-| `/sensing/camera/zedxm/imu/data` 為 100 Hz，`/sensing/imu/imu_data` 沒有動靜 | 沒有到 `zedxm_imu_link` 的 TF，或 QoS 不相符 | `tf2_echo base_link zedxm_imu_link`；`ros2 topic info -v /sensing/camera/zedxm/imu/data` 應該顯示 `RELIABLE`；參閱 `docs/guides/zed_camera.md` |
+| `/sensing/camera/zedxm/imu/data` 為 100 Hz，`/sensing/imu/imu_data` 沒有動靜 | 沒有到 `zedxm_imu_link` 的 TF，或 QoS 不相符 | `tf2_echo base_link zedxm_imu_link`；`ros2 topic info -v /sensing/camera/zedxm/imu/data` 應該顯示 `RELIABLE`；參閱 [`docs/guides/zed_camera.md`]([[ autosdv_src ]]/docs/guides/zed_camera.md) |
 | 透過 VNC 的 RViz 顯示黑色視窗或當掉 | VNC 桌面背後沒有 GPU | 使用 TurboVNC 搭配 VirtualGL（`./setup.sh --run --only turbovnc-virtualgl turbovnc-xstartup`，每台車一次），啟動 `vncserver :2`，執行 `vglrun -d :1 rviz2` |
 | 轉動車輪時 `velocity_status` 停在 0 | 霍爾感測器偵測不到磁鐵，或接在另一個腳位 | 慢慢轉動車輪，KY-003 上的 LED 應該每經過一顆磁鐵就閃一次；腳位是 `velocity_report.yaml` 中的 `pin`（BOARD 編號） |
 | bag 中沒有 LiDAR | `just bag record` 使用的清單不含你的 LiDAR | 使用步驟 8 中明確列出主題的指令錄製 |

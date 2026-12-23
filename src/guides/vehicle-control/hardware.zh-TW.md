@@ -62,7 +62,7 @@ ESC 接受的是 PWM 計數，而不是速度，而且它不是線性的：
 - 馬達的限幅範圍 `min_pwm` 360 到 `max_pwm` 470，每台車都相同。
 - 同一速度所需的 PWM 會隨電池電量、負載與地面而改變。沒有固定的 PWM 對速度對照表；致動器是以輪速[閉合迴路](./control-details.md#速度控制器)。
 
-這些值來自各車的 [`actuator.param.yaml`](./overview.md#各車檔案)，並以該檔案為準。狀態機及其量測在 [`esc-pwm-model.md`](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/design/esc-pwm-model.md)。要量測一台車，請依照 [ESC 的 PWM 點](../../tutorial/09-drive-the-vehicle.md#步驟-2esc-的-pwm-點)進行。
+這些值來自各車的 [`actuator.param.yaml`](./overview.md#各車檔案)，並以該檔案為準。狀態機及其量測在 [`esc-pwm-model.md`]([[ autosdv_src ]]/docs/design/esc-pwm-model.md)。要量測一台車，請依照 [ESC 的 PWM 點](../../tutorial/09-drive-the-vehicle.md#步驟-2esc-的-pwm-點)進行。
 
 ## 轉向伺服
 
@@ -75,7 +75,7 @@ ESC 接受的是 PWM 計數，而不是速度，而且它不是線性的：
 | 較高的計數會轉向 | 右 | 右 | 左 | |
 
 - **各車的方向不同。** Autoware 的輪胎角度以左為正，所以較高計數會右轉的車，比例為負。
-- **不要在車上使用預設比例。** 在 -1000 計數/rad 與 50 個計數的範圍下，每個大於 0.05 rad（約 3°）的命令都會打到底。參閱[已知設定缺陷第 8 項](https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/known-config-defects.md)。
+- **不要在車上使用預設比例。** 在 -1000 計數/rad 與 50 個計數的範圍下，每個大於 0.05 rad（約 3°）的命令都會打到底。參閱[已知設定缺陷第 8 項]([[ autosdv_src ]]/docs/known-config-defects.md)。
 - **在 car C 上，車輪只有在車子滾動時才會跟著伺服轉。** 它的伺服在中心附近還有一段死區，車輪在其中不會動。
 - 轉向極限（`max_steer_angle`，0.349 rad）、`wheel_base`（0.319 m）與 `wheel_tread`（0.263 m）由所有車輛共用，位於 `vehicle_info.param.yaml`。規劃器讀取的是同一個檔案。
 

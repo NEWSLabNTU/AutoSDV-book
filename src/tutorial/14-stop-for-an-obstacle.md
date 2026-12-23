@@ -40,10 +40,10 @@ Three settings decide what survives:
 | `margin_max_z` | 1.0 m | same | obstacles are kept up to `vehicle_height` (0.262 m) plus this, 1.26 m |
 | `distance_threshold` | 0.5 m | `config/localization/indoor/pointcloud_map_filter.param.yaml` (`localization_preset:=indoor` loads it) | points this close to the map are dropped: what the map holds is never an obstacle |
 
-Paths starting `config/` are under `src/launcher/autosdv_launch/`. Both ground settings
+Paths starting `config/` are under [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch). Both ground settings
 are AutoSDV's changes to Autoware's file. With Autoware's own values only points between
 0.20 and 0.262 m survived, and on car A's simulated twin a 1.7 m box went undetected
-(`docs/known-config-defects.md`, section 11, in the AutoSDV repository). The price of the
+([`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md), section 11, in the AutoSDV repository). The price of the
 lower ground threshold may be a false stop at a kerb or a door sill; watch for it.
 
 **Clustering and tracking.** The `lidar_only` perception preset, the default, has no
@@ -63,7 +63,7 @@ config/planning/scenario_planning/lane_driving/motion_planning/motion_velocity_p
 ```
 
 The values are Autoware 1.5.0's own. AutoSDV changes seven planning files for its cars
-(`autosdv_vehicle_description/config/planning/`, see its `README.md`), and the obstacle
+(`autosdv_vehicle_description/config/planning/`, see its [`README.md`]([[ autosdv_src ]]/README.md)), and the obstacle
 margins are not among them:
 
 | parameter | shipped | meaning |
@@ -218,7 +218,7 @@ Do it three times and write the distances down. Expect them near the 5.0 m
 (`autosdv_vehicle_description/config/planning/README.md`), and an obstacle stop may end
 the same way. On car A's simulated twin, driving at 1.95 m/s, `obstacle_stop` engaged
 10 m before a 1.7 m tall box and the car halted 6.0 m short of it
-(`docs/guides/isaac-twin.md`). No measurement on a real car is recorded yet; yours is the
+([`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)). No measurement on a real car is recorded yet; yours is the
 first number for your car.
 
 At 3 km/h (0.83 m/s) braking at the module's -1.2 m/s² takes about 0.3 m, so the margin,

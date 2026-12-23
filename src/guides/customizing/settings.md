@@ -8,7 +8,7 @@ layout of the launch files is in
 
 ## Launch Tree
 
-`just launch` starts `src/launcher/autosdv_launch/launch/autosdv.launch.yaml`. Its include
+`just launch` starts [`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/launch/autosdv.launch.yaml). Its include
 tree:
 
 ```
@@ -31,7 +31,7 @@ autosdv.launch.yaml
 └─ autosdv_system_monitor                                         web monitor (launch_system_monitor)
 ```
 
-Paths are relative to `src/launcher/autosdv_launch/` unless a package is named. The
+Paths are relative to [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch) unless a package is named. The
 `components/` files choose which parameter file each Autoware module reads.
 
 ## The `autoware_launch` Fork
@@ -40,7 +40,7 @@ Paths are relative to `src/launcher/autosdv_launch/` unless a package is named. 
 `launch/` hold every upstream file at the same sub-path, so the stack never reads
 `/opt/autoware/1.5.0/share/autoware_launch`, and a page of the Autoware documentation that
 names a file under `autoware_launch/config/` names the file to edit under
-`src/launcher/autosdv_launch/config/`.
+[`src/launcher/autosdv_launch/config/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config).
 
 | kind of file | how to recognise it |
 |---|---|
@@ -70,7 +70,7 @@ Find the first row that reaches your parameter, and change it there.
 Two more places hold values of one kind only:
 
 - **Per car:** `vehicle_id:=car_b` selects
-  `src/param/autoware_individual_params/individual_params/config/car_b/`: calibration,
+  [`src/param/autoware_individual_params/individual_params/config/car_b/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config/car_b): calibration,
   actuator PWM points, speed controller and preset. Change it only for a measured,
   car-specific reason.
 - **Vehicle geometry:** `vehicle_info.param.yaml` in `autosdv_vehicle_description/config/`,
@@ -93,7 +93,7 @@ on the same command line still replaces one of them.
 
 Autoware's planning values are sized for a full-size car. The seven files that a 1/10-scale
 car needs changed are in
-`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`, at the
+[`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning), at the
 sub-path they have in `autosdv_launch/config/planning/`:
 
 | file | what AutoSDV changes |
@@ -106,7 +106,7 @@ sub-path they have in `autosdv_launch/config/planning/`:
 | `velocity_smoother.param.yaml` | far-ahead resampling interval 4.0 to 0.5 m |
 | `trajectory_checker.param.yaml` | curvature limit 1.0 to 1.2, for the car's 0.88 m turning radius |
 
-Each changed line is marked `AutoSDV rc:`, and the folder's `README.md` gives the reason
+Each changed line is marked `AutoSDV rc:`, and the folder's [`README.md`]([[ autosdv_src ]]/README.md) gives the reason
 for each.
 
 **The vehicle model selects them.** For each of the seven, the planning component takes
@@ -128,7 +128,7 @@ is changed: `trajectory_follower/longitudinal/pid.param.yaml`, where
 `enable_keep_stopped_until_steer_convergence` is off, because the car has no steering
 sensor to converge.
 
-AutoSDV's `docs/guides/planning-rc-tuning.md` lists the parameters that most often stop or
+AutoSDV's [`docs/guides/planning-rc-tuning.md`]([[ autosdv_src ]]/docs/guides/planning-rc-tuning.md) lists the parameters that most often stop or
 slow the car indoors, and the file of each.
 
 ## Example Trace: `ndt_param_file`
@@ -142,7 +142,7 @@ With `localization_preset:=indoor pose_source:=ndt`, NDT's parameter file travel
    `components/tier4_localization_component.launch.xml`.
 4. That component passes it as `ndt_scan_matcher/ndt_scan_matcher_param_path` to
    `localization.launch.xml` of `tier4_localization_launch` (AutoSDV's fork, in
-   `src/localization/tier4_localization_launch/`).
+   [`src/localization/tier4_localization_launch/`](https://github.com/NEWSLabNTU/tier4_localization_launch/tree/42317426ec2721235897c432ab92d5da8bda0de2)).
 5. `launch/pose_twist_estimator/ndt_scan_matcher.launch.xml` there hands it to
    Autoware's `autoware_ndt_scan_matcher` launch as `param_file`.
 6. The node `/localization/pose_estimator/ndt_scan_matcher` loads it.
@@ -196,7 +196,7 @@ ros2 param dump /localization/pose_estimator/ndt_scan_matcher > tmp/ndt_params.y
 
 Parameters are read when a node starts: after editing a parameter file, restart the
 stack. The one exception is the overall speed limit,
-`src/planning/autosdv_speed_limit/config/speed_limit.yaml`, which is re-read within a
+[`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml), which is re-read within a
 second of saving.
 
 ## Parameter File Edits
@@ -232,7 +232,7 @@ The edit applies to every vehicle model.
 ### Files in the Vehicle Description
 
 Edit one of the seven [RC planning files](#rc-planning-files) in place and mark the line
-`AutoSDV rc:`. The folder belongs to the submodule `src/vehicle/autosdv_vehicle_launch`, so
+`AutoSDV rc:`. The folder belongs to the submodule [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a), so
 push the submodule before you record its new pin:
 [Submodule Push Order](index.md#submodule-push-order).
 

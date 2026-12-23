@@ -33,7 +33,7 @@ speed and a tire angle. Everything below it is AutoSDV's vehicle interface, in
   (`control_cmd_timeout`) or speed reports stop for 0.5 s (`velocity_timeout`): brake,
   then neutral, steering centred.
 
-Defaults live in `src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`.
+Defaults live in [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml).
 What differs between physical cars lives in Autoware's instance layer,
 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/autosdv_vehicle/`,
 loaded after the defaults so the car's values win:
@@ -161,7 +161,7 @@ with the sign from the direction row above. Car A, for example, drove $R = 0.815
 95 counts: $\bar\delta = 0.381$ rad, ratio $-249$.
 
 **Leave alone** the geometry in
-`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml`:
+[`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/vehicle_info.param.yaml):
 `wheel_base`, `wheel_tread` and `max_steer_angle` (0.349 rad) are shared by all cars
 and are what the planner sizes every trajectory against. The actuator reads them from
 there; do not copy them into a car file.
@@ -220,7 +220,7 @@ publishes to `/control/command/control_cmd` itself, click the window to focus it
 | Enter | steering centred |
 | Space | stop (target 0) |
 
-The step and the cap come from `src/vehicle/control_test/config/keyboard_control.yaml`.
+The step and the cap come from [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml).
 Check three things:
 
 - **Left turns left.** If Left turns the car right, the sign of

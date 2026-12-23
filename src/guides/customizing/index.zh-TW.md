@@ -28,7 +28,7 @@ Translation Metadata:
 | `src/...` 子模組 | 驅動程式、Autoware 套件的 fork、各車參數 | 可以，但推送時必須保持同步（見下文） |
 | `data/`、`play_log/`、`tmp/`、`build/`、`install/` | 資料、日誌與建置產物 | 資料可以；其餘是產生出來的 |
 
-AutoSDV 對 Autoware 行為的每一項修改都位於 `src/` 之下。啟動檔與參數檔在 `src/launcher/autosdv_launch/`，它是[`autoware_launch` 的 fork](settings.md#autoware_launch-的-fork)，配置方式相同；打過補丁的套件則是子模組。因此，如果你能在 `/opt/autoware/1.5.0` 上重現某個錯誤，它就是上游的錯誤，值得回報給上游。
+AutoSDV 對 Autoware 行為的每一項修改都位於 `src/` 之下。啟動檔與參數檔在 [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch)，它是[`autoware_launch` 的 fork](settings.md#autoware_launch-的-fork)，配置方式相同；打過補丁的套件則是子模組。因此，如果你能在 `/opt/autoware/1.5.0` 上重現某個錯誤，它就是上游的錯誤，值得回報給上游。
 
 ## Fork 工作流程
 
@@ -75,7 +75,7 @@ git push
 git submodule status --recursive | grep '^+'
 ```
 
-大多數專案工作不需要修改子模組：啟動檔與 Autoware 的參數檔都在儲存庫內的 `src/launcher/` 之下。例外是位於 `src/vehicle/autosdv_vehicle_launch` 的七個[RC 規劃檔](settings.md#rc-規劃檔)，以及位於 `src/param/autoware_individual_params` 的各車數值。更多關於子模組的說明：[版本控制](../version-control.md)。
+大多數專案工作不需要修改子模組：啟動檔與 Autoware 的參數檔都在儲存庫內的 [`src/launcher/`]([[ autosdv_src ]]/src/launcher) 之下。例外是位於 [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a) 的七個[RC 規劃檔](settings.md#rc-規劃檔)，以及位於 [`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d) 的各車數值。更多關於子模組的說明：[版本控制](../version-control.md)。
 
 ### 自訂套件
 
@@ -111,8 +111,8 @@ direnv reload
 | 重播時姿態有多好？ | `just map replay car_b MAP_DIR BAG` 結束時會給出定位報告；即時：`python3 scripts/testing/localization/ndt_quality_report.py --seconds 120` |
 | 失效時最先變動的是哪個 NDT 訊號？ | `python3 scripts/testing/localization/ndt_timeseries.py --seconds 300 -o tmp/ndt` |
 | 多次執行相比如何？ | `python3 scripts/testing/localization/compare_ndt_runs.py a=<bag_dir> b=<bag_dir>`；這些 bag 必須含有 `/localization/pose_estimator/pose`，而 `just map` 的主題清單並未包含它 |
-| 它在 Jetson 上花了多少資源？ | `scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv`；`scripts/profiling/host_resource_sampler.py`；`scripts/profiling/README.md` |
-| 車輛做了什麼？ | 該次執行的 bag：`just map record --vehicle-id car_b --kind run --map MAP_DIR`；它的主題清單是 `src/map/autosdv_map_tools/config/record/run_topics.txt` |
+| 它在 Jetson 上花了多少資源？ | `scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv`；[`scripts/profiling/host_resource_sampler.py`]([[ autosdv_src ]]/scripts/profiling/host_resource_sampler.py)；[`scripts/profiling/README.md`]([[ autosdv_src ]]/scripts/profiling/README.md) |
+| 車輛做了什麼？ | 該次執行的 bag：`just map record --vehicle-id car_b --kind run --map MAP_DIR`；它的主題清單是 [`src/map/autosdv_map_tools/config/record/run_topics.txt`]([[ autosdv_src ]]/src/map/autosdv_map_tools/config/record/run_topics.txt) |
 
 **為每一次量測的執行，記下提交雜湊值與確切的命令列。**無法由這兩者重現的結果，不算是結果。
 

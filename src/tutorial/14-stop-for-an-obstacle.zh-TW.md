@@ -37,7 +37,7 @@ Translation Metadata:
 | `margin_max_z` | 1.0 m | 同上 | 障礙物保留到 `vehicle_height`（0.262 m）加上這個值，也就是 1.26 m |
 | `distance_threshold` | 0.5 m | `config/localization/indoor/pointcloud_map_filter.param.yaml`（由 `localization_preset:=indoor` 載入） | 離地圖這麼近的點會被捨棄：地圖裡已有的東西永遠不會是障礙物 |
 
-以 `config/` 開頭的路徑都位於 `src/launcher/autosdv_launch/` 之下。兩項地面設定都是 AutoSDV 對 Autoware 檔案的修改。若使用 Autoware 自己的值，只有 0.20 到 0.262 m 之間的點會留下，而在 car A 的模擬數位分身上，一個 1.7 m 高的箱子因此沒有被偵測到（見 AutoSDV 儲存庫的 `docs/known-config-defects.md` 第 11 節）。降低地面門檻的代價，可能是在路緣或門檻前誤停；請留意。
+以 `config/` 開頭的路徑都位於 [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch) 之下。兩項地面設定都是 AutoSDV 對 Autoware 檔案的修改。若使用 Autoware 自己的值，只有 0.20 到 0.262 m 之間的點會留下，而在 car A 的模擬數位分身上，一個 1.7 m 高的箱子因此沒有被偵測到（見 AutoSDV 儲存庫的 [`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md) 第 11 節）。降低地面門檻的代價，可能是在路緣或門檻前誤停；請留意。
 
 **分群與追蹤。** 預設的 `lidar_only` 感知預設組態中，沒有能在這個尺度運作的神經網路偵測器：CenterPoint 是以全尺寸車輛車頂上的 LiDAR 訓練的。因此點雲群集本身會直接送進追蹤器，箱子到達規劃器時，是 `/perception/object_recognition/objects` 上一個類別為 `UNKNOWN` 的物件。該預設組態的註解說明了原因（`config/perception/preset/lidar_only_preset.yaml`）。
 
@@ -47,7 +47,7 @@ Translation Metadata:
 config/planning/scenario_planning/lane_driving/motion_planning/motion_velocity_planner/
 ```
 
-這些值是 Autoware 1.5.0 自己的。AutoSDV 為自己的車輛修改了七個規劃檔案（`autosdv_vehicle_description/config/planning/`，見其中的 `README.md`），而障礙物的裕度不在其中：
+這些值是 Autoware 1.5.0 自己的。AutoSDV 為自己的車輛修改了七個規劃檔案（`autosdv_vehicle_description/config/planning/`，見其中的 [`README.md`]([[ autosdv_src ]]/README.md)），而障礙物的裕度不在其中：
 
 | 參數 | 隨附值 | 意義 |
 |---|---|---|
@@ -150,7 +150,7 @@ ros2 topic echo /api/planning/velocity_factors
 6. **只有在拿遙控器的人準備好時** 才把箱子拿走：規劃器不再看到任何東西擋路，車子會自己繼續前進。讓它跑完這一圈，或切換為手動。
 7. 先用 Ctrl-C 停止錄製，再停止啟動指令。
 
-做三次並寫下距離。預期它們接近 5.0 m 的 `stop_margin`，可能再多個幾十公分：在目標處，車子會因為縱向控制器的平順停車而提早約 0.3 m 停下（`autosdv_vehicle_description/config/planning/README.md`），為障礙物停車時也可能如此。在 car A 的模擬數位分身上，以 1.95 m/s 行駛時，`obstacle_stop` 在一個 1.7 m 高的箱子前方 10 m 處開始作用，車子停在離它 6.0 m 處（`docs/guides/isaac-twin.md`）。目前還沒有真實車輛的量測紀錄；你的數字會是你這台車的第一個。
+做三次並寫下距離。預期它們接近 5.0 m 的 `stop_margin`，可能再多個幾十公分：在目標處，車子會因為縱向控制器的平順停車而提早約 0.3 m 停下（`autosdv_vehicle_description/config/planning/README.md`），為障礙物停車時也可能如此。在 car A 的模擬數位分身上，以 1.95 m/s 行駛時，`obstacle_stop` 在一個 1.7 m 高的箱子前方 10 m 處開始作用，車子停在離它 6.0 m 處（[`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)）。目前還沒有真實車輛的量測紀錄；你的數字會是你這台車的第一個。
 
 在 3 km/h（0.83 m/s）下，以模組的 -1.2 m/s² 煞車約需 0.3 m，所以決定車子停在哪裡的是裕度，而不是煞車。
 

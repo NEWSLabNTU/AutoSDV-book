@@ -29,7 +29,7 @@ git submodule update --init --recursive
 
 ## Submodule Inspection
 
-Let's check the `src/sensor_kit/autosdv_sensor_kit_launch` submodule for example. Open the `.gitmodules` and you can see the section below. It tells the directory location to the submodule and also the upstream URL.
+Let's check the [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764) submodule for example. Open the `.gitmodules` and you can see the section below. It tells the directory location to the submodule and also the upstream URL.
 
 ```
 [submodule "src/sensor_kit/autosdv_sensor_kit_launch"]

@@ -49,13 +49,13 @@ Where a setting comes from when several files define it is described in
 
 ## Launch Arguments
 
-Defaults are those of `src/launcher/autosdv_launch/launch/autosdv.launch.yaml`.
+Defaults are those of [`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/launch/autosdv.launch.yaml).
 
 ### Vehicle Selection
 
 | Argument | Default | Meaning |
 |----------|---------|---------|
-| `vehicle_id` | *(required)* | The car: `car_a`, `car_b` or `car_c`, a folder in `src/param/autoware_individual_params/individual_params/config/` with its calibration, actuator values and preset |
+| `vehicle_id` | *(required)* | The car: `car_a`, `car_b` or `car_c`, a folder in [`src/param/autoware_individual_params/individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) with its calibration, actuator values and preset |
 | `vehicle_model` | `autosdv_vehicle` | Vehicle description package prefix. It also selects the planning values: `autosdv_vehicle` carries the small-car ones |
 | `sensor_model` | `autosdv_sensor_kit` | Sensor kit description package prefix |
 
@@ -85,7 +85,7 @@ The car's `autosdv.preset.yaml` sets the defaults of `sensor_model`, `vehicle_mo
 | `cuda_ndt_param_file` | `""` (the matcher's `cuda_scan_matcher.param.yaml`) | Parameters of `pose_source:=cuda_ndt`; an Autoware-format NDT file works |
 | `localization_preset` | `default` | `default`, `eagleye` or `indoor`; see [Presets](../guides/presets.md#localization-presets) |
 | `use_mapless_mode` | `false` | Operation without a map or localization |
-| `map_path` | `./data/COSS-map-planning` | Map directory |
+| `map_path` | [`./data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning) | Map directory |
 | `occupancy_grid_file` | `occupancy_grid.yaml` | Grid file name in `map_path` (`mcl` only) |
 | `mcl_random_seed` | `-1` | Particle filter seed; `-1` is nondeterministic (`mcl` only) |
 | `input_pointcloud` | `/sensing/lidar/concatenated/pointcloud` | Cloud feeding `ndt` and `cuda_ndt` |

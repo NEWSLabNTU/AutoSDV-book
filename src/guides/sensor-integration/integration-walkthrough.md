@@ -4,12 +4,12 @@ This page follows the **Seyond Robin-W LiDAR** through every file that makes it 
 AutoSDV. Every other sensor uses the same places; to add your own, continue with
 [Adding a New Sensor](./adding-sensor.md).
 
-In the paths below, `<kit>` is `src/sensor_kit/autosdv_sensor_kit_launch` and `<car>` is
+In the paths below, `<kit>` is [`src/sensor_kit/autosdv_sensor_kit_launch`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764) and `<car>` is
 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>`.
 
 | what | where |
 |---|---|
-| driver | `src/sensor_component/external/seyond_ros_driver/` |
+| driver | [`src/sensor_component/external/seyond_ros_driver/`](https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed) |
 | mounting position, per car | `<car>/autosdv_sensor_kit/sensor_kit_calibration.yaml` |
 | coordinate frame | `<kit>/autosdv_sensor_kit_description/urdf/sensor_kit.xacro` |
 | driver start | `<kit>/autosdv_sensor_kit_launch/launch/lidar.launch.xml` |

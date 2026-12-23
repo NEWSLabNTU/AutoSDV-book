@@ -18,17 +18,17 @@ controller, follow
 | `just tool controller` | on command | a keyboard window that publishes speed, tire angle and gear |
 | `just control straight` | yes | replays about 10 m straight at 0.8 m/s, then stops |
 | `just control circle` | yes | replays about one circle at 0.6 m/s with a 15° tire angle, then stops |
-| `scripts/control/keyboard_pwm_control.py` | directly | sets raw motor and steering PWM from the keyboard, without ROS |
-| `scripts/testing/speed_control/run_trial.sh` | directly | runs a guarded speed step test and records it |
+| [`scripts/control/keyboard_pwm_control.py`]([[ autosdv_src ]]/scripts/control/keyboard_pwm_control.py) | directly | sets raw motor and steering PWM from the keyboard, without ROS |
+| [`scripts/testing/speed_control/run_trial.sh`]([[ autosdv_src ]]/scripts/testing/speed_control/run_trial.sh) | directly | runs a guarded speed step test and records it |
 | `just waypoint steer-hold` | yes | holds the steering at a fixed offset while the car drives slowly |
 | `just waypoint steer-fit` | no | computes the steering ratio from measured circles |
 | `just calibration vehicle car_b` | on command | starts the vehicle stack without a planner, for the speed steps |
 | `just calibration speed-steps` | after `just waypoint engage` | commands speed steps (0, 0.3, 0.6, 0 m/s) through the normal command path |
 | `just calibration record` | no | records what the motor fit reads, to `rosbags/calibration_<time>` |
 | `just calibration fit-motor` | no | fits the motor's dead band, gain and time constant to that recording |
-| `scripts/testing/speed_control/hall_edges.py` | no | counts the hall sensor's edges and measures their widths |
-| `scripts/control/gpio_read.py` | no | shows the hall sensor pin's level and edges live |
-| `scripts/control/gpio_speed.py` | no | shows the wheel speed without ROS |
+| [`scripts/testing/speed_control/hall_edges.py`]([[ autosdv_src ]]/scripts/testing/speed_control/hall_edges.py) | no | counts the hall sensor's edges and measures their widths |
+| [`scripts/control/gpio_read.py`]([[ autosdv_src ]]/scripts/control/gpio_read.py) | no | shows the hall sensor pin's level and edges live |
+| [`scripts/control/gpio_speed.py`]([[ autosdv_src ]]/scripts/control/gpio_speed.py) | no | shows the wheel speed without ROS |
 | `just tool plotjuggler` | no | starts PlotJuggler for live topics and CSV files |
 | `just tool preflight` | no | checks a running stack and names what stops it from engaging or moving |
 | `just tool tui` | on command | a terminal monitor that shows pose and speed, sets routes, and engages |
@@ -52,7 +52,7 @@ controller, follow
 | `x`, `c`, `v` | gear DRIVE, REVERSE, PARK |
 | `z` | gate mode AUTO or EXTERNAL |
 
-The steps and limits are in `src/vehicle/control_test/config/keyboard_control.yaml`. The
+The steps and limits are in [`src/vehicle/control_test/config/keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/keyboard_control.yaml). The
 target speed **stays set when you release the key**: press Space to stop. The window has two
 output presets:
 
@@ -64,7 +64,7 @@ output presets:
 ### Trajectory Replay
 
 `just control straight` and `just control circle` publish a timed profile from
-`src/vehicle/control_test/trajectories/`. Start `just control basic` first. The replay has
+[`src/vehicle/control_test/trajectories/`]([[ autosdv_src ]]/src/vehicle/control_test/trajectories). Start `just control basic` first. The replay has
 no distance, overspeed or stall guard, and the profile's own speeds are the only limit. It
 prints the mean squared speed error at the end.
 

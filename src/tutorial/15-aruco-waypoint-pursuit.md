@@ -3,7 +3,7 @@
 Put printed ArUco boards around a hall, survey them into a map with one drive, and let
 the car drive a taped U-turn route localized by those boards alone. This chapter leaves
 Autoware's planning for AutoSDV's own waypoint follower
-(`src/planning/autosdv_waypoint_follower`): a list of waypoints followed by pure pursuit, with camera markers in place of a LiDAR map. It needs no point-cloud map and
+([`src/planning/autosdv_waypoint_follower`]([[ autosdv_src ]]/src/planning/autosdv_waypoint_follower)): a list of waypoints followed by pure pursuit, with camera markers in place of a LiDAR map. It needs no point-cloud map and
 no lanelets, which makes it quick to set up in any hall.
 
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
@@ -164,7 +164,7 @@ The result is a directory `surveys/<date>_<time>/`, and `surveys/latest` points 
 Read `survey_report.yaml` before moving on: a flagged board is worth another pass. A
 survey taken with the wrong `marker_size` is fixed without the car:
 `just aruco-map solve DIR marker_size:=0.48`. The survey frame is documented in full in
-AutoSDV's `docs/guides/aruco-map.md`.
+AutoSDV's [`docs/guides/aruco-map.md`]([[ autosdv_src ]]/docs/guides/aruco-map.md).
 
 ### Survey and Route Combination
 

@@ -26,7 +26,7 @@ Translation Metadata:
 
 ## 前置條件
 
-**地圖已經在了。** `data/COSS-map-planning` 已納入版本控制，clone 下來就同時拿到
+**地圖已經在了。** [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning) 已納入版本控制，clone 下來就同時拿到
 點雲地圖、lanelet2 地圖與佔據網格。不用下載，也不用設定。
 
 **錄製檔不在**，因為它有 2.8 GB：

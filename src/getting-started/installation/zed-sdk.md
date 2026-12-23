@@ -3,7 +3,7 @@
 The ZED SDK provides the drivers and APIs for ZED stereo cameras and ZED Link
 capture cards. **You install it by hand.** Stereolabs publishes no apt
 repository; the only official artifact is a self-extracting installer that asks
-you to accept a proprietary licence, so `setup.sh` checks for it and tells you
+you to accept a proprietary licence, so [`setup.sh`]([[ autosdv_src ]]/setup.sh) checks for it and tells you
 what to download rather than answering that question on your behalf.
 
 ## Use Cases
@@ -27,7 +27,7 @@ rest of the workspace builds.
 
 `zed_components` compiles against the SDK's own headers, so an SDK and a wrapper
 at different versions is a build or a runtime failure, not a degraded mode. The
-pair is recorded in `versions.yaml` under `zed:`; bump both or neither.
+pair is recorded in [`versions.yaml`]([[ autosdv_src ]]/versions.yaml) under `zed:`; bump both or neither.
 
 ## Prerequisites
 
@@ -96,7 +96,7 @@ every launch.
 
 Both can coexist, and AutoSDV arranges that for you. The `tensorrt-runtime`
 setup step installs Autoware's TensorRT into a private prefix, and
-`scripts/env.sh` puts it ahead of the system one for AutoSDV processes only,
+[`scripts/env.sh`]([[ autosdv_src ]]/scripts/env.sh) puts it ahead of the system one for AutoSDV processes only,
 which is exactly why that step does not downgrade the system libraries: doing so
 would break the ZED SDK.
 

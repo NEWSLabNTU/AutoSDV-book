@@ -12,7 +12,7 @@ Translation Metadata:
 
 同一時間只執行一顆 LiDAR。它由車輛的感測器組合選擇，而 `lidar_model` 會覆寫感測器組合：`robin-w`、`vlp16`、`vlp32c` 或 `cube1`。
 
-除非路徑另有說明，這裡提到的檔案都在 `src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/` 中。
+除非路徑另有說明，這裡提到的檔案都在 [`src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/`](https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch) 中。
 
 ## Robin-W
 
@@ -39,7 +39,7 @@ sensor_kit_base_link:
 
 ### Robin-W 驅動程式
 
-驅動程式是套件 `seyond`，位於子模組 `src/sensor_component/external/seyond_ros_driver/` 中。它發佈 `PointXYZIRCAEDT`，其中帶有去畸變所需的每點時間。這個配置由 CMake 選項 `POINT_TYPE` 決定：以 `PointXYZIRC` 建置的驅動程式，其點雲無法去畸變，而且使用 `pointcloud_backend:=cuda` 時，前處理器會在執行期拒絕它的點雲。
+驅動程式是套件 `seyond`，位於子模組 [`src/sensor_component/external/seyond_ros_driver/`](https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed) 中。它發佈 `PointXYZIRCAEDT`，其中帶有去畸變所需的每點時間。這個配置由 CMake 選項 `POINT_TYPE` 決定：以 `PointXYZIRC` 建置的驅動程式，其點雲無法去畸變，而且使用 `pointcloud_backend:=cuda` 時，前處理器會在執行期拒絕它的點雲。
 
 ### 時鐘同步
 
@@ -50,7 +50,7 @@ Robin-W 用它自己的時鐘為點標記時間戳。Jetson 在 `eno1` 上透過
 systemctl is-active ptp4l phc2sys          # 兩者都應為：active
 ```
 
-開機後，LiDAR 需要約 2.5 分鐘才能同步。LiDAR 自己的 PTP 設定，以及它一直無法同步時該怎麼做，在 AutoSDV 儲存庫的 `docs/guides/robin_w_ptp.md` 中。
+開機後，LiDAR 需要約 2.5 分鐘才能同步。LiDAR 自己的 PTP 設定，以及它一直無法同步時該怎麼做，在 AutoSDV 儲存庫的 [`docs/guides/robin_w_ptp.md`]([[ autosdv_src ]]/docs/guides/robin_w_ptp.md) 中。
 
 ### 垂直視野
 
@@ -84,7 +84,7 @@ python3 scripts/sensor/inspect_rings.py <bag> --topic /sensing/lidar/iv_points
 
 如果你的感測器在另一個位址，請更改感測器的位址或 `sensor_ip`。
 
-隨附的 `vlp32c` 校正項目的 yaw 為 -0.2210 rad（-12.66°），是由重播推導而來，而不是量測的；推導過程在 AutoSDV 儲存庫的 `docs/reports/cuda-ndt-coss-replay.md` 中。它的位置沒有量測過。
+隨附的 `vlp32c` 校正項目的 yaw 為 -0.2210 rad（-12.66°），是由重播推導而來，而不是量測的；推導過程在 AutoSDV 儲存庫的 [`docs/reports/cuda-ndt-coss-replay.md`]([[ autosdv_src ]]/docs/reports/cuda-ndt-coss-replay.md) 中。它的位置沒有量測過。
 
 ### Velodyne 驅動程式
 
@@ -98,7 +98,7 @@ python3 scripts/sensor/inspect_rings.py <bag> --topic /sensing/lidar/iv_points
 | 電腦位址 | `192.168.26.1/24` |
 | 原始主題、座標系 | `/sensing/lidar/bf_lidar/points_raw`、`cube1` |
 | 設定 | `config/cube1.param.yaml` |
-| 驅動程式 | `blickfeld_driver`，位於 `src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/` |
+| 驅動程式 | `blickfeld_driver`，位於 [`src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/`]([[ autosdv_src ]]/src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5) |
 | 函式庫 | `./setup.sh --run --only blickfeld`；選擇這個步驟即表示接受該函式庫的授權條款 |
 
 !!! note
@@ -145,7 +145,7 @@ ros2 launch nebula_ros velodyne_launch_all_hw.xml sensor_model:=VLP16 \
 | 參數 | 預設值 | 意義 |
 |---|---|---|
 | `publish_scan` | `false` | 發佈掃描 |
-| `scan_ring` | 無 | 要抽取的環。請用 `scripts/sensor/inspect_rings.py` 量測 |
+| `scan_ring` | 無 | 要抽取的環。請用 [`scripts/sensor/inspect_rings.py`]([[ autosdv_src ]]/scripts/sensor/inspect_rings.py) 量測 |
 | `scan_input_topic` | `/sensing/lidar/top/pointcloud_raw_ex` | 設為你的 LiDAR 的原始主題 |
 | `scan_topic` | `/scan_raw` | 輸出 |
 

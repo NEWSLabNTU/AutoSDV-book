@@ -9,7 +9,7 @@ The recordings you can replay, how to get them, and what your own recordings con
 | Path | `data/rosbags/outdoor_20251226_153115` |
 | Content | 157 s at COSS Park: parked for 115.7 s, then a 41 s drive at up to 1.58 m/s |
 | Size | 1.6 GiB to download, 2.8 GiB unpacked, about 4.4 GiB needed in between |
-| Map | `data/COSS-map-planning`, in the repository |
+| Map | [`data/COSS-map-planning`]([[ autosdv_src ]]/data/COSS-map-planning), in the repository |
 
 ```bash
 just coss download-rosbag
@@ -34,7 +34,7 @@ replay command.
 ## Leo Drive Bus-ODD Dataset
 
 An Autoware Foundation dataset with camera streams. The tools are in the
-`scripts/leodrive-bus-launch` submodule.
+[`scripts/leodrive-bus-launch`](https://github.com/jerry73204/leodrive-bus-launch/tree/02f76abfbf6f1ae698ebe4c47c06f6d0a63aa671) submodule.
 
 | Sensor | Model | Count |
 |--------|-------|-------|
@@ -60,7 +60,7 @@ just bag play                   # the newest rosbags/outdoor_*, with --clock
 just bag map car_b              # a GLIM point cloud map from the newest recording
 ```
 
-`just bag record` records the topics in `scripts/rosbag/outdoor_topics.txt`, plus `/clock`:
+`just bag record` records the topics in [`scripts/rosbag/outdoor_topics.txt`]([[ autosdv_src ]]/scripts/rosbag/outdoor_topics.txt), plus `/clock`:
 
 | Group | Topics |
 |---|---|
