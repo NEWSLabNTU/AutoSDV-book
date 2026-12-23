@@ -1,7 +1,7 @@
 # Vehicle Build Variants
 
-Four builds share the same chassis, computer, camera and powertrain. They differ in the
-LiDAR and the 5G router.
+Four builds share the chassis, computer, camera and powertrain, and differ in the LiDAR and
+the 5G router.
 
 | | Base | 360° LiDAR | Solid-State | Connected |
 |---|---|---|---|---|
@@ -44,9 +44,8 @@ LiDAR and the 5G router.
   </tr>
 </table>
 
-The parts are listed in [Core Components](reference/hardware/core-components.md). Fields of
-view, ranges and driver support are in the
-[Sensor Capability Matrix](reference/hardware/sensor-capability-matrix.md).
+Parts: [Core Components](reference/hardware/core-components.md). Fields of view, ranges and
+driver support: [Sensor Capability Matrix](reference/hardware/sensor-capability-matrix.md).
 
 ## Base Model
 
@@ -55,14 +54,13 @@ view, ranges and driver support are in the
 	<figcaption>The base vehicle, without a LiDAR</figcaption>
 </figure>
 
-The vehicle with its computer, camera and powertrain, ready for your own sensors. The shipped
-[localization methods](guides/localization-methods.md) all need a LiDAR, so this build does
-not localize until you add one. To connect a sensor of your own, see
-[Adding a Sensor](guides/sensor-integration/adding-sensor.md).
+Computer, camera and powertrain, ready for your own sensors. Every shipped
+[localization method](guides/localization-methods.md) needs a LiDAR, so this build does not
+localize until you add one; see [Adding a Sensor](guides/sensor-integration/adding-sensor.md).
 
 ## 360° LiDAR Model
 
-A spinning Velodyne on the top dock. It sees all around the car, which suits mapping and NDT
+A spinning Velodyne on the top dock sees all around the car, which suits mapping and NDT
 localization.
 
 <div class="grid" markdown style="grid-template-columns: repeat(3, 1fr);">
@@ -81,23 +79,23 @@ localization.
 
 </div>
 
-*A car with a Velodyne VLP-16 on the top bracket, the ZED X Mini at the front, and the Jetson
-AGX Orin under the LiDAR (instance `car_a`). Click a photo to enlarge it.*
+*Instance `car_a`: a Velodyne VLP-16 on the top bracket, the ZED X Mini at the front, the
+Jetson AGX Orin under the LiDAR.*
 
 ## Solid-State Model
 
-A Seyond Robin-W on the front dock (instances `car_b` and `car_c`). It has no moving parts
-and a high point density, but it sees only 120° ahead. NDT localization works, and indoors it
-needs denser input than the default; see
+A Seyond Robin-W on the front dock (instances `car_b` and `car_c`): no moving parts and a
+high point density, but only 120° ahead. NDT localization works; indoors it needs denser
+input than the default, see
 [Route Planning and Autonomous Driving](tutorial/13-ndt-lap.md).
 
 ## Connected Model
 
-The solid-state build with a 5G router on the top dock, for a remote connection to the car.
-The router takes the place of a top-mounted LiDAR.
+The solid-state build with a 5G router on the top dock, in place of a top LiDAR, for a
+remote connection to the car.
 
-- The build weighs 11.3 kg, 33% more than without the 5G kit.
-- It needs a 5G/LTE data plan or a private 5G network. See
+- It weighs 11.3 kg, 33% more than without the 5G kit.
+- It needs a 5G/LTE data plan or a private 5G network; see
   [5G/LTE Deployment](reference/networking/5g-deployment.md).
 - The photo at the top shows it with a Blickfeld Cube1, which is end of life.
 

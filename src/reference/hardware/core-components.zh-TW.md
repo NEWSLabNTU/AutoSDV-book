@@ -1,14 +1,14 @@
 <!--
 Translation Metadata:
 - Source file: core-components.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-23
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 核心組件
 
-車輛的零件清單。零件如何組合參閱[車輛組裝變體](../../platform-models.md)，如何安裝參閱[車輛組裝](../../getting-started/hardware-assembly.md)，如何連接則參閱[配線圖](./wiring-diagrams.md)。
+車輛的零件清單。組合：[車輛組裝變體](../../platform-models.md)；安裝：[車輛組裝](../../getting-started/hardware-assembly.md)；連接：[配線圖](./wiring-diagrams.md)。
 
 ## 基礎車輛
 
@@ -38,7 +38,7 @@ Translation Metadata:
 
 *表 1. 車輛的核心零件。*
 
-車輛的 IMU 就是 ZED X Mini 內的那一個。沒有獨立的 IMU。
+車輛唯一的 IMU 是 ZED X Mini 內建的。
 
 ### Jetson 介面
 
@@ -52,7 +52,7 @@ Translation Metadata:
 
 ## LiDAR 感測器
 
-LiDAR 是選配，車輛一次搭載一個。
+LiDAR 是選配，一次一個。
 
 | 型號 | 類型 |
 |---|---|
@@ -63,11 +63,11 @@ LiDAR 是選配，車輛一次搭載一個。
 
 *表 2. 支援的 LiDAR 感測器。*
 
-旋轉式 LiDAR 能看見四周，適合點雲定位（NDT）。固態 LiDAR 只能看見前方，但點密度較高。各型號支援的功能，參閱[感測器能力對照表](./sensor-capability-matrix.md)。
+旋轉式 LiDAR 能看見四周，適合點雲定位（NDT）；固態 LiDAR 只看前方，點密度較高。各型號支援：參閱[感測器能力對照表](./sensor-capability-matrix.md)。
 
 ## 5G/LTE 通訊
 
-Ataya Harmony 套件已在國立臺灣大學 NEWSLab 部署於車輛上。
+Ataya Harmony 套件部署於國立臺灣大學 NEWSLab 的車輛上。
 
 | 零件 | 角色 |
 |---|---|
@@ -77,8 +77,8 @@ Ataya Harmony 套件已在國立臺灣大學 NEWSLab 部署於車輛上。
 
 *表 3. 5G/LTE 零件。*
 
-規格與報價在 [Ataya 的網站](https://www.ataya.io/)。要查詢你所在地區可用的頻段，請搜尋 [Spectrum Monitoring 資料庫](https://www.spectrummonitoring.com/frequencies.php)。安裝方式在 [5G/LTE 部署](../networking/5g-deployment.md)說明。
+規格與報價：[Ataya 的網站](https://www.ataya.io/)。所在地區的頻段：[Spectrum Monitoring 資料庫](https://www.spectrummonitoring.com/frequencies.php)。安裝：[5G/LTE 部署](../networking/5g-deployment.md)。
 
 ## 採購
 
-你可以向 Hennes Co. 訂購車輛，並加購選配零件。請在他們的 [Robot Kingdom](https://robotkingdom.com.tw/contact/) 網站索取報價。由於運送限制，電池不包含在內：請在當地購買。LiDAR 與 5G 零件請洽詢你當地的代理商。
+透過 Hennes Co. 的 [Robot Kingdom](https://robotkingdom.com.tw/contact/) 網站訂購車輛與選配零件。運送限制不含電池：請在當地購買。LiDAR 與 5G 零件請洽詢當地代理商。

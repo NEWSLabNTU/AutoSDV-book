@@ -1,8 +1,7 @@
 # Core Components
 
-The parts list of the vehicle. How the parts are combined is in
-[Vehicle Build Variants](../../platform-models.md), how they are mounted in
-[Vehicle Assembly](../../getting-started/hardware-assembly.md), and how they are connected in
+The vehicle's parts list. Combinations: [Vehicle Build Variants](../../platform-models.md);
+mounting: [Vehicle Assembly](../../getting-started/hardware-assembly.md); connections:
 [Wiring Diagrams](./wiring-diagrams.md).
 
 ## Base Vehicle
@@ -33,7 +32,7 @@ Every build uses these parts.
 
 *Table 1. Core parts of the vehicle.*
 
-The vehicle's IMU is the one in the ZED X Mini. There is no separate IMU.
+The vehicle's only IMU is the ZED X Mini's.
 
 ### Jetson Interfaces
 
@@ -47,7 +46,7 @@ The vehicle's IMU is the one in the ZED X Mini. There is no separate IMU.
 
 ## LiDAR Sensors
 
-The LiDAR is optional, and the vehicle carries one at a time.
+The LiDAR is optional, one at a time.
 
 | Model | Type |
 |---|---|
@@ -58,14 +57,13 @@ The LiDAR is optional, and the vehicle carries one at a time.
 
 *Table 2. Supported LiDAR sensors.*
 
-A spinning LiDAR sees all around, which suits point cloud localization (NDT). A solid-state
-LiDAR sees only ahead, with a higher point density. For what each model supports, see the
+A spinning LiDAR sees all around, which suits point cloud localization (NDT); a solid-state
+one sees only ahead, more densely. Per-model support: the
 [Sensor Capability Matrix](./sensor-capability-matrix.md).
 
 ## 5G/LTE Communication
 
-The Ataya Harmony kit has been deployed on the vehicle at NEWSLab, National Taiwan
-University.
+The Ataya Harmony kit is deployed on the vehicle at NEWSLab, National Taiwan University.
 
 | Part | Role |
 |---|---|
@@ -75,14 +73,12 @@ University.
 
 *Table 3. 5G/LTE parts.*
 
-Specifications and quotes are on [Ataya's website](https://www.ataya.io/). To find the bands
-available in your region, search the
-[Spectrum Monitoring database](https://www.spectrummonitoring.com/frequencies.php). The
-installation is described in [5G/LTE Deployment](../networking/5g-deployment.md).
+Specifications and quotes: [Ataya's website](https://www.ataya.io/). Bands in your region:
+the [Spectrum Monitoring database](https://www.spectrummonitoring.com/frequencies.php).
+Installation: [5G/LTE Deployment](../networking/5g-deployment.md).
 
 ## Procurement
 
-You can order the vehicle from Hennes Co., with optional extra parts. Request a quote on
-their [Robot Kingdom](https://robotkingdom.com.tw/contact/) website. Batteries are not
-included, because of shipping restrictions: buy them locally. For LiDARs and 5G parts,
-consult your local agent.
+Order the vehicle, with optional extra parts, from Hennes Co. via their
+[Robot Kingdom](https://robotkingdom.com.tw/contact/) website. Shipping restrictions exclude
+batteries: buy them locally. For LiDARs and 5G parts, consult your local agent.

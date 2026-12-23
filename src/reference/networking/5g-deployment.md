@@ -1,9 +1,8 @@
 # 5G/LTE Deployment
 
-How to give the vehicle a private 5G connection outdoors, with the Ataya Harmony system as
-the example. The parts are listed in
-[Core Components](../hardware/core-components.md#5glte-communication), and the router's
-wiring is in [Wiring Diagrams](../hardware/wiring-diagrams.md#5g-router-connections).
+A private outdoor 5G connection for the vehicle, with the Ataya Harmony system as the
+example. Parts: [Core Components](../hardware/core-components.md#5glte-communication);
+router wiring: [Wiring Diagrams](../hardware/wiring-diagrams.md#5g-router-connections).
 
 ## Outdoor Setup Example
 
@@ -17,13 +16,12 @@ wiring is in [Wiring Diagrams](../hardware/wiring-diagrams.md#5g-router-connecti
 	<figcaption>Figure 2. The 5G gateway on top of the vehicle.</figcaption>
 </figure>
 
-The signal reaches up to 600 meters. Within that area, latency and bandwidth stay more stable
-than with Wi-Fi.
+The signal reaches up to 600 meters, with steadier latency and bandwidth than Wi-Fi.
 
-- **Mount the gateway outside the vehicle body.** Reception inside is poor.
-- **Keep the driving area inside the antenna's coverage.** Base station antennas are usually
+- **Mount the gateway outside the vehicle body**; reception inside is poor.
+- **Keep the driving area inside the antenna's coverage**; base station antennas are usually
   directional.
-- **Check for buildings near the base station.** They affect the range.
+- **Check for buildings near the base station**; they affect the range.
 
 ## Network Architecture
 
