@@ -27,19 +27,13 @@ Translation Metadata:
 
 當 *自動駕駛模式不再可用* 時，MRM 就會開始。這是由一棵診斷樹計算出的是非值：
 
-```
-every module's diagnostics
-    -> diagnostic_graph_aggregator
-         evaluates /autoware/modes/autonomous
-         = map AND localization AND planning AND perception
-           AND control AND vehicle AND system
-    -> converter_node
-    -> /system/operation_mode/availability
-    -> mrm_handler
-         autonomous mode unavailable, or no availability message
-         for timeout_operation_mode_availability (0.5 s)
-    -> an MRM operator
-```
+1. **每個模組的診斷**送進 `diagnostic_graph_aggregator`。
+2. **`diagnostic_graph_aggregator`** 評估 `/autoware/modes/autonomous`：map AND
+   localization AND planning AND perception AND control AND vehicle AND system。
+3. **`converter_node`** 把結果轉成 `/system/operation_mode/availability`。
+4. **`mrm_handler`** 在自動模式不可用時，或在 `timeout_operation_mode_availability`
+   （0.5 秒）內沒有收到可用性訊息時，啟動 MRM。
+5. **一個 MRM operator** 執行停車。
 
 **任何一個分支都能讓車輛停下。** 停止發佈的感知節點和定位失效一樣會觸發 MRM。請閱讀整張圖，而不是只看你懷疑的那個分支。
 

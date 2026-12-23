@@ -38,10 +38,15 @@ play_launch launch autosdv_launch planning_simulator.launch.xml \
 把那道指令分成四個部分來讀，因為本書裡每一道啟動指令都是同樣的形狀：
 
 ```
-play_launch launch   <package>         <launch file>                  <arg>:=<value> ...
-             ^                          ^                              ^
-             the verb                   a file inside that package     launch arguments
+play_launch launch   <package>   <launch file>   <arg>:=<value> ...
 ```
+
+| 部分 | 是什麼 |
+|---|---|
+| `play_launch launch` | 動詞 |
+| `<package>` | 一個 ROS 2 套件 |
+| `<launch file>` | 該套件內的一個檔案 |
+| `<arg>:=<value> ...` | 啟動參數 |
 
 這四個部分依序是：動詞、套件名稱、該套件裡的啟動檔，以及啟動參數。
 

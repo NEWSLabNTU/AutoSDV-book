@@ -6,12 +6,10 @@ run the layer underneath the one that broke.
 
 There are four:
 
-```
-just demo run                  ← a recipe
-  play_launch launch …         ← a launch runner (ours)
-    ros2 launch …              ← the reference launch runner
-      source …/setup.bash      ← the environment everything needs
-```
+1. **A recipe**: `just demo run`, which calls
+2. **a launch runner (ours)**: `play_launch launch …`, which does what
+3. **the reference launch runner** does: `ros2 launch …`, inside
+4. **the environment everything needs**: `source …/setup.bash`.
 
 ## Layer 4: Environment
 

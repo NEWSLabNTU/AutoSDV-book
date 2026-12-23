@@ -30,17 +30,7 @@ just launch "vehicle_id:=car_b map_path:=data/my_site"
 它們並不是三個各自獨立、要用三種獨立方式取得的東西。其中一個是實地測繪出來的，
 另外兩個則建立在它之上：
 
-```text
-一趟錄製的行駛
-      |
-      | SLAM（GLIM）
-      v
-pointcloud_map.pcd  ------ 切出一段高度帶 ----->  occupancy_grid.pgm/.yaml
-      |                                                  （mcl 匹配的對象）
-      | （ndt / cuda_ndt 匹配的對象）
-      |
-      +-- 由人在其上描繪 ----> lanelet2_map.osm  （規劃所依循的對象）
-```
+![地圖檔案之間的關係：SLAM 把一趟錄製的行駛變成 pointcloud_map.pcd；佔據網格是它的一段高度切片，lanelet2_map.osm 則由人描繪在它之上；mcl 匹配網格，ndt 與 cuda_ndt 匹配點雲，規劃依循 lanelet2 地圖](../figures/diagrams/map-artefacts.webp)
 
 點雲就是那份測繪成果。佔據網格是穿過它的一個水平切片，這也是為什麼下面的
 [產生佔據網格](#佔據網格產生)是從 PCD 開始的。lanelet2 地圖則是由人決定車道與

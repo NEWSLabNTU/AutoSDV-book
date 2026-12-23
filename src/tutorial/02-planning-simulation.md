@@ -33,10 +33,15 @@ Read that command as four parts, because every launch in this book has the same
 shape:
 
 ```
-play_launch launch   <package>         <launch file>                  <arg>:=<value> ...
-             ^                          ^                              ^
-             the verb                   a file inside that package     launch arguments
+play_launch launch   <package>   <launch file>   <arg>:=<value> ...
 ```
+
+| Part | What it is |
+|---|---|
+| `play_launch launch` | the verb |
+| `<package>` | a ROS 2 package |
+| `<launch file>` | a file inside that package |
+| `<arg>:=<value> ...` | launch arguments |
 
 `play_launch launch` takes a package name and a launch file in it, then any
 number of `name:=value` arguments, the same grammar as `ros2 launch`, which you

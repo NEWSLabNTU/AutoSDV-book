@@ -30,13 +30,11 @@ Translation Metadata:
 
 ZED X Mini 能在 ZED SDK 內執行物件偵測器，並回報已經過追蹤、深度來自立體視覺的 3-D 框。使用 `sensor_suite:=robin_zed` 時，偵測器**預設是開啟的**（感測器套件的 `sensing.launch.xml` 中的 `suite_enable_zed_od`），而它的輸出目前沒有到達任何地方：
 
-```
-ZED SDK detector (in the ZED node)  → /sensing/camera/zedxm/obj_det/objects                  (zed_msgs/ObjectsStamped)
-autoware_zed_converter              → /perception/object_recognition/detection/camera_objects   (DetectedObjects)
-                                    → nothing: no Autoware 1.5.0 node subscribes to it
-LiDAR: CenterPoint + clustering     → /perception/object_recognition/detection/objects
-                                    → multi_object_tracker → prediction → /perception/object_recognition/objects → planning
-```
+| 來源 | 發佈 | 讀取者 |
+|---|---|---|
+| ZED SDK 偵測器，在 ZED 節點內 | `/sensing/camera/zedxm/obj_det/objects`（`zed_msgs/ObjectsStamped`） | `autoware_zed_converter` |
+| `autoware_zed_converter` | `/perception/object_recognition/detection/camera_objects`（`DetectedObjects`） | **沒有**：Autoware 1.5.0 中沒有節點訂閱它 |
+| 光達：CenterPoint + 分群 | `/perception/object_recognition/detection/objects` | `multi_object_tracker`，接著 prediction，再到 `/perception/object_recognition/objects`，由規劃讀取 |
 
 如果你不用它，請以 `enable_zed_object_detection:=false` 關閉它，把 GPU 還給堆疊的其餘部分。
 

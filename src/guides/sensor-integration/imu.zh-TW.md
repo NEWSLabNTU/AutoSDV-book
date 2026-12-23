@@ -12,11 +12,11 @@ Translation Metadata:
 
 ## 資料流
 
-```
-ZED driver            /sensing/camera/zedxm/imu/data
-  -> imu_corrector    /sensing/imu/imu_data
-  -> gyro_odometer    twist for the EKF
-```
+| 步驟 | 節點 | 發佈 |
+|---|---|---|
+| 1 | ZED driver | `/sensing/camera/zedxm/imu/data` |
+| 2 | `imu_corrector` | `/sensing/imu/imu_data` |
+| 3 | `gyro_odometer` | 供 EKF 融合的 twist |
 
 `imu_corrector` 會減去該車的陀螺儀偏差。`pointcloud_backend:=cuda` 的點雲去畸變也會讀取 `/sensing/imu/imu_data`。
 

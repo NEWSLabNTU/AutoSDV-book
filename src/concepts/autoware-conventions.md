@@ -77,10 +77,14 @@ And outside Autoware's own tree, the ROS 2 standards:
 
 ### Full Topic Names
 
-```
-/localization/pose_estimator/pose_with_covariance
- └─ component    └─ role        └─ what it carries
-```
+| Segment | Example | Meaning |
+|---|---|---|
+| component | `localization` | which Autoware component publishes it |
+| role | `pose_estimator` | the job inside that component |
+| what it carries | `pose_with_covariance` | the data |
+
+So `/localization/pose_estimator/pose_with_covariance` reads as "localization's pose
+estimator, its pose with covariance".
 
 The middle segment is the *role* rather than the implementation. This matters:
 `pose_estimator` is whichever estimator you selected with `pose_source`, so NDT,

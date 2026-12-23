@@ -34,13 +34,11 @@ depth from stereo, already tracked. With `sensor_suite:=robin_zed` the detector 
 by default** (`suite_enable_zed_od` in the sensor kit's `sensing.launch.xml`), and its
 output today reaches nothing:
 
-```
-ZED SDK detector (in the ZED node)  → /sensing/camera/zedxm/obj_det/objects                  (zed_msgs/ObjectsStamped)
-autoware_zed_converter              → /perception/object_recognition/detection/camera_objects   (DetectedObjects)
-                                    → nothing: no Autoware 1.5.0 node subscribes to it
-LiDAR: CenterPoint + clustering     → /perception/object_recognition/detection/objects
-                                    → multi_object_tracker → prediction → /perception/object_recognition/objects → planning
-```
+| Source | Publishes | Read by |
+|---|---|---|
+| ZED SDK detector, in the ZED node | `/sensing/camera/zedxm/obj_det/objects` (`zed_msgs/ObjectsStamped`) | `autoware_zed_converter` |
+| `autoware_zed_converter` | `/perception/object_recognition/detection/camera_objects` (`DetectedObjects`) | **nothing**: no Autoware 1.5.0 node subscribes to it |
+| LiDAR: CenterPoint + clustering | `/perception/object_recognition/detection/objects` | `multi_object_tracker`, then prediction, then `/perception/object_recognition/objects`, which planning reads |
 
 If you do not use it, turn it off with `enable_zed_object_detection:=false` and give the
 GPU back to the rest of the stack.

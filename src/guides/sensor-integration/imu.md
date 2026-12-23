@@ -5,11 +5,11 @@ gyroscope, published at 100 Hz.
 
 ## Data Flow
 
-```
-ZED driver            /sensing/camera/zedxm/imu/data
-  -> imu_corrector    /sensing/imu/imu_data
-  -> gyro_odometer    twist for the EKF
-```
+| Step | Node | Publishes |
+|---|---|---|
+| 1 | ZED driver | `/sensing/camera/zedxm/imu/data` |
+| 2 | `imu_corrector` | `/sensing/imu/imu_data` |
+| 3 | `gyro_odometer` | the twist the EKF fuses |
 
 `imu_corrector` subtracts the car's gyro bias. The point cloud deskewing of
 `pointcloud_backend:=cuda` reads `/sensing/imu/imu_data` too.

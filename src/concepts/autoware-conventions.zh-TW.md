@@ -79,10 +79,13 @@ ros2 topic list | sort     # 下面的管線，以名稱呈現
 
 ### 完整主題名稱
 
-```
-/localization/pose_estimator/pose_with_covariance
- └─ component    └─ role        └─ what it carries
-```
+| 片段 | 範例 | 意義 |
+|---|---|---|
+| 元件 | `localization` | 由哪個 Autoware 元件發佈 |
+| 角色 | `pose_estimator` | 在該元件內負責的工作 |
+| 內容 | `pose_with_covariance` | 承載的資料 |
+
+所以 `/localization/pose_estimator/pose_with_covariance` 讀作「定位元件的位姿估計器所發出的、帶共變異數的位姿」。
 
 三段依序是組件、角色與承載的內容。中間那一段是*角色*而非實作。這很重要：`pose_estimator` 是你以 `pose_source` 選定的
 那個估測器，所以 NDT、CUDA NDT 與 MCL 全都發佈到同一個主題。這正是它們可以互換的

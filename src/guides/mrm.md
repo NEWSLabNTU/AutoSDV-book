@@ -21,19 +21,13 @@ This page covers the first.
 An MRM starts when *autonomous mode is no longer available*, a yes-or-no value computed from
 a tree of diagnostics:
 
-```
-every module's diagnostics
-    -> diagnostic_graph_aggregator
-         evaluates /autoware/modes/autonomous
-         = map AND localization AND planning AND perception
-           AND control AND vehicle AND system
-    -> converter_node
-    -> /system/operation_mode/availability
-    -> mrm_handler
-         autonomous mode unavailable, or no availability message
-         for timeout_operation_mode_availability (0.5 s)
-    -> an MRM operator
-```
+1. **Every module's diagnostics** feed `diagnostic_graph_aggregator`.
+2. **`diagnostic_graph_aggregator`** evaluates `/autoware/modes/autonomous`: map AND
+   localization AND planning AND perception AND control AND vehicle AND system.
+3. **`converter_node`** turns that into `/system/operation_mode/availability`.
+4. **`mrm_handler`** starts an MRM when autonomous mode is unavailable, or when no
+   availability message has arrived for `timeout_operation_mode_availability` (0.5 s).
+5. **An MRM operator** carries the stop out.
 
 **Any branch can stop the vehicle.** A perception node that stops publishing triggers an MRM
 as much as a localization failure does. Read the whole graph, not only the branch you suspect.

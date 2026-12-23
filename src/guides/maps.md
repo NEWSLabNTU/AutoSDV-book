@@ -23,17 +23,7 @@ just launch "vehicle_id:=car_b map_path:=data/my_site"
 They are not three independent things you obtain three independent ways. One of
 them is surveyed and the other two are built on top of it:
 
-```text
-a recorded drive
-      |
-      | SLAM (GLIM)
-      v
-pointcloud_map.pcd  ------ slice a height band ----->  occupancy_grid.pgm/.yaml
-      |                                                  (what mcl matches)
-      | (what ndt / cuda_ndt match)
-      |
-      +-- drawn on top of, by hand ----> lanelet2_map.osm  (what planning follows)
-```
+![How the map files relate: SLAM turns a recorded drive into pointcloud_map.pcd; the occupancy grid is a height slice of it and lanelet2_map.osm is drawn over it by hand; mcl matches the grid, ndt and cuda_ndt match the point cloud, planning follows the lanelet2 map](../figures/diagrams/map-artefacts.webp)
 
 The point cloud is the survey. The occupancy grid is a horizontal slice through
 it, which is why [building a grid](#occupancy-grid-generation) below starts from

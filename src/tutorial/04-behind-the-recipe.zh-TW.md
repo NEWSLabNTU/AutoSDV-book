@@ -13,12 +13,10 @@ Translation Metadata:
 
 總共四層：
 
-```
-just demo run                  ← 一個 recipe
-  play_launch launch …         ← 一個啟動執行器（我們的）
-    ros2 launch …              ← 官方的啟動執行器
-      source …/setup.bash      ← 一切都需要的環境
-```
+1. **一個 recipe**：`just demo run`，它呼叫
+2. **一個啟動執行器（我們的）**：`play_launch launch …`，它做的事等同於
+3. **官方的啟動執行器**：`ros2 launch …`，兩者都在
+4. **一切都需要的環境**之中執行：`source …/setup.bash`。
 
 ## 第 4 層：環境
 
