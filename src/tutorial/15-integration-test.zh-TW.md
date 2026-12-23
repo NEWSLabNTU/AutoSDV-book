@@ -1,7 +1,7 @@
 <!--
 Translation Metadata:
 - Source file: 15-integration-test.md
-- Last synced: 2026-12-23
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
@@ -10,8 +10,7 @@ Translation Metadata:
 
 不用車，從頭到尾跑完一條四階段賽道：停車、迴轉、障礙物與加速段，全部在
 [RC 模擬器](../guides/rc-simulator.md)中一次啟動完成，用的是一條真實賽道的地圖。接著回放真車在
-同一條賽道上的錄製。前面每一章測試一個部分；這一章把它們放在一起測試，每個階段都附上讓它通過的
-設定。
+同一條賽道上的錄製。每個階段都附上讓它通過的設定。
 
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video controls muted playsinline preload="metadata"
@@ -88,15 +87,15 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 在 RViz 中做法相同：在起點用 **2D Pose Estimate** 往西拖曳，在直線末端用 **2D Goal Pose**，再從工具列
 在 lanelet 773 上放一個虛擬物件（虛擬車輛或行人會套用其類別的裕度，而不是箱子的）。
 
-以出廠設定，車子一次跑完每個階段，耗時兩分多鐘，但有兩處不足：它在停車線只等 1 秒，而加速段最高只
-到 2.91 m/s，不到 3 m/s。下一步依序處理各階段。參數檔在啟動時讀取：編輯後重新啟動 `just sim rc`。
+以出廠設定，車子一次跑完每個階段，耗時兩分多鐘，但在停車線只等 1 秒，最高只到 2.91 m/s，不到
+3 m/s。參數檔在啟動時讀取：以下每次編輯後，請重新啟動 `just sim rc`。
 
 ## 步驟 2：各階段設定
 
 ### 停車：在停止線等待
 
 停車格是車道的一部分，所以路線會穿過它；停止線讓 Autoware 的 `stop_line` 模組把車子停在**車頭壓線**
-的位置，停住，然後沿同一條路線繼續行駛。不需要第二個終點，所以自動駕駛不會中斷。在
+的位置，停住，然後繼續行駛，不需要會中斷自動駕駛的第二個終點。在
 [`src/launcher/autosdv_launch/config/planning/scenario_planning/lane_driving/behavior_planning/behavior_velocity_planner/stop_line.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/planning/scenario_planning/lane_driving/behavior_planning/behavior_velocity_planner/stop_line.param.yaml)
 中加長停留時間：
 
@@ -108,7 +107,6 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 
 - 把停止線畫在你希望**車頭**停的位置：`base_link` 會停在線前約 0.6 m。
 - 第二條停止線（lanelet 709）會多造成一次 3 秒停車；不需要的話就刪掉它的 regulatory element。
-- 停止線比停車格內的終點更可重現，而第二個終點會在兩段之間結束自動駕駛。
 
 ### 迴轉：重新取樣中心線
 
@@ -151,9 +149,9 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 |---|---|---|
 | `resample_interval_for_output` | 4.0 | 0.5 |
 
-少了它，避讓模組會在約 78 m 外就登記這個箱子，並在蜿蜒的停車路段發佈每 4 m 取樣一次的路徑；規劃驗證器
-拒絕它（「yaw angle varies too fast」），車子在停車線之後以緊急停車收場。加上它之後，一個偏離中心
-左側 0.2 m 的箱子可以 0.09 m 的間隙繞過，這比車子的定位誤差還小：在真車上，請停車而不要繞過。
+少了它，避讓路徑在蜿蜒的停車路段每 4 m 才取樣一次，規劃驗證器拒絕它（「yaw angle varies too fast」），
+車子在停車線之後以緊急停車收場。加上它之後，一個偏離中心左側 0.2 m 的箱子可以 0.09 m 的間隙繞過，
+比車子的定位誤差還小：在真車上，請停車而不要繞過。
 
 ### 加速：lanelet 速度限制
 
@@ -188,7 +186,7 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 
 ## 步驟 4：回放真實錄製
 
-模擬器略過了感測與定位。錄製把它們放回來：真車的 LiDAR、IMU 與輪速，對著同一份點雲地圖回放：
+錄製把模擬器略過的感測與定位放回來：真車的 LiDAR、IMU 與輪速，對著同一份點雲地圖回放：
 
 ```bash
 just map replay car_b data/indoor-course-run/map data/indoor-course-run/bag

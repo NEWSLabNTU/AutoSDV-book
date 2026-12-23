@@ -1,11 +1,9 @@
 # 13. Route Planning and Autonomous Driving
 
 Put the car on the start mark, tell Autoware where it is, give it one goal, and press
-**Auto**: it localizes against the map from [Tutorial 11](11-build-the-map.md) with NDT, plans
-round the loop, and drives a lap by itself.
-
-This is how Autoware is operated on a full-size vehicle (the same launch, the same
-RViz tools, the same panel) on a 1:10 car in a corridor.
+**Auto**: it localizes with NDT against the map from [Tutorial 11](11-build-the-map.md),
+plans round the loop, and drives a lap by itself, operated exactly as Autoware is on a
+full-size vehicle.
 
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay loop muted playsinline controls poster="../../figures/labs/lab3/auto-lap-phone.poster.webp" style="width: 100%; border-radius: 8px;">
@@ -16,7 +14,6 @@ RViz tools, the same panel) on a 1:10 car in a corridor.
 
 | | |
 |---|---|
-| **You will** | rehearse the lap in the RC simulator, launch Autoware on your map, initialize localization, set one goal, drive and record a lap, and read back how it went |
 | **You need** | the map folder from Tutorial 11 (check passing) and a good localization report from Tutorial 12; the car; **a second person on the transmitter**, ready to take over |
 | **Time** | one session on the car; each lap is two minutes |
 | **Builds on** | [On the Vehicle](../running/on-the-vehicle.md), [NDT Tuning](../guides/ndt-tuning.md), [Minimum Risk Manoeuvre](../guides/mrm.md) |
@@ -27,10 +24,9 @@ RViz tools, the same panel) on a 1:10 car in a corridor.
 
 ## Simulator Rehearsal
 
-Before the real car goes anywhere near the loop, drive it in the
-[RC simulator](../guides/rc-simulator.md): the same planning settings and the car's own
-vehicle interface, with no sensors and no localization to go wrong. This is the
-procedure below, rehearsed:
+First drive the loop in the [RC simulator](../guides/rc-simulator.md): the same planning
+settings and the car's own vehicle interface, with no sensors or localization to go
+wrong.
 
 ```bash
 just sim rc map:=$HOME/maps/corridor
@@ -44,14 +40,13 @@ just sim rc map:=$HOME/maps/corridor
 </figure>
 
 1. **Initial pose.** The simulator places the car on the map origin, facing +x. If your
-   loop leaves the start mark another way, use **2D Pose Estimate**: press on the
-   origin and drag in the start direction. The AutowareStatePanel reads
-   **Localization | Initialized**.
+   loop leaves the start mark another way, use **2D Pose Estimate**: press on the origin
+   and drag in the start direction. The panel reads **Localization | Initialized**.
 2. **2D Goal Pose**: press on the loop about **1.0 m behind the car**, in the lanelet
-   before the start's, and drag the way of travel. The route runs round the whole
-   loop; the panel reads **Routing | Set**.
-3. **Auto**. The car drives the loop and stops at the goal. If it does not move, set
-   the goal about 0.3 m further back and press Auto again.
+   before the start's, and drag the way of travel. The route runs round the whole loop;
+   the panel reads **Routing | Set**.
+3. **Auto**. The car drives the loop and stops at the goal. If it does not move, set the
+   goal about 0.3 m further back and press Auto again.
 
 === "Initial pose"
     ![2D Pose Estimate on the start](../figures/labs/lab3/psim_1_initial_pose.webp)
@@ -61,9 +56,9 @@ just sim rc map:=$HOME/maps/corridor
     ![Auto: the car drives the loop](../figures/labs/lab3/psim_3_auto.webp)
 
 !!! note "What the rehearsal does not show"
-    The simulator has no perception, so it knows nothing of your walls: a lane drawn too
-    close to one still drives perfectly here. It also has no overall speed limit; the car
-    drives at the limits of your lanelets.
+    The simulator has no perception, so a lane drawn too close to a wall still drives
+    perfectly here. It also has no overall speed limit; the car drives at the lanelet
+    limits.
 
 ## Lap Procedure on the Car
 
@@ -84,33 +79,31 @@ just sim rc map:=$HOME/maps/corridor
     just map record --vehicle-id car_b --kind run --map $HOME/maps/corridor
     ```
 
-4. **2D Pose Estimate**: press at the car's position on the start mark and drag in the
-   start direction, the axis the loop check's hint named. Wait until the panel
-   reads **Localization | Initialized** and the LiDAR scan lies on the walls of the
-   map.
+4. **2D Pose Estimate**: press at the car's position and drag in the start direction the
+   loop check named. Wait for **Localization | Initialized** and the LiDAR scan lying on
+   the map's walls.
 5. **2D Goal Pose** about **1.0 m behind the car**, in the lanelet before the start's,
-   dragged the way of travel. The panel reads **Routing | Set** and the route runs
-   round the whole loop. Press **Auto**. The car drives the loop and stops at the
-   goal.
+   dragged the way of travel. The panel reads **Routing | Set** and the route runs round
+   the whole loop. Press **Auto**. The car drives the loop and stops at the goal.
 
-    If the car does not move after Auto, set the goal again about 0.3 m further back
-    and press Auto again. If **Auto** is greyed out, `just tool preflight` in another
-    terminal checks the running stack step by step and names what blocks it.
+    If the car does not move after Auto, set the goal about 0.3 m further back and press
+    Auto again. If **Auto** is greyed out, `just tool preflight` in another terminal
+    names what blocks it.
 
-6. **Stop the recording first.** Once the car has stopped, Ctrl-C terminal 2 and wait
-   for the recorder to exit; only then Ctrl-C terminal 1. Stopping Autoware first ends
-   the lap's topics before the bag closes, and the end of the lap is lost.
+6. **Stop the recording first.** Once the car has stopped, Ctrl-C terminal 2 and wait for
+   the recorder to exit; only then Ctrl-C terminal 1. Stopping Autoware first loses the
+   end of the lap.
 
 ![RViz during an autonomous lap: the route round the loop, the LiDAR scan on the walls](../figures/labs/lab3/rviz-corridor.webp)
 
 !!! warning "One recorder only"
-    On ROS 2 Humble every `ros2 bag record` is the node `/rosbag2_recorder`. Start a
-    second one (another `just map record`, `just bag record`, anything) and Autoware's
-    duplicated-node check reports an ERROR that keeps **Auto** unavailable.
+    On ROS 2 Humble every `ros2 bag record` is the node `/rosbag2_recorder`. A second
+    recorder of any kind makes Autoware's duplicated-node check report an ERROR that
+    keeps **Auto** unavailable.
 
 ## Indoor Launch Settings
 
-The launch is AutoSDV's ordinary one, with four arguments beside the car:
+Beside the car, the launch takes four arguments:
 
 | argument | why |
 |---|---|
@@ -119,21 +112,19 @@ The launch is AutoSDV's ordinary one, with four arguments beside the car:
 | `pose_source:=ndt` | Autoware's built-in NDT, the matcher the indoor settings were measured with; the default is the CUDA one |
 | `use_ntrip:=false` | no GNSS corrections indoors |
 
-The **indoor preset** is there because the stock settings fail in a corridor:
+The **indoor preset** (`config/localization/indoor/` of `autosdv_launch`) fixes stock
+settings that fail in a corridor:
 
 | what it changes | the stock behaviour it replaces |
 |---|---|
-| NDT's `required_distance`, 10 m to 3 m | a scan whose farthest point is nearer than this is skipped. A corridor's farthest point after cropping is about 5 m, so *every* scan was skipped |
-| NDT's input: 0.2 m voxels and 3000 points | with the stock 0.5 m voxel, a 120° Robin-W scan in a 2 m corridor left NDT about 180 points |
-| the map filter loads the whole map | the stock dynamic loader, built for city maps, crashed on a small map and took the point-cloud container down |
+| NDT's `required_distance`, 10 m to 3 m | scans whose farthest point is nearer are skipped; a cropped corridor scan reaches about 5 m, so *every* scan was skipped |
+| NDT's input: 0.2 m voxels and 3000 points | the stock 0.5 m voxel left NDT about 180 points from a Robin-W scan in a 2 m corridor |
+| the map filter loads the whole map | the stock dynamic loader crashed on a small map, taking the point-cloud container down |
 
-The files are in `config/localization/indoor/` of `autosdv_launch`.
-
-**The planning settings need no argument.** They follow the car's model: with
-`vehicle_model:=autosdv_vehicle`, which every AutoSDV car uses, the launch loads the
-small-car files from the vehicle package. With Autoware's stock files, a goal just behind
-the start counts as *arrived* the moment you press Auto. The simulator loads the same
-files, which is what makes the rehearsal meaningful.
+**The planning settings need no argument.** With `vehicle_model:=autosdv_vehicle`, which
+every AutoSDV car uses, the launch loads small-car planning files from the vehicle
+package; with Autoware's stock files, a goal just behind the start counts as *arrived*
+the moment you press Auto. The simulator loads the same files.
 
 !!! note "The stack needs perception"
     Behaviour planning waits for the occupancy grid and emergency braking for the
@@ -141,23 +132,20 @@ files, which is what makes the rehearsal meaningful.
 
 ## Speed Limit
 
-On each lanelet the car drives at the lower of two limits: the lanelet's own
-`speed_limit` from Vector Map Builder, and an **overall limit** read from
+On each lanelet the car drives at the lower of the lanelet's own `speed_limit` and an
+**overall limit** read from
 [`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml):
 
 ```yaml
 max_speed_kmh: 3.0
 ```
 
-It starts at 3 km/h. Keep it there until the car laps reliably, then raise it: edit,
-save, and the stack applies it **within a second, without a restart**. A value above
-10 km/h or one that is not a positive number is refused, and the previous limit stays;
-the node `autosdv_speed_limit`'s log in play_launch's web UI says which.
-
-Raise it in steps. NDT's error grows with speed, and first in the corners: each scan is
-swept over 0.1 s of a turning car but placed with one pose. Lanelet limits, by contrast,
-are read when the stack starts; after re-exporting the map or running
-`just map lanelet-speed`, restart.
+Keep 3 km/h until the car laps reliably, then raise it in steps: edit and save, and the
+stack applies it **within a second, without a restart**. A value above 10 km/h or not a
+positive number is refused and the previous limit stays; the `autosdv_speed_limit`
+node's log in play_launch's web UI says which. NDT's error grows with speed, first in
+the corners, where each scan is swept over 0.1 s of turning but placed with one pose.
+Lanelet limits are read at startup; after changing the map, restart.
 
 ## Lap Review
 
@@ -168,7 +156,7 @@ The run bag holds the localization output and the map, so the report of
 ros2 run autosdv_map_tools localization_report rosbags/run_20261127_101500
 ```
 
-For the driving itself, open the bag in PlotJuggler (`just tool plotjuggler`) and look at:
+For the driving, open the bag in PlotJuggler (`just tool plotjuggler`):
 
 | question | topic |
 |---|---|
@@ -177,12 +165,10 @@ For the driving itself, open the bag in PlotJuggler (`just tool plotjuggler`) an
 | was there an emergency stop | `/api/fail_safe/mrm_state` |
 | why did planning slow or stop the car | `/api/planning/velocity_factors` |
 
-Two things the bag **cannot** show: a collision, and a takeover on the transmitter;
-the operation mode stays autonomous. Whoever holds the transmitter notes those.
-
-Keep every bag, practice laps included: comparing laps driven with different settings
-is how tuning is judged. A lap that started on the start mark also replays against the
-map exactly as the mapping bag did:
+The bag **cannot** show a collision or a takeover on the transmitter (the operation mode
+stays autonomous); whoever holds the transmitter notes those. Keep every bag: comparing
+laps is how tuning is judged. A lap started on the start mark replays against the map
+like the mapping bag:
 
 ```bash
 just map replay car_b $HOME/maps/corridor rosbags/run_20261127_101500
@@ -190,10 +176,9 @@ just map replay car_b $HOME/maps/corridor rosbags/run_20261127_101500
 
 ## Drive Tuning
 
-Autoware's planning and control parameters were set for road vehicles; on a 1:10 car in
-a corridor they cause friction. Before touching a parameter, check the loop's design
-([Tutorial 11](11-build-the-map.md#loop-design)) and the map: a wall the map does not hold is
-seen as an obstacle. Then:
+Autoware's planning and control parameters were set for road vehicles. Before touching
+one, check the loop's design ([Tutorial 11](11-build-the-map.md#loop-design)) and the map:
+a wall the map does not hold is seen as an obstacle. Then:
 
 | what the car does | where to look |
 |---|---|
@@ -209,16 +194,15 @@ seen as an obstacle. Then:
 The files are in two places:
 
 - **small-car files**, seven planning files that differ from Autoware's:
-  [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning).
-  Its README says why each one changed. The files of the same names in
+  [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning),
+  whose README says why each changed. The same-named files in
   [`src/launcher/autosdv_launch/config/planning/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/planning) are not read on the car;
-- **everything else**: [`src/launcher/autosdv_launch/config/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config), laid out exactly like
-  Autoware's own `autoware_launch/config/`.
+- **everything else**: [`src/launcher/autosdv_launch/config/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config), laid out like Autoware's
+  `autoware_launch/config/`.
 
-Change one value at a time, and judge it by a recorded lap. Parameter files are read at
-start-up, so restart the stack after an edit.
-AutoSDV's [`docs/guides/planning-rc-tuning.md`]([[ autosdv_src ]]/docs/guides/planning-rc-tuning.md) lists the parameters behind each kind of
-stop, with their values.
+Change one value at a time, restart the stack (files are read at startup), and judge it
+by a recorded lap. AutoSDV's [`docs/guides/planning-rc-tuning.md`]([[ autosdv_src ]]/docs/guides/planning-rc-tuning.md) lists the
+parameters behind each kind of stop.
 
 !!! warning "Not a tuning"
     The emergency checks protect the car and the corridor. A value that in effect

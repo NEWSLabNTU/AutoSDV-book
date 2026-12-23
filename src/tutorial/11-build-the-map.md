@@ -1,13 +1,10 @@
 # 11. Point-Cloud and Lanelet Maps
 
-Build the map the car will later drive on: record a drive, turn it into a point cloud
-with GLIM, and draw a lane loop on it. The point cloud is what the car localizes
-against; the lane loop is what it plans along.
-
-This is the standard Autoware order of work, scaled down to a corridor: **a map
-first, then localization on it, then planning and driving.**
-[Tutorial 12](12-localize-on-the-map.md) measures localization on this map, and
-[Tutorial 13](13-ndt-lap.md) drives the loop you draw here.
+Build the map the car will drive on: record a drive, turn it into a point cloud with
+GLIM, and draw a lane loop on it. The car localizes against the point cloud and plans
+along the loop. This is Autoware's order of work at corridor scale: **a map first, then
+localization on it ([Tutorial 12](12-localize-on-the-map.md)), then planning and driving
+([Tutorial 13](13-ndt-lap.md)).**
 
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay loop muted playsinline controls poster="../../figures/labs/lab3/mapping-drive.poster.webp" style="width: 100%; border-radius: 8px;">
@@ -18,7 +15,6 @@ first, then localization on it, then planning and driving.**
 
 | | |
 |---|---|
-| **You will** | record a mapping bag, build a point-cloud map, draw and check a clockwise lanelet loop |
 | **You need** | an AutoSDV car with a 3-D LiDAR and a ZED X Mini camera (its IMU is used); a transmitter; a corridor or room you can drive a loop in; a browser for [Vector Map Builder](vector-map-builder.md) |
 | **Off the car** | Steps 2 and 3 run on any AutoSDV machine: [Recommended Installation](../getting-started/installation/recommended.md), plus GLIM with `./setup.sh --run --only glim`. An NVIDIA GPU makes GLIM much faster |
 | **Time** | one session on the car for the drive (~30 min), then a few hours at a desk |
@@ -26,9 +22,8 @@ first, then localization on it, then planning and driving.**
 
 ## Commands and Folders
 
-Every step is a `just map` recipe. `just --list map` shows them all, and each one prints
-or wraps a tool of the package `autosdv_map_tools`. Run them **from the root of your
-AutoSDV clone**, in a terminal where `direnv` has loaded the clone's `.envrc`:
+Every step is a `just map` recipe wrapping a tool of `autosdv_map_tools`. Run them **from
+the root of your AutoSDV clone**, in a terminal where `direnv` has loaded `.envrc`:
 
 ```bash
 cd ~/AutoSDV          # wherever your clone is; direnv loads .envrc on entry
@@ -40,28 +35,24 @@ just --list map
     `install/setup.bash` by hand instead cannot see the nodes started from the other
     terminals.
 
-Two folders matter:
-
 | folder | holds |
 |---|---|
 | `rosbags/` in the clone | recordings, and GLIM's output beside each one. Git ignores it |
 | the **map folder** | your finished map: `pointcloud_map.pcd`, `lanelet2_map.osm`, `map_projector_info.yaml`. Keep it anywhere; this tutorial uses `$HOME/maps/corridor` |
 
-**Which car.** The commands below name `car_b`. Put your own instance there
-(`car_a`, `car_c`, or one of your own under `individual_params`): it selects the car's
-sensors and calibration.
+The commands name `car_b`; put your own instance there (it selects the car's sensors and
+calibration).
 
 ## Step 0: Loop and Start Mark
 
-Choose a closed loop the car can drive: a corridor round a courtyard, or a room with
-furniture moved aside. Then tape a **start mark** on the floor: a T whose stem points
-along the loop, clockwise seen from above.
+Choose a closed loop the car can drive: a corridor round a courtyard, or a room with the
+furniture moved aside. Tape a **start mark** on the floor: a T whose stem points along
+the loop, clockwise seen from above.
 
-The start mark matters because **GLIM fixes the map's coordinate frame where the
-recording begins**: the origin (0, 0, 0) is the IMU's position at the first LiDAR
-scans, z points up, and the horizontal axes are the LiDAR's at that moment. Start the
-recording on the mark, and the map origin is the mark, which is also where every lap
-starts in Tutorial 13.
+**GLIM fixes the map's frame where the recording begins**: the origin is the IMU's
+position at the first scans, z up, the horizontal axes the LiDAR's at that moment. Start
+the recording on the mark, and the map origin is the mark, where every lap in Tutorial 13
+starts.
 
 <figure markdown>
   ![The example map from above](../figures/labs/lab3/example_map_lanelets.webp){ width="560" }
@@ -72,8 +63,8 @@ starts in Tutorial 13.
 
 1. **Check both batteries.** Place the car on the start mark: the rear axle over the
    cross of the T, the car pointing along the stem.
-2. **Terminal 1: the sensors.** The LiDAR, the ZED's IMU, the wheel speed and the
-   car's transforms. Nothing drives the motor; you steer with the transmitter.
+2. **Terminal 1: the sensors** (LiDAR, the ZED's IMU, wheel speed, transforms). Nothing
+   drives the motor; you steer with the transmitter.
 
     ```bash
     just map stack car_b
@@ -98,12 +89,10 @@ starts in Tutorial 13.
     3. stop, and keep the car still for **10 s**;
     4. Ctrl-C the recording in terminal 2.
 
-    The still periods let GLIM estimate gravity and the IMU's biases; driving the
-    loop twice gives it *loop closures*, which remove the drift that builds up along
-    the way.
+    The still periods let GLIM estimate gravity and the IMU's biases; the second lap
+    gives it *loop closures*, which remove accumulated drift.
 
-5. **Read the check before you leave.** When the recording stops, the bag is checked at
-   once:
+5. **Read the check before you leave.** The bag is checked when the recording stops:
 
     ```text
     PASS  LiDAR topic                         /sensing/lidar/iv_points: 1932 scans
@@ -117,9 +106,8 @@ starts in Tutorial 13.
     rosbags/map_20261120_101500: usable for mapping
     ```
 
-    Every line must read `PASS`; otherwise drive again. Re-driving now costs five
-    minutes; discovering a bad bag after GLIM has run costs the session. To check a bag
-    again later, use `just map check-bag rosbags/map_20261120_101500`.
+    Every line must read `PASS`; otherwise drive again now, while it costs five minutes.
+    To re-check a bag later: `just map check-bag rosbags/map_20261120_101500`.
 
 6. Ctrl-C terminal 1.
 
@@ -139,9 +127,8 @@ starts in Tutorial 13.
 just map glim rosbags/map_20261120_101500
 ```
 
-GLIM plays the bag, optimizes the map and quits. The recipe reads everything it needs
-from the bag: which LiDAR it is, and where the IMU sits relative to it. The result goes
-beside the bag:
+GLIM plays the bag, optimizes the map and quits, reading the LiDAR model and the IMU's
+pose relative to it from the bag. The result goes beside the bag:
 
 | file in `rosbags/map_20261120_101500_glim/` | what it is |
 |---|---|
@@ -149,16 +136,14 @@ beside the bag:
 | `glim_report.yaml` | the inputs, timings, point count and size of the map |
 | `glim_run.log` | GLIM's own output, for when it fails |
 
-It runs a little faster than real time on a desktop GPU and slower on the car. Add
-`--cpu` after the bag to run without CUDA.
-
-Check two things in what it prints:
+It runs a little faster than real time on a desktop GPU, slower on the car; add `--cpu`
+after the bag to run without CUDA. Check two things in its output:
 
 - **The `T_lidar_imu` line names the bag as its source.** A
-  `WARNING: T_lidar_imu is identity` means the bag has no transform between the LiDAR
-  and the IMU, and the map is not to be trusted.
-- **The size matches the place you drove.** The last lines give the point count and
-  the extent in metres.
+  `WARNING: T_lidar_imu is identity` means the bag lacks the LiDAR-IMU transform, and the
+  map is not to be trusted.
+- **The size matches the place you drove**: the last lines give the point count and the
+  extent in metres.
 
 ??? tip "A look at the map in GLIM's viewer"
     Run the recipe with `--keep-dump`, then open the dump on a graphical desktop and
@@ -177,31 +162,28 @@ Check two things in what it prints:
 
 ### 2.2 Downsampling
 
-GLIM's map has far more points than Autoware needs. Keep one point per 0.1 m voxel and
-write the result to the map folder:
+Keep one point per 0.1 m voxel and write the result to the map folder:
 
 ```bash
 just map downsample rosbags/map_20261120_101500_glim/raw_map.pcd $HOME/maps/corridor --voxel 0.1
 ```
 
-It creates the folder if needed and writes two files:
+It creates the folder and writes:
 
-- `pointcloud_map.pcd`, in the plain binary format Autoware's map loader reads;
-- `map_projector_info.yaml` with `projector_type: Local`. It tells Autoware the lanelet
-  coordinates are the point cloud's own x and y, with no latitude or longitude
-  anywhere, which is what you want indoors.
+- `pointcloud_map.pcd`, in the binary format Autoware's map loader reads;
+- `map_projector_info.yaml` with `projector_type: Local`: the lanelet coordinates are
+  the point cloud's own x and y, with no latitude or longitude, as wanted indoors.
 
-The recipe also prints the new file's size, and fails above 50 MB. The example
-corridor, about 1.6 million points from GLIM, comes to under 1 MB. A larger voxel loads
-faster but averages away the detail NDT matches against.
+It prints the file's size and fails above 50 MB; the example corridor's 1.6 million
+points come to under 1 MB. A larger voxel loads faster but averages away the detail NDT
+matches against.
 
 ## Step 3: Lanelet Loop
 
-The loop is a **lanelet2 map**: a chain of *lanelets* (lane sections between a left
-and a right boundary), each the successor of the one before. Autoware's planner routes
-along that chain. You draw it in TIER IV's browser-based **Vector Map Builder**; the
-[Vector Map Builder page](vector-map-builder.md) shows every operation with
-screenshots.
+The loop is a **lanelet2 map**: a chain of *lanelets* (lane sections between a left and a
+right boundary), each the successor of the one before, along which Autoware's planner
+routes. Draw it in TIER IV's browser-based **Vector Map Builder**; the
+[Vector Map Builder page](vector-map-builder.md) shows every operation.
 
 1. Load `$HOME/maps/corridor/pointcloud_map.pcd` and create a lanelet map with the **Local
    projector**.
@@ -214,26 +196,24 @@ screenshots.
 
 ### Loop Design
 
-The car follows the lanelets, and Autoware treats every wall, railing and pillar near
-them as an obstacle. Four properties decide whether it can drive your loop:
+Autoware treats every wall, railing and pillar near the lanelets as an obstacle. Four
+properties decide whether the car can drive your loop:
 
 ![Four ways to draw a corner](../figures/labs/lab3/loop-design.webp)
 
-- **Follow the middle of the corridor.** A centreline close to a wall puts the wall
-  inside the planner's margins, and the car refuses to move.
-- **Match the lane's width to the corridor's free width**, less a small margin from
-  each wall. A narrow lane in a wide corridor leaves the car almost no room before it
-  counts as out of its lane.
+- **Follow the middle of the corridor.** A wall close to the centreline falls inside the
+  planner's margins, and the car refuses to move.
+- **Match the lane's width to the corridor's free width**, less a small margin from each
+  wall. A narrow lane leaves the car almost no room before it counts as out of its lane.
 - **Round the corners generously.** End each straight 1.5-2 m before the corner so the
   joint lanelet forms a wide arc; the car cannot steer through a sharp one.
 - **Keep the loop clear of fixed objects**: pillars, doors, furniture at the edge.
 
 !!! info "Why the start boundary"
-    Tutorial 13 drives a whole lap from **one goal**, set about 1.0 m *behind* the start.
-    Autoware cannot route to a goal behind the car inside the car's own lanelet (it
-    would plan the few decimetres backwards and never leave), so the goal must lie in
-    the lanelet *before* the start's. A boundary 0.4-0.6 m behind the start puts it
-    there, with room to spare.
+    Tutorial 13 drives a whole lap from **one goal**, about 1.0 m *behind* the start.
+    Autoware cannot route to a goal behind the car within the car's own lanelet (it
+    would plan the few decimetres backwards and never leave), so the goal must lie in the
+    previous lanelet. A boundary 0.4-0.6 m behind the start puts it there.
 
 ### Loop Check
 
@@ -262,23 +242,21 @@ PASS
 | **speed limits** | every lanelet's limit is above 0 and at most 10 km/h |
 | **start boundary** | a boundary lies 0.4-0.6 m behind the origin, and the origin is within 1 m of the loop. Checked only with `--start-boundary` |
 
-Read the **start direction** hint: it names the map axis the loop leaves the start
-mark along. GLIM aligns the map with the LiDAR, so on one map the car starts facing
-+x and on another -x; every *2D Pose Estimate* from now on drags in that direction.
+Note the **start direction** hint: the map axis the loop leaves the start mark along.
+GLIM aligns the map with the LiDAR, so the car may start facing +x or -x; every
+*2D Pose Estimate* from now on drags that way.
 
-The check reads the map file only. [Tutorial 13](13-ndt-lap.md#simulator-rehearsal)
+The check reads the map file only; [Tutorial 13](13-ndt-lap.md#simulator-rehearsal)
 drives the loop in simulation.
 
 ### Speed Limit Changes
-
-You can change the limits later without opening the editor:
 
 ```bash
 just map lanelet-speed $HOME/maps/corridor                            # list them
 just map lanelet-speed $HOME/maps/corridor --corners 4 --straights 8  # set them, km/h
 ```
 
-Autoware reads the map when it starts, so restart the stack after a change.
+Autoware reads the map at startup, so restart the stack after a change.
 
 ## Results
 
@@ -290,9 +268,8 @@ $HOME/maps/corridor/
     map_tools.yaml              a record of how the map was made
 ```
 
-Keep a copy of this folder and of the mapping bag; the next tutorial plays the bag back.
-
-Next, [Tutorial 12](12-localize-on-the-map.md) measures how well the car localizes on it.
+Keep a copy of this folder and of the mapping bag, which the next tutorial plays back to
+measure localization: [Tutorial 12](12-localize-on-the-map.md).
 
 ## Troubleshooting
 

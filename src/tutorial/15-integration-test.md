@@ -3,8 +3,8 @@
 Drive a four-stage course end to end with no car: a parking stop, a U-turn, an obstacle
 and a speed section, all in one engagement in the
 [RC simulator](../guides/rc-simulator.md), on a real course's maps. Then replay the
-real car's recording of the same course. Every chapter before this one tested one
-part; this one tests them together, and each stage has the setting that makes it pass.
+real car's recording of the same course. Each stage comes with the setting that makes
+it pass.
 
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video controls muted playsinline preload="metadata"
@@ -87,9 +87,8 @@ end of the straight, a dummy object from the tool bar on lanelet 773 (a dummy ca
 pedestrian is held to its class's margins, not a box's).
 
 With the shipped settings the car drives every stage in one go, in a little over two
-minutes, and falls short in two places: it waits only 1 s at the parking line, and the
-speed section peaks at 2.91 m/s, short of 3 m/s. The next step goes through the stages
-in turn. Parameter files are read at start-up: edit, then restart `just sim rc`.
+minutes, but waits only 1 s at the parking line and peaks at 2.91 m/s, short of 3 m/s.
+Parameter files are read at start-up: after each edit below, restart `just sim rc`.
 
 ## Step 2: Per-Stage Settings
 
@@ -97,8 +96,7 @@ in turn. Parameter files are read at start-up: edit, then restart `just sim rc`.
 
 The bay is part of the lane, so the route drives through it; the stop line makes
 Autoware's `stop_line` module stop the car with its **front on the line**, hold, and drive
-on along the same route. No second goal, so the engagement is never interrupted. Raise
-the hold in
+on, with no second goal to interrupt the engagement. Raise the hold in
 [`src/launcher/autosdv_launch/config/planning/scenario_planning/lane_driving/behavior_planning/behavior_velocity_planner/stop_line.param.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config/planning/scenario_planning/lane_driving/behavior_planning/behavior_velocity_planner/stop_line.param.yaml):
 
 | Key | Shipped | Course |
@@ -112,8 +110,6 @@ Measured: the car stops 1.0–1.1 m right of the lane, waits 3.0 s, braking at a
   before it.
 - The second stop line (lanelet 709) costs a second 3 s stop; delete its regulatory
   element if you do not want it.
-- A stop line is more repeatable than a goal in the bay, and a second goal would end the
-  engagement between the two legs.
 
 ### U-turn: Resample the Center Line
 
@@ -163,11 +159,11 @@ To **pass** the box instead, use the avoidance values of
 |---|---|---|
 | `resample_interval_for_output` | 4.0 | 0.5 |
 
-Without it, avoidance registers the box about 78 m ahead and publishes a path resampled
-every 4 m over the winding parking section; the planning validator rejects it ("yaw angle
-varies too fast") and the car ends in an emergency stop after the parking line. With it,
-a box 0.2 m left of the center passes with 0.09 m to spare, which is less than the car's
-localization error: on the real car, stop rather than pass.
+Without it, the avoidance path is resampled every 4 m over the winding parking section,
+the planning validator rejects it ("yaw angle varies too fast"), and the car ends in an
+emergency stop after the parking line. With it, a box 0.2 m left of the center passes
+with 0.09 m to spare, less than the car's localization error: on the real car, stop
+rather than pass.
 
 ### Speed: Lanelet Limits
 
@@ -205,7 +201,7 @@ checks for a closed loop (this course is open) and for limits of 10 km/h or less
 
 ## Step 4: Replay the Real Recording
 
-The simulator skipped sensing and localization. The recording puts them back: the real
+The recording puts back the sensing and localization the simulator skipped: the real
 car's LiDAR, IMU and wheel speed, replayed against the same point cloud map:
 
 ```bash

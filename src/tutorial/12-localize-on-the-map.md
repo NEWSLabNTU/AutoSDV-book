@@ -1,12 +1,11 @@
 # 12. NDT Localization
 
 Does the car localize on the map from [Tutorial 11](11-build-the-map.md)? Find out
-without driving: play the mapping bag back through the stack and let NDT match every
-scan against the map built from it, then read a report of how well it held.
+without driving: replay the mapping bag through the stack, let NDT match every scan
+against the map built from it, and read a report of how well it held.
 
 | | |
 |---|---|
-| **You will** | replay the mapping bag through Autoware's localization, watch the scan follow the walls, and read a localization report |
 | **You need** | the map folder and the mapping bag from Tutorial 11; any AutoSDV machine with an NVIDIA GPU (no car) |
 | **Time** | under an hour |
 | **Builds on** | [Tutorial 11](11-build-the-map.md), [Logging Simulation](03-logging-simulation.md), [NDT Tuning](../guides/ndt-tuning.md), [Localization Diagnostics](../guides/localization-diagnostics.md) |
@@ -18,17 +17,17 @@ Tutorial 11's [Commands and Folders](11-build-the-map.md#commands-and-folders).
 
 This is the [logging simulation](03-logging-simulation.md) on your own data: the stack
 runs on the bag's clock, with no sensor drivers and no vehicle interface. One command
-does the whole run:
+does the run; name the car that recorded the bag:
 
 ```bash
 just map replay car_b $HOME/maps/corridor rosbags/map_20261120_101500
 ```
 
-Name the car that recorded the bag. The recipe then:
+The recipe:
 
-1. starts the stack on your map with the indoor localization settings and RViz, when
+1. starts the stack on your map with the indoor localization settings, and RViz when
    the terminal has a display;
-2. waits for the map to load, which takes about half a minute;
+2. waits about half a minute for the map to load;
 3. records the localization output beside the bag;
 4. plays the bag's raw LiDAR, IMU and wheel speed, and sets the initial pose while the
    car in the bag still stands on the start mark;
@@ -43,27 +42,25 @@ Autoware's built-in NDT and the `indoor` preset.
 
 ## Step 2: Initial Pose
 
-NDT needs a first guess of where the car is. The recipe gives it the map origin, facing
-+x. The position is right for your mapping bag, because a GLIM map's origin is where the
-recording began. **Check the heading**: the *start direction* hint of Tutorial 11's
-[loop check](11-build-the-map.md#loop-check) says which way the car faced. If it is not
-+x, or if a bag starts somewhere else, give the pose yourself: x and y in metres and the
-heading in radians, in the map's frame.
+The recipe seeds NDT with the map origin, facing +x; the position is right because a
+GLIM map's origin is where the recording began. **Check the heading** against the
+*start direction* hint of Tutorial 11's [loop check](11-build-the-map.md#loop-check).
+If it is not +x, or a bag starts elsewhere, give the pose yourself: x and y in metres
+and the heading in radians, in the map's frame.
 
 ```bash
 SEED_POSE="0 0 3.14" just map replay car_b $HOME/maps/corridor BAG       # facing -x
 SEED_POSE="1.0 -0.5 0" just map replay car_b $HOME/maps/corridor BAG     # starts elsewhere
 ```
 
-With `SEED_POSE=none` the recipe leaves the pose to you. Use *2D Pose Estimate* in RViz
-while the car in the bag stands still: Autoware refuses an initial pose until the wheel
-speed has been zero for 3 s. `RATE=0.5` plays the bag at half speed and doubles the
-time you have.
+With `SEED_POSE=none` you set the pose with *2D Pose Estimate* in RViz, while the car in
+the bag stands still: Autoware refuses an initial pose until the wheel speed has been
+zero for 3 s. `RATE=0.5` plays at half speed, doubling the time you have.
 
 ## Step 3: NDT Score
 
-Watch the scan settle onto the walls of the map and follow the drive. NDT's score,
-NVTL, rises as the scan fits better. From a second terminal:
+Watch the scan settle onto the map's walls and follow the drive. NDT's score, NVTL,
+rises as the scan fits better. From a second terminal:
 
 ```bash
 ros2 topic echo /localization/pose_estimator/nearest_voxel_transformation_likelihood
@@ -90,22 +87,18 @@ Localization: .../rosbags/map_20261120_101500_replay_20261121_143000
 | `nvtl_median`, `nvtl_min` | NDT's score over the drive. The median should be well above the gate; a brief dip is normal. NVTL depends on NDT's voxel size, so compare scores only between runs with the same settings |
 | `scan_to_map` | one scan every 0.5 s placed at the estimated pose; `median_m` and `p90_m` are distances from scan points to the nearest map point, `points_on_map` the share of a scan's points that lie on the map |
 
-A low share or a large distance points at the map (doubled or smeared walls, too
-coarse a voxel), at the initial pose, or at a stretch of corridor with little to match:
-a long featureless wall is weak along its own direction.
-
-The `just map replay` procedure has been tested on an indoor lap bag, unattended from
-start to report.
+A low share or a large distance points at the map (doubled or smeared walls, too coarse
+a voxel), the initial pose, or a stretch with little to match: a long featureless wall is
+weak along its own direction.
 
 !!! tip "Comparison of two settings"
-    Arguments after the bag go to the launch and win over the recipe's own, so one bag
-    can judge two setups. `just map replay car_b $HOME/maps/corridor BAG
-    pose_source:=cuda_ndt` runs the CUDA matcher instead. Each run writes its own report.
+    Arguments after the bag go to the launch and override the recipe's, so one bag can
+    judge two setups: `just map replay car_b $HOME/maps/corridor BAG
+    pose_source:=cuda_ndt` runs the CUDA matcher. Each run writes its own report.
 
 ## Results
 
-A `localization.yaml` in the replay recording saying how well the car localizes on your
-map, and a stack you have watched hold its pose round the loop. Next,
+A `localization.yaml` saying how well the car localizes on your map. Next,
 [Tutorial 13](13-ndt-lap.md) plans a route on the lane loop and drives it.
 
 ## Troubleshooting
