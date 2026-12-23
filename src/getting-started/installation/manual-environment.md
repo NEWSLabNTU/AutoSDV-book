@@ -1,21 +1,13 @@
 # Manual Setup and Customization
 
-This guide covers advanced configuration options and alternatives to the automated installation. **Most users should use the [automated setup](./overview.md)** instead.
-
-## Manual Setup Use Cases
-
-Use manual setup if you need:
-- **Custom Autoware**: Build Autoware from source to modify core components
-- **Performance tuning**: Real-time optimization for production deployment
-- **Custom DDS configuration**: Specific networking requirements
-- **Development tools**: Additional debugging and profiling utilities
-- **Non-standard installation paths**: Custom directory structures
+Alternatives and additions to the automated setup, for building Autoware from
+source, real-time tuning or a custom DDS configuration. **Most users should use
+the [automated setup](./overview.md)** instead.
 
 ## Automated Setup Contents
 
-Before proceeding, understand what [`./setup.sh`]([[ autosdv_src ]]/setup.sh) already installs. The
-authoritative list is the step registry itself, [`setup/autosdv_setup/registry.py`]([[ autosdv_src ]]/setup/autosdv_setup/registry.py),
-and `./setup.sh --list` prints it, each step with its reason. In summary:
+What [`./setup.sh`]([[ autosdv_src ]]/setup.sh) already installs (the full list, with reasons, is
+[`setup/autosdv_setup/registry.py`]([[ autosdv_src ]]/setup/autosdv_setup/registry.py), printed by `./setup.sh --list`):
 
 - ROS 2 Humble (`ros-humble-desktop`) and the development tools (colcon, rosdep,
   vcstool)
@@ -23,9 +15,8 @@ and `./setup.sh --list` prints it, each step with its reason. In summary:
 - The Rust toolchain and `colcon-cargo-ros2`, without which the Rust packages
   are skipped silently
 - `play_launch`, the launch orchestrator
-- Workspace ROS dependencies via rosdep, which is why there are no per-driver
-  apt steps: the Velodyne, NMEA and serial drivers all resolve from the package
-  manifests under `src/`
+- Workspace ROS dependencies via rosdep, including the Velodyne, NMEA and serial
+  drivers
 - Development tools: git-lfs, pre-commit, clang-format, PlotJuggler
 - Python dependencies: Adafruit-PCA9685, simple-pid
 - GeographicLib and the egm2008-1 geoid
@@ -35,8 +26,6 @@ and `./setup.sh --list` prints it, each step with its reason. In summary:
 Opt-in, selected by no profile: the ZED SDK, the Blickfeld Scanner Library,
 TensorRT engine pre-compilation, and TurboVNC/VirtualGL.
 
-The manual steps below provide alternatives or additions to this automated setup.
-
 ## Prerequisites
 
 1. **Operating system prepared** (see [Target Machines](./overview.md#target-machines))
@@ -44,31 +33,24 @@ The manual steps below provide alternatives or additions to this automated setup
 
 ## Autoware Build from Source
 
-The automated setup installs Autoware Debian packages, which land under
-`/opt/autoware/1.5.0`. To modify Autoware core components, build from source
-instead.
+To modify Autoware itself, build it from source instead of using the Debian
+packages in `/opt/autoware/1.5.0`.
 
 !!! warning "Match the pinned version exactly"
 
-    AutoSDV's pin is recorded in [`versions.yaml`]([[ autosdv_src ]]/versions.yaml) at the repository root:
+    AutoSDV's pin is in [`versions.yaml`]([[ autosdv_src ]]/versions.yaml):
 
     ```bash
     ./scripts/version/get-version.sh autoware.version   # 1.5.0
     ```
 
-    `1.5.0` is a **tag** on `autowarefoundation/autoware`, not a `release/`
-    branch; the dated `release/*` branches (`release/2025.02` and earlier)
-    are the older naming, and `-b release/1.5.0` will not resolve.
-
-    The number is also the version of `autoware_core`, which that tag's
-    `autoware.repos` pins. The Debian packages the automated setup installs
-    are built from
+    `1.5.0` is a **tag** on `autowarefoundation/autoware` (and the
+    `autoware_core` version its `autoware.repos` pins), not a branch:
+    `-b release/1.5.0` will not resolve. To reproduce the packaged build, use
     [`NEWSLabNTU/autoware`](https://github.com/NEWSLabNTU/autoware) branch
-    `1.5.0-ws`, which is that tag plus the submodule wiring; use it if you want
-    to reproduce the packaged build rather than a plain source build.
-
-    A source build at a different version will compile and then fail at run
-    time on changed message definitions and launch arguments.
+    `1.5.0-ws`, the tag plus submodule wiring. A source build at another
+    version compiles, then fails at run time on changed messages and launch
+    arguments.
 
 ### Step 1: Autoware Repository Clone
 
@@ -85,10 +67,8 @@ cd autoware
 ./setup-dev-env.sh
 ```
 
-This script installs:
-- CUDA, cuDNN, TensorRT (if NVIDIA GPU detected)
-- ROS 2 Humble and development tools
-- GeographicLib and other Autoware dependencies
+It installs CUDA, cuDNN and TensorRT (with an NVIDIA GPU), ROS 2 Humble and
+Autoware's other dependencies.
 
 ### Step 3: Repository Import
 
@@ -111,7 +91,7 @@ rosdep install -y --from-paths src --ignore-src --rosdistro humble
 colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
 
-Build time: 30-60 minutes depending on CPU cores and whether you're building perception packages.
+It takes 30-60 minutes, depending on cores and whether perception is built.
 
 ### Step 6: Workspace Sourcing
 
@@ -120,24 +100,21 @@ echo "source ~/autoware_ws/install/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### Custom Autoware Path
-
-If you build Autoware in a custom location, AutoSDV will automatically detect it if you source the Autoware workspace before building AutoSDV.
+An Autoware built elsewhere works the same way: source its workspace before
+building AutoSDV.
 
 ## System Optimization
 
-### Real-time Performance Tuning
+For real-time performance on a deployed vehicle:
 
-For production deployment, configure system for real-time performance:
-
-**1. Configure CPU governor:**
+**1. CPU governor:**
 ```bash
 sudo apt install cpufrequtils
 echo 'GOVERNOR="performance"' | sudo tee /etc/default/cpufrequtils
 sudo systemctl restart cpufrequtils
 ```
 
-**2. Increase system limits:**
+**2. System limits:**
 
 Add to `/etc/security/limits.conf`:
 ```
@@ -147,7 +124,7 @@ Add to `/etc/security/limits.conf`:
 * hard rtprio 99
 ```
 
-**3. Jetson-specific optimizations:**
+**3. Jetson clocks and power mode:**
 ```bash
 # Lock clocks to maximum performance
 sudo jetson_clocks
@@ -160,9 +137,9 @@ sudo nvpmodel -m 0
 
 ### Cyclone DDS Configuration (Recommended)
 
-Cyclone DDS is the recommended middleware for Autoware. Follow these steps for optimal configuration:
+Cyclone DDS is Autoware's recommended middleware.
 
-**1. Configure kernel network buffers:**
+**1. Kernel network buffers:**
 
 ```bash
 # Apply immediately
@@ -178,9 +155,7 @@ net.ipv4.ipfrag_high_thresh=134217728
 EOF
 ```
 
-**2. Create CycloneDDS configuration file:**
-
-Save as `~/cyclonedds.xml`:
+**2. Configuration file**, saved as `~/cyclonedds.xml`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -207,9 +182,10 @@ Save as `~/cyclonedds.xml`:
 </CycloneDDS>
 ```
 
-**Note:** The `name="lo"` configuration uses the loopback interface for single-machine operation. For multi-machine setups, change to your network interface (e.g., `eth0`, `wlan0`, or `enp0s31f6`). Use `ip link show` to list available interfaces.
+`name="lo"` keeps traffic on one machine; for several, use your network
+interface instead (`ip link show` lists them).
 
-**3. Set environment variables:**
+**3. Environment variables:**
 
 ```bash
 echo 'export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp' >> ~/.bashrc
@@ -217,9 +193,8 @@ echo 'export CYCLONEDDS_URI=file://$HOME/cyclonedds.xml' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-**4. Optional - Set ROS Domain ID:**
-
-For multi-vehicle setups, use different domain IDs (1-255) for each vehicle:
+**4. Optional, ROS domain ID**, different per vehicle (1-255) when several share
+a network:
 
 ```bash
 echo 'export ROS_DOMAIN_ID=0' >> ~/.bashrc
@@ -229,7 +204,7 @@ echo 'export ROS_DOMAIN_ID=0' >> ~/.bashrc
 
 ### FastDDS Configuration (Alternative)
 
-FastDDS is an alternative middleware. Note: Autoware documentation primarily supports CycloneDDS.
+Autoware's documentation primarily supports CycloneDDS, but FastDDS also works:
 
 ```bash
 sudo apt install ros-humble-rmw-fastrtps-cpp
@@ -239,8 +214,6 @@ echo 'export RMW_IMPLEMENTATION=rmw_fastrtps_cpp' >> ~/.bashrc
 ## Custom Build Options
 
 ### Debug Build
-
-Build AutoSDV with debug symbols for development:
 
 ```bash
 cd ~/AutoSDV
@@ -252,8 +225,6 @@ colcon build \
 
 ### Selective Package Building
 
-Build only specific packages to save time:
-
 ```bash
 # Build only vehicle interface packages
 colcon build --packages-select \
@@ -264,86 +235,21 @@ colcon build --packages-select \
 colcon build --packages-up-to autosdv_launch
 ```
 
-### Cross-compilation
-
-For cross-compiling to Jetson on x86_64 host:
-
-```bash
-colcon build \
-  --cmake-args \
-  -DCMAKE_TOOLCHAIN_FILE=/path/to/jetson-toolchain.cmake \
-  -DCMAKE_BUILD_TYPE=Release
-```
-
-## Additional Development Tools
-
-The automated setup installs basic development tools. Add more for advanced development:
-
-```bash
-# Code quality tools
-sudo apt install python3-autopep8 cppcheck
-
-# Debugging and profiling
-sudo apt install gdb valgrind heaptrack
-
-# Build acceleration (can reduce build time by 50%)
-sudo apt install ccache
-echo 'export CC="ccache gcc"' >> ~/.bashrc
-echo 'export CXX="ccache g++"' >> ~/.bashrc
-
-# Advanced visualization
-sudo apt install ros-humble-rqt ros-humble-rqt-common-plugins
-```
-
-## Environment Variables
-
-Useful environment variables for development:
-
-```bash
-# CUDA paths (if not using Debian Autoware)
-export CUDA_HOME=/usr/local/cuda
-export PATH=$CUDA_HOME/bin:$PATH
-export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
-```
-
-Add these to `~/.bashrc` for persistence.
-
-**Note:** `ROS_DOMAIN_ID` and `RMW_IMPLEMENTATION` are configured in the ROS 2 Middleware Configuration section above.
-
 ## Troubleshooting Manual Installations
 
 ### Missing ROS Dependencies
 
-If you encounter missing package errors after manual installation:
-
 ```bash
-# Update rosdep database
 rosdep update --rosdistro=humble
-
-# Install missing dependencies
 cd ~/AutoSDV
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-### Library Path Issues
-
-For libraries installed to non-standard paths:
-
-```bash
-# Add custom library path
-echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/local.conf
-sudo ldconfig
-
-# Verify library is found
-ldconfig -p | grep <library_name>
-```
-
 ### Permission Issues
 
-For device access (USB sensors, CAN bus, serial ports):
+For USB sensors, CAN bus and serial ports:
 
 ```bash
-# Add user to required groups
 sudo usermod -aG dialout $USER    # Serial ports, GPS
 sudo usermod -aG plugdev $USER    # USB devices
 sudo usermod -aG video $USER      # Cameras
@@ -353,22 +259,18 @@ sudo usermod -aG video $USER      # Cameras
 
 ### Build Failures
 
-If colcon build fails:
-
 ```bash
 # Clean build artifacts
 rm -rf build install log
 
-# Try building with verbose output
+# Verbose output
 colcon build --event-handlers console_direct+ --cmake-args -DCMAKE_VERBOSE_MAKEFILE=ON
 
-# Build with single thread to see errors clearly
+# One package at a time, so errors do not interleave
 colcon build --executor sequential
 ```
 
 ## Verification
-
-After manual setup, verify your installation:
 
 ```bash
 # Check ROS 2 installation
@@ -392,6 +294,5 @@ colcon test --packages-select autosdv_launch
 
 ## Next Steps
 
-- Return to [Software Installation Overview](./overview.md) to complete the standard workflow
-- See [Usage Guide](../../running/on-the-vehicle.md) for launching and operating the system
-- Check [Development Guide](../../guides/development.md) for development workflows
+[On the Vehicle](../../running/on-the-vehicle.md) to launch the system, or the
+[Development Guide](../../guides/development.md).

@@ -1,16 +1,15 @@
 <!--
 Translation Metadata:
 - Source file: verify.md
-- Last synced: 2026-12-21
+- Last synced: 2026-12-24
 - Translator: Claude (Anthropic)
 - Status: Complete
 -->
 
 # 驗證安裝
 
-四個快速檢查，確認軟體確實在磁碟上，而且 ROS 看得見。這些檢查都不會啟動車輛
-堆疊；那是[教學](../../tutorial/00-what-you-will-build.md)的工作，也才是真正的
-證明。
+四個快速檢查，確認軟體確實在磁碟上，而且 ROS 看得見。它們都不會啟動車輛堆疊；
+那由[教學](../../tutorial/00-what-you-will-build.md)來做。
 
 ## 1. 設定狀態
 
@@ -18,11 +17,9 @@ Translation Metadata:
 ./setup.sh --status
 ```
 
-你選取過的步驟都不應該顯示為缺少。刻意跳過的步驟（例如沒有 ZED 相機時的
-`zed-sdk`），顯示為未安裝才是正確結果。
-
-這道指令會盡可能直接讀取機器狀態，所以它的答案可能和你記得執行過的內容不同。
-兩者不一致時，通常是它對。
+你選取過的步驟都不應該顯示為缺少；刻意跳過的步驟（沒有 ZED 相機時的 `zed-sdk`）
+顯示為未安裝才是正確的。它會盡可能讀取機器狀態，所以和你的記憶不一致時，通常是
+它對。
 
 ## 2. Autoware 位置
 
@@ -31,12 +28,10 @@ ls /opt/autoware/1.5.0/setup.bash      # 環境腳本
 ls data/autoware_data | head           # 可寫入的模型樹
 ```
 
-兩者都必須存在。第二個是設定程式建立的一整批符號連結；缺少它，感知模組會在每次
-啟動時重新建置模型。
+兩者都必須存在。缺少第二個（設定程式建立的符號連結樹），感知模組會在每次啟動時
+重新建置模型。
 
 ## 3. ROS 套件可見性
-
-先 source 環境，再問 ROS 手上有什麼：
 
 ```bash
 source /opt/autoware/1.5.0/setup.bash  # 包含 ROS 2
@@ -48,8 +43,7 @@ ros2 pkg prefix autoware_launch        # Autoware，來自 Debian 安裝
 ```
 
 `grep autosdv` 應該列出啟動器、感測器套件與車輛套件。如果連 `ros2` 都找不到，
-就是環境沒有 source，那正是[環境設定](../../concepts/environment.md)整頁在講
-的事。
+就是環境沒有 source；見[環境設定](../../concepts/environment.md)。
 
 ## 4. Rust 套件建置
 
@@ -57,9 +51,8 @@ ros2 pkg prefix autoware_launch        # Autoware，來自 Debian 安裝
 ls install/cuda_ndt_matcher
 ```
 
-它值得單獨檢查，因為它是會安靜失敗的那一個：少了 Rust 工具鏈或 colcon 外掛，
-colcon 會跳過它，而建置仍然回報成功。見
-[疑難排解的對應小節](./recommended.md#建置成功後缺少-cuda_ndt_matcher)。
+這一項會安靜地失敗：少了 Rust 工具鏈或 colcon 外掛，colcon 會跳過它，仍然回報
+成功（[修正方式](./recommended.md#建置成功後缺少-cuda_ndt_matcher)）。
 
 ## 示範檢查
 
@@ -68,14 +61,7 @@ just demo check
 ```
 
 會回報 rosbag、地圖、建置結果、`play_launch`、CUDA 工具鏈與你的 GPU 是否相容，
-以及是否有可用的顯示器。
+以及是否有可用的顯示器。失敗時見[疑難排解](./recommended.md#疑難排解)。
 
-接著就去看[教學](../../tutorial/00-what-you-will-build.md)。它會啟動路徑規劃
-模擬（不需要感測器、不需要 GPU、不需要下載），只要車輛能開到目標點，底下每一層
-就都是好的。
-
-## 疑難排解
-
-安裝頁面的[疑難排解](./recommended.md#疑難排解)涵蓋了那些成因值得一提的失敗：
-被安靜跳過的 Rust 套件、小到沒有任何節點能啟動的核心 socket 緩衝區、重開機後
-失去 multicast 的 loopback 介面，以及每次啟動都重新編譯的模型。
+接著去看[教學](../../tutorial/00-what-you-will-build.md)：只要它的路徑規劃模擬
+（不需要感測器、GPU 或下載）能開到目標點，底下每一層就都是好的。

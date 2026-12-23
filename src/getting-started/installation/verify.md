@@ -1,9 +1,7 @@
 # Verifying the Installation
 
-Four quick checks that the software is on disk and visible to ROS. None of them
-starts a vehicle stack; that is what
-[the tutorial](../../tutorial/00-what-you-will-build.md) is for, and it is the
-real proof.
+Four quick checks that the software is on disk and visible to ROS. None starts a
+vehicle stack; [the tutorial](../../tutorial/00-what-you-will-build.md) does.
 
 ## 1. Setup Status
 
@@ -11,11 +9,10 @@ real proof.
 ./setup.sh --status
 ```
 
-Nothing you selected should report as missing. For a step you skipped on purpose
-(`zed-sdk` with no ZED camera), reporting as not installed is the correct result.
-
-This command reads the machine where it can, so its answer can differ from what
-you remember running. Where they differ, it is usually right.
+Nothing you selected should report as missing; a step you skipped on purpose
+(`zed-sdk` with no ZED camera) correctly reports as not installed. It reads the
+machine where it can, so where it disagrees with your memory it is usually
+right.
 
 ## 2. Autoware Location
 
@@ -24,12 +21,10 @@ ls /opt/autoware/1.5.0/setup.bash      # the environment script
 ls data/autoware_data | head           # the writable model tree
 ```
 
-Both must exist. The second is a farm of symlinks the setup program creates; if
-it is missing, perception rebuilds its models on every launch.
+Both must exist. Without the second, a symlink tree the setup program creates,
+perception rebuilds its models on every launch.
 
 ## 3. ROS Package Visibility
-
-Source the environment, then ask ROS what it has:
 
 ```bash
 source /opt/autoware/1.5.0/setup.bash  # includes ROS 2
@@ -40,9 +35,9 @@ ros2 pkg list | grep autosdv           # this project's packages
 ros2 pkg prefix autoware_launch        # Autoware, from the Debian install
 ```
 
-`grep autosdv` should name the launcher, the sensor kit and the vehicle
-packages. If `ros2` itself is not found, the environment is not sourced, which
-is the whole subject of [Environment Setup](../../concepts/environment.md).
+`grep autosdv` should name the launcher, sensor kit and vehicle packages. If
+`ros2` itself is not found, the environment is not sourced; see
+[Environment Setup](../../concepts/environment.md).
 
 ## 4. Rust Package Build
 
@@ -50,10 +45,9 @@ is the whole subject of [Environment Setup](../../concepts/environment.md).
 ls install/cuda_ndt_matcher
 ```
 
-Worth its own check because it is the one that fails quietly: without the Rust
-toolchain or the colcon plugin, colcon skips it and the build still reports
-success. See
-[the troubleshooting section](./recommended.md#missing-cuda_ndt_matcher-after-a-successful-build).
+This one fails quietly: without the Rust toolchain or the colcon plugin, colcon
+skips it and still reports success
+([fix](./recommended.md#missing-cuda_ndt_matcher-after-a-successful-build)).
 
 ## Demo Check
 
@@ -62,15 +56,9 @@ just demo check
 ```
 
 Reports the rosbag, the map, the build, `play_launch`, the CUDA toolkit against
-your GPU, and whether a display is available.
+your GPU, and whether a display is available. For failures, see
+[Troubleshooting](./recommended.md#troubleshooting).
 
-After that, go to [the tutorial](../../tutorial/00-what-you-will-build.md). It
-starts the planning simulation (no sensors, no GPU, no downloads), and if that
-drives to a goal, every layer underneath it is sound.
-
-## Troubleshooting
-
-[Troubleshooting](./recommended.md#troubleshooting) on the installation page
-covers the failures with causes worth naming: a silently skipped Rust package,
-kernel socket buffers too small for any node to start, a loopback interface that
-lost multicast across a reboot, and models that recompile on every launch.
+Then go to [the tutorial](../../tutorial/00-what-you-will-build.md): if its
+planning simulation (no sensors, GPU or downloads) drives to a goal, every layer
+underneath is sound.

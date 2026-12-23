@@ -1,66 +1,33 @@
 # Software Installation
 
-This guide provides the complete installation workflow for AutoSDV. Follow these steps sequentially to set up a fully functional autonomous vehicle software stack.
-
 ## Differences from an Autoware Installation
 
-If you have read the Autoware documentation, you arrived expecting to clone a
-workspace, run `vcs import` over dozens of repositories, and spend an hour or
-more in `colcon build`.
+Autoware's own documentation has you clone a workspace, `vcs import` dozens of
+repositories and spend an hour or more in `colcon build`. **AutoSDV does not.**
+Autoware arrives as **Debian packages** in `/opt/autoware/1.5.0`, the version
+pinned in [`versions.yaml`]([[ autosdv_src ]]/versions.yaml), so nothing of Autoware is compiled on your
+machine; a source build costs hours on an Orin. **AutoSDV itself is still
+compiled**: `src/` is a colcon workspace that `just build` builds.
 
-**AutoSDV does not do that.** Autoware arrives as **Debian packages**, installed
-into `/opt/autoware/1.5.0`. There is no Autoware source tree on your disk and
-nothing of Autoware is compiled on your machine: a source build on an Orin
-costs hours that a student or a vehicle integrator should not pay. In exchange
-you take the version that was built for you, pinned in [`versions.yaml`]([[ autosdv_src ]]/versions.yaml).
-
-**AutoSDV itself is still compiled.** Everything under `src/` is a colcon
-workspace and `just build` builds it.
-
-So you end up in a hybrid: a binary Autoware underneath, a source workspace on
-top. That shape is what the two `source` lines in
-[Environment Setup](../../concepts/environment.md) are about, and it is where
-package dependencies are resolved, not by the build. Read that page if
-anything later says "package not found".
-
-## Shortest Path
-
-If you want to *run the simulations* rather than develop AutoSDV (a workshop, a
-class, or a first look), you do not need any of this page.
-[Desktop Container](../../running/container.md) gets you there on Windows, macOS
-(including Apple Silicon) or Linux with one command and no ROS 2, no Autoware
-and no build on your machine. The rest of this page is the host install, which
-is what a vehicle and a development machine need.
+The result is a binary Autoware underneath and a source workspace on top, joined
+by the two `source` lines in [Environment Setup](../../concepts/environment.md).
+Read that page if anything later says "package not found".
 
 ## Target Machines
 
-1. **An Ubuntu 22.04 laptop or desktop**, for the simulations and for
-   development. A GPU is useful and **not required**; both simulations run
-   without one. Keep **20 GB** free. Measured figures (cores, memory, the build
-   peak, what a GPU does and does not buy) are in
-   [Machine Requirements](../requirements.md), the next page.
-2. **NVIDIA Jetson AGX Orin 64GB**, the vehicle itself, with the sensors
-   attached. See [Vehicle Assembly](../hardware-assembly.md).
-3. **Any laptop, in a container**: see [Desktop Container](../../running/container.md).
-   Not an install at all: the simulations only, with nothing added to the host.
+| Machine | Use | Method |
+|---|---|---|
+| Ubuntu 22.04 laptop or desktop; GPU optional, 20 GB free ([Machine Requirements](../requirements.md)) | simulations and development | [Recommended Installation](./recommended.md) |
+| NVIDIA Jetson AGX Orin 64GB ([Vehicle Assembly](../hardware-assembly.md)) | the vehicle | [Recommended Installation](./recommended.md) |
+| any laptop: Windows, macOS (including Apple Silicon) or Linux | the simulations only, nothing installed on the host | [Desktop Container](../../running/container.md) |
 
-Ubuntu 22.04 is the one requirement with no alternative: AutoSDV is built on
-ROS 2 Humble, which is not packaged for 24.04.
-
-## Installation Methods
-
-Choose the installation method that best fits your needs:
-
-| Method                                                      | Best For                              | Difficulty | Customization |
-|-------------------------------------------------------------|---------------------------------------|------------|---------------|
-| **[Desktop Container](../../running/container.md)**                 | Simulations on any laptop; workshops  | Easiest    | None          |
-| **[Recommended Installation](./recommended.md)**            | Most users, production deployment     | Easy       | Limited       |
-| **[Manual Environment Setup](./manual-environment.md)**     | Advanced users, custom configurations | Advanced   | Full          |
-| **[Docker Setup](./docker.md)**                             | Development, testing, simulation      | Easy       | Limited       |
+If you only want to run the simulations (a workshop, a class, a first look), the
+[Desktop Container](../../running/container.md) needs one command and no ROS 2,
+Autoware or build; you can skip the rest of this page.
+[Manual Environment Setup](./manual-environment.md) is for advanced users who
+need a custom configuration.
 
 ## Operating System Preparation
-
-Before installing AutoSDV, prepare your target platform.
 
 ### NVIDIA Jetson AGX Orin
 
@@ -76,10 +43,8 @@ Before installing AutoSDV, prepare your target platform.
 head -1 /etc/nv_tegra_release     # "# R36 (release), REVISION: 5.0" -> L4T 36.5.0
 ```
 
-JetPack's patch numbering crosses an L4T *minor* inside the 6.2 series, which is
-why the floor is where it is and why several downloads later on ask for L4T
-rather than JetPack ([NVIDIA's
-mapping](https://developer.nvidia.com/embedded/jetpack-archive)):
+JetPack's patch numbering crosses an L4T *minor* inside the 6.2 series
+([NVIDIA's mapping](https://developer.nvidia.com/embedded/jetpack-archive)):
 
 | JetPack | L4T | |
 |---------|-----|---|
@@ -88,15 +53,12 @@ mapping](https://developer.nvidia.com/embedded/jetpack-archive)):
 | **6.2.2** | **36.5.0** | the floor |
 | 6.2.3 | 36.5.2 | fine |
 
-Three things read that number rather than the JetPack one: the
-[ZED SDK installer](./zed-sdk.md) is published per L4T minor, NVIDIA's Jetson apt
-pocket is `r36.5`, and a prebuilt TensorRT engine set is keyed by L4T, so a board
-at the floor will not match the engine set published from JetPack 6.2.1 and will
-build its own the first time, about an hour. That is slow, not broken; see
-[TensorRT Engines](./recommended.md#tensorrt-engines).
-
-The Autoware package for arm64 keeps the filename suffix `jetpack62` at every
-patch: it names the 6.2 series it was built for, and 6.2.2 is in that series.
+Three things follow the L4T number: the [ZED SDK installer](./zed-sdk.md) is
+published per L4T minor, NVIDIA's Jetson apt pocket is `r36.5`, and prebuilt
+TensorRT engine sets are keyed by L4T. A board at the floor misses the set
+published from JetPack 6.2.1 and builds its own the first time, in about an hour
+([TensorRT Engines](./recommended.md#tensorrt-engines)). The arm64 Autoware
+package's suffix `jetpack62` names the 6.2 series, which includes 6.2.2.
 
 ### Ubuntu 22.04 PC
 
@@ -111,20 +73,17 @@ patch: it names the 6.2 series it was built for, and 6.2.2 is in that series.
 
 !!! warning "TensorRT must be 10.x, not 8.x"
 
-    Autoware 1.5.0's own libraries are linked against `libnvinfer.so.10`.
-    TensorRT 8.6 provides `libnvinfer.so.8`, so perception will fail to load
-    with an unresolved-symbol or missing-library error that names a shared
-    object rather than the real cause. Earlier versions of this page said
-    "TensorRT 8.6 GA"; that applied to an older Autoware base.
-
-    You can verify what your installation actually requires:
+    Autoware 1.5.0 is linked against `libnvinfer.so.10`. With TensorRT 8.6
+    (`libnvinfer.so.8`), perception fails to load with an error that names a
+    shared object rather than the real cause. To see what your installation
+    requires:
 
     ```bash
     ldd /opt/autoware/1.5.0/lib/libtensorrt_ops.so | grep nvinfer
     # libnvinfer.so.10 => ...
     ```
 
-    The same check gives the CUDA major version:
+    and the CUDA major version:
 
     ```bash
     ldd /opt/autoware/1.5.0/lib/libautoware_lidar_centerpoint_cuda_lib.so \
@@ -132,21 +91,14 @@ patch: it names the 6.2 series it was built for, and 6.2.2 is in that series.
     # libcublas.so.12 => ...
     ```
 
-    These sonames are the real requirement. Any CUDA 12.x and TensorRT 10.x
-    that satisfy them will work; the exact patch versions do not matter.
-
-### Docker
-
-See [Docker Setup](./docker.md) for containerized installation. This skips the OS preparation steps above.
+    Any CUDA 12.x and TensorRT 10.x that provide these sonames work; the patch
+    versions do not matter.
 
 ## ZED SDK Installation (ZED Cameras Only)
 
-**ZED SDK must be installed manually before proceeding.**
-
-The ZED SDK and ZED Link drivers are required if you're using ZED cameras. See [ZED SDK Installation Guide](./zed-sdk.md) for detailed instructions.
-
-> **Note:** This is a manual installation step. The automated setup script does NOT install ZED SDK.
+With a ZED camera, install the ZED SDK by hand before continuing; the setup
+script does not install it. See [ZED SDK Installation](./zed-sdk.md).
 
 ## Next Step
 
-Once your operating system is prepared, proceed to the [Recommended Installation](./recommended.md) guide.
+[Recommended Installation](./recommended.md).
