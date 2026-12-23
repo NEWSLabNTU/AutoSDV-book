@@ -1,34 +1,32 @@
 # Environment Setup
 
-A terminal can run AutoSDV only once it knows where three things are installed: ROS 2,
-Autoware, and your AutoSDV workspace. Each comes with a setup file, and each is
-stacked on the one below.
+A terminal runs AutoSDV only once it has sourced three setup files, each stacked on
+the one below.
 
 ![The three setup files, and .envrc loading them](../figures/diagrams/env-stack.webp)
 
 | layer | setup file | what it adds |
 |---|---|---|
 | ROS 2 Humble | `/opt/ros/humble/setup.bash` | the `ros2` command, the client libraries, launch, rosbag |
-| Autoware 1.5.0 | `/opt/autoware/1.5.0/setup.bash` | Autoware's packages, installed prebuilt as Debian packages (there is no Autoware source to compile) |
+| Autoware 1.5.0 | `/opt/autoware/1.5.0/setup.bash` | Autoware's packages, prebuilt Debian packages |
 | AutoSDV | `~/AutoSDV/install/setup.bash` | AutoSDV's own packages; created by `just build` |
 
 ## Manual Sourcing
 
-The usual ROS 2 habit is to source the setup files yourself, in every new terminal:
+The usual ROS 2 habit, in every new terminal:
 
 ```bash
 source /opt/autoware/1.5.0/setup.bash    # also sources ROS 2 underneath
 source ~/AutoSDV/install/setup.bash      # after `just build`
 ```
 
-It works, but it is easy to forget in one terminal out of five, and a terminal that
-missed a step does not always fail loudly (see [below](#middleware-consistency)).
+It is easy to forget in one terminal out of five, and that terminal does not always
+fail loudly (see [below](#middleware-consistency)).
 
 ## direnv
 
-AutoSDV ships a `.envrc` file at the root of the repository.
-[direnv](https://direnv.net/) loads it automatically whenever you `cd` into the
-folder, and unloads it when you leave. Set it up once:
+[direnv](https://direnv.net/) loads the repository's `.envrc` whenever you `cd` into
+the folder, and unloads it when you leave. Set it up once:
 
 1. **Install direnv.**
 
@@ -55,33 +53,31 @@ folder, and unloads it when you leave. Set it up once:
     direnv allow
     ```
 
-From then on, entering `~/AutoSDV` in any terminal loads the three layers, and also:
+From then on, entering `~/AutoSDV` loads the three layers, and also:
 
 - **the middleware**: `RMW_IMPLEMENTATION` is set to CycloneDDS, with the
   repository's [`cyclonedds.xml`]([[ autosdv_src ]]/cyclonedds.xml), which keeps ROS 2 traffic on this computer;
 - **the CUDA toolkit** on `PATH`, for the GPU packages.
 
-After the first `just build`, direnv notices the new `install/setup.bash` and
-reloads by itself. `just` recipes source the same layers on their own, so they work
-from any terminal in the folder.
+direnv reloads by itself after the first `just build`. `just` recipes source the
+same layers on their own.
 
 !!! tip "Without direnv"
-    `source .envrc` in the repository root does the same job by hand; it prints a
-    warning about the `PATH_add` and `watch_file` lines, which only direnv
-    understands. Do it in every terminal.
+    Run `source .envrc` in the repository root, in every terminal; ignore its
+    warning about `PATH_add` and `watch_file`, which only direnv understands.
 
 ## Middleware Consistency
 
-ROS 2 programs find each other only if they use the **same middleware**. A terminal
-that skipped `.envrc` may fall back to ROS 2's default middleware and then sees
-nothing of the running stack: `ros2 topic list` is empty or partial, `ros2 bag record`
-writes empty bags, and nothing reports an error. When two terminals disagree, check:
+ROS 2 programs find each other only through the **same middleware**. A terminal that
+skipped `.envrc` may fall back to the default and silently see nothing of the running
+stack: `ros2 topic list` is empty or partial, `ros2 bag record` writes empty bags.
+When two terminals disagree, check:
 
 ```bash
 echo $RMW_IMPLEMENTATION      # rmw_cyclonedds_cpp in every terminal
 ```
 
-To choose another middleware, choose it for the folder, so every terminal follows:
+To change middleware, change it for the folder so every terminal follows:
 
 ```bash
 RMW_IMPLEMENTATION=rmw_zenoh_cpp direnv reload
@@ -100,8 +96,7 @@ RMW_IMPLEMENTATION=rmw_zenoh_cpp direnv reload
 ## Further Reading
 
 - [Manual Environment Setup](../getting-started/installation/manual-environment.md):
-  installing the layers by hand, other middlewares, overlays.
-- [ROS 2: Configuring the environment](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html)
-  and [Using colcon](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html):
-  what a setup file and an overlay are in general.
-- Next: [Launch Files](launch-files.md), how one command starts the whole stack.
+  the layers by hand, other middlewares.
+- ROS 2: [Configuring the environment](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html)
+  and [Using colcon](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html).
+- Next: [Launch Files](launch-files.md).

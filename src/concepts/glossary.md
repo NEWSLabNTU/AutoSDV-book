@@ -1,165 +1,150 @@
 # Glossary
 
-Terms used throughout this book, in the sense AutoSDV uses them.
+Terms as this book uses them.
 
 ## Software and Environment
 
-**Workspace**: a directory whose `src/` holds ROS 2 packages, built with colcon
-into `build/` and `install/`. AutoSDV's repository root is one.
+**Workspace**: a directory whose `src/` holds ROS 2 packages, built by colcon into
+`build/` and `install/`, such as AutoSDV's repository root.
 
-**Package**: the unit ROS 2 installs and finds things by. A launch file is
+**Package**: the unit ROS 2 installs and finds things by; a launch file is
 addressed as `<package> <file>`.
 
-**Overlay / underlay**: sourced environments stack. Each `source …/setup.bash`
-adds an overlay over what came before; the layers beneath are the underlay.
-AutoSDV's workspace is an overlay over Autoware, which is an overlay over ROS 2.
-See [Environment Setup](./environment.md).
+**Overlay / underlay**: each `source …/setup.bash` adds an overlay over the
+environments already sourced, its underlay. AutoSDV overlays Autoware, which
+overlays ROS 2 ([Environment Setup](./environment.md)).
 
-**colcon**: the build tool. `just build` wraps it with the flags this project
-needs.
+**colcon**: the build tool, wrapped by `just build`.
 
-**rosdep**: resolves the system and ROS dependencies that packages declare,
-which is why AutoSDV has no per-driver `apt install` steps.
+**rosdep**: installs the system and ROS dependencies packages declare, so
+AutoSDV has no per-driver `apt install` steps.
 
-**direnv**: the tool that reads `.envrc` and sources the environment when you
-enter the directory. A convenience over the two `source` lines, not a
-replacement for understanding them.
+**direnv**: sources the environment from `.envrc` when you enter the directory;
+a convenience over the two `source` lines.
 
 ## Launch
 
-**Launch file**: a file that starts nodes with parameters and remappings, and
-includes other launch files. Written in YAML, XML or Python.
+**Launch file**: a YAML, XML or Python file that starts nodes with parameters and
+remappings, and includes other launch files.
 
-**Launch argument**: an input to a launch file, passed as `name:=value`. Exists
-only while the launch file is evaluated. Always a string.
+**Launch argument**: a launch file's input, `name:=value`; always a string, and
+gone once the launch file is evaluated.
 
-**Parameter**: a named value belonging to a running node, readable with
-`ros2 param get`.
+**Parameter**: a named value of a running node, read with `ros2 param get`.
 
 **Substitution**: a value computed during launch evaluation: `$(var x)`,
 `$(find-pkg-share pkg)`, `$(env NAME default)`, `$(eval "...")`.
 
-**Preset**: a launch file that declares only argument defaults, selected by
-name. AutoSDV has perception and localization presets.
+**Preset**: a launch file of argument defaults only, selected by name (perception
+and localization).
 
-**Composable node**: a node that loads into a shared process rather than
-running as its own, so messages pass in-process.
+**Composable node**: a node loaded into a shared process, so messages pass
+in-process.
 
-**Component container**: the process that hosts composable nodes. Killing a
-launcher by PID rather than by process group leaves these running as orphans.
+**Component container**: the process hosting composable nodes; killing a launcher
+by PID instead of process group leaves them as orphans.
 
-**`play_launch`**: AutoSDV's launch runner, a drop-in for `ros2 launch` that
-adds process-group shutdown, a web UI and monitoring. Our own software; see
-[play_launch](../tutorial/06-play-launch.md) for when to fall back.
+**`play_launch`**: AutoSDV's own launch runner, a drop-in for `ros2 launch` with
+process-group shutdown, a web UI and monitoring
+([when to fall back](../tutorial/06-play-launch.md)).
 
 ## Messaging
 
-**Node**: a process (or composable node) that participates in the ROS graph.
+**Node**: a process (or composable node) in the ROS graph.
 
-**Topic**: a named channel. Publishers write, subscribers read.
+**Topic**: a named channel; publishers write, subscribers read.
 
 **QoS**: Quality of Service, the per-endpoint policy that decides whether a
-publisher and subscriber connect at all. A `RELIABLE` subscriber will not
-receive from a `BEST_EFFORT` publisher. See
-[Runtime Inspection](./inspecting.md).
+publisher and subscriber connect; a `RELIABLE` subscriber gets nothing from a
+`BEST_EFFORT` publisher ([Runtime Inspection](./inspecting.md)).
 
-**TF**: the transform system, that is, the tree of coordinate frames and the
-relationships between them. `/tf` carries changing transforms, `/tf_static` the
-fixed ones.
+**TF**: the tree of coordinate frames; `/tf` carries changing transforms,
+`/tf_static` fixed ones.
 
-**rosbag**: a recording of topic traffic, replayed with `ros2 bag play`.
-`--clock` is required when the stack runs on simulated time.
+**rosbag**: a recording of topic traffic, replayed with `ros2 bag play`, plus
+`--clock` when the stack runs on simulated time.
 
 ## Vehicle State
 
-**Pose**: position and orientation. In this book, usually the vehicle's pose in
-the `map` frame.
+**Pose**: position and orientation, usually the vehicle's in the `map` frame.
 
-**Twist**: linear and angular velocity. Estimated separately from pose;
-`localization_preset` selects the twist source.
+**Twist**: linear and angular velocity, estimated separately from pose;
+`localization_preset` selects its source.
 
-**Odometry**: motion estimated by integrating wheel rotation and IMU. Smooth
-and locally accurate, drifts without bound.
+**Odometry**: motion integrated from wheel rotation and IMU; smooth and locally
+accurate, but drifts without bound.
 
-**`base_link`**: the vehicle body frame, at the centre of the rear axle. Sensor
-frames are defined relative to it.
+**`base_link`**: the vehicle body frame, at the centre of the rear axle; sensor
+frames are relative to it.
 
 ## Localization
 
-**NDT**: Normal Distributions Transform. Matches a 3-D scan against a point
-cloud map by representing the map as a grid of Gaussians. AutoSDV's default
-(`cuda_ndt`, GPU) with a CPU fallback (`ndt`).
+**NDT**: Normal Distributions Transform; matches a 3-D scan against a point cloud
+map held as a grid of Gaussians. AutoSDV's default is `cuda_ndt` (GPU), with `ndt`
+(CPU) as fallback.
 
-**MCL**: Monte Carlo Localization. A particle filter matching a 2-D `LaserScan`
+**MCL**: Monte Carlo Localization; a particle filter matching a 2-D `LaserScan`
 against an occupancy grid.
 
-**PCD**: Point Cloud Data, the file format of the 3-D map NDT matches against.
+**PCD**: Point Cloud Data, the file format of NDT's 3-D map.
 
-**Occupancy grid**: a 2-D map of free, occupied and unknown cells, as a `.pgm`
-image plus a `.yaml` describing its resolution and origin. What MCL needs
-instead of a PCD.
+**Occupancy grid**: MCL's 2-D map of free, occupied and unknown cells: a `.pgm`
+image plus a `.yaml` with its resolution and origin.
 
-**lanelet2**: the road-network map format: lanes, stop lines, traffic rules.
-Used by planning, and by perception for filtering. Stored as `lanelet2_map.osm`.
+**lanelet2**: the road-network map format (lanes, stop lines, traffic rules),
+used by planning and by perception for filtering; stored as `lanelet2_map.osm`.
 
-**NVTL**: Nearest Voxel Transformation Likelihood, a score NDT reports for how
-well a scan matched the map. Low values mean a poor match.
+**NVTL**: Nearest Voxel Transformation Likelihood, NDT's score for how well a scan
+matched the map; low means poor.
 
-**TP**: Transformation Probability, the other NDT match score.
+**TP**: Transformation Probability, NDT's other match score.
 
-**Convergence gate**: the NVTL threshold below which the matcher reports a scan
-as not converged and discards the result. A frame that hits `max_iterations`
-counts as not converged too, so the pose is simply never published.
+**Convergence gate**: the NVTL threshold below which the matcher discards a scan
+as not converged, as it also does for a frame that hits `max_iterations`; no pose
+is published for it.
 
-**GLIM**: the LiDAR-inertial SLAM package used to build the point cloud map.
-Keeps an editable dump (factor graph, submaps, trajectories), not just a cloud.
+**GLIM**: the LiDAR-inertial SLAM package that builds the point cloud map, keeping
+an editable dump (factor graph, submaps, trajectories), not just a cloud.
 
-**Loop closure**: recognising a previously visited place and correcting the
-accumulated drift between the two visits. What a restricted field of view makes
-hard, and a mapping concern rather than a localization one.
-
+**Loop closure**: recognising a revisited place and correcting the drift
+accumulated in between; a mapping concern, made hard by a restricted field of
+view.
 
 ## Sensing and Perception
 
-**Deskew**: correcting a scan for the vehicle's motion during the sweep.
-Requires a per-point time offset, which not every LiDAR driver provides.
+**Deskew**: correcting a scan for the vehicle's motion during the sweep; needs a
+per-point time offset, which not every LiDAR driver provides.
 
-**Ring**: one constant-elevation scan line of a spinning LiDAR. Ring extraction
-is how a 2-D `LaserScan` is produced from a 3-D sensor.
+**Ring**: one constant-elevation scan line of a spinning LiDAR, extracted to make
+a 2-D `LaserScan` from a 3-D sensor.
 
 **Voxel grid**: downsampling by keeping one point per cell of a 3-D grid.
 
 **CenterPoint**: the LiDAR 3-D object detection model AutoSDV runs.
 
-**TensorRT**: NVIDIA's inference runtime. It compiles an `.onnx` model into an
-`.engine` tied to both the TensorRT version and the specific GPU, which is why
-engines cannot be built elsewhere and shipped.
+**TensorRT**: NVIDIA's inference runtime; it compiles an `.onnx` model into an
+`.engine` tied to the TensorRT version and the GPU, so engines cannot be shipped
+prebuilt.
 
-**`cuda_blackboard`**: the mechanism CUDA pipeline stages use to pass GPU
-pointers. Process-local, which is why all CUDA stages must share one container.
+**`cuda_blackboard`**: how CUDA pipeline stages pass GPU pointers; process-local,
+so all CUDA stages must share one container.
 
 ## Operation
 
-**MRM**: Minimum Risk Manoeuvre. What the system does when it must stop safely.
+**MRM**: Minimum Risk Manoeuvre, how the system stops safely.
 
-**Comfortable stop**: the gentler of the two MRM behaviours, a controlled
-deceleration, as against the emergency stop's hardest available braking.
+**Comfortable stop**: the gentler MRM, a controlled deceleration, against the
+emergency stop's hardest braking.
 
 **Diagnostic graph**: the tree of health checks Autoware aggregates into one
-system verdict, and the thing that decides an MRM is needed.
+verdict, which decides when an MRM is needed.
 
-**ODD**: Operational Design Domain, the conditions a system is designed to
-operate in.
+**ODD**: Operational Design Domain, the conditions a system is designed for.
 
-**Planning simulator**: simulation with a kinematic vehicle model and no
-sensors. Exercises planning and control.
+**Planning simulator**: a kinematic vehicle model and no sensors; exercises
+planning and control.
 
-**Logging simulation**: replay of recorded sensor data through the real stack.
-Exercises localization and perception as well.
+**Logging simulation**: recorded sensor data replayed through the real stack;
+exercises localization and perception too.
 
-**Mapless mode**: operating with no map and no localization, for indoor use.
-
-## Next
-
-- [Environment Setup](./environment.md)
-- [Autoware Pipeline and Topic Names](./autoware-conventions.md)
+**Mapless mode**: indoor operation with no map and no localization.

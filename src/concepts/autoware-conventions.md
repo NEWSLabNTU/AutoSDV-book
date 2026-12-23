@@ -1,11 +1,8 @@
 # Autoware Pipeline and Topic Names
 
-Autoware is organised as a pipeline of components, and **its topic names follow
-that organisation**. Once you see that, the output of `ros2 topic list` stops
-being a wall of strings and becomes a map of the system.
-
-**Have a system running while you read.** The planning simulation from the
-tutorial is enough, and it costs one command:
+Autoware is a pipeline of components, and **its topic names follow that pipeline**,
+so `ros2 topic list` reads as a map of the system. Have one running while you read;
+the planning simulation is enough:
 
 ```bash
 just coss planning-sim     # then, in a second terminal with the environment sourced:
@@ -25,16 +22,11 @@ ros2 topic list | sort     # the pipeline below, as names
 | **Control** | trajectory, pose, velocity | steering and acceleration commands | MPC lateral, PID longitudinal |
 | **Vehicle interface** | control commands | actuator output; vehicle status back | PCA9685 PWM, hall-effect velocity |
 
-Two things are worth noticing in that diagram.
-
-**The map feeds three components, not one.** Localization matches against it,
-perception uses it to filter, and planning routes on it. This is why a single
-map directory contains several different artefacts; see
-[Maps](../guides/maps.md).
-
-**The vehicle interface closes the loop.** It does not only receive commands; it
-reports status back, and localization and control both consume that. When
-velocity reporting is wrong, the symptom appears in localization.
+**The map feeds three components**: localization matches against it, perception
+filters with it, planning routes on it; hence the several artefacts in one map
+directory ([Maps](../guides/maps.md)). **The vehicle interface closes the loop**:
+localization and control consume the status it reports, so wrong velocity reporting
+shows up in localization.
 
 ## Topic Namespaces
 
@@ -49,25 +41,16 @@ The first segment of a topic name is the component that owns it:
 /vehicle/status/velocity_status
 ```
 
-So a topic name tells you which component to look at before you know anything
-else about the problem. `ros2 topic list | grep ^/localization` shows you the
-localization component's entire interface.
+So a topic name tells you which component to look at, and
+`ros2 topic list | grep ^/localization` shows localization's entire interface.
 
 ### Common Namespaces
 
-| Prefix | Contains |
-|---|---|
-| `/sensing/` | sensor drivers and preprocessing: `/sensing/lidar/`, `/sensing/imu/`, `/sensing/gnss/`, `/sensing/camera/` |
-| `/localization/` | pose estimation and fusion |
-| `/perception/` | detection, tracking, prediction |
-| `/planning/` | mission, behavior and motion planning |
-| `/control/` | trajectory following and command output |
-| `/vehicle/` | the vehicle interface; `/vehicle/status/` is what the vehicle reports |
-| `/map/` | loaded map data |
-| `/system/` | monitoring, diagnostics, emergency handling |
-| `/api/` | the external interface: operation mode, routing, engage |
-
-And outside Autoware's own tree, the ROS 2 standards:
+Besides the component prefixes (`/sensing/` splits into `lidar/`, `imu/`, `gnss/`,
+`camera/`; `/vehicle/status/` is what the vehicle reports), `/map/` holds the loaded
+map, `/system/` monitoring, diagnostics and emergency handling, and `/api/` the
+external interface (operation mode, routing, engage). Outside Autoware's tree are the
+ROS 2 standards:
 
 | Topic | Meaning |
 |---|---|
@@ -83,19 +66,11 @@ And outside Autoware's own tree, the ROS 2 standards:
 | role | `pose_estimator` | the job inside that component |
 | what it carries | `pose_with_covariance` | the data |
 
-So `/localization/pose_estimator/pose_with_covariance` reads as "localization's pose
-estimator, its pose with covariance".
-
-The middle segment is the *role* rather than the implementation. This matters:
-`pose_estimator` is whichever estimator you selected with `pose_source`, so NDT,
-CUDA NDT and MCL all publish to the same topic. That is what makes them
-interchangeable, and it is the reason switching localization methods does not
-require changing anything downstream.
+The middle segment names the *role*, not the implementation: `pose_estimator` is
+whichever estimator `pose_source` selected, so NDT, CUDA NDT and MCL publish to the
+same topic, and switching methods changes nothing downstream.
 
 ## Frames
-
-Autoware uses a standard frame tree, and the names are as conventional as the
-topics:
 
 | Frame | Meaning |
 |---|---|
@@ -104,20 +79,15 @@ topics:
 | `base_link` | the vehicle body, at the centre of the rear axle |
 | sensor frames | e.g. `velodyne`, `zed_camera_link`, positioned relative to `base_link` |
 
-The chain is `map → odom → base_link → sensor`. Localization provides
-`map → odom`; wheel and IMU odometry provide `odom → base_link`; the sensor kit's
-calibration provides the rest, and that last part is static.
-
-A useful consequence: if a sensor is mounted 0.5 m forward of `base_link`, that
-offset lives in TF, and anything that reasons about the vehicle's position must
-account for it. Components that quietly assume the sensor *is* the vehicle
-produce a constant offset, which is exactly the failure mode the MCL scan
-normalizer exists to prevent.
+The chain is `map → odom → base_link → sensor`: localization provides `map → odom`,
+wheel and IMU odometry `odom → base_link`, and the sensor kit's calibration the
+static rest. A sensor's mounting offset lives in TF; a component that assumes the
+sensor *is* the vehicle is off by that offset, which the MCL scan normalizer exists
+to prevent.
 
 ## Message Types
 
-The types follow the same pattern: `autoware_*` for Autoware's own, standard
-ROS types elsewhere:
+`autoware_*` types are Autoware's own; the rest are standard ROS types:
 
 | Type | Used for |
 |---|---|
@@ -130,15 +100,14 @@ ROS types elsewhere:
 
 !!! warning "`autoware_auto_*` is the old naming"
 
-    Older Autoware used `autoware_auto_msgs`. Autoware 1.5.0 does not define
-    those types at all, so a rosbag recorded against them will replay without
-    error and satisfy no subscriber. The Leo Drive dataset needs migrating for
-    exactly this reason; see [Datasets](../running/datasets.md).
+    Autoware 1.5.0 does not define the older `autoware_auto_msgs` types, so a
+    rosbag recorded with them replays without error and satisfies no subscriber.
+    That is why the Leo Drive dataset needs migrating; see
+    [Datasets](../running/datasets.md).
 
 ## Debugging by Namespace
 
-The naming turns a vague failure into a bisection. Work along the pipeline and
-find the first component whose output is missing or wrong:
+Work along the pipeline to the first component whose output is missing or wrong:
 
 ```bash
 ros2 topic hz /sensing/lidar/concatenated/pointcloud            # is sensing alive?
@@ -147,13 +116,12 @@ ros2 topic echo /planning/scenario_planning/trajectory --once   # is there a pla
 ros2 topic echo /control/command/control_cmd --once             # is a command issued?
 ```
 
-The first one that is silent is where the fault is, and everything downstream of
-it is a symptom rather than a cause. "The vehicle will not move" is a control
-question only if planning is producing a trajectory.
+The first silent one is the fault; everything downstream is a symptom. "The vehicle
+will not move" is a control question only if planning produces a trajectory.
 
 ## Next
 
-- [Runtime Inspection](./inspecting.md): the commands above, in detail
-- [Localization Methods](../guides/localization-methods.md): what plugs into the
+- [Runtime Inspection](./inspecting.md)
+- [Localization Methods](../guides/localization-methods.md): what fills the
   `pose_estimator` role
 - [Glossary](./glossary.md)
