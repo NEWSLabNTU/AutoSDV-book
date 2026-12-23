@@ -1,15 +1,12 @@
 # Setting Resolution
 
-A parameter a node uses travels from a command line or a file through several launch
-files before the node reads it. This page shows that path in AutoSDV, the places a
-setting can be changed, which one wins, and how to prove which value a node loaded. The
-layout of the launch files is in
-[Launch Files and Configuration](../../concepts/launch-files.md).
+How a parameter travels from the command line or a file to the node, where it can be
+changed, which value wins, and how to prove what a node loaded. The launch files' layout
+is in [Launch Files and Configuration](../../concepts/launch-files.md).
 
 ## Launch Tree
 
-`just launch` starts [`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/launch/autosdv.launch.yaml). Its include
-tree:
+`just launch` starts [`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`]([[ autosdv_src ]]/src/launcher/autosdv_launch/launch/autosdv.launch.yaml):
 
 ```
 autosdv.launch.yaml
@@ -36,10 +33,9 @@ Paths are relative to [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/lau
 
 ## The `autoware_launch` Fork
 
-`autosdv_launch` is a fork of Autoware 1.5.0's `autoware_launch`. Its `config/` and
-`launch/` hold every upstream file at the same sub-path, so the stack never reads
-`/opt/autoware/1.5.0/share/autoware_launch`, and a page of the Autoware documentation that
-names a file under `autoware_launch/config/` names the file to edit under
+`autosdv_launch` is a fork of Autoware 1.5.0's `autoware_launch`, with every upstream file
+at the same sub-path; the stack never reads `/opt/autoware/1.5.0/share/autoware_launch`.
+A file the Autoware documentation names under `autoware_launch/config/` is edited under
 [`src/launcher/autosdv_launch/config/`]([[ autosdv_src ]]/src/launcher/autosdv_launch/config).
 
 | kind of file | how to recognise it |
@@ -48,8 +44,8 @@ names a file under `autoware_launch/config/` names the file to edit under
 | changed by AutoSDV | the first line names the upstream file and what changed |
 | AutoSDV only | no upstream file at that path, for example `config/localization/indoor/` |
 
-`scripts/launch/diff-autoware-launch.sh --check-headers` lists the files of each kind. It
-fails when an upstream file is missing or a changed file has no such first line.
+`scripts/launch/diff-autoware-launch.sh --check-headers` lists the files of each kind, and
+fails when an upstream file is missing or a changed file lacks that first line.
 
 !!! note "Two pairs of similar names"
     `launch/logging_simulator.launch.yaml` is AutoSDV's replay launch;
@@ -67,12 +63,11 @@ Find the first row that reaches your parameter, and change it there.
 | **3.** RC planning file | `velocity_smoother.param.yaml`, `goal_planner.param.yaml` ([seven files](#rc-planning-files)) | edit it in `autosdv_vehicle_description/config/planning/` |
 | **4.** any other Autoware parameter file | `obstacle_stop.param.yaml`, `mpc.param.yaml` | edit it in `src/launcher/autosdv_launch/config/` ([steps](#parameter-file-edits)) |
 
-Two more places hold values of one kind only:
+Two more places hold one kind of value each:
 
 - **Per car:** `vehicle_id:=car_b` selects
   [`src/param/autoware_individual_params/individual_params/config/car_b/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config/car_b): calibration,
-  actuator PWM points, speed controller and preset. Change it only for a measured,
-  car-specific reason.
+  actuator PWM points, speed controller and preset. Change it only for a measured reason.
 - **Vehicle geometry:** `vehicle_info.param.yaml` in `autosdv_vehicle_description/config/`,
   read by planning, control and the actuator.
 
@@ -86,15 +81,14 @@ An argument takes the first value it is given, in this order:
 3. the localization or perception preset;
 4. the default in `autosdv.launch.yaml`.
 
-So `localization_preset:=indoor` selects the indoor NDT files, and an `ndt_param_file:=`
-on the same command line still replaces one of them.
+So `ndt_param_file:=` on the command line replaces one of the files
+`localization_preset:=indoor` selects.
 
 ## RC Planning Files
 
-Autoware's planning values are sized for a full-size car. The seven files that a 1/10-scale
-car needs changed are in
-[`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning), at the
-sub-path they have in `autosdv_launch/config/planning/`:
+Seven planning files are resized for the 1/10-scale car, in
+[`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning), at their
+`autosdv_launch/config/planning/` sub-path:
 
 | file | what AutoSDV changes |
 |---|---|
@@ -106,12 +100,10 @@ sub-path they have in `autosdv_launch/config/planning/`:
 | `velocity_smoother.param.yaml` | far-ahead resampling interval 4.0 to 0.5 m |
 | `trajectory_checker.param.yaml` | curvature limit 1.0 to 1.2, for the car's 0.88 m turning radius |
 
-Each changed line is marked `AutoSDV rc:`, and the folder's [`README.md`]([[ autosdv_src ]]/README.md) gives the reason
-for each.
+Each changed line is marked `AutoSDV rc:`; the folder's [`README.md`]([[ autosdv_src ]]/README.md) gives the reasons.
 
-**The vehicle model selects them.** For each of the seven, the planning component takes
-the file of the package `<vehicle_model>_description` if it has one, else the one in
-`autosdv_launch/config/`:
+**The vehicle model selects them.** The planning component takes each file from
+`<vehicle_model>_description` if that package has it, else from `autosdv_launch/config/`:
 
 | `vehicle_model` | used by | planning files |
 |---|---|---|
@@ -122,36 +114,27 @@ the file of the package `<vehicle_model>_description` if it has one, else the on
     `autosdv_launch/config/planning/` also holds the seven files, with Autoware's values.
     With `vehicle_model:=autosdv_vehicle`, editing those copies changes nothing.
 
-**Control has no RC files.** The MPC, emergency braking, control validator and lane
-departure files in `autosdv_launch/config/control/` hold Autoware's values. One control file
-is changed: `trajectory_follower/longitudinal/pid.param.yaml`, where
-`enable_keep_stopped_until_steer_convergence` is off, because the car has no steering
-sensor to converge.
+**Control has no RC files**; `autosdv_launch/config/control/` holds Autoware's values except
+in `trajectory_follower/longitudinal/pid.param.yaml`, where
+`enable_keep_stopped_until_steer_convergence` is off because the car has no steering sensor.
 
-AutoSDV's [`docs/guides/planning-rc-tuning.md`]([[ autosdv_src ]]/docs/guides/planning-rc-tuning.md) lists the parameters that most often stop or
-slow the car indoors, and the file of each.
+[`docs/guides/planning-rc-tuning.md`]([[ autosdv_src ]]/docs/guides/planning-rc-tuning.md) lists the parameters that most often stop or
+slow the car indoors, and their files.
 
 ## Example Trace: `ndt_param_file`
 
-With `localization_preset:=indoor pose_source:=ndt`, NDT's parameter file travels:
+`config/localization/preset/indoor_preset.yaml` sets `ndt_param_file`. It is forwarded by
+`autosdv.launch.yaml`, `autoware.launch.xml` and
+`components/tier4_localization_component.launch.xml` (as
+`ndt_scan_matcher/ndt_scan_matcher_param_path`) to AutoSDV's fork of
+[`tier4_localization_launch`](https://github.com/NEWSLabNTU/tier4_localization_launch/tree/42317426ec2721235897c432ab92d5da8bda0de2), whose `ndt_scan_matcher.launch.xml` hands it as
+`param_file` to Autoware's `autoware_ndt_scan_matcher` launch; the node
+`/localization/pose_estimator/ndt_scan_matcher` loads it.
 
-1. `config/localization/preset/indoor_preset.yaml` sets `ndt_param_file` to
-   `config/localization/indoor/ndt_scan_matcher_builtin.param.yaml`.
-2. `autosdv.launch.yaml` forwards it to `autoware.launch.xml`.
-3. `autoware.launch.xml` forwards it to
-   `components/tier4_localization_component.launch.xml`.
-4. That component passes it as `ndt_scan_matcher/ndt_scan_matcher_param_path` to
-   `localization.launch.xml` of `tier4_localization_launch` (AutoSDV's fork, in
-   [`src/localization/tier4_localization_launch/`](https://github.com/NEWSLabNTU/tier4_localization_launch/tree/42317426ec2721235897c432ab92d5da8bda0de2)).
-5. `launch/pose_twist_estimator/ndt_scan_matcher.launch.xml` there hands it to
-   Autoware's `autoware_ndt_scan_matcher` launch as `param_file`.
-6. The node `/localization/pose_estimator/ndt_scan_matcher` loads it.
-
-The indoor preset also sets `ndt_voxel_grid_param_file` and
-`pointcloud_map_filter_param_path`, which `autosdv.launch.yaml` does not forward. They
-still work: a launch argument is visible to every nested launch file that declares an
-argument of the same name, unless an include in between sets it explicitly. The same rule
-has two consequences:
+The preset's `ndt_voxel_grid_param_file` and `pointcloud_map_filter_param_path` are not
+forwarded by `autosdv.launch.yaml`, yet still work: a launch argument is visible to every
+nested launch file that declares the same name, unless an include in between sets it.
+The same rule has two consequences:
 
 !!! warning "Two ways an argument silently does nothing"
     - **An unknown name is accepted without a word.** `ndt_param_fiel:=...` (a typo)
@@ -162,12 +145,10 @@ has two consequences:
       `behavior_path_planner_static_obstacle_avoidance_module_param_path:=...` on the
       command line changes nothing.
 
-Never assume an argument took effect. Check it.
-
 ## Loaded Parameter Inspection
 
-**Before running: `play_launch dump`.** It resolves the whole launch tree without starting
-anything, and writes every node with its parameters:
+**Before running: `play_launch dump`** resolves the launch tree without starting anything,
+and writes every node with its parameters:
 
 ```bash
 play_launch dump -o tmp/dump.yaml launch autosdv_launch autosdv.launch.yaml \
@@ -178,15 +159,12 @@ node=/localization/pose_estimator/ndt_scan_matcher
 sed -n "\#^    $node:#,\#^    /#p" tmp/dump.yaml | grep required_distance
 ```
 
-Pass the arguments of your own launch, and set `node` to the full node name. The `sed`
-line prints that node's entry only. Do not search the whole file: it also repeats every
-launch argument you typed, including misspelt ones that reached no node. Take a dump before
-and after a change and `diff` the two files to see exactly what moved.
+Pass your own launch arguments and the full node name. The `sed` line prints that node's
+entry only; the rest of the file also repeats every argument you typed, misspelt ones
+included. `diff` a dump taken before and after a change to see what moved.
 
-**While running.** `play_launch` writes a log per run, with `play_log/latest/` the
-newest. For each node, `play_log/latest/node/<node_name>/` holds `cmdline` (the exact
-command, with its `--params-file` arguments), `params_files/`, `out` and `err`. Or ask
-the live node:
+**While running**, `play_log/latest/node/<node_name>/` holds each node's `cmdline` (with
+its `--params-file` arguments), `params_files/`, `out` and `err`. Or ask the live node:
 
 ```bash
 ros2 param get /localization/pose_estimator/ndt_scan_matcher \
@@ -194,10 +172,9 @@ ros2 param get /localization/pose_estimator/ndt_scan_matcher \
 ros2 param dump /localization/pose_estimator/ndt_scan_matcher > tmp/ndt_params.yaml
 ```
 
-Parameters are read when a node starts: after editing a parameter file, restart the
-stack. The one exception is the overall speed limit,
-[`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml), which is re-read within a
-second of saving.
+Parameters are read when a node starts, so restart the stack after an edit. The exception
+is the overall speed limit,
+[`src/planning/autosdv_speed_limit/config/speed_limit.yaml`]([[ autosdv_src ]]/src/planning/autosdv_speed_limit/config/speed_limit.yaml), re-read within a second.
 
 ## Parameter File Edits
 
@@ -212,8 +189,7 @@ Example: the static obstacle avoidance module, which
     src/launcher/autosdv_launch/config/planning/scenario_planning/lane_driving/behavior_planning/behavior_path_planner/autoware_behavior_path_static_obstacle_avoidance_module/static_obstacle_avoidance.param.yaml
     ```
 
-2. If the file was unchanged until now, add a first line in this form, with the file's full
-   sub-path and what you changed:
+2. If the file was unchanged until now, add a first line naming its sub-path and your change:
 
     ```yaml
     # autoware_launch config/planning/<sub-path>/static_obstacle_avoidance.param.yaml (1.5.0), AutoSDV: margins for 1 m lanes
@@ -225,16 +201,15 @@ Example: the static obstacle avoidance module, which
     scripts/launch/diff-autoware-launch.sh --check-headers
     ```
 
-4. Restart the stack. With `--symlink-install` no rebuild is needed for an existing file.
+4. Restart the stack; an existing file needs no rebuild.
 
 The edit applies to every vehicle model.
 
 ### Files in the Vehicle Description
 
 Edit one of the seven [RC planning files](#rc-planning-files) in place and mark the line
-`AutoSDV rc:`. The folder belongs to the submodule [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a), so
-push the submodule before you record its new pin:
-[Submodule Push Order](index.md#submodule-push-order).
+`AutoSDV rc:`. The folder is in the submodule [`src/vehicle/autosdv_vehicle_launch`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a);
+[push it before its pin](index.md#submodule-push-order).
 
 To make another planning file specific to the car:
 
@@ -242,15 +217,13 @@ To make another planning file specific to the car:
    `autosdv_vehicle_description/config/planning/`, and edit the copy.
 2. In `tier4_planning_component.launch.xml`, add an include of
    `launch/vehicle_param.launch.py` with a new variable name and the file's sub-path, and
-   use that variable as the module's `*_param_path` value. The seven existing files show
-   the pattern at the top of the component.
-3. Rebuild once, because the copy is a new file: `just build`.
+   use the variable as the module's `*_param_path`, following the seven at the top.
+3. `just build` once, for the new file.
 4. Confirm with a dump that the node loads the copied values.
 
 ### Autoware Upgrades and the Fork
 
 After an Autoware upgrade, run the script of
-[The `autoware_launch` Fork](#the-autoware_launch-fork) against the new installation. Copy
-the new upstream files in, and apply each changed file's edit to the new upstream version
-again; its first line says what the edit is. The RC planning files must be compared by
-hand.
+[The `autoware_launch` Fork](#the-autoware_launch-fork) against the new installation, copy
+the new upstream files in, and reapply each changed file's edit, which its first line
+describes. Compare the RC planning files by hand.
