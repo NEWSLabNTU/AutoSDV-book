@@ -83,8 +83,9 @@ $$
 | `esc_deadzone_compensation` | `false` | see below |
 | `drive_floor_pwm` | 0 | lowest PWM while moving; 0 means `forward_hold_pwm` + 1 |
 
-Car C sets `ki_speed` 6.0, `esc_deadzone_compensation` `true` and `drive_floor_pwm` 397;
-cars A and B run the defaults.
+A car's own values go in its `speed_controller.param.yaml`. For example, one of our Robin-W
+builds sets `ki_speed` 6.0, `esc_deadzone_compensation` `true` and `drive_floor_pwm` 397;
+the others run the defaults.
 
 **Time step.** With `speed_controller_dt_source` at its default, `velocity_report`, the
 controller gets the time since the last speed report instead of the loop period. Reports

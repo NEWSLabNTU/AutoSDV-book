@@ -21,7 +21,7 @@ Translation Metadata:
 地圖目錄以 `map_path` 傳入：
 
 ```bash
-just launch "vehicle_id:=car_b map_path:=data/my_site"
+just launch "vehicle_id:=my_car map_path:=data/my_site"
 ```
 
 ### 地圖產物的關係
@@ -42,17 +42,17 @@ data/COSS-map-planning/
 
 ## 點雲地圖建立
 
-`pointcloud_map.pcd` 的做法是在 LiDAR 與 IMU 運作時駕車走過場地，再把錄製交給 SLAM 建圖器 GLIM，它會先閉合迴路，再把各次掃描疊起來。[教學 11](../tutorial/11-build-the-map.md) 帶你做出一張地圖；本節是其步驟的參考。這些步驟支援 VLP-16（car A）與 Robin-W（car B 與 C），GLIM 針對以步行速度行駛的室內場地調校。
+`pointcloud_map.pcd` 的做法是在 LiDAR 與 IMU 運作時駕車走過場地，再把錄製交給 SLAM 建圖器 GLIM，它會先閉合迴路，再把各次掃描疊起來。[教學 11](../tutorial/11-build-the-map.md) 帶你做出一張地圖；本節是其步驟的參考。這些步驟支援 VLP-16 與 Robin-W，GLIM 針對以步行速度行駛的室內場地調校。
 
 | 步驟 | 指令 | 寫出 |
 |---|---|---|
-| 開啟感測器，馬達不動 | `just map stack car_b` | |
-| 錄製，在第二個終端機 | `just map record --vehicle-id car_b` | `rosbags/map_<date>_<time>` |
+| 開啟感測器，馬達不動 | `just map stack my_car` | |
+| 錄製，在第二個終端機 | `just map record --vehicle-id my_car` | `rosbags/map_<date>_<time>` |
 | 點雲 | `just map glim <bag>` | `<bag>_glim/raw_map.pcd` |
 | 地圖目錄 | `just map downsample <cloud> <map_dir> --voxel 0.1` | `pointcloud_map.pcd`、`map_projector_info.yaml` |
 | 車道 | [Vector Map Builder](../tutorial/vector-map-builder.md)，在瀏覽器中 | `lanelet2_map.osm` |
 | 車道檢查 | `just map check-lanelet <map_dir>` | |
-| 對著地圖重播 | `just map replay car_b <map_dir> <bag>` | 一份定位報告 |
+| 對著地圖重播 | `just map replay my_car <map_dir> <bag>` | 一份定位報告 |
 
 ### 行駛錄製
 
@@ -64,7 +64,7 @@ data/COSS-map-planning/
 - **把迴路閉合兩次**，以相近的視角回到看過的地方。
 - **盡量避開移動的人與車**；它們會變成拖影。
 
-Ctrl-C 結束錄製並加以檢查；離開場地前請先看結果。`just map check-bag <bag>` 會再檢查一次。一般的錄製也可以用：`just bag record` 保留相同的主題，`just bag map car_b` 對最新的一份執行 GLIM。
+Ctrl-C 結束錄製並加以檢查；離開場地前請先看結果。`just map check-bag <bag>` 會再檢查一次。一般的錄製也可以用：`just bag record` 保留相同的主題，`just bag map my_car` 對最新的一份執行 GLIM。
 
 !!! warning "Robin-W 的時鐘"
 
@@ -148,7 +148,7 @@ just map check data/COSS-map-planning mcl
 檢驗地圖最好的方法是在它上面定位，不需要車：
 
 ```bash
-just map replay car_b data/my_site rosbags/map_20261221_101500
+just map replay my_car data/my_site rosbags/map_20261221_101500
 ```
 
 這個 recipe 以室內定位預設組態與 `pose_source:=ndt` 在這張地圖上啟動記錄重播模擬、設定初始姿態、播放錄製，並報告這趟行駛有多少成功定位、品質如何。最後的 `KEY:=VALUE` 參數會傳給啟動檔，例如 `pose_source:=cuda_ndt`。初始姿態是地圖原點；行駛從別處開始時，請給出起點：`SEED_POSE="x y yaw" just map replay ...`，單位是公尺與弧度。

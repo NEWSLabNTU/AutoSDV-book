@@ -40,9 +40,11 @@ loaded after the defaults so the car's values win:
 | `actuator.param.yaml` | the ESC's PWM points, the servo's centre and ends, the steering ratio and dead band |
 | `speed_controller.param.yaml` | the car's tuning of `AckermannSpeedPID`: gains, `esc_deadzone_compensation`, `drive_floor_pwm` |
 
-The instances are `car_a`, `car_b`, `car_c` and `sim` (the simulated nominal car). Every
-launch that drives a car takes `vehicle_id:=<car>` with no default: the cars stop at
-different counts (A 380, B 390, C 385), and the wrong file drives a car instead of
+Your car's folder is the instance you created in
+[tutorial 8](08-bring-up-sensors.md#step-2-per-car-sensor-configuration), `my_car` in
+this chapter; `sim` is the simulated nominal car it was copied from. Every launch that
+drives a car takes `vehicle_id:=my_car` with no default: cars stop at different counts
+(neutrals from 380 to 390 have been measured), and the wrong file drives a car instead of
 stopping it.
 
 !!! danger "Before the motor turns"
@@ -81,13 +83,13 @@ stop is a count inside the still band.
 
 *The PWM line of the simulated car (`sim`): neutral 370, still band 365-375, forward
 start 376 from rest, forward hold 375 once moving, brake below. A real car has the same
-marks at its own counts: car C is still from 380 to 390, starts at 400 and holds above
-390.*
+marks at its own counts: the example car in this chapter is still from 380 to 390,
+starts at 400 and holds above 390.*
 
 Put the car on its stand, stop the stack, and drive the PCA9685 directly:
 
 ```bash
-python3 scripts/control/keyboard_pwm_control.py --vehicle-id car_c --motor-step 1
+python3 scripts/control/keyboard_pwm_control.py --vehicle-id my_car --motor-step 1
 #   w / s : motor one count up / down       q : stop (brake, then neutral)
 #   a / d : steering up / down              e : steering centre       h : help
 ```
@@ -105,12 +107,13 @@ $n$, then:
 4. From rest at $n$, nothing should move. If the wheels creep, try another neutral with
    `--stop`, which overrides the file for this run only.
 
-The dead band runs from forward hold to forward start (391-399 on car C). On the floor
-the car needs a few counts more than on the stand, so Step 6 tunes on the floor.
+The dead band runs from forward hold to forward start (391-399 on the example car). On
+the floor the car needs a few counts more than on the stand, so Step 6 tunes on the floor.
 
 The reverse thresholds (`reverse_stop_pwm`, `reverse_start_pwm`, `reverse_arm_pwm`) need
-the arming pull this chapter forbids; cars A, B and C already carry them, and a new car
-leaves them at 0 (not measured). With them set, the actuator refuses a `brake_pwm` that
+the arming pull this chapter forbids. A copy of `sim` carries the simulated ESC's
+numbers, which do not fit a real one: set them to 0 (not measured) until they are
+measured. With them set, the actuator refuses a `brake_pwm` that
 could arm reverse and never reverses the car unasked.
 
 ## Step 3: Steering Calibration
@@ -122,12 +125,11 @@ Still on the stand, measure the servo with `keyboard_pwm_control.py`:
 | centre | the count at which the front wheels point straight ahead (`e` returns to it) | `init_steer` |
 | ends | step `a` and `d` until the wheels stop turning further: the lock on each side | `min_steer`, `max_steer` |
 | direction | whether a **higher** count turns the car right or left | the sign of `tire_angle_to_steer_ratio` |
-| dead band | counts around the centre where the wheels do not move, if any (car C: about 13) | `steer_deadband` |
+| dead band | counts around the centre where the wheels do not move, if any (the example car: about 13) | `steer_deadband` |
 
 **The direction differs between cars**; the known "steering reversed" issue is this
-sign. Autoware's tire angle is positive to the **left**. On cars A and B a higher count
-turns right, so their ratio is negative; on car C it turns left, so its ratio is
-positive. Trust the wheels, not the tool's `a`/`d` labels.
+sign. Autoware's tire angle is positive to the **left**. Where a higher count turns
+right the ratio is negative; where it turns left the ratio is positive. Both occur. Trust the wheels, not the tool's `a`/`d` labels.
 
 **The ratio needs circles on the floor.** The default of -1000 counts/rad reaches full
 lock at 0.05 rad (about 3°) with a 50-count window, so every larger command is full lock.
@@ -146,7 +148,7 @@ $$
 \text{ratio} = \pm\frac{k}{\bar\delta}
 $$
 
-with the sign from the direction row. Car A drove $R = 0.815$ m at 95 counts:
+with the sign from the direction row. A VLP-16 car drove $R = 0.815$ m at 95 counts:
 $\bar\delta = 0.381$ rad, ratio $-249$.
 
 **Leave alone** `wheel_base`, `wheel_tread` and `max_steer_angle` (0.349 rad) in
@@ -156,10 +158,10 @@ actuator reads them from there. Do not copy them into a car file.
 
 ## Step 4: Per-Car Parameter Files
 
-Put what you measured in the car's `actuator.param.yaml`. Car C's, abridged:
+Put what you measured in the car's `actuator.param.yaml`. The example car's, abridged:
 
 ```yaml
-# individual_params/config/car_c/autosdv_vehicle/actuator.param.yaml
+# individual_params/config/my_car/autosdv_vehicle/actuator.param.yaml
 /**:
   ros__parameters:
     init_pwm: 385            # neutral, the middle of the still band 380..390
@@ -173,15 +175,16 @@ Put what you measured in the car's `actuator.param.yaml`. Car C's, abridged:
     min_steer: 320
     max_steer: 480
     steer_deadband: 13
-    tire_angle_to_steer_ratio: 132.0   # provisional: not yet measured on car C
+    tire_angle_to_steer_ratio: 132.0   # provisional: not yet measured
 ```
 
 Comment each value with when and how it was measured, so the next person knows which
 numbers to trust. Leave unmeasured values out (or at 0 for the ESC thresholds), so the
 default applies.
 
-For a **new car**, copy an instance directory (`config/car_c` to `config/car_d`), replace
-the values, and run `just build` to install the new files. Editing an existing file needs
+A **new instance** (a copy of `sim`, as in
+[tutorial 8](08-bring-up-sensors.md#step-2-per-car-sensor-configuration)) needs
+`just build` to install its files. Editing an existing file needs
 only a restart of whatever reads it (the workspace uses `--symlink-install`).
 
 ## Step 5: Manual Driving
@@ -190,7 +193,7 @@ Now drive through the vehicle interface. Put the car on the floor with space ahe
 transmitter in hand, and start the vehicle interface without Autoware:
 
 ```bash
-just control basic vehicle_id:=car_c     # terminal 1: actuator, velocity_report, gear manager, ZED for its IMU
+just control basic vehicle_id:=my_car    # terminal 1: actuator, velocity_report, gear manager, ZED for its IMU
 just tool controller                     # terminal 2: a keyboard window (needs a display)
 ```
 
@@ -252,8 +255,8 @@ and publishes a speed profile onto `/control/command/control_cmd` in place of Au
 Stop the stack, put the car on the floor with 3 m clear ahead, transmitter in hand:
 
 ```bash
-scripts/testing/speed_control/run_trial.sh car_c base                     # the car's current tuning
-scripts/testing/speed_control/run_trial.sh car_c kp8 -p kp_speed:=8.0 -p ki_speed:=4.0
+scripts/testing/speed_control/run_trial.sh my_car base                    # the car's current tuning
+scripts/testing/speed_control/run_trial.sh my_car kp8 -p kp_speed:=8.0 -p ki_speed:=4.0
 ```
 
 Arguments before `--` override actuator parameters without editing a file; after `--`
@@ -270,10 +273,10 @@ at 0.3 m/s, 3 s at 0.5 m/s, 3 s stopped. Its guards:
 | run time | 20 s; the whole test is killed at 30 s |
 
 It refuses a car with no measured `forward_start_pwm`. To test nearer the speed later
-chapters drive, ramp as the planner does, with more room and PWM (car C's numbers):
+chapters drive, ramp as the planner does, with more room and PWM (the example car's numbers):
 
 ```bash
-MAX_PWM=415 scripts/testing/speed_control/run_trial.sh car_c ramp08 -- \
+MAX_PWM=415 scripts/testing/speed_control/run_trial.sh my_car ramp08 -- \
     --profile 0:1,0.8:4,0:3 --ramp 0.5 --max-distance 5.0
 ```
 
@@ -309,10 +312,10 @@ tired pack before you call it done.
 
 ### Saving the Tuning
 
-Write the tuning into the car's file. Car C's:
+Write the tuning into the car's file. The example car's:
 
 ```yaml
-# individual_params/config/car_c/autosdv_vehicle/speed_controller.param.yaml
+# individual_params/config/my_car/autosdv_vehicle/speed_controller.param.yaml
 /**:
   ros__parameters:
     kp_speed: 12.0
@@ -321,7 +324,7 @@ Write the tuning into the car's file. Car C's:
     drive_floor_pwm: 397      # inside forward_hold_pwm (390) .. forward_start_pwm (400)
 ```
 
-An empty file (`ros__parameters: {}`, as cars A and B ship) means the defaults in
+An empty file (`ros__parameters: {}`, as `sim` ships) means the defaults in
 `actuator.yaml`: `kp_speed` 12.0, `ki_speed` 10.0, `kd_speed` 0.001, `integral_limit`
 50, `enable_conditional_integration` true, `derivative_filter_alpha` 0.15, no
 compensation.
@@ -332,7 +335,7 @@ compensation.
 `autosdv_vehicle_launch/launch/vehicle_interface.launch.xml`. Confirm it:
 
 ```bash
-just launch vehicle_id:=car_c                              # terminal 1
+just launch vehicle_id:=my_car                             # terminal 1
 ros2 param get /autosdv/actuator_node kp_speed             # terminal 2: your value
 ros2 param get /autosdv/actuator_node esc_deadzone_compensation
 ```
@@ -346,7 +349,7 @@ ignores `speed_controller_params:=`.
 | symptom | cause, or remedy |
 |---|---|
 | `hall_edges.py` counts nothing | the car is on its stand (the wheel drops away from the sensor), or the signal does not reach pin 16 |
-| the actuator refuses to start, naming `vehicle_id` | every launch on a car needs `vehicle_id:=car_x`; there is no default |
+| the actuator refuses to start, naming `vehicle_id` | every launch on a car needs `vehicle_id:=my_car` (your instance); there is no default |
 | the actuator refuses the profile, naming `brake_pwm` or `init_pwm` | with reverse thresholds set, the brake must stay above `reverse_arm_pwm` and neutral inside `reverse_stop_pwm..forward_start_pwm - 1` |
 | the actuator refuses `esc_deadzone_compensation` | `forward_hold_pwm` is not measured, or `drive_floor_pwm` is outside the dead band |
 | the car creeps at neutral | `init_pwm` is outside the still band; re-measure (Step 2) |

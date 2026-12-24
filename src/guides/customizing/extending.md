@@ -102,7 +102,7 @@ merged LiDAR objects. Slots 08 to 12 are never set by Autoware's launch, so the 
 take slot 08 from the command line:
 
 ```bash
-just launch "vehicle_id:=car_b \
+just launch "vehicle_id:=my_car \
   input/detection08/objects:=/perception/object_recognition/detection/camera_objects \
   input/detection08/channel:=camera_vru"
 ```

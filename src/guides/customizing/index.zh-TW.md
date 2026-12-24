@@ -57,13 +57,13 @@ git -C src/param/autoware_individual_params remote set-url origin https://github
 # 1. 在子模組內的分支上提交並推送（絕不在 detached HEAD 上）
 cd src/param/autoware_individual_params
 git switch -c my-project
-git commit -am "car_b: ..."
+git commit -am "my_car: ..."
 git push -u origin my-project
 cd -
 
 # 2. 之後才在母儲存庫記錄新的釘選（與新的 URL）
 git add .gitmodules src/param/autoware_individual_params
-git commit -m "Point individual_params at our fork; car_b: ..."
+git commit -m "Point individual_params at our fork; my_car: ..."
 git push
 ```
 
@@ -106,9 +106,9 @@ direnv reload
 
 | 問題 | 工具 |
 |---|---|
-| 姿態有多好，多次執行相比如何？ | `just map replay car_b MAP_DIR BAG` 結束時會給出定位報告；其他腳本見[定位診斷](../localization-diagnostics.md)。`compare_ndt_runs.py` 需要 bag 中含有 `/localization/pose_estimator/pose`，而 `just map` 的主題清單並未包含它 |
+| 姿態有多好，多次執行相比如何？ | `just map replay my_car MAP_DIR BAG` 結束時會給出定位報告；其他腳本見[定位診斷](../localization-diagnostics.md)。`compare_ndt_runs.py` 需要 bag 中含有 `/localization/pose_estimator/pose`，而 `just map` 的主題清單並未包含它 |
 | 它在 Jetson 上花了多少資源？ | `scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv`；[`scripts/profiling/host_resource_sampler.py`]([[ autosdv_src ]]/scripts/profiling/host_resource_sampler.py)；[`scripts/profiling/README.md`]([[ autosdv_src ]]/scripts/profiling/README.md) |
-| 車輛做了什麼？ | 該次執行的 bag：`just map record --vehicle-id car_b --kind run --map MAP_DIR`；它的主題清單是 [`src/map/autosdv_map_tools/config/record/run_topics.txt`]([[ autosdv_src ]]/src/map/autosdv_map_tools/config/record/run_topics.txt) |
+| 車輛做了什麼？ | 該次執行的 bag：`just map record --vehicle-id my_car --kind run --map MAP_DIR`；它的主題清單是 [`src/map/autosdv_map_tools/config/record/run_topics.txt`]([[ autosdv_src ]]/src/map/autosdv_map_tools/config/record/run_topics.txt) |
 
 **為每一次量測的執行，記下提交雜湊值與確切的命令列。**
 

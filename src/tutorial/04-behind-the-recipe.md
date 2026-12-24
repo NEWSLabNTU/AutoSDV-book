@@ -46,11 +46,14 @@ It can also resolve a launch without running it:
 
 ```bash
 play_launch resolve autosdv_launch autosdv.launch.yaml \
-  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
+  vehicle_id:=sim pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
 This writes every node the launch *would* start with every parameter it *would* get.
 When an argument seems to have no effect, it shows whether it reached a node.
+`vehicle_id:=sim` names the simulated nominal car, which exists on every machine; on a
+real car you pass your own instance
+([tutorial 8](08-bring-up-sensors.md#step-2-per-car-sensor-configuration)).
 
 ### `ros2 launch`
 
@@ -129,7 +132,7 @@ silently disables RViz when `$DISPLAY` is unset. Arguments to a recipe go in one
 quoted string, which `just` requires:
 
 ```bash
-just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
+just launch "vehicle_id:=my_car pose_source:=ndt launch_perception:=false"
 ```
 
 ## Layer Choice

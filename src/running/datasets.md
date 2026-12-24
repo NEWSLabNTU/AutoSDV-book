@@ -24,7 +24,7 @@ recording itself.
 | | |
 |---|---|
 | Path | `data/indoor-course-run/{bag,map}` once unpacked |
-| Content | 175 s on car B indoors: one autonomous lap, Robin-W LiDAR, NDT on a point cloud map |
+| Content | 175 s on a Robin-W car indoors: one autonomous lap, Robin-W LiDAR, NDT on a point cloud map |
 | Size | [2.2 GB to download](https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0), 2.9 GB unpacked |
 | Map | in the archive: point cloud and lanelet2 |
 
@@ -51,7 +51,7 @@ play the `_migrated` bags.
 ```bash
 just bag record                 # to rosbags/outdoor_<date>_<time>
 just bag play                   # the newest rosbags/outdoor_*, with --clock
-just bag map car_b              # a GLIM point cloud map from the newest recording
+just bag map my_car             # a GLIM point cloud map from the newest recording
 ```
 
 `just bag record` records the topics in [`scripts/rosbag/outdoor_topics.txt`]([[ autosdv_src ]]/scripts/rosbag/outdoor_topics.txt), plus `/clock`:
@@ -70,12 +70,12 @@ are not recorded; the logging simulation computes the concatenated cloud from th
 ### Replay in the Logging Simulation
 
 A recording needs the raw LiDAR cloud, the IMU, `/vehicle/status/velocity_status` and
-`/tf_static`. Name its car, sensor suite and map:
+`/tf_static`. Name the instance it was recorded on, its sensor suite and the map:
 
 ```bash
 just map check /path/to/your/map cuda_ndt
 play_launch launch autosdv_launch logging_simulator.launch.yaml \
-  vehicle_id:=car_b sensor_suite:=robin_zed map_path:=/path/to/your/map
+  vehicle_id:=my_car sensor_suite:=robin_zed map_path:=/path/to/your/map
 ```
 
 - Play with `--clock`: on simulated time, without a clock nothing happens and no error
@@ -84,7 +84,7 @@ play_launch launch autosdv_launch logging_simulator.launch.yaml \
   recorded stack's own `map` to `base_link` transforms. `just bag play` keeps it.
 - Check `ros2 bag info <bag>` when a replay does nothing.
 
-For an indoor GLIM map, `just map replay car_b <map_dir> <bag>` does all this: indoor
+For an indoor GLIM map, `just map replay my_car <map_dir> <bag>` does all this: indoor
 preset, no `/tf`, initial pose, recorded localization output and a report. See
 [Recording Replay](../guides/maps.md#recording-replay). Bags in general:
 [Map and Rosbag Data](../tutorial/05-map-and-rosbag.md); making a map: [Maps](../guides/maps.md).

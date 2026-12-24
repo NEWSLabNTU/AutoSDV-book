@@ -28,7 +28,7 @@ AutoSDV 自己的程式碼位於兩端：感測器套件（各款 LiDAR 與 ZED 
 
 ![just launch 啟動的內容：autosdv.launch.yaml 的 include 樹](../figures/diagrams/launch-tree.webp)
 
-`just launch vehicle_id:=car_b` 執行 `autosdv.launch.yaml`，它載入該車的預設組態（因此每台車都選到自己的感測器），接著是感知與定位的預設組態，然後每個組件一個 include；命令列可以覆寫任何預設值。[啟動檔](launch-files.md)逐步走過這棵樹，而[設定的解析順序](../guides/customizing/settings.md)說明一項設定可能來自哪些地方。
+`just launch vehicle_id:=my_car` 執行 `autosdv.launch.yaml`，它載入該車的預設組態（因此每台車都選到自己的感測器），接著是感知與定位的預設組態，然後每個組件一個 include；命令列可以覆寫任何預設值。[啟動檔](launch-files.md)逐步走過這棵樹，而[設定的解析順序](../guides/customizing/settings.md)說明一項設定可能來自哪些地方。
 
 ## 延伸閱讀
 

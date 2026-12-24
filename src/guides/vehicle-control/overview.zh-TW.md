@@ -62,14 +62,14 @@ Autoware 的軌跡追隨器把規劃的軌跡轉換成目標速度與輪胎角�
 
 ```bash
 source install/setup.bash
-play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_id:=car_b
+play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_id:=my_car
 ```
 
 以下是 `vehicle_interface.launch.xml` 的參數。`just launch` 只轉送 `vehicle_id`；其餘參數適用於直接啟動，或會往下傳的啟動檔。
 
 | 參數 | 預設 | 意義 |
 |---|---|---|
-| `vehicle_id` | 無，必填 | 實體車：`car_a`、`car_b`、`car_c` |
+| `vehicle_id` | 無，必填 | 該車的實例資料夾；參閱[各車檔案](#各車檔案) |
 | `hardware` | `real` | `sim` 以 RC 模擬器取代 PCA9685 與霍爾感測器 |
 | `is_simulation` | `false` | `true` 會計算 PWM，但不寫出任何東西 |
 | `speed_controller_class` | `autosdv_vehicle_interface.speed_controller:AckermannSpeedPID` | [速度控制器外掛](./control-details.md#速度控制器外掛) |
@@ -92,7 +92,7 @@ play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_i
 
 致動器依序載入（後者為準）`actuator.yaml`、`vehicle_info.param.yaml`、`actuator_param_overrides`、該車的 `actuator.param.yaml`，最後是它的 `speed_controller.param.yaml`。
 
-`car_a`、`car_b` 與 `car_c` 是實體車；`sim` 與 `twin` 是模擬車。沒有 `vehicle_id` 時致動器會拒絕啟動：各車停止的 PWM 計數不同，用錯值會讓車子開動而不是停下。
+`sim`（標稱車）與 `twin`（數位分身）是模擬的實例；其他實例對應實體車。要加入你的車，參閱[車輛實例](../../running/on-the-vehicle.md#車輛實例)。沒有 `vehicle_id` 時致動器會拒絕啟動：各車停止的 PWM 計數不同，用錯值會讓車子開動而不是停下。
 
 ## 控制模式
 
@@ -128,7 +128,7 @@ ros2 service call /control/control_mode_request \
 | 控制器錯誤 | 外掛引發例外，或傳回不是數字的值 | `controller_fault_holdoff`、`controller_max_faults` |
 
 - 每種停車都隨原因消失而解除，但有兩個例外：車輪沒有轉動的停車會保持到命令已連續 1 s 為停止，而三次錯誤之後控制器會一直停用到節點重新啟動。
-- 車輪轉動檢查需要該車的 `forward_start_pwm`。Car B 允許 3 s。
+- 車輪轉動檢查需要該車的 `forward_start_pwm`。起步較慢的車可以在其 `actuator.param.yaml` 中以 `wheel_speed_check_time` 延長檢查時間（我們有一台設為 3 s）。
 - 正常結束時，致動器會寫入空檔並讓轉向置中。**在 `kill -9` 或電腦當機之後，它無法這麼做**：PCA9685 會繼續送出最後的脈衝。請把遙控器放在伸手可及之處，並參閱[切換開關](../../reference/hardware/wiring-diagrams.md#訊號與資料)。
 
 Autoware 自己的停車機制在[最小風險操作](../mrm.md)。

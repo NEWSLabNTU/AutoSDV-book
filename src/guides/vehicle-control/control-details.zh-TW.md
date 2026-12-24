@@ -83,7 +83,7 @@ $$
 | `esc_deadzone_compensation` | `false` | 見下文 |
 | `drive_floor_pwm` | 0 | 移動時的最低 PWM；0 表示 `forward_hold_pwm` + 1 |
 
-Car C 設定 `ki_speed` 6.0、`esc_deadzone_compensation` `true` 與 `drive_floor_pwm` 397；car A 與 B 使用預設值。
+各車自己的數值放在其 `speed_controller.param.yaml` 中。例如，我們的一台 Robin-W 車設定 `ki_speed` 6.0、`esc_deadzone_compensation` `true` 與 `drive_floor_pwm` 397；其他車使用預設值。
 
 **時間步長。** `speed_controller_dt_source` 為預設值 `velocity_report` 時，控制器收到的是距上一次速度回報的時間而非迴路週期。回報以 20 Hz 送達而迴路以 100 Hz 執行，所以積分成長約為 `ki_speed` 所示的三倍；`loop` 則傳入迴路週期。
 

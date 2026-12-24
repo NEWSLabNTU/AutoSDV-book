@@ -39,7 +39,7 @@ Translation Metadata:
 | `├── sensing/`          | CUDA 點雲濾波器。                          |
 | `├── sensor_component/` | 感測器驅動程式與感測資料處理器。           |
 | `├── sensor_kit/`       | 感測器相關的參數與啟動檔。                 |
-| `├── simulation/`       | RC 模擬器、車輛測試台、Car A 的數位分身。  |
+| `├── simulation/`       | RC 模擬器、車輛測試台、數位分身。          |
 | `├── system/`           | 系統執行時與監控組件。                     |
 | `└── vehicle/`          | 車輛介面、實地校正與控制測試。             |
 
@@ -58,18 +58,18 @@ Translation Metadata:
 
 ## 各車參數套件
 
-[`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d) 存放各車之間不同的值，每個 `vehicle_id` 一個資料夾：
+[`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d) 存放各車之間不同的值，每個 `vehicle_id` 一個資料夾（參閱[車輛實例](../running/on-the-vehicle.md#車輛實例)）：
 
 `AutoSDV/src/param/autoware_individual_params/individual_params/config/`
 
 | 目錄                            | 功能                                         |
 |---------------------------------|----------------------------------------------|
-| `├── car_a/`, `car_b/`, `car_c/` | 實體車。                                    |
+| `├── <vehicle_id>/`              | 一台實體車；儲存庫附有自己的車作為範例。     |
 | `│   ├── autosdv.preset.yaml`    | 該車預設的感測器組合與模型。                 |
 | `│   ├── autosdv_sensor_kit/`    | 感測器位置與 IMU 偏差。                      |
 | `│   └── autosdv_vehicle/`       | PWM 點、轉向比例與速度控制器調校。           |
-| `├── sim/`                       | 模擬車。                                     |
-| `├── twin/`                      | Car A 的數位分身。                           |
+| `├── sim/`                       | 模擬的標稱車；複製它來加入你的車。           |
+| `├── twin/`                      | 數位分身：VLP-16 車的檔案，在 Isaac Sim 中。 |
 | `└── default/`                   | 範本，以及 Autoware 範例感測器套件的值。     |
 
 

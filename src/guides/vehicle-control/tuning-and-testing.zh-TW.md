@@ -18,7 +18,7 @@ Translation Metadata:
 
 | 工具 | 驅動馬達 | 作用 |
 |---|---|---|
-| `just control basic vehicle_id:=car_b` | 收到命令時 | 啟動車輛介面與 ZED 相機的 IMU，不含 Autoware |
+| `just control basic vehicle_id:=my_car` | 收到命令時 | 啟動車輛介面與 ZED 相機的 IMU，不含 Autoware |
 | `just tool controller` | 收到命令時 | 發佈速度、輪胎角度與檔位的鍵盤視窗 |
 | `just control straight` | 是 | 以 0.8 m/s 重播約 10 m 的直線，然後停止 |
 | `just control circle` | 是 | 以 0.6 m/s 與 15° 輪胎角度重播約一圈，然後停止 |
@@ -26,7 +26,7 @@ Translation Metadata:
 | [`scripts/testing/speed_control/run_trial.sh`]([[ autosdv_src ]]/scripts/testing/speed_control/run_trial.sh) | 直接 | 執行有防護的速度步階測試並記錄 |
 | `just waypoint steer-hold` | 是 | 車子緩慢行駛時，把轉向保持在固定的偏移量 |
 | `just waypoint steer-fit` | 否 | 由量測到的圓計算轉向比例 |
-| `just calibration vehicle car_b` | 收到命令時 | 啟動不含規劃器的車輛堆疊，供速度步階使用 |
+| `just calibration vehicle my_car` | 收到命令時 | 啟動不含規劃器的車輛堆疊，供速度步階使用 |
 | `just calibration speed-steps` | 執行 `just waypoint engage` 之後 | 經由正常的命令路徑下達速度步階（0、0.3、0.6、0 m/s） |
 | `just calibration record` | 否 | 把馬達擬合所需的資料錄到 `rosbags/calibration_<time>` |
 | `just calibration fit-motor` | 否 | 由該錄製檔擬合馬達的死區、增益與時間常數 |
@@ -67,7 +67,7 @@ Translation Metadata:
 
 ### 原始 PWM 鍵盤工具
 
-`keyboard_pwm_control.py --vehicle-id car_b` 會從該車的 `actuator.param.yaml` 讀取空檔、極限與中心；`--stop`、`--motor-max`、`--centre` 等選項可在單次執行中覆寫它們，`--motor-step` 設定每次按鍵的計數。致動器的安全停車都不適用。
+`keyboard_pwm_control.py --vehicle-id my_car` 會從該車的 `actuator.param.yaml` 讀取空檔、極限與中心；`--stop`、`--motor-max`、`--centre` 等選項可在單次執行中覆寫它們，`--motor-step` 設定每次按鍵的計數。致動器的安全停車都不適用。
 
 ### 速度步階測試
 

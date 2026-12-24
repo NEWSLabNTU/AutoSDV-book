@@ -18,8 +18,8 @@ Translation Metadata:
 |---|---|---|---|
 | 路徑規劃模擬器 | `just sim planning map_path:=MAP_DIR` | 在你的地圖上的規劃與控制；沒有感測器，不需要 GPU | 定位、感知、車輛動力學 |
 | [RC 模擬器](../rc-simulator.md) | `just sim rc map:=MAP_DIR` | 上述各項，加上真實的車輛介面與車輛模型 | 感測器 |
-| bag 重播 | `just map replay car_b MAP_DIR BAG` | 以錄製的資料執行定位與感知；結束時給出定位報告 | 閉迴路駕駛 |
-| 車輛 | `just launch "vehicle_id:=car_b map_path:=MAP_DIR ..."`，並在第二個終端機執行 `just map record --vehicle-id car_b --kind run --map MAP_DIR` | 全部 | 沒有，但反覆嘗試很慢 |
+| bag 重播 | `just map replay my_car MAP_DIR BAG` | 以錄製的資料執行定位與感知；結束時給出定位報告 | 閉迴路駕駛 |
+| 車輛 | `just launch "vehicle_id:=my_car map_path:=MAP_DIR ..."`，並在第二個終端機執行 `just map record --vehicle-id my_car --kind run --map MAP_DIR` | 全部 | 沒有，但反覆嘗試很慢 |
 
 兩種模擬器都會載入車輛自己的規劃檔，所以規劃的修改會先在那裡顯現。兩者都不會啟動[整體速限](planning-recipes.md#速度層級)。
 

@@ -48,15 +48,18 @@ The ESC takes a PWM count, not a speed, and is not linear:
 
 A stopping brake must therefore stay above `reverse_arm_pwm`, or every stop arms reverse.
 
-| Parameter | `car_a` | `car_b` | `car_c` | `sim` |
+Every value is measured per car: the stop alone is 380, 390 and 385 on three of ours. The
+`sim` column is the nominal car; the others are measured examples, labelled by build.
+
+| Parameter | `sim` (nominal) | VLP-16 build | Robin-W build | second Robin-W build |
 |---|---|---|---|---|
-| `init_pwm` (neutral, the stop) | 380 | 390 | 385 | 370 |
-| `brake_pwm` | 360 | 365 | 375 | 340 |
-| `forward_start_pwm` | 385 | 395 | 400 | 376 |
-| `forward_hold_pwm` | not measured | not measured | 390 | 375 |
-| `reverse_stop_pwm` | 375 | 385 | 380 | 365 |
-| `reverse_start_pwm` | 365 | 380 | 375 | 355 |
-| `reverse_arm_pwm` | 345 | 355 | 340 | 335 |
+| `init_pwm` (neutral, the stop) | 370 | 380 | 390 | 385 |
+| `brake_pwm` | 340 | 360 | 365 | 375 |
+| `forward_start_pwm` | 376 | 385 | 395 | 400 |
+| `forward_hold_pwm` | 375 | not measured | not measured | 390 |
+| `reverse_stop_pwm` | 365 | 375 | 385 | 380 |
+| `reverse_start_pwm` | 355 | 365 | 380 | 375 |
+| `reverse_arm_pwm` | 335 | 345 | 355 | 340 |
 
 - The physical cars were measured in 5-count steps. Their `brake_pwm` is provisional:
   braking without arming reverse is untested.
@@ -72,21 +75,21 @@ To measure a car, follow
 
 ## Steering Servo
 
-| Parameter | `car_a` | `car_b` | `car_c` | `sim` |
+| Parameter | `sim` (nominal) | VLP-16 build | Robin-W build | second Robin-W build |
 |---|---|---|---|---|
-| `init_steer` (straight) | 489 | 400 | 400 | 489 |
-| `min_steer` to `max_steer` | 394 to 584 | 330 to 470 | 320 to 480 | 439 to 539 |
-| `tire_angle_to_steer_ratio` (counts/rad) | -249 | -166 | 132, not measured | -1000, the default |
-| `steer_deadband` (counts) | 0 | 0 | 13 | 0 |
-| A higher count turns | right | right | left | |
+| `init_steer` (straight) | 489 | 489 | 400 | 400 |
+| `min_steer` to `max_steer` | 439 to 539 | 394 to 584 | 330 to 470 | 320 to 480 |
+| `tire_angle_to_steer_ratio` (counts/rad) | -1000, the default | -249 | -166 | 132, not measured |
+| `steer_deadband` (counts) | 0 | 0 | 0 | 13 |
+| A higher count turns | | right | right | left |
 
 - **The direction differs between cars.** Autoware's tire angle is positive to the left, so
   a car whose higher counts turn right has a negative ratio.
 - **Do not use the default ratio on a car.** At -1000 counts/rad with a 50-count window,
   every command above 0.05 rad (about 3°) is full lock. See
   [known configuration defects, item 8]([[ autosdv_src ]]/docs/known-config-defects.md).
-- **On car C the wheels follow the servo only while rolling**, and its servo has a dead
-  band around the centre where the wheels do not move.
+- **On some cars the wheels follow the servo only while rolling**, and the servo has a dead
+  band around the centre where the wheels do not move; `steer_deadband` covers it.
 - The steering limit (`max_steer_angle`, 0.349 rad), `wheel_base` (0.319 m) and
   `wheel_tread` (0.263 m) are common to all cars, in `vehicle_info.param.yaml`, which the
   planner also reads.

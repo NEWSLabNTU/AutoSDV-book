@@ -67,25 +67,25 @@ Translation Metadata:
 
 <div class="grid" markdown style="grid-template-columns: repeat(3, 1fr);">
 
-![car A，側面](figures/vehicles/car-a/side.webp)
+![360° LiDAR 型，側面](figures/vehicles/car-a/side.webp)
 
-![car A，前方斜側](figures/vehicles/car-a/front-three-quarter.webp)
+![360° LiDAR 型，前方斜側](figures/vehicles/car-a/front-three-quarter.webp)
 
-![car A，後方斜側](figures/vehicles/car-a/rear-three-quarter.webp)
+![360° LiDAR 型，後方斜側](figures/vehicles/car-a/rear-three-quarter.webp)
 
-![car A，正面](figures/vehicles/car-a/front.webp)
+![360° LiDAR 型，正面](figures/vehicles/car-a/front.webp)
 
-![car A，背面](figures/vehicles/car-a/rear.webp)
+![360° LiDAR 型，背面](figures/vehicles/car-a/rear.webp)
 
-![car A，俯視](figures/vehicles/car-a/top.webp)
+![360° LiDAR 型，俯視](figures/vehicles/car-a/top.webp)
 
 </div>
 
-*實例 `car_a`：頂部安裝架上的 Velodyne VLP-16、前方的 ZED X Mini、LiDAR 下方的 Jetson AGX Orin。*
+*一台 VLP-16 車：頂部安裝架上的 Velodyne VLP-16（Hi-Res）、前方的 ZED X Mini、LiDAR 下方的 Jetson AGX Orin。*
 
 ## 固態型
 
-前方安裝座上的 Seyond Robin-W（實例 `car_b` 與 `car_c`）：沒有活動零件、點密度高，但只能看見前方 120°。NDT 定位可以運作；在室內需要比預設更密的輸入，參閱[路線規劃與自動駕駛](tutorial/13-ndt-lap.md)。
+前方安裝座上的 Seyond Robin-W：沒有活動零件、點密度高，但只能看見前方 120°。NDT 定位可以運作；在室內需要比預設更密的輸入，參閱[路線規劃與自動駕駛](tutorial/13-ndt-lap.md)。
 
 ## 聯網型
 

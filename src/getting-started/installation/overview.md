@@ -21,7 +21,7 @@ Read that page if anything later says "package not found".
 | NVIDIA Jetson AGX Orin 64GB ([Vehicle Assembly](../hardware-assembly.md)) | the vehicle | [Recommended Installation](./recommended.md) |
 | any laptop: Windows, macOS (including Apple Silicon) or Linux | the simulations only, nothing installed on the host | [Desktop Container](../../running/container.md) |
 
-If you only want to run the simulations (a workshop, a class, a first look), the
+If you only want to run the simulations (a workshop, a demonstration, a first look), the
 [Desktop Container](../../running/container.md) needs one command and no ROS 2,
 Autoware or build; you can skip the rest of this page.
 [Manual Environment Setup](./manual-environment.md) is for advanced users who

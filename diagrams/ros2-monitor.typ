@@ -33,7 +33,7 @@
   edge((0.28, 0), (0.28, 1), "-|>",
     tname("/vehicle/status/velocity_status", "autoware_vehicle_msgs/msg/VelocityReport"), label-side: left),
   edge(<mon>, <dash>, "-|>",
-    tname("/lab0/distance\n/lab0/max_speed\n/lab0/seconds_over", "std_msgs/msg/Float32, each"), label-side: left),
+    tname("/drive_monitor/distance\n/drive_monitor/max_speed\n/drive_monitor/seconds_over", "std_msgs/msg/Float32, each"), label-side: left),
   edge(<call>, <mon>, "-|>",
     tname("~/reset", "std_srvs/srv/Trigger"), label-side: left),
 )

@@ -122,11 +122,11 @@ Messages:   43538
 ## 自訂資料
 
 ```bash
-just bag record    # 錄製戶外感測器主題集合
-just bag map car_b # 用 GLIM 從它建立點雲地圖
+just bag record     # 錄製戶外感測器主題集合
+just bag map my_car # 用 GLIM 從它建立點雲地圖
 ```
 
-`car_b` 是錄製該檔案的車。把點雲變成帶有車道的完整地圖目錄，是[第 11 章](./11-build-the-map.md)的內容。接著對著你自己的地圖重播：
+`my_car` 是錄製該檔案時所用的[實例](08-bring-up-sensors.md#步驟-2各車的感測器設定)，它的預設檔告訴 GLIM 要預期哪一種 LiDAR。把點雲變成帶有車道的完整地圖目錄，是[第 11 章](./11-build-the-map.md)的內容。接著對著你自己的地圖重播：
 
 ```bash
 play_launch launch autosdv_launch logging_simulator.launch.yaml \

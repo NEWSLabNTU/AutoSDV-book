@@ -27,7 +27,7 @@ Autoware 官方文件要你複製工作空間、對數十個儲存庫執行 `vcs
 | NVIDIA Jetson AGX Orin 64GB（[車輛組裝](../hardware-assembly.md)） | 車輛 | [推薦安裝方式](./recommended.md) |
 | 任何筆電：Windows、macOS（含 Apple Silicon）或 Linux | 只跑模擬，主機上不安裝任何東西 | [桌面容器](../../running/container.md) |
 
-如果你只想執行模擬（工作坊、課堂、第一次試用），[桌面容器](../../running/container.md)
+如果你只想執行模擬（工作坊、展示、第一次試用），[桌面容器](../../running/container.md)
 只需一行指令，不需要 ROS 2、Autoware 或編譯；本頁其餘部分可以跳過。
 [手動環境設定](./manual-environment.md)適合需要客製化配置的進階使用者。
 

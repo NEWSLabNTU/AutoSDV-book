@@ -151,7 +151,7 @@ No switch turns off MRM alone; `launch_system:=false` removes the whole system c
 diagnostic graph and monitors included:
 
 ```bash
-just launch vehicle_id:=car_b launch_system:=false
+just launch vehicle_id:=my_car launch_system:=false
 ```
 
 Use it only on the bench, for sensing or perception alone. **Do not drive with it.**

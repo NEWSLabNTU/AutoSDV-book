@@ -137,8 +137,11 @@ One slow drive past every board builds the map. Name the origin board and your c
 instance:
 
 ```bash
-just aruco-map survey 19 vehicle_id:=car_c --align
+just aruco-map survey 19 vehicle_id:=my_car --align
 ```
+
+`my_car` is your car's instance folder; see [Sensor Bring-up](08-bring-up-sensors.md) or
+[On the Vehicle](../running/on-the-vehicle.md).
 
 1. **Scan.** Push or drive the car slowly (about 0.3 m/s) past every board, from two or
    three positions each, turning toward groups so several share a frame. End where you
@@ -186,10 +189,10 @@ Before anything drives itself, drive by hand and watch where the localizer puts 
 The actuator runs as a dry run, so nothing in this stack can move the car:
 
 ```bash
-just waypoint loc-check routes/uturn_surveyed vehicle_id:=car_c
+just waypoint loc-check routes/uturn_surveyed vehicle_id:=my_car
 ```
 
-(`just aruco-map check vehicle_id:=car_c` is the same check on `surveys/latest`, without
+(`just aruco-map check vehicle_id:=my_car` is the same check on `surveys/latest`, without
 a route.) Start in the start box, then push the car or drive it by transmitter along the
 route and a little off it.
 
@@ -238,7 +241,7 @@ closed:
 
 ```bash
 cd ~/AutoSDV
-just waypoint stack car_c route_dir:=$PWD/routes/uturn_surveyed rviz:=false live_view:=true
+just waypoint stack my_car route_dir:=$PWD/routes/uturn_surveyed rviz:=false live_view:=true
 ```
 
 **Terminal 2: checks, recording, start.**
@@ -256,7 +259,7 @@ just waypoint stack car_c route_dir:=$PWD/routes/uturn_surveyed rviz:=false live
    drives and writes `rosbags/waypoint_uturn_1`:
 
     ```bash
-    ros2 run autosdv_waypoint_follower record_waypoint_run --car C --name uturn_1
+    ros2 run autosdv_waypoint_follower record_waypoint_run --car my_car --name uturn_1
     ```
 
 3. When the person with the transmitter says so:

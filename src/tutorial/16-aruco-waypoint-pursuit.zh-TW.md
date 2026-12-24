@@ -114,8 +114,10 @@ just waypoint engage                                # 模擬車駛完路線
 緩慢駛過每一塊標記板一次，就能建立地圖。指名原點標記板與你的車的實例：
 
 ```bash
-just aruco-map survey 19 vehicle_id:=car_c --align
+just aruco-map survey 19 vehicle_id:=my_car --align
 ```
+
+`my_car` 是你這台車的實例資料夾；請見[感測器啟動](08-bring-up-sensors.md)或[在車上執行](../running/on-the-vehicle.md)。
 
 1. **掃描。** 推動或緩慢駕駛車子（約 0.3 m/s）經過每塊標記板，每塊都從兩三個位置觀看，並轉向成群的標記板，讓好幾塊出現在同一張影像中。可以的話，在起點結束。紀錄會列出每塊新的標記板。按 Ctrl-C：測繪程式會對所有關鍵影格與標記板求解光束法平差（bundle adjustment）。
 2. **對齊**（`--align`）。測繪結果位於原點標記板的座標系中；路線的座標系則以起點框為原點，第一段沿著 +x。把車放進起點框，朝著第一段的方向；出現 `READY` 時，沿第一段直行 2 m 以上，停下，按 Ctrl-C。擬合出的直線就成為 +x。
@@ -152,10 +154,10 @@ python3 -c "from autosdv_marker_survey.align import write_route_map; \
 在任何東西自行駕駛之前，先手動駕駛，看看定位器把車子放在哪裡。致動器以試跑模式執行，所以這套堆疊中沒有任何東西能移動車子：
 
 ```bash
-just waypoint loc-check routes/uturn_surveyed vehicle_id:=car_c
+just waypoint loc-check routes/uturn_surveyed vehicle_id:=my_car
 ```
 
-（`just aruco-map check vehicle_id:=car_c` 是對 `surveys/latest` 做同樣的檢查，不帶路線。）從起點框開始，然後推動車子，或用遙控器駕駛它，沿著路線走，也稍微偏離路線。
+（`just aruco-map check vehicle_id:=my_car` 是對 `surveys/latest` 做同樣的檢查，不帶路線。）從起點框開始，然後推動車子，或用遙控器駕駛它，沿著路線走，也稍微偏離路線。
 
 ![RViz 中的 loc_check](../figures/labs/lab2/loc-check-rviz.webp)
 
@@ -182,7 +184,7 @@ just waypoint loc-check routes/uturn_surveyed vehicle_id:=car_c
 
 ```bash
 cd ~/AutoSDV
-just waypoint stack car_c route_dir:=$PWD/routes/uturn_surveyed rviz:=false live_view:=true
+just waypoint stack my_car route_dir:=$PWD/routes/uturn_surveyed rviz:=false live_view:=true
 ```
 
 **終端機 2：檢查、錄製、出發。**
@@ -199,7 +201,7 @@ just waypoint stack car_c route_dir:=$PWD/routes/uturn_surveyed rviz:=false live
 2. 在第三個終端機啟動錄製程式。它會詢問執行中的堆疊正在駕駛哪條路線，並寫入 `rosbags/waypoint_uturn_1`：
 
     ```bash
-    ros2 run autosdv_waypoint_follower record_waypoint_run --car C --name uturn_1
+    ros2 run autosdv_waypoint_follower record_waypoint_run --car my_car --name uturn_1
     ```
 
 3. 等拿遙控器的人同意時：

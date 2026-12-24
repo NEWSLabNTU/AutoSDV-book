@@ -12,8 +12,8 @@ slowest place to learn anything.
 |---|---|---|---|
 | planning simulator | `just sim planning map_path:=MAP_DIR` | planning and control on your map; no sensors, no GPU | localization, perception, vehicle dynamics |
 | [RC simulator](../rc-simulator.md) | `just sim rc map:=MAP_DIR` | the above plus the real vehicle interface and a car model | sensors |
-| bag replay | `just map replay car_b MAP_DIR BAG` | localization and perception on recorded data; ends with a localization report | closed-loop driving |
-| car | `just launch "vehicle_id:=car_b map_path:=MAP_DIR ..."`, and `just map record --vehicle-id car_b --kind run --map MAP_DIR` in a second terminal | everything | nothing, but slow to iterate |
+| bag replay | `just map replay my_car MAP_DIR BAG` | localization and perception on recorded data; ends with a localization report | closed-loop driving |
+| car | `just launch "vehicle_id:=my_car map_path:=MAP_DIR ..."`, and `just map record --vehicle-id my_car --kind run --map MAP_DIR` in a second terminal | everything | nothing, but slow to iterate |
 
 Both simulators load the car's own planning files, so a planning change shows there first.
 Neither starts the [overall speed limit](planning-recipes.md#speed-layers).

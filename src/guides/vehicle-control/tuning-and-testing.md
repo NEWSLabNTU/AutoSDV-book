@@ -13,7 +13,7 @@ not respond. Procedures, from the first PWM measurement to a tuned speed control
 
 | Tool | Drives the motor | Does |
 |---|---|---|
-| `just control basic vehicle_id:=car_b` | on command | starts the vehicle interface and the ZED camera's IMU, without Autoware |
+| `just control basic vehicle_id:=my_car` | on command | starts the vehicle interface and the ZED camera's IMU, without Autoware |
 | `just tool controller` | on command | a keyboard window that publishes speed, tire angle and gear |
 | `just control straight` | yes | replays about 10 m straight at 0.8 m/s, then stops |
 | `just control circle` | yes | replays about one circle at 0.6 m/s with a 15° tire angle, then stops |
@@ -21,7 +21,7 @@ not respond. Procedures, from the first PWM measurement to a tuned speed control
 | [`scripts/testing/speed_control/run_trial.sh`]([[ autosdv_src ]]/scripts/testing/speed_control/run_trial.sh) | directly | runs a guarded speed step test and records it |
 | `just waypoint steer-hold` | yes | holds the steering at a fixed offset while the car drives slowly |
 | `just waypoint steer-fit` | no | computes the steering ratio from measured circles |
-| `just calibration vehicle car_b` | on command | starts the vehicle stack without a planner, for the speed steps |
+| `just calibration vehicle my_car` | on command | starts the vehicle stack without a planner, for the speed steps |
 | `just calibration speed-steps` | after `just waypoint engage` | commands speed steps (0, 0.3, 0.6, 0 m/s) through the normal command path |
 | `just calibration record` | no | records what the motor fit reads, to `rosbags/calibration_<time>` |
 | `just calibration fit-motor` | no | fits the motor's dead band, gain and time constant to that recording |
@@ -68,7 +68,7 @@ error at the end.
 
 ### Raw PWM Keyboard
 
-`keyboard_pwm_control.py --vehicle-id car_b` reads the car's neutral, limits and centre from
+`keyboard_pwm_control.py --vehicle-id my_car` reads the car's neutral, limits and centre from
 its `actuator.param.yaml`; `--stop`, `--motor-max`, `--centre` and the like override them
 for one run, and `--motor-step` sets the count per key press. None of the actuator's safety
 stops apply.

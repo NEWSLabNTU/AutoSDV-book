@@ -61,15 +61,17 @@ just sim rc map:=$HOME/maps/corridor
 2. **終端機 1：在你的地圖上啟動 Autoware。** 請保留引號：`just launch` 把所有啟動參數當作一個參數。
 
     ```bash
-    just launch "vehicle_id:=car_b map_path:=$HOME/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"
+    just launch "vehicle_id:=my_car map_path:=$HOME/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"
     ```
+
+    `my_car` 是你這台車的實例資料夾；請見[感測器啟動](08-bring-up-sensors.md)或[在車上執行](../running/on-the-vehicle.md)。
 
     終端機有顯示器時，RViz 會隨之開啟。
 
 3. **終端機 2：開始錄製這一圈**，要在設定初始姿態之前。bag 會寫到 `rosbags/run_<date>_<time>`。
 
     ```bash
-    just map record --vehicle-id car_b --kind run --map $HOME/maps/corridor
+    just map record --vehicle-id my_car --kind run --map $HOME/maps/corridor
     ```
 
 4. **2D Pose Estimate**：在車子的位置按下，並朝迴路檢查所指的起始方向拖曳。等到 **Localization | Initialized**，且 LiDAR 掃描落在地圖的牆上。
@@ -138,7 +140,7 @@ ros2 run autosdv_map_tools localization_report rosbags/run_20261127_101500
 bag **看不出** 碰撞或用遙控器接手（操作模式仍會是自動駕駛）；拿著遙控器的人要把這些記下來。請保留每一份 bag：評斷調校的方法就是比較各圈。從起始標記開始的一圈，也能像建圖 bag 一樣對照地圖重播：
 
 ```bash
-just map replay car_b $HOME/maps/corridor rosbags/run_20261127_101500
+just map replay my_car $HOME/maps/corridor rosbags/run_20261127_101500
 ```
 
 ## 行駛調校

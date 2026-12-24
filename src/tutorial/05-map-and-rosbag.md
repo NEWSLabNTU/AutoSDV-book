@@ -138,13 +138,13 @@ metrics split `init` from `track`.
 ## Custom Data
 
 ```bash
-just bag record    # records the outdoor sensor topic set
-just bag map car_b # a point cloud map from it, with GLIM
+just bag record     # records the outdoor sensor topic set
+just bag map my_car # a point cloud map from it, with GLIM
 ```
 
-`car_b` is the car that made the recording. Turning the point cloud into a full map
-directory with lanes is [chapter 11](./11-build-the-map.md). Then replay against your
-own map:
+`my_car` is the [instance](08-bring-up-sensors.md#step-2-per-car-sensor-configuration)
+the recording was made on; its preset tells GLIM which LiDAR to expect. Turning the point cloud into a full map directory with lanes is
+[chapter 11](./11-build-the-map.md). Then replay against your own map:
 
 ```bash
 play_launch launch autosdv_launch logging_simulator.launch.yaml \

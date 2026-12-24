@@ -30,11 +30,11 @@ just coss download-rosbag
 | | |
 |---|---|
 | 路徑 | 解壓後為 `data/indoor-course-run/{bag,map}` |
-| 內容 | 車 B 在室內的 175 秒：自動駕駛一圈，Robin-W 光達，對點雲地圖做 NDT 定位 |
+| 內容 | 一台 Robin-W 車在室內的 175 秒：自動駕駛一圈，Robin-W 光達，對點雲地圖做 NDT 定位 |
 | 大小 | [下載 2.2 GB](https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0)，解壓後 2.9 GB |
 | 地圖 | 在壓縮檔內：點雲與 lanelet2 |
 
-校驗碼、模擬器賽道與回放指令：[15. 整合測試：完整賽道](../tutorial/15-integration-test.md)。
+校驗碼、模擬器賽道與重播指令：[15. 整合測試：完整賽道](../tutorial/15-integration-test.md)。
 
 ## Leo Drive Bus-ODD 資料集
 
@@ -53,7 +53,7 @@ just play data/all-sensors-bag1_migrated
 ```bash
 just bag record                 # 存到 rosbags/outdoor_<date>_<time>
 just bag play                   # 最新的 rosbags/outdoor_*，加上 --clock
-just bag map car_b              # 由最新的錄製產生 GLIM 點雲地圖
+just bag map my_car             # 由最新的錄製產生 GLIM 點雲地圖
 ```
 
 `just bag record` 錄製 [`scripts/rosbag/outdoor_topics.txt`]([[ autosdv_src ]]/scripts/rosbag/outdoor_topics.txt) 中的主題，另加 `/clock`：
@@ -70,16 +70,16 @@ just bag map car_b              # 由最新的錄製產生 GLIM 點雲地圖
 
 ### 在記錄重播模擬中重播
 
-一份錄製需要有原始 LiDAR 點雲、IMU、`/vehicle/status/velocity_status` 與 `/tf_static`。請指名其車輛、感測器組合與地圖：
+一份錄製需要有原始 LiDAR 點雲、IMU、`/vehicle/status/velocity_status` 與 `/tf_static`。請指名錄製它的實例、它的感測器組合與地圖：
 
 ```bash
 just map check /path/to/your/map cuda_ndt
 play_launch launch autosdv_launch logging_simulator.launch.yaml \
-  vehicle_id:=car_b sensor_suite:=robin_zed map_path:=/path/to/your/map
+  vehicle_id:=my_car sensor_suite:=robin_zed map_path:=/path/to/your/map
 ```
 
 - 播放時加上 `--clock`：在模擬時間上，沒有時鐘時什麼都不會發生，也不會出現錯誤。
 - 排除 `/tf`（`ros2 bag play <bag> --clock --topics <topic> ...`）：它含有錄製時堆疊自己的 `map` 到 `base_link` 轉換。`just bag play` 會保留它。
 - 重播沒有任何動靜時，檢查 `ros2 bag info <bag>`。
 
-對於以 GLIM 製作的室內地圖，`just map replay car_b <map_dir> <bag>` 完成以上全部：室內預設組態、排除 `/tf`、初始姿態、錄製定位輸出與報告。參閱[重播錄製資料](../guides/maps.md#重播錄製資料)。bag 的一般知識：[地圖與 Rosbag 資料](../tutorial/05-map-and-rosbag.md)；製作地圖：[地圖](../guides/maps.md)。
+對於以 GLIM 製作的室內地圖，`just map replay my_car <map_dir> <bag>` 完成以上全部：室內預設組態、排除 `/tf`、初始姿態、錄製定位輸出與報告。參閱[重播錄製資料](../guides/maps.md#重播錄製資料)。bag 的一般知識：[地圖與 Rosbag 資料](../tutorial/05-map-and-rosbag.md)；製作地圖：[地圖](../guides/maps.md)。

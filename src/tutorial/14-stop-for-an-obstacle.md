@@ -19,8 +19,8 @@ reasons to change them on a 1:10 car.
     to switch to manual.
 
 !!! note "What has been tested"
-    The chain from LiDAR points to the stop has been seen working on car A's simulated
-    twin only, not yet recorded on a real car: measure every distance here yourself.
+    The chain from LiDAR points to the stop has been seen working only on the digital
+    twin in Isaac Sim, not yet recorded on a real car: measure every distance here yourself.
 
 ## Step 1: Object-to-Stop Pipeline
 
@@ -38,7 +38,7 @@ The car stops for a box because five stages agree that it is there and in the wa
 
 Paths starting `config/` are under [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch). Both ground settings
 are AutoSDV's changes: Autoware's values kept only points between 0.20 and 0.262 m,
-and car A's simulated twin missed a 1.7 m box
+and the digital twin missed a 1.7 m box
 ([`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md), section 11). The lower ground threshold may cause a false
 stop at a kerb or a door sill.
 
@@ -134,7 +134,7 @@ on the loop, then:
 1. **Terminal 1:** the launch of chapter 13, with your car's instance:
 
     ```bash
-    just launch "vehicle_id:=car_b map_path:=$HOME/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"
+    just launch "vehicle_id:=my_car map_path:=$HOME/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"
     ```
 
     then **2D Pose Estimate** until the panel reads **Localization | Initialized**. Until
@@ -163,7 +163,7 @@ If the list is empty, follow the box back up the pipeline:
 **What the LiDAR can see.** The box must put points between 0.10 and 1.26 m above the
 ground, more than 0.5 m from anything the map holds. If the map holds the floor, the box's
 lowest part may be dropped too, so a tall box is detected more easily than a flat one.
-The Robin-W of cars B and C sees a 120° wedge ahead, so a box beside or behind the car is
+A Robin-W sees only a 120° wedge ahead, so a box beside or behind a Robin-W car is
 invisible. Measure your own limits:
 
 - **range**: walk the box away along the lane and note where the object disappears;
@@ -181,7 +181,7 @@ the 5 m `stop_margin` lies on the straight, and the box more than 0.5 m from any
    the recorder in a second terminal, then **2D Pose Estimate**:
 
     ```bash
-    just map record --vehicle-id car_b --kind run --map $HOME/maps/corridor
+    just map record --vehicle-id my_car --kind run --map $HOME/maps/corridor
     ```
 
     The bag, `rosbags/run_<date>_<time>`, holds the LiDAR, the trajectory,
@@ -197,8 +197,8 @@ the 5 m `stop_margin` lies on the straight, and the box more than 0.5 m from any
 
 Do it three times and write the distances down. Expect them near the 5.0 m `stop_margin`,
 possibly a few tenths more, since the longitudinal controller's smooth stop ends about
-0.3 m short at a goal (`autosdv_vehicle_description/config/planning/README.md`). Car A's
-simulated twin, at 1.95 m/s, halted 6.0 m short of a box
+0.3 m short at a goal (`autosdv_vehicle_description/config/planning/README.md`). The digital
+twin, at 1.95 m/s, halted 6.0 m short of a box
 ([`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)). At 3 km/h, braking at -1.2 m/s² takes about 0.3 m, so the margin,
 not the braking, decides where the car ends up.
 

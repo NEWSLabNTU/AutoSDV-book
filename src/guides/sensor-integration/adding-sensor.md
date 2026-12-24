@@ -65,8 +65,8 @@ sensor_kit_base_link:
     yaw: 0.0
 ```
 
-Car B's Robin-W entry is `roll: 3.14159`, `pitch: -1.5708`, with the position still zero
-because it has not been measured on that car.
+The shipped Robin-W entry is `roll: 3.14159`, `pitch: -1.5708`, with the position still
+zero because it has not been measured.
 
 ### 4. Robot Description
 

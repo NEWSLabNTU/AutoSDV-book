@@ -108,7 +108,7 @@ colcon build --base-paths src --symlink-install \
 
 | Recipe | 作用 |
 |--------|------|
-| `just control basic vehicle_id:=car_b` | 只有車輛介面，使用該車的調校 |
+| `just control basic vehicle_id:=my_car` | 只有車輛介面，使用該車的調校 |
 | `just control straight` | 以 0.8 m/s 直行約 10 m，然後停車 |
 | `just control circle` | 向左繞約一圈，轉向 15 度，速度 0.6 m/s，然後停車 |
 
@@ -193,7 +193,7 @@ colcon build --base-paths src --symlink-install \
 
 ## `twin`：Isaac Sim 數位分身
 
-Isaac Sim 6.1 中的車 A。需要 Isaac Sim（`ISAAC_ROOT`）與一份 scenario-world-bridge 的取出（`SWB_ROOT`）。說明：[`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)。
+Isaac Sim 6.1 中的 VLP-16 車，作為獨立的實例 `vehicle_id:=twin`。需要 Isaac Sim（`ISAAC_ROOT`）與一份 scenario-world-bridge 的取出（`SWB_ROOT`）。說明：[`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)。
 
 | Recipe | 作用 |
 |--------|------|

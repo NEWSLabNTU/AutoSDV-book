@@ -62,7 +62,7 @@ do when it never synchronizes: [`docs/guides/robin_w_ptp.md`]([[ autosdv_src ]]/
 The driver does not configure the sensor (`setup_sensor: false`): set the sensor itself to
 send to the computer.
 
-`calibration_file` is `VLP16_hires.yaml`: car A's unit is the **Hi-Res** model, 16 lasers
+`calibration_file` is `VLP16_hires.yaml`, for the **Hi-Res** model: 16 lasers
 over ±10°. A standard VLP-16 spans ±15° and needs `VLP16.yaml`; the wrong file puts every
 elevation off by a third or more.
 
@@ -135,7 +135,7 @@ the GPU:
 | `localization_pointcloud_backend` | `cpu` | the NDT input chain: crop box, voxel grid, random downsample |
 
 ```bash
-just launch "vehicle_id:=car_b pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"
+just launch "vehicle_id:=my_car pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"
 ```
 
 - Deskewing needs a per-point time, so `pointcloud_backend:=cuda` works with `robin-w` (see

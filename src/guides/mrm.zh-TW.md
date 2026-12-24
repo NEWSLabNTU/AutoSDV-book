@@ -135,7 +135,7 @@ grep -E "timeout|ERROR" play_log/latest/node/topic_state_monitor_*/err | tail
 沒有只關閉 MRM 的開關；`launch_system:=false` 會移除整個系統組件，包括診斷圖與各項監控：
 
 ```bash
-just launch vehicle_id:=car_b launch_system:=false
+just launch vehicle_id:=my_car launch_system:=false
 ```
 
 只在工作台上用它單獨執行感測或感知。**不要用它行駛。**

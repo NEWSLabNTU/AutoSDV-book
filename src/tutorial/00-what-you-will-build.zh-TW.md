@@ -84,7 +84,7 @@ Translation Metadata:
 | **[12. NDT 定位](12-localize-on-the-map.md)** | 把建圖行駛對著地圖重播所得的定位報告 | 有 GPU 的機器 |
 | **[13. 路線規劃與自動駕駛](13-ndt-lap.md)** | 先在 RC 模擬器中預演一圈，再自動駕駛一圈，並錄製與量測 | 車輛 |
 | **[14. 障礙物偵測與停車](14-stop-for-an-obstacle.md)** | 車道上的箱子由 LiDAR 偵測到，車子在它前方停下 | 車輛 |
-| **[15. 整合測試：完整賽道](15-integration-test.md)** | 一次啟動完成停車、迴轉、障礙物與加速各階段，再回放真車的錄製 | 任何機器 |
+| **[15. 整合測試：完整賽道](15-integration-test.md)** | 一次啟動完成停車、迴轉、障礙物與加速各階段，再重播真車的錄製 | 任何機器 |
 | [Vector Map Builder 參考](vector-map-builder.md) | 第 11 章的參考資料 | 瀏覽器 |
 
 ## 附加功能

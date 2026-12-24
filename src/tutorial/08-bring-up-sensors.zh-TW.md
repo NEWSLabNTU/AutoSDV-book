@@ -12,13 +12,13 @@ Translation Metadata:
 
 | | |
 |---|---|
-| **你需要** | 一台電腦電池已充電的 AutoSDV 車輛（car A：VLP-16 與 ZED X Mini；car B 或 C：Robin-W 與 ZED X Mini）、一個能讓車輪離地的支架或箱子、一台能連上車輛 Wi-Fi 的筆電 |
+| **你需要** | 一台電腦電池已充電的 AutoSDV 車輛（一顆 VLP-16 或 Robin-W LiDAR，以及一台 ZED X Mini）、一個能讓車輪離地的支架或箱子、一台能連上車輛 Wi-Fi 的筆電 |
 | **時間** | 大約一小時 |
 | **先備內容** | [play_launch](06-play-launch.md)、[ROS 2 節點、主題與啟動檔](07-ros2-instrumenting-a-drive.md)、[執行時檢視](../concepts/inspecting.md) |
 
-![Car A，頂部支架上裝有 Velodyne VLP-16](../figures/vehicles/car-a/front-three-quarter.webp)
+![頂部支架上裝有 Velodyne VLP-16 的 AutoSDV 車輛](../figures/vehicles/car-a/front-three-quarter.webp)
 
-*Car A，頂部支架上裝有一顆 Velodyne VLP-16。*
+*一台在頂部支架上裝有 Velodyne VLP-16 的 AutoSDV 車輛。*
 
 ## 感測器套件
 
@@ -48,32 +48,45 @@ cd ~/AutoSDV
 
 ## 步驟 2：各車的感測器設定
 
-`vehicle_id` 會選擇 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/` 中的一個各車檔案資料夾。其中的 `autosdv.preset.yaml` 選擇感測器組合，而感測器組合再選擇各個感測器：
+在車上執行的每個啟動都要帶 `vehicle_id`，它指名這台車的 **實例**：`src/param/autoware_individual_params/individual_params/config/<vehicle_id>/` 中存放該車專屬數值的資料夾（屬於 `individual_params` 套件）。這個參數是必填的，沒有預設值，因為各車的停止 PWM 不同，用錯數值會讓車子開動而不是停下。
 
-| `vehicle_id` | `sensor_suite` | LiDAR | 相機 | IMU | GNSS |
-|---|---|---|---|---|---|
-| `car_a` | `vlp16_zed` | `vlp16` | `zedxm` | ZED 內建 | 關閉 |
-| `car_b` | `robin_zed` | `robin-w` | `zedxm` | ZED 內建 | 關閉 |
-| `car_c` | `robin_zed` | `robin-w` | `zedxm` | ZED 內建 | 關閉 |
+把 `sim`（模擬的標稱車）複製成新名稱，建立你自己的實例，然後重新建置這個套件，讓啟動檔與工具找得到它：
 
-該資料夾中還有兩個檔案與此有關：
+```bash
+cd ~/AutoSDV/src/param/autoware_individual_params/individual_params/config
+cp -r sim my_car
+cd ~/AutoSDV
+colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release \
+  --packages-select individual_params
+```
 
+用 `just build` 也可以。接受 `--vehicle-id` 的工具會列出已安裝的資料夾，所以建置之後 `my_car` 就會出現在它們的選項中。資料夾裡的檔案：
+
+- `autosdv.preset.yaml`：感測器組合（見下表）與 `use_gnss`
+- `autosdv_vehicle/actuator.param.yaml`：停止 PWM，以及[第 9 章](09-drive-the-vehicle.md)量測的其他數值；`sim` 的數值只是標稱的佔位值
 - `autosdv_sensor_kit/sensors_calibration.yaml`：`base_link` 到 `sensor_kit_base_link`
 - `autosdv_sensor_kit/sensor_kit_calibration.yaml`：`sensor_kit_base_link` 到每個感測器座標系（`vlp16`、`robin_w`、`zedxm_camera_link`……）
 
-閱讀你那台車第二個檔案開頭的註解：它會告訴你哪些項目是在那台車上量測的，哪些是從套件預設值複製來的。
+編輯時順便替換從 `sim` 複製來的開頭註解：每個檔案的開頭應該說明哪些項目是在你的車上量測的，哪些仍是套件預設值。感測器組合再選擇各個感測器：
+
+| `sensor_suite` | LiDAR | 相機 | IMU | GNSS |
+|---|---|---|---|---|
+| `vlp16_zed` | `vlp16` | `zedxm` | ZED 內建 | 關閉 |
+| `robin_zed` | `robin-w` | `zedxm` | ZED 內建 | 關閉 |
+
+`sim` 一開始是 `robin_zed`；VLP-16 車請設為 `vlp16_zed`。[在車上執行](../running/on-the-vehicle.md)有實例的完整說明。
 
 ## 步驟 3：僅啟動感測器
 
 啟動感測與車輛描述（它會發佈 `/tf_static`），其他全部關閉：
 
 ```bash
-just launch "vehicle_id:=car_b launch_system:=false launch_map:=false \
+just launch "vehicle_id:=my_car launch_system:=false launch_map:=false \
   launch_localization:=false launch_perception:=false launch_planning:=false \
   launch_control:=false launch_system_monitor:=false"
 ```
 
-把 `car_b` 換成你的車。`vehicle_id` 是必填的，沒有預設值，因為各車的停止 PWM 不同。所有參數都要放進 **單一個加引號的字串** 裡。這會啟動：
+`my_car` 是步驟 2 建立的實例。所有參數都要放進 **單一個加引號的字串** 裡。這會啟動：
 
 - **感測**：LiDAR 驅動程式、ZED、`imu_corrector`，以及把 LiDAR 點雲轉到 `base_link` 的直通節點。
 - **車輛**（`launch_vehicle`，保持開啟）：發佈 `/tf_static` 的機器人描述，以及車輛介面，其中的 `velocity_report` 節點負責讀取輪速感測器。
@@ -84,7 +97,7 @@ just launch "vehicle_id:=car_b launch_system:=false launch_map:=false \
 
 ??? note "`robin_zed` 會開啟 ZED 的物件偵測"
 
-    `robin_zed` 組合（car B 與 C）會開啟 ZED 的物件偵測，它會載入一個模型，並以 15 Hz 發佈影像。使用 `vlp16_zed`（car A）時，影像頻率跟隨相機的 30 Hz。若要較輕的負載，請加上 `enable_zed_object_detection:=false`。
+    `robin_zed` 組合會開啟 ZED 的物件偵測，它會載入一個模型，並以 15 Hz 發佈影像。使用 `vlp16_zed` 時，影像頻率跟隨相機的 30 Hz。若要較輕的負載，請加上 `enable_zed_object_detection:=false`。
 
 ## 步驟 4：主題、頻率與座標系檢查
 
@@ -126,8 +139,8 @@ ZED 只在有人訂閱時才發佈影像，所以一個列得出來、但在你�
 機器人描述會依你那台車的 `sensor_kit_calibration.yaml` 為每個感測器發佈一個靜態轉換。檢查步驟 4 中的每個座標系：
 
 ```bash
-ros2 run tf2_ros tf2_echo base_link robin_w             # car B 或 C
-ros2 run tf2_ros tf2_echo base_link vlp16               # car A
+ros2 run tf2_ros tf2_echo base_link robin_w             # Robin-W 車
+ros2 run tf2_ros tf2_echo base_link vlp16               # VLP-16 車
 ros2 run tf2_ros tf2_echo base_link zedxm_camera_link
 ros2 run tf2_ros tf2_echo base_link zedxm_imu_link
 ```
@@ -140,7 +153,7 @@ cd ~/AutoSDV/tmp && ros2 run tf2_tools view_frames      # 寫出 frames_<date>.p
 
 - **Robin-W 是以它自己的軸向安裝的**（x 向上、y 向右、z 向前）；它項目中的 `roll: 3.14159` 與 `pitch: -1.5708` 把它們轉成 ROS 的軸向。點雲旋轉了 90 度時，先檢查這裡。
 - **ZED 的 IMU 座標系來自 ZED 驅動程式**，發佈在 `/tf` 上，而不是 YAML。沒有它，`imu_corrector` 會丟棄每一則 IMU 訊息。
-- **有些姿態只是佔位值。** 在 car B 與 C 上，LiDAR 位於 `sensor_kit_base_link` 的原點，只有旋轉是正確的。請把開頭註解稱為未量測的項目視為近似值；第 10 章會量測相機。
+- **有些姿態只是佔位值。** 在套件預設值中（`sim` 以及你複製出來的實例都由此開始），每顆 LiDAR 都位於 `sensor_kit_base_link` 的原點，只有旋轉是正確的。請把開頭註解稱為未量測的項目視為近似值；第 10 章會量測相機。
 
 ## 步驟 6：RViz 視覺化
 
@@ -176,7 +189,7 @@ ros2 topic echo /vehicle/status/velocity_status --field longitudinal_velocity
 
 ## 步驟 8：感測器錄製
 
-在你繞著車子走動時錄製十到二十秒，恰好指名你檢查過的主題（car A 請替換 LiDAR 主題）：
+在你繞著車子走動時錄製十到二十秒，恰好指名你檢查過的主題（VLP-16 車請把 `/sensing/lidar/iv_points` 換成 `/sensing/lidar/velodyne_points`）：
 
 ```bash
 mkdir -p ~/AutoSDV/rosbags
@@ -215,7 +228,7 @@ ros2 node list          # 應該什麼都不印出
 
 | 症狀 | 原因 | 修正 |
 |---|---|---|
-| 啟動失敗，錯誤訊息提到 `vehicle_id` | 這個參數是必填的 | 在加引號的字串中加入 `vehicle_id:=car_a`、`car_b` 或 `car_c` |
+| 啟動失敗，錯誤訊息提到 `vehicle_id` | 這個參數是必填的 | 在加引號的字串中加入 `vehicle_id:=my_car`（你的實例，見步驟 2） |
 | 啟動時採用預設值，忽略了你的參數 | 寫成了 `just launch ARGS="..."` | 寫成 `just launch "..."`；這個 recipe 會拒絕 `ARGS=` 的寫法 |
 | 第二個終端機看不到任何主題 | 中介軟體或 `ROS_DOMAIN_ID` 與啟動的終端機不同 | 以和第一個相同的方式開啟（`cd ~/AutoSDV`），再執行一次 `ros2 topic list` |
 | 沒有 `/sensing/lidar/iv_points`（Robin-W） | 連不到 LiDAR | `ping 172.168.1.10`；檢查乙太網路線與電腦在該連線上的位址；在網頁介面中閱讀驅動程式的紀錄 |

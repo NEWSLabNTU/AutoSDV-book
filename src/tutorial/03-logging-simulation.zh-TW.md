@@ -25,11 +25,11 @@ Translation Metadata:
 just coss download-rosbag    # 只需一次
 ```
 
-它以 `synology-dl` 從實驗室 Synology Drive 下載 1.6 GiB 的 zip（以 `cargo install` 安裝，所以必須先有 [Rust](https://rustup.rs/)），解開成 `data/rosbags/outdoor_20251226_153115`，並驗證其 SHA-256。過程中需要約 4.4 GiB 的空間。重跑只會檢查 checksum，所以下載中斷後重跑是安全的。`just demo run` 也會取得它，所以你可能已經有了。
+它以 `synology-dl` 從 NEWSLab 的 Synology Drive 下載 1.6 GiB 的 zip（以 `cargo install` 安裝，所以必須先有 [Rust](https://rustup.rs/)），解開成 `data/rosbags/outdoor_20251226_153115`，並驗證其 SHA-256。過程中需要約 4.4 GiB 的空間。重跑只會檢查 checksum，所以下載中斷後重跑是安全的。`just demo run` 也會取得它，所以你可能已經有了。
 
-!!! tip "上課時"
+!!! tip "準備多台機器"
 
-    五十個人同時從一台 NAS 拉 1.6 GiB，是工作坊裡最慢的一段。事先把解開後的 `data/rosbags/outdoor_20251226_153115` 目錄複製到每台機器；checksum 檢查會讓 `just coss download-rosbag` 不做任何事。
+    多台機器同時從一台檔案伺服器拉 1.6 GiB 會很慢。事先把解開後的 `data/rosbags/outdoor_20251226_153115` 目錄複製到每台機器；checksum 檢查會讓 `just coss download-rosbag` 不做任何事。
 
 ## 啟動
 

@@ -67,8 +67,11 @@ just sim rc map:=$HOME/maps/corridor
    launch arguments as one.
 
     ```bash
-    just launch "vehicle_id:=car_b map_path:=$HOME/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"
+    just launch "vehicle_id:=my_car map_path:=$HOME/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"
     ```
+
+    `my_car` is your car's instance folder; see [Sensor Bring-up](08-bring-up-sensors.md) or
+    [On the Vehicle](../running/on-the-vehicle.md).
 
     RViz opens with it when the terminal has a display.
 
@@ -76,7 +79,7 @@ just sim rc map:=$HOME/maps/corridor
    to `rosbags/run_<date>_<time>`.
 
     ```bash
-    just map record --vehicle-id car_b --kind run --map $HOME/maps/corridor
+    just map record --vehicle-id my_car --kind run --map $HOME/maps/corridor
     ```
 
 4. **2D Pose Estimate**: press at the car's position and drag in the start direction the
@@ -171,7 +174,7 @@ laps is how tuning is judged. A lap started on the start mark replays against th
 like the mapping bag:
 
 ```bash
-just map replay car_b $HOME/maps/corridor rosbags/run_20261127_101500
+just map replay my_car $HOME/maps/corridor rosbags/run_20261127_101500
 ```
 
 ## Drive Tuning

@@ -17,10 +17,10 @@ Tutorial 11's [Commands and Folders](11-build-the-map.md#commands-and-folders).
 
 This is the [logging simulation](03-logging-simulation.md) on your own data: the stack
 runs on the bag's clock, with no sensor drivers and no vehicle interface. One command
-does the run; name the car that recorded the bag:
+does the run; name the instance that recorded the bag (`my_car` in Tutorial 11):
 
 ```bash
-just map replay car_b $HOME/maps/corridor rosbags/map_20261120_101500
+just map replay my_car $HOME/maps/corridor rosbags/map_20261120_101500
 ```
 
 The recipe:
@@ -49,8 +49,8 @@ If it is not +x, or a bag starts elsewhere, give the pose yourself: x and y in m
 and the heading in radians, in the map's frame.
 
 ```bash
-SEED_POSE="0 0 3.14" just map replay car_b $HOME/maps/corridor BAG       # facing -x
-SEED_POSE="1.0 -0.5 0" just map replay car_b $HOME/maps/corridor BAG     # starts elsewhere
+SEED_POSE="0 0 3.14" just map replay my_car $HOME/maps/corridor BAG       # facing -x
+SEED_POSE="1.0 -0.5 0" just map replay my_car $HOME/maps/corridor BAG     # starts elsewhere
 ```
 
 With `SEED_POSE=none` you set the pose with *2D Pose Estimate* in RViz, while the car in
@@ -93,7 +93,7 @@ weak along its own direction.
 
 !!! tip "Comparison of two settings"
     Arguments after the bag go to the launch and override the recipe's, so one bag can
-    judge two setups: `just map replay car_b $HOME/maps/corridor BAG
+    judge two setups: `just map replay my_car $HOME/maps/corridor BAG
     pose_source:=cuda_ndt` runs the CUDA matcher. Each run writes its own report.
 
 ## Results

@@ -9,7 +9,7 @@ Translation Metadata:
 # 15. 整合測試：完整賽道
 
 不用車，從頭到尾跑完一條四階段賽道：停車、迴轉、障礙物與加速段，全部在
-[RC 模擬器](../guides/rc-simulator.md)中一次啟動完成，用的是一條真實賽道的地圖。接著回放真車在
+[RC 模擬器](../guides/rc-simulator.md)中一次啟動完成，用的是一條真實賽道的地圖。接著重播真車在
 同一條賽道上的錄製。每個階段都附上讓它通過的設定。
 
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
@@ -18,7 +18,7 @@ Translation Metadata:
          style="width: 100%; border-radius: 8px;">
     <source src="../../../figures/course-run/indoor-course-run.webm" type="video/webm">
   </video>
-  <figcaption>目標：車 B 在這條賽道上，一次自動駕駛 118 秒完成全部四個階段，最高 3.66 m/s。由 2026 年臺大軟體定義車輛課程第 3 組錄製，經其同意公開。</figcaption>
+  <figcaption>目標：一台 Robin-W 車在這條賽道上，一次自動駕駛 118 秒完成全部四個階段，最高 3.66 m/s。由 2026 年臺大軟體定義車輛課程第 3 組錄製，經其同意公開。</figcaption>
 </figure>
 
 ## 你需要的東西
@@ -103,7 +103,7 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 |---|---|---|
 | `stop_line.stop_duration_sec` | 1.0 | 3.0 |
 
-量測結果：車子停在偏離車道右側 1.0–1.1 m 處，等待 3.0 秒，煞車約 1.1 m/s²。秘訣：
+量測結果：車子停在偏離車道右側 1.0-1.1 m 處，等待 3.0 秒，煞車約 1.1 m/s²。秘訣：
 
 - 把停止線畫在你希望**車頭**停的位置：`base_link` 會停在線前約 0.6 m。
 - 第二條停止線（lanelet 709）會多造成一次 3 秒停車；不需要的話就刪掉它的 regulatory element。
@@ -120,8 +120,8 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 | `lanelet2_map_loader.ros__parameters.center_line_resolution` | 5.0 | 0.5 |
 
 啟動檔以 `<let>` 設定這個檔案，所以沒有啟動參數能覆寫它：請直接編輯檔案。在 0.5 下的量測結果：車身
-維持在迴轉圓弧 0.15 m 以內，以圓弧的 2 km/h 迴轉耗時 18–19 秒，車子的投影範圍佔 4 m 區域中的
-2.6–3.1 m。秘訣：
+維持在迴轉圓弧 0.15 m 以內，以圓弧的 2 km/h 迴轉耗時 18-19 秒，車子的投影範圍佔 4 m 區域中的
+2.6-3.1 m。秘訣：
 
 - 把迴轉圓弧的中心線半徑畫在 0.9 m 以上。這條賽道上最快的真車迴轉是 11.3 秒，用的是 1.2 m、1 m/s。
 - 改在 lanelet2 地圖中明確畫出 `centerline` 也會被採用（同一個檔案中的 `use_waypoints: true`）。
@@ -164,7 +164,7 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 
 - [整體速度限制](../guides/customizing/planning-recipes.md#速度層級)會拒絕任何高於 10 km/h
   （2.78 m/s）的值。若要超過，以 `use_speed_limit:=false` 啟動，此時只剩 lanelet 速度限制約束車子。
-- 車子的馬達遠比模擬器的弱：這條賽道上的真車在 10–12 km/h 下達到 2.5–2.7 m/s。把模擬器的最高速
+- 車子的馬達遠比模擬器的弱：這條賽道上的真車在 10-12 km/h 下達到 2.5-2.7 m/s。把模擬器的最高速
   當作上限來看。
 
 ## 步驟 3：完整賽道行駛
@@ -184,9 +184,9 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 `just map check-lanelet` 會判定這份地圖不通過，而兩個原因都在預期之中：它檢查封閉環線（這條賽道是
 開放的），以及 10 km/h 以下的速度限制（380 是 10.8）。
 
-## 步驟 4：回放真實錄製
+## 步驟 4：重播真實錄製
 
-錄製把模擬器略過的感測與定位放回來：真車的 LiDAR、IMU 與輪速，對著同一份點雲地圖回放：
+錄製把模擬器略過的感測與定位放回來：真車的 LiDAR、IMU 與輪速，對著同一份點雲地圖重播。第一個參數 `car_b` 是錄製這份資料時所用的實例，所以重播會使用那台車的感測器組合與校正：
 
 ```bash
 just map replay car_b data/indoor-course-run/map data/indoor-course-run/bag

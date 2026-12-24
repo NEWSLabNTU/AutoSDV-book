@@ -12,7 +12,7 @@ it pass.
          style="width: 100%; border-radius: 8px;">
     <source src="../../figures/course-run/indoor-course-run.webm" type="video/webm">
   </video>
-  <figcaption>The goal: car B on the course, all four stages in one autonomous pass of
+  <figcaption>The goal: a Robin-W car on the course, all four stages in one autonomous pass of
   118 s, 3.66 m/s peak. Recorded by Team 3 of the 2026 NTU Software-Defined Vehicles
   course and published with their permission.</figcaption>
 </figure>
@@ -20,7 +20,7 @@ it pass.
 ## What You Need
 
 An AutoSDV build (chapter 1), and the course: the maps and a recording of one real lap
-by Team 1 of the same class, also published with their permission.
+by Team 1 of the same NTU course, also published with their permission.
 [`indoor-course-run.tar.zst`](https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0),
 2.2 GB:
 
@@ -103,7 +103,7 @@ on, with no second goal to interrupt the engagement. Raise the hold in
 |---|---|---|
 | `stop_line.stop_duration_sec` | 1.0 | 3.0 |
 
-Measured: the car stops 1.0–1.1 m right of the lane, waits 3.0 s, braking at about
+Measured: the car stops 1.0-1.1 m right of the lane, waits 3.0 s, braking at about
 1.1 m/s². Tips:
 
 - Draw the stop line where the car's **front** should be: `base_link` stops about 0.6 m
@@ -126,7 +126,7 @@ leaves the lanelet by up to 0.62 m, without a warning. In
 
 The launch file sets this file with a `<let>`, so no launch argument can override it:
 edit the file. Measured at 0.5: the body stays within 0.15 m of the bulb, the turn takes
-18–19 s at the bulb's 2 km/h, and the car's footprint spans 2.6–3.1 m of the 4 m area.
+18-19 s at the bulb's 2 km/h, and the car's footprint spans 2.6-3.1 m of the 4 m area.
 Tips:
 
 - Draw a bulb with a center-line radius of 0.9 m or more. The fastest real U-turn on
@@ -179,7 +179,7 @@ On the real car two caps come first, and the simulator has neither:
   refuses anything above 10 km/h (2.78 m/s). Over it, launch with `use_speed_limit:=false`,
   and the lanelet limits are all that holds the car.
 - The car's motor is far weaker than the simulator's: real runs on this course reached
-  2.5–2.7 m/s at 10–12 km/h. Read a simulator peak as an upper bound.
+  2.5-2.7 m/s at 10-12 km/h. Read a simulator peak as an upper bound.
 
 ## Step 3: Full-Course Run
 
@@ -202,7 +202,9 @@ checks for a closed loop (this course is open) and for limits of 10 km/h or less
 ## Step 4: Replay the Real Recording
 
 The recording puts back the sensing and localization the simulator skipped: the real
-car's LiDAR, IMU and wheel speed, replayed against the same point cloud map:
+car's LiDAR, IMU and wheel speed, replayed against the same point cloud map. The first
+argument, `car_b`, is the instance the recording was made on, so the replay uses that
+car's sensor suite and calibration:
 
 ```bash
 just map replay car_b data/indoor-course-run/map data/indoor-course-run/bag

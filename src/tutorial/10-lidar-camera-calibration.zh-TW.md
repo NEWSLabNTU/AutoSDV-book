@@ -46,10 +46,12 @@ demo 的狀態頁面在 <http://localhost:8000>，輔助擷取的檢視頁面在
 
 ```bash
 cd ~/AutoSDV
-just launch "vehicle_id:=car_b launch_system:=false launch_map:=false \
+just launch "vehicle_id:=my_car launch_system:=false launch_map:=false \
   launch_localization:=false launch_perception:=false launch_planning:=false \
   launch_control:=false launch_system_monitor:=false"
 ```
+
+`my_car` 是你這台車的實例資料夾；請見[感測器啟動](08-bring-up-sensors.md)或[在車上執行](../running/on-the-vehicle.md)。
 
 保持 `launch_vehicle` 開啟；它負責發佈 `/tf_static`。
 
@@ -187,7 +189,7 @@ LiDAR 的項目（`robin_w`、`vlp16`……）必須已經正確；相機的項�
 ```bash
 ros2 run lctk_autoware_export export \
   --detections ~/calib/session/out/detections.json \
-  --target ~/AutoSDV/src/param/autoware_individual_params/individual_params/config/car_b/autosdv_sensor_kit/sensor_kit_calibration.yaml \
+  --target ~/AutoSDV/src/param/autoware_individual_params/individual_params/config/my_car/autosdv_sensor_kit/sensor_kit_calibration.yaml \
   --camera-frame zedxm_camera_link \
   --lidar-frame robin_w \
   --dry-run

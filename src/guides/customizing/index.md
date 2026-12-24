@@ -60,13 +60,13 @@ git -C src/param/autoware_individual_params remote set-url origin https://github
 # 1. commit and push inside the submodule, on a branch (never on a detached HEAD)
 cd src/param/autoware_individual_params
 git switch -c my-project
-git commit -am "car_b: ..."
+git commit -am "my_car: ..."
 git push -u origin my-project
 cd -
 
 # 2. only then record the new pin (and the new URL) in the superproject
 git add .gitmodules src/param/autoware_individual_params
-git commit -m "Point individual_params at our fork; car_b: ..."
+git commit -m "Point individual_params at our fork; my_car: ..."
 git push
 ```
 
@@ -115,9 +115,9 @@ Set MCL's seed (`mcl_random_seed:=1`), or two runs of the same bag differ.
 
 | question | tool |
 |---|---|
-| how good is the pose, and how do runs compare? | `just map replay car_b MAP_DIR BAG` ends with a localization report; other scripts: [Localization Diagnostics](../localization-diagnostics.md). `compare_ndt_runs.py` needs `/localization/pose_estimator/pose` in the bags, which `just map`'s topic lists omit |
+| how good is the pose, and how do runs compare? | `just map replay my_car MAP_DIR BAG` ends with a localization report; other scripts: [Localization Diagnostics](../localization-diagnostics.md). `compare_ndt_runs.py` needs `/localization/pose_estimator/pose` in the bags, which `just map`'s topic lists omit |
 | what did it cost on the Jetson? | `scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv`; [`scripts/profiling/host_resource_sampler.py`]([[ autosdv_src ]]/scripts/profiling/host_resource_sampler.py); [`scripts/profiling/README.md`]([[ autosdv_src ]]/scripts/profiling/README.md) |
-| what did the car do? | a bag of the run: `just map record --vehicle-id car_b --kind run --map MAP_DIR`; its topic list is [`src/map/autosdv_map_tools/config/record/run_topics.txt`]([[ autosdv_src ]]/src/map/autosdv_map_tools/config/record/run_topics.txt) |
+| what did the car do? | a bag of the run: `just map record --vehicle-id my_car --kind run --map MAP_DIR`; its topic list is [`src/map/autosdv_map_tools/config/record/run_topics.txt`]([[ autosdv_src ]]/src/map/autosdv_map_tools/config/record/run_topics.txt) |
 
 **Write down the commit hash and the exact command line of every measured run.**
 

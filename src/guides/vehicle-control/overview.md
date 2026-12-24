@@ -61,7 +61,7 @@ it alone:
 
 ```bash
 source install/setup.bash
-play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_id:=car_b
+play_launch launch autosdv_vehicle_launch vehicle_interface.launch.xml vehicle_id:=my_car
 ```
 
 Arguments of `vehicle_interface.launch.xml`. `just launch` forwards only `vehicle_id`; the
@@ -69,7 +69,7 @@ others apply to a direct launch or a launch file that passes them on.
 
 | Argument | Default | Meaning |
 |---|---|---|
-| `vehicle_id` | none, required | the physical car: `car_a`, `car_b`, `car_c` |
+| `vehicle_id` | none, required | the car's instance folder; see [Per-Car Files](#per-car-files) |
 | `hardware` | `real` | `sim` replaces the PCA9685 and the hall sensor with the RC simulator |
 | `is_simulation` | `false` | `true` computes the PWM but writes nothing |
 | `speed_controller_class` | `autosdv_vehicle_interface.speed_controller:AckermannSpeedPID` | the [speed controller plug-in](./control-details.md#speed-controller-plug-in) |
@@ -95,7 +95,9 @@ The actuator loads, last winning, `actuator.yaml`, `vehicle_info.param.yaml`,
 `actuator_param_overrides`, the car's `actuator.param.yaml`, then its
 `speed_controller.param.yaml`.
 
-`car_a`, `car_b` and `car_c` are physical cars; `sim` and `twin` simulated. The actuator
+`sim` (the nominal car) and `twin` (the digital twin) are simulated instances; the others
+name physical cars. To add yours, see
+[Vehicle Instances](../../running/on-the-vehicle.md#vehicle-instances). The actuator
 refuses to start without a `vehicle_id`: the cars stop at different PWM counts, and the
 wrong value drives a car instead of stopping it.
 
@@ -139,7 +141,8 @@ A safety stop always beats the speed controller: `brake_pwm` while faster than
 - Each stop clears with its cause, except two: the wheel motion stop holds until the
   command has been a stop for 1 s, and after three faults the controller stays disabled
   until the node restarts.
-- The wheel motion check needs the car's `forward_start_pwm`. Car B allows 3 s.
+- The wheel motion check needs the car's `forward_start_pwm`. A car that starts slowly can
+  lengthen it with `wheel_speed_check_time` in its `actuator.param.yaml` (3 s on one of ours).
 - On a normal exit the actuator writes neutral and centres the steering. **It cannot do so
   after `kill -9` or a crash of the computer**: the PCA9685 keeps sending its last pulse.
   Keep the transmitter in reach, and see the

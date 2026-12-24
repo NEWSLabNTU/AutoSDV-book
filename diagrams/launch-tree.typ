@@ -1,4 +1,4 @@
-// What `just launch vehicle_id:=car_b` starts: the include tree of
+// What `just launch vehicle_id:=my_car` starts: the include tree of
 // autosdv.launch.yaml, coloured by component.
 // Sources: AutoSDV src/launcher/autosdv_launch/launch/autosdv.launch.yaml
 // and autoware.launch.xml, both in autosdv_launch/launch, and launch/components/.
@@ -22,12 +22,12 @@
 
 #block(width: 470pt)[
   #align(center, box(fill: C.autosdv.at(0), inset: (x: 10pt, y: 6pt), radius: 5pt,
-    text(10pt, fill: white, weight: "bold")[`just launch vehicle_id:=car_b`]))
+    text(10pt, fill: white, weight: "bold")[`just launch vehicle_id:=my_car`]))
   #v(-6pt)
   #align(center, text(14pt, fill: LINE)[↓])
   #v(-6pt)
   #group(key: "autosdv", [autosdv.launch.yaml, read top to bottom; the command line wins over every default], stack(spacing: 4pt,
-    row("autosdv", [1  the car], "individual_params/config/car_b/autosdv.preset.yaml",
+    row("autosdv", [1  the car], "individual_params/config/my_car/autosdv.preset.yaml",
       note: [defaults for this car: sensor suite, vehicle and sensor model, GNSS]),
     row("autosdv", [2  presets], "config/perception/preset/lidar_only_preset.yaml  (+ localization)",
       note: [perception_preset:=, localization_preset:= pick another file]),

@@ -7,13 +7,14 @@ them one by one on a car, follow [Sensor Bring-up](../../tutorial/08-bring-up-se
 
 `vehicle_id` selects
 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`, whose
-`autosdv.preset.yaml` sets the suite:
+`autosdv.preset.yaml` sets the suite (see
+[Vehicle Instances](../../running/on-the-vehicle.md#vehicle-instances)). The shipped instances:
 
-| `vehicle_id` | `sensor_suite` | `use_gnss` |
+| Instance | `sensor_suite` | `use_gnss` |
 |---|---|---|
-| `car_a` | `vlp16_zed` | `false` |
-| `car_b` | `robin_zed` | `false` |
-| `car_c` | `robin_zed` | `false` |
+| `sim`, the nominal car | `robin_zed` | `false` |
+| a VLP-16 build | `vlp16_zed` | `false` |
+| a Robin-W build | `robin_zed` | `false` |
 
 Its `autosdv_sensor_kit/` holds the car's calibration:
 
@@ -39,8 +40,8 @@ Each file's header comment says whether its values were measured on that car.
 | `cube1_usb` | `cube1` | `usb` | `mpu9250` | `ublox` | `true` | off |
 | `custom` | `vlp32c` | `zedxm` | `mpu9250` | `garmin` | `true` | off |
 
-A car's preset overrides the suite's `use_gnss`, so GNSS is off on all three cars unless
-you pass `use_gnss:=true`. No current car carries the external `mpu9250` IMU: with
+A car's preset overrides the suite's `use_gnss`, so GNSS is off in every shipped instance
+unless you pass `use_gnss:=true`. No shipped instance uses the external `mpu9250` IMU: with
 `cube1_usb` or `custom`, pass `imu_source:=zed`. `robin_zed_mpu` and `vlp32c_zed_mpu`
 differ from `robin_zed` and `vlp32c_zed` only in that IMU.
 
@@ -49,9 +50,9 @@ differ from `robin_zed` and `vlp32c_zed` only in that IMU.
 Individual arguments override the suite:
 
 ```bash
-just launch "vehicle_id:=car_b use_gnss:=true"
-just launch "vehicle_id:=car_b camera_model:=none"
-just launch "vehicle_id:=car_a enable_zed_object_detection:=true"
+just launch "vehicle_id:=my_car use_gnss:=true"
+just launch "vehicle_id:=my_car camera_model:=none"
+just launch "vehicle_id:=my_car enable_zed_object_detection:=true"
 ```
 
 Arguments and values: [Sensor Selection](../../running/on-the-vehicle.md#sensor-selection).

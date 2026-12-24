@@ -112,7 +112,7 @@ Measures motor and braking with a scripted drive, no planner. Three terminals, i
 
 | Recipe | Does |
 |--------|------|
-| `just control basic vehicle_id:=car_b` | the vehicle interface alone, with the car's tuning |
+| `just control basic vehicle_id:=my_car` | the vehicle interface alone, with the car's tuning |
 | `just control straight` | about 10 m straight at 0.8 m/s, then a stop |
 | `just control circle` | about one circle to the left, 15 degrees of steering at 0.6 m/s, then a stop |
 
@@ -207,7 +207,7 @@ in [`keyboard_control.yaml`]([[ autosdv_src ]]/src/vehicle/control_test/config/k
 
 ## `twin`: Isaac Sim Digital Twin
 
-Car A in Isaac Sim 6.1. Needs Isaac Sim (`ISAAC_ROOT`) and a scenario-world-bridge checkout
+The VLP-16 build in Isaac Sim 6.1, as its own instance, `vehicle_id:=twin`. Needs Isaac Sim (`ISAAC_ROOT`) and a scenario-world-bridge checkout
 (`SWB_ROOT`). Guide: [`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md).
 
 | Recipe | Does |

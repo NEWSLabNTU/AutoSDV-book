@@ -31,7 +31,7 @@
 | `├── sensing/`          | CUDA point cloud filters.                               |
 | `├── sensor_component/` | Sensor drivers and sensing data processors.             |
 | `├── sensor_kit/`       | Sensor related parameters and launch files.             |
-| `├── simulation/`       | RC simulator, vehicle bench, car A's digital twin.      |
+| `├── simulation/`       | RC simulator, vehicle bench, digital twin.              |
 | `├── system/`           | System runtime and monitoring components.               |
 | `└── vehicle/`          | Vehicle interface, field calibration and control tests. |
 
@@ -51,18 +51,19 @@
 ## Per-Car Parameter Package
 
 [`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d) holds the values that differ from car to car, one
-folder for each `vehicle_id`:
+folder for each `vehicle_id` (see
+[Vehicle Instances](../running/on-the-vehicle.md#vehicle-instances)):
 
 `AutoSDV/src/param/autoware_individual_params/individual_params/config/`
 
 | Directory                    | Function                                                          |
 |------------------------------|-------------------------------------------------------------------|
-| `├── car_a/`, `car_b/`, `car_c/` | The physical cars.                                             |
+| `├── <vehicle_id>/`          | One physical car; the repository ships its own as examples.       |
 | `│   ├── autosdv.preset.yaml` | The car's default sensor suite and models.                        |
 | `│   ├── autosdv_sensor_kit/` | Sensor positions and IMU bias.                                    |
 | `│   └── autosdv_vehicle/`    | PWM points, steering ratio and speed-controller tuning.           |
-| `├── sim/`                   | The simulated car.                                                |
-| `├── twin/`                  | Car A's digital twin.                                             |
+| `├── sim/`                   | The simulated nominal car; copy it to add yours.                  |
+| `├── twin/`                  | The digital twin: the VLP-16 build's files, in Isaac Sim.         |
 | `└── default/`               | Templates, and the values for Autoware's sample sensor kits.      |
 
 

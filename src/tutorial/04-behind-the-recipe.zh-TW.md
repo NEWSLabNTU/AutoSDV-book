@@ -42,10 +42,10 @@ ros2 launch        autosdv_launch logging_simulator.launch.yaml   # 官方的執
 
 ```bash
 play_launch resolve autosdv_launch autosdv.launch.yaml \
-  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
+  vehicle_id:=sim pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
-它會寫出這次啟動*將會*啟動的每個節點，與它們*將會*取得的每個參數。當某個參數似乎沒有作用時，它能告訴你參數有沒有到達節點。
+它會寫出這次啟動*將會*啟動的每個節點，與它們*將會*取得的每個參數。當某個參數似乎沒有作用時，它能告訴你參數有沒有到達節點。`vehicle_id:=sim` 指的是模擬的標稱車，每台機器上都有；在真實車輛上則傳入你自己的實例（[教學 8](08-bring-up-sensors.md#步驟-2各車的感測器設定)）。
 
 ### `ros2 launch`
 
@@ -114,7 +114,7 @@ python3 demo/scripts/seed_initialpose.py
 注意 `just launch` 會把網頁介面移到 **8081**，而不是 `play_launch` 的 8080，並在 `$DISPLAY` 未設定時靜默關閉 RViz。給 recipe 的參數要放進單一個加引號的字串，這是 `just` 的要求：
 
 ```bash
-just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
+just launch "vehicle_id:=my_car pose_source:=ndt launch_perception:=false"
 ```
 
 ## 層次選擇

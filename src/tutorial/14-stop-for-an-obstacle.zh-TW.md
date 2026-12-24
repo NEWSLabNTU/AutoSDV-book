@@ -20,7 +20,7 @@ Translation Metadata:
     請使用柔軟、輕的物體：一個空紙箱。絕不可以是人、手或腳，也不要用任何你捨不得讓車子撞上的東西，因為最初幾次執行正是偵測最可能失敗的時候。整體速限請保持在隨附的 3 km/h，而且每次自動駕駛都要有人拿著遙控器，隨時準備切換為手動。
 
 !!! note "測試狀態"
-    從 LiDAR 點到停車的整條鏈路，只在車 A 的模擬分身上看過它運作，尚未在真車上記錄：本章的每個距離
+    從 LiDAR 點到停車的整條鏈路，只在 Isaac Sim 中的數位分身上看過它運作，尚未在真車上記錄：本章的每個距離
     都請自己量測。
 
 ## 步驟 1：從物件到停車的管線
@@ -37,7 +37,7 @@ Translation Metadata:
 | `margin_max_z` | 1.0 m | 同上 | 障礙物保留到 `vehicle_height`（0.262 m）加上這個值，也就是 1.26 m |
 | `distance_threshold` | 0.5 m | `config/localization/indoor/pointcloud_map_filter.param.yaml`（由 `localization_preset:=indoor` 載入） | 離地圖這麼近的點會被捨棄：地圖裡已有的東西永遠不會是障礙物 |
 
-以 `config/` 開頭的路徑都位於 [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch) 之下。兩項地面設定都是 AutoSDV 的修改：Autoware 的值只保留 0.20 到 0.262 m 之間的點，而 car A 的模擬數位分身因此漏掉了一個 1.7 m 高的箱子（[`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md) 第 11 節）。較低的地面門檻可能在路緣或門檻前造成誤停。
+以 `config/` 開頭的路徑都位於 [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch) 之下。兩項地面設定都是 AutoSDV 的修改：Autoware 的值只保留 0.20 到 0.262 m 之間的點，而數位分身因此漏掉了一個 1.7 m 高的箱子（[`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md) 第 11 節）。較低的地面門檻可能在路緣或門檻前造成誤停。
 
 **分群與追蹤。** 預設的 `lidar_only` 預設組態沒有能在這個尺度運作的神經網路偵測器（CenterPoint 是以全尺寸車輛車頂上的 LiDAR 訓練的），所以點雲群集直接送進追蹤器，箱子到達規劃器時，是 `/perception/object_recognition/objects` 上一個 `UNKNOWN` 物件（`config/perception/preset/lidar_only_preset.yaml` 說明了原因）。
 
@@ -99,7 +99,7 @@ ros2 topic echo /api/planning/velocity_factors
 1. **終端機 1：** 第 13 章的啟動指令，換成你的車的實例：
 
     ```bash
-    just launch "vehicle_id:=car_b map_path:=$HOME/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"
+    just launch "vehicle_id:=my_car map_path:=$HOME/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"
     ```
 
     然後設定 **2D Pose Estimate**，直到面板顯示 **Localization | Initialized**。車子完成定位之前，地圖比對濾波器也會把牆當成障礙物。
@@ -121,7 +121,7 @@ ros2 topic echo /api/planning/velocity_factors
 | `/perception/object_recognition/detection/objects` | 分群把它們變成了一個物件 |
 | `/perception/object_recognition/tracking/objects` | 追蹤器保留了它 |
 
-**LiDAR 看得見什麼。** 箱子必須在離地 0.10 到 1.26 m 之間產生點，而且離地圖中的任何東西超過 0.5 m。如果地圖包含地板，箱子最低的部分也可能被捨棄，所以高的箱子比扁的容易偵測。car B 與 C 的 Robin-W 看到的是前方 120° 的扇形，所以在車子旁邊或後方的箱子是看不見的。請量測你自己的極限：
+**LiDAR 看得見什麼。** 箱子必須在離地 0.10 到 1.26 m 之間產生點，而且離地圖中的任何東西超過 0.5 m。如果地圖包含地板，箱子最低的部分也可能被捨棄，所以高的箱子比扁的容易偵測。Robin-W 只看得到前方 120° 的扇形，所以在 Robin-W 車子旁邊或後方的箱子是看不見的。請量測你自己的極限：
 
 - **距離**：把箱子沿著車道拿遠，記下物件在哪裡消失；
 - **近端極限**：把它拿近車子，記下它又在哪裡消失；
@@ -136,7 +136,7 @@ ros2 topic echo /api/planning/velocity_factors
 1. 在箱子 **還沒** 放上迴圈時，像第 13 章那樣開始：步驟 3 的啟動指令，在第二個終端機啟動錄製，然後設定 **2D Pose Estimate**：
 
     ```bash
-    just map record --vehicle-id car_b --kind run --map $HOME/maps/corridor
+    just map record --vehicle-id my_car --kind run --map $HOME/maps/corridor
     ```
 
     這份 bag `rosbags/run_<date>_<time>` 包含 LiDAR、軌跡、`/api/planning/velocity_factors` 與 `/api/fail_safe/mrm_state`。
@@ -147,7 +147,7 @@ ros2 topic echo /api/planning/velocity_factors
 6. **只有在拿遙控器的人準備好時** 才把箱子拿走：之後車子會自己繼續前進。讓它跑完這一圈，或切換為手動。
 7. 先用 Ctrl-C 停止錄製，再停止啟動指令。
 
-做三次並寫下距離。預期它們接近 5.0 m 的 `stop_margin`，可能再多個幾十公分，因為縱向控制器的平順停車在目標處會提早約 0.3 m 結束（`autosdv_vehicle_description/config/planning/README.md`）。car A 的模擬數位分身以 1.95 m/s 行駛時，停在離箱子 6.0 m 處（[`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)）。在 3 km/h 下，以 -1.2 m/s² 煞車約需 0.3 m，所以決定車子停在哪裡的是裕度，而不是煞車。
+做三次並寫下距離。預期它們接近 5.0 m 的 `stop_margin`，可能再多個幾十公分，因為縱向控制器的平順停車在目標處會提早約 0.3 m 結束（`autosdv_vehicle_description/config/planning/README.md`）。數位分身以 1.95 m/s 行駛時，停在離箱子 6.0 m 處（[`docs/guides/isaac-twin.md`]([[ autosdv_src ]]/docs/guides/isaac-twin.md)）。在 3 km/h 下，以 -1.2 m/s² 煞車約需 0.3 m，所以決定車子停在哪裡的是裕度，而不是煞車。
 
 ## 步驟 5：停車與橫向裕度
 

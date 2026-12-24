@@ -51,10 +51,13 @@ On the car, start the sensors and the vehicle description only, as in
 
 ```bash
 cd ~/AutoSDV
-just launch "vehicle_id:=car_b launch_system:=false launch_map:=false \
+just launch "vehicle_id:=my_car launch_system:=false launch_map:=false \
   launch_localization:=false launch_perception:=false launch_planning:=false \
   launch_control:=false launch_system_monitor:=false"
 ```
+
+`my_car` is your car's instance folder; see [Sensor Bring-up](08-bring-up-sensors.md) or
+[On the Vehicle](../running/on-the-vehicle.md).
 
 Keep `launch_vehicle` on; it publishes `/tf_static`.
 
@@ -226,7 +229,7 @@ optical offset, and updates only that entry. Preview first:
 ```bash
 ros2 run lctk_autoware_export export \
   --detections ~/calib/session/out/detections.json \
-  --target ~/AutoSDV/src/param/autoware_individual_params/individual_params/config/car_b/autosdv_sensor_kit/sensor_kit_calibration.yaml \
+  --target ~/AutoSDV/src/param/autoware_individual_params/individual_params/config/my_car/autosdv_sensor_kit/sensor_kit_calibration.yaml \
   --camera-frame zedxm_camera_link \
   --lidar-frame robin_w \
   --dry-run

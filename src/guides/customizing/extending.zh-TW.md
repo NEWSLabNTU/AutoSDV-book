@@ -91,7 +91,7 @@ ros2 run autoware_zed_converter autoware_zed_converter_node --ros-args \
 `multi_object_tracker` 最多接受十二個輸入通道；`lidar_only` 只用一個，即合併後的 LiDAR 物件。Autoware 的啟動檔從不設定第 08 到 12 個插槽，所以相機可以從命令列使用第 08 個插槽：
 
 ```bash
-just launch "vehicle_id:=car_b \
+just launch "vehicle_id:=my_car \
   input/detection08/objects:=/perception/object_recognition/detection/camera_objects \
   input/detection08/channel:=camera_vru"
 ```

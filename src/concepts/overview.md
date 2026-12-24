@@ -35,7 +35,7 @@ frames and message types off this picture.
 
 ![What just launch starts: the include tree of autosdv.launch.yaml](../figures/diagrams/launch-tree.webp)
 
-`just launch vehicle_id:=car_b` runs `autosdv.launch.yaml`, which loads the car's
+`just launch vehicle_id:=my_car` runs `autosdv.launch.yaml`, which loads the car's
 preset (so each car gets its own sensors), then the perception and localization
 presets, then one include per component; the command line overrides any default.
 [Launch Files](launch-files.md) walks this tree, and

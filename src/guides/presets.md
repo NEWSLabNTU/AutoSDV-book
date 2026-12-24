@@ -5,7 +5,7 @@ command line still overrides it.
 
 ```bash
 # the fusion preset, but without traffic lights
-just launch "vehicle_id:=car_b perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"
+just launch "vehicle_id:=my_car perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"
 ```
 
 | Preset argument | Default | Files |

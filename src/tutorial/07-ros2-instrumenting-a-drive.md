@@ -14,12 +14,12 @@ and replay**.
 
 ## System Overview
 
-![A played drive_bag feeds /localization/kinematic_state and /vehicle/status/velocity_status to vehicle_monitor, which publishes /lab0/distance, /lab0/max_speed and /lab0/seconds_over to the dashboard node and answers ~/reset from ros2 service call](../figures/diagrams/ros2-monitor.webp)
+![A played drive_bag feeds /localization/kinematic_state and /vehicle/status/velocity_status to vehicle_monitor, which publishes /drive_monitor/distance, /drive_monitor/max_speed and /drive_monitor/seconds_over to the dashboard node and answers ~/reset from ros2 service call](../figures/diagrams/ros2-monitor.webp)
 
 | node | subscribes | publishes |
 |---|---|---|
-| `vehicle_monitor` | `/localization/kinematic_state` (`nav_msgs/msg/Odometry`), `/vehicle/status/velocity_status` (`autoware_vehicle_msgs/msg/VelocityReport`) | `/lab0/distance`, `/lab0/max_speed`, `/lab0/seconds_over` (all `std_msgs/msg/Float32`) |
-| `dashboard` | the three `/lab0/...` topics | the terminal |
+| `vehicle_monitor` | `/localization/kinematic_state` (`nav_msgs/msg/Odometry`), `/vehicle/status/velocity_status` (`autoware_vehicle_msgs/msg/VelocityReport`) | `/drive_monitor/distance`, `/drive_monitor/max_speed`, `/drive_monitor/seconds_over` (all `std_msgs/msg/Float32`) |
+| `dashboard` | the three `/drive_monitor/...` topics | the terminal |
 
 | parameter (of `vehicle_monitor`) | type | default | meaning |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Start the planning simulator as in [Planning Simulation](../tutorial/02-planning
 set a pose and a goal, and while the car drives:
 
 ```bash
-ros2 bag record -o ~/lab0/drive_bag \
+ros2 bag record -o ~/drive_monitor_ws/drive_bag \
     /localization/kinematic_state /vehicle/status/velocity_status
 ```
 
@@ -48,7 +48,7 @@ stop the simulator. Keep this bag; every figure below is read from it.
 ## Step 1: Bag Inspection
 
 ```bash
-cd ~/lab0
+cd ~/drive_monitor_ws
 ros2 bag info drive_bag          # duration, topics, message counts; publishes nothing
 ros2 bag play drive_bag          # puts the messages back on the graph at the recorded rate
 ```
@@ -77,25 +77,25 @@ If `ros2 topic hz` prints nothing, the replay has ended, or the terminals differ
 ## Step 2: Package Setup
 
 ```bash
-mkdir -p ~/lab0/src && cd ~/lab0/src
-ros2 pkg create --build-type ament_python --license Apache-2.0 lab0_monitor \
+mkdir -p ~/drive_monitor_ws/src && cd ~/drive_monitor_ws/src
+ros2 pkg create --build-type ament_python --license Apache-2.0 drive_monitor \
   --dependencies rclpy nav_msgs autoware_vehicle_msgs std_msgs std_srvs
-cd lab0_monitor && mkdir -p launch config
+cd drive_monitor && mkdir -p launch config
 ```
 
 ```
-lab0_monitor/
+drive_monitor/
 ├── package.xml
-├── setup.py                 ← entry_points and data_files to edit
-├── lab0_monitor/            the Python module: the nodes are files in it
-│   ├── vehicle_monitor.py   ← to write
-│   ├── dashboard.py         ← to write
-│   └── sensor_echo.py       ← Step 7
-├── launch/lab0.launch.xml   ← to write
-└── config/params.yaml       ← to write
+├── setup.py                        ← entry_points and data_files to edit
+├── drive_monitor/                  the Python module: the nodes are files in it
+│   ├── vehicle_monitor.py          ← to write
+│   ├── dashboard.py                ← to write
+│   └── sensor_echo.py              ← Step 7
+├── launch/drive_monitor.launch.xml ← to write
+└── config/params.yaml              ← to write
 ```
 
-A file in the module `lab0_monitor/lab0_monitor/` is **not** runnable with `ros2 run`
+A file in the module `drive_monitor/drive_monitor/` is **not** runnable with `ros2 run`
 until it is declared under `entry_points` in `setup.py`. To install the launch and
 config directories, add `import os` and `from glob import glob` at the head of
 `setup.py`, and to `data_files`:
@@ -106,10 +106,10 @@ config directories, add `import os` and `from glob import glob` at the head of
 ```
 
 ```bash
-cd ~/lab0
+cd ~/drive_monitor_ws
 colcon build --symlink-install
 source install/setup.bash
-ros2 pkg list | grep lab0_monitor
+ros2 pkg list | grep drive_monitor
 ```
 
 !!! tip "`source install/setup.bash` is per terminal"
@@ -144,7 +144,7 @@ class VehicleMonitor(Node):
         self.declare_parameter('window_seconds', 30.0)
         rate = self.declare_parameter('publish_rate_hz', 2.0).value
 
-        self.pub_distance = self.create_publisher(Float32, '/lab0/distance', 10)
+        self.pub_distance = self.create_publisher(Float32, '/drive_monitor/distance', 10)
         # ... the other two publishers
         self.create_subscription(Odometry, '/localization/kinematic_state', self.on_odom, 10)
         # ... the VelocityReport subscription
@@ -180,7 +180,7 @@ Register it in `setup.py`; the name on the left is what `ros2 run` takes:
 ```python
 entry_points={
     'console_scripts': [
-        'vehicle_monitor = lab0_monitor.vehicle_monitor:main',
+        'vehicle_monitor = drive_monitor.vehicle_monitor:main',
     ],
 },
 ```
@@ -188,9 +188,9 @@ entry_points={
 Build, start the monitor, then play the bag **once** in another terminal:
 
 ```bash
-ros2 run lab0_monitor vehicle_monitor --ros-args -p speed_threshold:=2.4
-ros2 bag play ~/lab0/drive_bag            # terminal 2
-ros2 topic echo /lab0/distance            # terminal 3
+ros2 run drive_monitor vehicle_monitor --ros-args -p speed_threshold:=2.4
+ros2 bag play ~/drive_monitor_ws/drive_bag   # terminal 2
+ros2 topic echo /drive_monitor/distance      # terminal 3
 ```
 
 The distance climbs while the bag plays and stops when it ends. Read each figure after
@@ -212,10 +212,10 @@ A service rather than a topic, because the caller needs a reply confirming it wa
 
 ## Step 5: Dashboard, Launch File and Parameters
 
-`dashboard.py` subscribes to the three `/lab0/...` topics and redraws a table on a timer,
-computing nothing. It shows the threshold from a `speed_threshold` parameter **of its
+`dashboard.py` subscribes to the three `/drive_monitor/...` topics and redraws a table
+on a timer, computing nothing. It shows the threshold from a `speed_threshold` parameter **of its
 own**, since a node reads only the parameters it declares. Register it beside the
-monitor: `'dashboard = lab0_monitor.dashboard:main',`. At the end of one pass:
+monitor: `'dashboard = drive_monitor.dashboard:main',`. At the end of one pass:
 
 ```
   AutoSDV monitor           threshold 2.4 m/s
@@ -235,24 +235,24 @@ vehicle_monitor:
     publish_rate_hz: 2.0
 ```
 
-`launch/lab0.launch.xml` starts both nodes and loads the file:
+`launch/drive_monitor.launch.xml` starts both nodes and loads the file:
 
 ```xml
 <launch>
   <arg name="speed_threshold" default="2.4"/>
-  <node pkg="lab0_monitor" exec="vehicle_monitor" name="vehicle_monitor">
-    <param from="$(find-pkg-share lab0_monitor)/config/params.yaml"/>
+  <node pkg="drive_monitor" exec="vehicle_monitor" name="vehicle_monitor">
+    <param from="$(find-pkg-share drive_monitor)/config/params.yaml"/>
     <param name="speed_threshold" type="float" value="$(var speed_threshold)"/>
   </node>
-  <node pkg="lab0_monitor" exec="dashboard" name="dashboard" output="screen">
+  <node pkg="drive_monitor" exec="dashboard" name="dashboard" output="screen">
     <param name="speed_threshold" type="float" value="$(var speed_threshold)"/>
   </node>
 </launch>
 ```
 
 ```bash
-ros2 launch lab0_monitor lab0.launch.xml
-ros2 launch lab0_monitor lab0.launch.xml speed_threshold:=8.0
+ros2 launch drive_monitor drive_monitor.launch.xml
+ros2 launch drive_monitor drive_monitor.launch.xml speed_threshold:=8.0
 ```
 
 The dashboard should report 2.4, then 8.0.
@@ -270,17 +270,18 @@ The dashboard should report 2.4, then 8.0.
 Record what your nodes publish while the drive plays through them. Three terminals:
 
 ```bash
-ros2 launch lab0_monitor lab0.launch.xml                                     # 1
-ros2 bag record -o ~/lab0/monitor_bag /lab0/distance /lab0/max_speed /lab0/seconds_over   # 2, before 3
-ros2 bag play ~/lab0/drive_bag -r 5                                          # 3
+ros2 launch drive_monitor drive_monitor.launch.xml   # 1
+ros2 bag record -o ~/drive_monitor_ws/monitor_bag \
+  /drive_monitor/distance /drive_monitor/max_speed /drive_monitor/seconds_over   # 2, before 3
+ros2 bag play ~/drive_monitor_ws/drive_bag -r 5      # 3
 ```
 
 Stop the recorder after the replay; `ros2 bag info monitor_bag` should show the three
 topics with equal counts. Stop the launch and replay the new bag into a dashboard alone:
 
 ```bash
-ros2 run lab0_monitor dashboard
-ros2 bag play ~/lab0/monitor_bag
+ros2 run drive_monitor dashboard
+ros2 bag play ~/drive_monitor_ws/monitor_bag
 ```
 
 The figures fill in as before, with no monitor and no vehicle. To a subscriber a replay
@@ -360,13 +361,13 @@ each command reported, the cause, the change, and the two QoS profiles side by s
 
 | symptom | cause, or remedy |
 |---|---|
-| `Package 'lab0_monitor' not found` | this terminal was not sourced after the build, or the build failed |
+| `Package 'drive_monitor' not found` | this terminal was not sourced after the build, or the build failed |
 | `ros2 run` cannot find an executable | the node is not under `entry_points` in `setup.py`, or a new file was added without a rebuild |
 | every statistic stays at zero | the subscription never fires: check the topic name, then `ros2 topic info -v` at both ends |
 | the distance is many times too large | two replays at once, or the node left running across two passes |
 | `seconds_over` five times too small at `-r 5` | the wall clock instead of `header.stamp` |
 | the distance too small, and the same fraction off in all three | the statistics windowed instead of cumulative |
-| a topic named `lab0/distance` appears under the node's namespace | the leading slash is missing |
+| a topic named `drive_monitor/distance` appears under the node's namespace | the leading slash is missing |
 | the dashboard prints nothing under `ros2 launch` | `output="screen"` missing |
 | `ValueError: Got invalid type identifier 'double'` | `type="float"` for a double in XML |
 | `speed_threshold:=8.0` has no effect | `<param from=…>` written after the override |

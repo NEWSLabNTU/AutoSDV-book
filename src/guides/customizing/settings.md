@@ -65,9 +65,11 @@ Find the first row that reaches your parameter, and change it there.
 
 Two more places hold one kind of value each:
 
-- **Per car:** `vehicle_id:=car_b` selects
-  [`src/param/autoware_individual_params/individual_params/config/car_b/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config/car_b): calibration,
-  actuator PWM points, speed controller and preset. Change it only for a measured reason.
+- **Per car:** `vehicle_id:=my_car` selects
+  [`src/param/autoware_individual_params/individual_params/config/my_car/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config): calibration,
+  actuator PWM points, speed controller and preset (see
+  [Vehicle Instances](../../running/on-the-vehicle.md#vehicle-instances)). Change it only for a
+  measured reason.
 - **Vehicle geometry:** `vehicle_info.param.yaml` in `autosdv_vehicle_description/config/`,
   read by planning, control and the actuator.
 
@@ -152,7 +154,7 @@ and writes every node with its parameters:
 
 ```bash
 play_launch dump -o tmp/dump.yaml launch autosdv_launch autosdv.launch.yaml \
-    vehicle_id:=car_b map_path:=$PWD/data/COSS-map-planning \
+    vehicle_id:=my_car map_path:=$PWD/data/COSS-map-planning \
     localization_preset:=indoor pose_source:=ndt use_ntrip:=false rviz:=false
 
 node=/localization/pose_estimator/ndt_scan_matcher

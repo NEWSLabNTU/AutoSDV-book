@@ -20,10 +20,10 @@ Translation Metadata:
 
 ## 步驟 1：Bag 重播
 
-這就是用你自己的資料進行的[記錄重播模擬](03-logging-simulation.md)：堆疊依照 bag 的時鐘執行，沒有感測器驅動程式，也沒有車輛介面。一道指令就完成整次執行；請寫出錄製這份 bag 的那台車：
+這就是用你自己的資料進行的[記錄重播模擬](03-logging-simulation.md)：堆疊依照 bag 的時鐘執行，沒有感測器驅動程式，也沒有車輛介面。一道指令就完成整次執行；請寫出錄製這份 bag 的實例（第 11 章中的 `my_car`）：
 
 ```bash
-just map replay car_b $HOME/maps/corridor rosbags/map_20261120_101500
+just map replay my_car $HOME/maps/corridor rosbags/map_20261120_101500
 ```
 
 這個 recipe 會：
@@ -44,8 +44,8 @@ just map replay car_b $HOME/maps/corridor rosbags/map_20261120_101500
 這個 recipe 以地圖原點、朝向 +x 作為 NDT 的初始值；位置是正確的，因為 GLIM 地圖的原點就是錄製開始的地方。**請檢查朝向**是否與第 11 章[迴路檢查](11-build-the-map.md#迴路檢查)的 *起始方向* hint 相符。如果不是 +x，或 bag 是從別處開始的，請自行給出姿態：在地圖座標系中，以公尺為單位的 x 與 y，以及以弧度為單位的朝向。
 
 ```bash
-SEED_POSE="0 0 3.14" just map replay car_b $HOME/maps/corridor BAG       # 朝向 -x
-SEED_POSE="1.0 -0.5 0" just map replay car_b $HOME/maps/corridor BAG     # 從別處開始
+SEED_POSE="0 0 3.14" just map replay my_car $HOME/maps/corridor BAG       # 朝向 -x
+SEED_POSE="1.0 -0.5 0" just map replay my_car $HOME/maps/corridor BAG     # 從別處開始
 ```
 
 使用 `SEED_POSE=none` 時，請在 bag 中的車子靜止時，於 RViz 中用 *2D Pose Estimate* 設定姿態：在輪速維持為零達 3 s 之前，Autoware 會拒絕初始姿態。`RATE=0.5` 會以半速播放，讓你的時間加倍。
@@ -82,7 +82,7 @@ Localization: .../rosbags/map_20261120_101500_replay_20261121_143000
 比例偏低或距離偏大，問題可能在地圖（牆壁重影或模糊拖曳、體素太粗）、初始姿態，或某段可供匹配的特徵很少的區段：一面又長又沒有特徵的牆，在沿著牆的方向上約束很弱。
 
 !!! tip "兩組設定的比較"
-    bag 後面的參數會傳給啟動檔，並覆寫 recipe 的參數，所以一份 bag 就能評比兩種設定：`just map replay car_b $HOME/maps/corridor BAG pose_source:=cuda_ndt` 會改用 CUDA 匹配器。每次執行都會寫出自己的報告。
+    bag 後面的參數會傳給啟動檔，並覆寫 recipe 的參數，所以一份 bag 就能評比兩種設定：`just map replay my_car $HOME/maps/corridor BAG pose_source:=cuda_ndt` 會改用 CUDA 匹配器。每次執行都會寫出自己的報告。
 
 ## 成果
 

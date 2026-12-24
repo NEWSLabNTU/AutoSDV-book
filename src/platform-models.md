@@ -64,26 +64,26 @@ localization.
 
 <div class="grid" markdown style="grid-template-columns: repeat(3, 1fr);">
 
-![car A, side](figures/vehicles/car-a/side.webp)
+![The 360° LiDAR model, side](figures/vehicles/car-a/side.webp)
 
-![car A, front-three-quarter](figures/vehicles/car-a/front-three-quarter.webp)
+![The 360° LiDAR model, front-three-quarter](figures/vehicles/car-a/front-three-quarter.webp)
 
-![car A, rear-three-quarter](figures/vehicles/car-a/rear-three-quarter.webp)
+![The 360° LiDAR model, rear-three-quarter](figures/vehicles/car-a/rear-three-quarter.webp)
 
-![car A, front](figures/vehicles/car-a/front.webp)
+![The 360° LiDAR model, front](figures/vehicles/car-a/front.webp)
 
-![car A, rear](figures/vehicles/car-a/rear.webp)
+![The 360° LiDAR model, rear](figures/vehicles/car-a/rear.webp)
 
-![car A, top](figures/vehicles/car-a/top.webp)
+![The 360° LiDAR model, top](figures/vehicles/car-a/top.webp)
 
 </div>
 
-*Instance `car_a`: a Velodyne VLP-16 on the top bracket, the ZED X Mini at the front, the
-Jetson AGX Orin under the LiDAR.*
+*A VLP-16 build: a Velodyne VLP-16 (Hi-Res) on the top bracket, the ZED X Mini at the
+front, the Jetson AGX Orin under the LiDAR.*
 
 ## Solid-State Model
 
-A Seyond Robin-W on the front dock (instances `car_b` and `car_c`): no moving parts and a
+A Seyond Robin-W on the front dock: no moving parts and a
 high point density, but only 120° ahead. NDT localization works; indoors it needs denser
 input than the default, see
 [Route Planning and Autonomous Driving](tutorial/13-ndt-lap.md).

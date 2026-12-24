@@ -8,7 +8,7 @@ Translation Metadata:
 
 # 啟動檔與設定
 
-`just launch vehicle_id:=car_b` 以一個進入點啟動檔、每個 Autoware 組件各一個的啟動檔，以及儲存庫中四個地方的設定，啟動整個駕駛系統。本頁是這些檔案的地圖。它假設你已具備 ROS 2 launch 的基礎：[Launch](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html)、[Substitutions](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-Substitutions.html)、[Parameters](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html)。
+`just launch vehicle_id:=my_car` 以一個進入點啟動檔、每個 Autoware 組件各一個的啟動檔，以及儲存庫中四個地方的設定，啟動整個駕駛系統。本頁是這些檔案的地圖。它假設你已具備 ROS 2 launch 的基礎：[Launch](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html)、[Substitutions](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-Substitutions.html)、[Parameters](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html)。
 
 ## 進入點：`autosdv_launch`
 
@@ -39,7 +39,7 @@ Translation Metadata:
 3. **組件。**`autoware.launch.xml` 為每個 Autoware 組件引入一個啟動檔。
 4. **AutoSDV 加入的部分。**速限（`use_speed_limit`，預設開啟）與系統監控。
 
-命令列優先於該車的預設組態與每一個檔案：`just launch "vehicle_id:=car_b pose_source:=ndt"`。
+命令列優先於該車的預設組態與每一個檔案：`just launch "vehicle_id:=my_car pose_source:=ndt"`。
 
 ## 組件啟動檔
 
@@ -70,7 +70,7 @@ Autoware 以來自其啟動套件 `autoware_launch` 的 `tier4_<component>_compo
 
 ```bash
 play_launch resolve autosdv_launch autosdv.launch.yaml \
-  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
+  vehicle_id:=my_car pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
 輸出會列出每個節點及它會得到的參數檔。`ros2 launch autosdv_launch autosdv.launch.yaml --show-args` 則列出進入點檔案的參數。

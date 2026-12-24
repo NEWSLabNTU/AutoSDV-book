@@ -40,8 +40,9 @@ just --list map
 | `rosbags/` in the clone | recordings, and GLIM's output beside each one. Git ignores it |
 | the **map folder** | your finished map: `pointcloud_map.pcd`, `lanelet2_map.osm`, `map_projector_info.yaml`. Keep it anywhere; this tutorial uses `$HOME/maps/corridor` |
 
-The commands name `car_b`; put your own instance there (it selects the car's sensors and
-calibration).
+The commands name `my_car`: put your car's instance folder there (it selects the car's
+sensors and calibration); see [Sensor Bring-up](08-bring-up-sensors.md) or
+[On the Vehicle](../running/on-the-vehicle.md).
 
 ## Step 0: Loop and Start Mark
 
@@ -67,7 +68,7 @@ starts.
    drives the motor; you steer with the transmitter.
 
     ```bash
-    just map stack car_b
+    just map stack my_car
     ```
 
     The sensors are up when the LiDAR topic reads about 10 Hz:
@@ -78,7 +79,7 @@ starts.
    `rosbags/map_<date>_<time>`.
 
     ```bash
-    just map record --vehicle-id car_b
+    just map record --vehicle-id my_car
     ```
 
 4. **The drive:**

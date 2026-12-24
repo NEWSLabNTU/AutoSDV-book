@@ -12,13 +12,13 @@ Translation Metadata:
 
 ## 各車預設值
 
-`vehicle_id` 會選擇 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`，其中的 `autosdv.preset.yaml` 會設定感測器組合：
+`vehicle_id` 會選擇 `src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`，其中的 `autosdv.preset.yaml` 會設定感測器組合（參閱[車輛實例](../../running/on-the-vehicle.md#車輛實例)）。所附的實例：
 
-| `vehicle_id` | `sensor_suite` | `use_gnss` |
+| 實例 | `sensor_suite` | `use_gnss` |
 |---|---|---|
-| `car_a` | `vlp16_zed` | `false` |
-| `car_b` | `robin_zed` | `false` |
-| `car_c` | `robin_zed` | `false` |
+| `sim`，標稱車 | `robin_zed` | `false` |
+| VLP-16 車 | `vlp16_zed` | `false` |
+| Robin-W 車 | `robin_zed` | `false` |
 
 其中的 `autosdv_sensor_kit/` 放著該車的校正：
 
@@ -43,16 +43,16 @@ Translation Metadata:
 | `cube1_usb` | `cube1` | `usb` | `mpu9250` | `ublox` | `true` | 關閉 |
 | `custom` | `vlp32c` | `zedxm` | `mpu9250` | `garmin` | `true` | 關閉 |
 
-車輛的預設組態會覆寫感測器組合的 `use_gnss`，所以除非你傳入 `use_gnss:=true`，否則三台車的 GNSS 都是關閉的。目前沒有車搭載外接 IMU `mpu9250`：使用 `cube1_usb` 或 `custom` 時，請傳入 `imu_source:=zed`。`robin_zed_mpu` 與 `vlp32c_zed_mpu` 與 `robin_zed` 及 `vlp32c_zed` 的差別只在那顆 IMU。
+車輛的預設組態會覆寫感測器組合的 `use_gnss`，所以除非你傳入 `use_gnss:=true`，否則所附每個實例的 GNSS 都是關閉的。沒有任何所附的實例使用外接 IMU `mpu9250`：使用 `cube1_usb` 或 `custom` 時，請傳入 `imu_source:=zed`。`robin_zed_mpu` 與 `vlp32c_zed_mpu` 與 `robin_zed` 及 `vlp32c_zed` 的差別只在那顆 IMU。
 
 ## 感測器覆寫
 
 個別參數會覆寫感測器組合：
 
 ```bash
-just launch "vehicle_id:=car_b use_gnss:=true"
-just launch "vehicle_id:=car_b camera_model:=none"
-just launch "vehicle_id:=car_a enable_zed_object_detection:=true"
+just launch "vehicle_id:=my_car use_gnss:=true"
+just launch "vehicle_id:=my_car camera_model:=none"
+just launch "vehicle_id:=my_car enable_zed_object_detection:=true"
 ```
 
 參數與可用值：[選擇感測器](../../running/on-the-vehicle.md#選擇感測器)。

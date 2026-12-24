@@ -13,8 +13,8 @@ Translation Metadata:
 ## 啟動指令
 
 ```bash
-just launch vehicle_id:=car_b
-just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
+just launch vehicle_id:=my_car
+just launch "vehicle_id:=my_car pose_source:=ndt launch_perception:=false"
 ```
 
 `vehicle_id` 是必填的且沒有預設值，因為各車的停止 PWM 不同。多個參數要放進 **單一個加引號的字串**；recipe 會拒絕 `ARGS=` 前綴。它會載入環境並執行：
@@ -24,6 +24,30 @@ play_launch launch --web-addr 0.0.0.0:8081 autosdv_launch autosdv.launch.yaml [A
 ```
 
 當 `$DISPLAY` 未設定時，它會加上 `rviz:=false`。網頁介面位於連接埠 8081，可從網路上連線。`play_launch` 接受與 `ros2 launch` 相同的參數；參閱 [play_launch](../tutorial/06-play-launch.md)。
+
+## 車輛實例
+
+`vehicle_id` 指的是 `individual_params` 套件（[`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config)）中的一個資料夾 `individual_params/config/<vehicle_id>/`。這個資料夾存放在某一台實體車上量測到的數值：
+
+| 檔案 | 內容 |
+|------|----------|
+| `autosdv_vehicle/actuator.param.yaml` | ESC 空檔（停止）與煞車 PWM、伺服的中心與兩端、轉向比 |
+| `autosdv_vehicle/speed_controller.param.yaml` | 該車對速度控制器的調校；調校前是空的 |
+| `autosdv_sensor_kit/` | 感測器校正（`sensor_kit_calibration.yaml`）與 IMU 偏差（`imu_corrector.param.yaml`） |
+| `autosdv.preset.yaml` | `sensor_model`、`vehicle_model`、`sensor_suite` 與 `use_gnss` 的預設值 |
+
+儲存庫附有我們自己車輛的範例實例，以及 `sim`，也就是模擬的標稱車（`actuator.yaml` 的標稱值，絕不是實體車）。要加入你的車，把 `sim` 複製成新的名稱、編輯其中的檔案，再重新建置這個套件：
+
+```bash
+cd src/param/autoware_individual_params/individual_params/config
+cp -r sim my_car
+# 編輯 my_car/autosdv.preset.yaml、my_car/autosdv_vehicle/actuator.param.yaml 等
+cd -
+colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release \
+  --packages-select individual_params     # 或：just build
+```
+
+接受 `--vehicle-id` 的工具讀取同樣的資料夾，所以新的實例不需要另外登記；PWM 與校正工具（`keyboard_pwm_control.py`、轉向與馬達的擬合）會在 `--help` 中列出這些資料夾，並拒絕未知的名稱。其他車隊把自己的車放在自己的 `individual_params` 套件中（同樣的套件名稱、自己的儲存庫），而不是放進我們的。
 
 ## 參數語法
 
@@ -35,7 +59,7 @@ play_launch launch --web-addr 0.0.0.0:8081 autosdv_launch autosdv.launch.yaml [A
 
 ```bash
 play_launch resolve autosdv_launch autosdv.launch.yaml \
-  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
+  vehicle_id:=my_car pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
 多個檔案定義同一項設定時以哪個為準：[設定的解析順序](../guides/customizing/settings.md)。
@@ -48,7 +72,7 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 
 | 參數 | 預設值 | 意義 |
 |----------|---------|---------|
-| `vehicle_id` | *（必填）* | `car_a`、`car_b` 或 `car_c`：該車在 [`individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) 中的資料夾 |
+| `vehicle_id` | *（必填）* | 該車在 [`individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) 中的資料夾；參閱[車輛實例](#車輛實例) |
 | `vehicle_model` | `autosdv_vehicle` | 車輛描述套件的前綴；也決定規劃的數值（`autosdv_vehicle` 帶有小型車的數值） |
 | `sensor_model` | `autosdv_sensor_kit` | 感測器套件描述套件的前綴 |
 
@@ -63,7 +87,7 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 | `camera_model` | `""`（感測器組合） | `zedxm`、`usb`、`none` |
 | `imu_source` | `""`（感測器組合） | `zed`；參閱 [IMU 感測器](../guides/sensor-integration/imu.md) |
 | `gnss_receiver` | `""`（感測器組合） | `ublox`、`septentrio`、`garmin` |
-| `use_gnss` | 該車的預設組態（三台車都是 `false`） | `true`、`false` |
+| `use_gnss` | 該車的預設組態（所附的每個實例都是 `false`） | `true`、`false` |
 | `use_ntrip` | `true` | 取得 RTK 修正資料的 NTRIP 用戶端；只在 GNSS 開啟且使用 `ublox` 時執行 |
 | `enable_zed_object_detection` | `""`（感測器組合） | `true`、`false` |
 
@@ -136,7 +160,7 @@ play_launch resolve autosdv_launch autosdv.launch.yaml \
 
 ## 啟動範例
 
-| 用途 | 接在 `vehicle_id:=car_b` 之後的參數 |
+| 用途 | 接在 `vehicle_id:=my_car` 之後的參數 |
 |---------|--------------------------------------|
 | 戶外，使用 GNSS 與 RTK | `use_gnss:=true` |
 | 室內，使用以 GLIM 製作的地圖 | `map_path:=<map_dir> localization_preset:=indoor pose_source:=ndt use_ntrip:=false` |

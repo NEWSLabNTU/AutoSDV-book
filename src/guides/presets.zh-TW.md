@@ -12,7 +12,7 @@ Translation Metadata:
 
 ```bash
 # 融合預設組態，但不含交通號誌
-just launch "vehicle_id:=car_b perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"
+just launch "vehicle_id:=my_car perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"
 ```
 
 | 預設組態參數 | 預設值 | 檔案 |

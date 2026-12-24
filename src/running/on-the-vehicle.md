@@ -7,8 +7,8 @@ follow [Sensor Bring-up](../tutorial/08-bring-up-sensors.md) and
 ## Launch Command
 
 ```bash
-just launch vehicle_id:=car_b
-just launch "vehicle_id:=car_b pose_source:=ndt launch_perception:=false"
+just launch vehicle_id:=my_car
+just launch "vehicle_id:=my_car pose_source:=ndt launch_perception:=false"
 ```
 
 `vehicle_id` is required and has no default, because the cars differ in their stop PWM.
@@ -23,6 +23,37 @@ It adds `rviz:=false` when `$DISPLAY` is unset. The web UI, on port 8081, is rea
 from the network. `play_launch` takes the same arguments as `ros2 launch`; see
 [play_launch](../tutorial/06-play-launch.md).
 
+## Vehicle Instances
+
+`vehicle_id` names a folder, `individual_params/config/<vehicle_id>/`, in the
+`individual_params` package ([`src/param/autoware_individual_params`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config)).
+The folder holds the values measured on one physical car:
+
+| File | Contents |
+|------|----------|
+| `autosdv_vehicle/actuator.param.yaml` | ESC neutral (stop) and brake PWM, servo centre and ends, steering ratio |
+| `autosdv_vehicle/speed_controller.param.yaml` | the car's tuning of the speed controller; empty until tuned |
+| `autosdv_sensor_kit/` | sensor calibration (`sensor_kit_calibration.yaml`) and IMU bias (`imu_corrector.param.yaml`) |
+| `autosdv.preset.yaml` | defaults for `sensor_model`, `vehicle_model`, `sensor_suite` and `use_gnss` |
+
+The repository ships example instances for its own cars, plus `sim`, the simulated
+nominal car (the nominal `actuator.yaml` values, never a physical car). To add your car,
+copy `sim` to a new name, edit the files, and rebuild the package:
+
+```bash
+cd src/param/autoware_individual_params/individual_params/config
+cp -r sim my_car
+# edit my_car/autosdv.preset.yaml, my_car/autosdv_vehicle/actuator.param.yaml, ...
+cd -
+colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release \
+  --packages-select individual_params     # or: just build
+```
+
+The tools that take `--vehicle-id` read the same folders, so a new instance needs no other
+registration; the PWM and calibration tools (`keyboard_pwm_control.py`, the steering and
+motor fits) list the folders in `--help` and refuse an unknown name. Another fleet keeps its cars in its own `individual_params`
+package (same package name, its own repository), not in ours.
+
 ## Argument Syntax
 
 - `name:=value`, in any order; booleans are lowercase `true` and `false`.
@@ -33,7 +64,7 @@ To resolve a set of arguments without starting any node:
 
 ```bash
 play_launch resolve autosdv_launch autosdv.launch.yaml \
-  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
+  vehicle_id:=my_car pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
 Which file wins when several define a setting: [Setting Resolution](../guides/customizing/settings.md).
@@ -46,7 +77,7 @@ Defaults are those of [`src/launcher/autosdv_launch/launch/autosdv.launch.yaml`]
 
 | Argument | Default | Meaning |
 |----------|---------|---------|
-| `vehicle_id` | *(required)* | `car_a`, `car_b` or `car_c`: the car's folder in [`individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config) |
+| `vehicle_id` | *(required)* | the car's folder in [`individual_params/config/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config); see [Vehicle Instances](#vehicle-instances) |
 | `vehicle_model` | `autosdv_vehicle` | Vehicle description package prefix; also selects the planning values (`autosdv_vehicle` carries the small-car ones) |
 | `sensor_model` | `autosdv_sensor_kit` | Sensor kit description package prefix |
 
@@ -62,7 +93,7 @@ The car's `autosdv.preset.yaml` sets the defaults of `sensor_model`, `vehicle_mo
 | `camera_model` | `""` (suite) | `zedxm`, `usb`, `none` |
 | `imu_source` | `""` (suite) | `zed`; see [IMU Sensors](../guides/sensor-integration/imu.md) |
 | `gnss_receiver` | `""` (suite) | `ublox`, `septentrio`, `garmin` |
-| `use_gnss` | the car's preset (`false` on all three cars) | `true`, `false` |
+| `use_gnss` | the car's preset (`false` in every shipped instance) | `true`, `false` |
 | `use_ntrip` | `true` | NTRIP client for RTK corrections; runs only with GNSS on and `ublox` |
 | `enable_zed_object_detection` | `""` (suite) | `true`, `false` |
 
@@ -139,7 +170,7 @@ Each defaults to `true`.
 
 ## Example Launches
 
-| Purpose | Arguments, after `vehicle_id:=car_b` |
+| Purpose | Arguments, after `vehicle_id:=my_car` |
 |---------|--------------------------------------|
 | Outdoors with GNSS and RTK | `use_gnss:=true` |
 | Indoors on a map made with GLIM | `map_path:=<map_dir> localization_preset:=indoor pose_source:=ndt use_ntrip:=false` |

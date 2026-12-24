@@ -1,6 +1,6 @@
 # Launch Files and Configuration
 
-`just launch vehicle_id:=car_b` starts the whole driving system from one entry launch
+`just launch vehicle_id:=my_car` starts the whole driving system from one entry launch
 file, a launch file per Autoware component, and settings in four places of the
 repository. This page maps those files. It assumes the ROS 2 launch basics:
 [Launch](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html),
@@ -46,7 +46,7 @@ arguments ([why play_launch](../tutorial/06-play-launch.md)).
    system monitor.
 
 The command line wins over the car's preset and every file:
-`just launch "vehicle_id:=car_b pose_source:=ndt"`.
+`just launch "vehicle_id:=my_car pose_source:=ndt"`.
 
 ## Component Launch Files
 
@@ -93,7 +93,7 @@ Do not guess which file or value won; resolve the launch without running it:
 
 ```bash
 play_launch resolve autosdv_launch autosdv.launch.yaml \
-  vehicle_id:=car_b pose_source:=mcl -o ./tmp/resolved.yaml
+  vehicle_id:=my_car pose_source:=mcl -o ./tmp/resolved.yaml
 ```
 
 The output lists every node and the parameter files it would get.

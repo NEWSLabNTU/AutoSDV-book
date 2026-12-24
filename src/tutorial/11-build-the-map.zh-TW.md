@@ -41,7 +41,7 @@ just --list map
 | 複本中的 `rosbags/` | 錄製資料，以及放在每份錄製旁邊的 GLIM 輸出。Git 會忽略它 |
 | **地圖資料夾** | 你完成的地圖：`pointcloud_map.pcd`、`lanelet2_map.osm`、`map_projector_info.yaml`。放在哪裡都可以；本教學使用 `$HOME/maps/corridor` |
 
-指令中寫的是 `car_b`；請換成你自己的實例（它會選擇該車的感測器與校正）。
+指令中寫的是 `my_car`：請換成你這台車的實例資料夾（它會選擇該車的感測器與校正）；請見[感測器啟動](08-bring-up-sensors.md)或[在車上執行](../running/on-the-vehicle.md)。
 
 ## 步驟 0：迴路與起始標記
 
@@ -60,7 +60,7 @@ just --list map
 2. **終端機 1：感測器**（LiDAR、ZED 的 IMU、輪速、座標轉換）。沒有東西會驅動馬達；你用遙控器操控。
 
     ```bash
-    just map stack car_b
+    just map stack my_car
     ```
 
     當 LiDAR 主題讀到約 10 Hz 時，感測器就已就緒：Robin-W 用 `ros2 topic hz /sensing/lidar/iv_points`，VLP-16 則用 `/sensing/lidar/velodyne_points`。
@@ -68,7 +68,7 @@ just --list map
 3. **終端機 2：錄製，車子仍停在標記上。** bag 會寫到 `rosbags/map_<date>_<time>`。
 
     ```bash
-    just map record --vehicle-id car_b
+    just map record --vehicle-id my_car
     ```
 
 4. **行駛：**

@@ -64,7 +64,7 @@ autosdv.launch.yaml
 
 另有兩個地方，各自存放一種數值：
 
-- **各車數值：**`vehicle_id:=car_b` 選定 [`src/param/autoware_individual_params/individual_params/config/car_b/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config/car_b)：校正、致動器的 PWM 點、速度控制器與預設組態。只有在有量測依據時才更改它。
+- **各車數值：**`vehicle_id:=my_car` 選定 [`src/param/autoware_individual_params/individual_params/config/my_car/`](https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config)：校正、致動器的 PWM 點、速度控制器與預設組態（參閱[車輛實例](../../running/on-the-vehicle.md#車輛實例)）。只有在有量測依據時才更改它。
 - **車輛幾何：**`autosdv_vehicle_description/config/` 中的 `vehicle_info.param.yaml`，由規劃、控制與致動器讀取。
 
 ### 優先順序
@@ -124,7 +124,7 @@ autosdv.launch.yaml
 
 ```bash
 play_launch dump -o tmp/dump.yaml launch autosdv_launch autosdv.launch.yaml \
-    vehicle_id:=car_b map_path:=$PWD/data/COSS-map-planning \
+    vehicle_id:=my_car map_path:=$PWD/data/COSS-map-planning \
     localization_preset:=indoor pose_source:=ndt use_ntrip:=false rviz:=false
 
 node=/localization/pose_estimator/ndt_scan_matcher

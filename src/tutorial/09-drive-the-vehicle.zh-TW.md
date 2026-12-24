@@ -33,7 +33,7 @@ Autoware 的控制器終止於 `/control/command/control_cmd`：一個目標速�
 | `actuator.param.yaml` | ESC 的 PWM 點、伺服的中心與兩端、轉向比例與死區 |
 | `speed_controller.param.yaml` | 該車對 `AckermannSpeedPID` 的調校：增益、`esc_deadzone_compensation`、`drive_floor_pwm` |
 
-實例有 `car_a`、`car_b`、`car_c` 與 `sim`（模擬的標稱車）。每個會駕駛車輛的啟動都要帶 `vehicle_id:=<car>`，沒有預設值：各車停止的計數不同（A 380、B 390、C 385），用錯檔案會讓車子開動而不是停下。
+你的車的資料夾，就是你在[教學 8](08-bring-up-sensors.md#步驟-2各車的感測器設定)建立的實例，本章稱為 `my_car`；`sim` 是它複製來源的模擬標稱車。每個會駕駛車輛的啟動都要帶 `vehicle_id:=my_car`，沒有預設值：各車停止的計數不同（量測過的空檔從 380 到 390 都有），用錯檔案會讓車子開動而不是停下。
 
 !!! danger "馬達轉動之前"
     - 每次通電測試都要有第二個人拿著 **遙控器**，並能立刻切斷油門。
@@ -58,12 +58,12 @@ ESC 不是線性的。從靜止開始，在命令到達 **前進啟動** 之前�
 
 ![模擬車的 PWM 數線](../figures/labs/lab2/pwm-line.webp)
 
-*模擬車（`sim`）的 PWM 數線：空檔 370，靜止區間 365-375，從靜止開始的前進啟動 376，移動中的前進維持 375，更低則煞車。真實車輛有相同的標記，但位於它自己的計數：car C 在 380 到 390 之間靜止，在 400 啟動，並在高於 390 時維持。*
+*模擬車（`sim`）的 PWM 數線：空檔 370，靜止區間 365-375，從靜止開始的前進啟動 376，移動中的前進維持 375，更低則煞車。真實車輛有相同的標記，但位於它自己的計數：本章的範例車在 380 到 390 之間靜止，在 400 啟動，並在高於 390 時維持。*
 
 把車放在支架上，停止堆疊，直接驅動 PCA9685：
 
 ```bash
-python3 scripts/control/keyboard_pwm_control.py --vehicle-id car_c --motor-step 1
+python3 scripts/control/keyboard_pwm_control.py --vehicle-id my_car --motor-step 1
 #   w / s：馬達加 / 減一個計數            q：停止（先煞車，再空檔）
 #   a / d：轉向加 / 減                    e：轉向置中       h：說明
 ```
@@ -75,9 +75,9 @@ python3 scripts/control/keyboard_pwm_control.py --vehicle-id car_c --motor-step 
 3. 車輪在約 $n + 15$ 轉動時，依序降到 $n - 3$、$n - 5$、$n - 8$，每次嘗試之間都回到 $n + 15$。低於煞車點時車輪會急停；在煞車點及以上則會滑行。請保持在空檔的 10 個計數以內。
 4. 從靜止開始，在 $n$ 時不應有東西會動。如果車輪緩慢轉動，請用 `--stop` 嘗試另一個空檔值，它只在這次執行中覆寫檔案。
 
-死區是從前進維持到前進啟動（car C 為 391-399）。在地面上車子需要的計數比在支架上多幾個，所以步驟 6 在地面上調校。
+死區是從前進維持到前進啟動（範例車為 391-399）。在地面上車子需要的計數比在支架上多幾個，所以步驟 6 在地面上調校。
 
-倒車門檻（`reverse_stop_pwm`、`reverse_start_pwm`、`reverse_arm_pwm`）需要用到本章禁止的備妥動作；car A、B 與 C 已經有這些值，新車則保持為 0（未量測）。設定之後，致動器會拒絕可能備妥倒車的 `brake_pwm`，而且絕不會在未被要求時讓車子倒退。
+倒車門檻（`reverse_stop_pwm`、`reverse_start_pwm`、`reverse_arm_pwm`）需要用到本章禁止的備妥動作。從 `sim` 複製來的實例帶有模擬 ESC 的數值，並不適用於真實的 ESC：在量測之前請設為 0（未量測）。設定之後，致動器會拒絕可能備妥倒車的 `brake_pwm`，而且絕不會在未被要求時讓車子倒退。
 
 ## 步驟 3：轉向校正
 
@@ -88,9 +88,9 @@ python3 scripts/control/keyboard_pwm_control.py --vehicle-id car_c --motor-step 
 | 中心 | 前輪指向正前方時的計數（`e` 會回到它） | `init_steer` |
 | 兩端 | 逐步按 `a` 與 `d`，直到車輪不再繼續轉：即兩側的極限位置 | `min_steer`、`max_steer` |
 | 方向 | **較高** 的計數讓車子右轉還是左轉 | `tire_angle_to_steer_ratio` 的正負號 |
-| 死區 | 中心附近車輪不會動的計數範圍（如果有的話；car C 約 13） | `steer_deadband` |
+| 死區 | 中心附近車輪不會動的計數範圍（如果有的話；範例車約 13） | `steer_deadband` |
 
-**各車的方向不同**；已知的「轉向相反」問題就是這個正負號。Autoware 的輪胎角度以 **左** 為正。在 car A 與 B 上，較高的計數會右轉，所以比例為負；在 car C 上會左轉，所以比例為正。請相信車輪，而不是工具的 `a`/`d` 標示。
+**各車的方向不同**；已知的「轉向相反」問題就是這個正負號。Autoware 的輪胎角度以 **左** 為正。較高的計數若是右轉，比例為負；若是左轉，比例為正。兩種情況都有。請相信車輪，而不是工具的 `a`/`d` 標示。
 
 **比例需要在地面上繞圈來量測。** 預設值 -1000 計數/rad 在 50 個計數的範圍下，於 0.05 rad（約 3°）就到達極限位置，所以每個更大的命令都是打到底。請量測它：
 
@@ -104,16 +104,16 @@ $$
 \text{ratio} = \pm\frac{k}{\bar\delta}
 $$
 
-正負號取自方向一列。car A 在 95 個計數時繞出 $R = 0.815$ m：$\bar\delta = 0.381$ rad，比例為 $-249$。
+正負號取自方向一列。一台 VLP-16 車在 95 個計數時繞出 $R = 0.815$ m：$\bar\delta = 0.381$ rad，比例為 $-249$。
 
 **不要更動** [`src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml`](https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/vehicle_info.param.yaml) 中的 `wheel_base`、`wheel_tread` 與 `max_steer_angle`（0.349 rad）：它們由所有車輛共用，規劃器依它們決定軌跡尺寸，致動器也從那裡讀取。不要把它們複製到各車的檔案中。
 
 ## 步驟 4：各車參數檔
 
-把你量測到的值放進該車的 `actuator.param.yaml`。以下是 car C 的，經過節錄：
+把你量測到的值放進該車的 `actuator.param.yaml`。以下是範例車的，經過節錄：
 
 ```yaml
-# individual_params/config/car_c/autosdv_vehicle/actuator.param.yaml
+# individual_params/config/my_car/autosdv_vehicle/actuator.param.yaml
 /**:
   ros__parameters:
     init_pwm: 385            # 空檔，靜止區間 380..390 的中間
@@ -127,19 +127,19 @@ $$
     min_steer: 320
     max_steer: 480
     steer_deadband: 13
-    tire_angle_to_steer_ratio: 132.0   # 暫定：尚未在 car C 上量測
+    tire_angle_to_steer_ratio: 132.0   # 暫定：尚未量測
 ```
 
 在每個值旁邊註明它是何時、如何量測的，讓下一個人知道哪些數字可以信任。沒有量測的值不要寫進檔案（ESC 門檻則保持為 0），這樣就會套用預設值。
 
-若是 **新車**，請複製一個實例目錄（從 `config/car_c` 到 `config/car_d`），替換其中的值，並執行 `just build` 安裝新檔案。編輯既有檔案只需重新啟動讀取它的程式（工作空間使用 `--symlink-install`）。
+**新的實例**（如[教學 8](08-bring-up-sensors.md#步驟-2各車的感測器設定)那樣從 `sim` 複製）需要執行 `just build` 安裝它的檔案。編輯既有檔案只需重新啟動讀取它的程式（工作空間使用 `--symlink-install`）。
 
 ## 步驟 5：手動駕駛
 
 現在透過車輛介面駕駛。把車放在前方有空間的地面上，手持遙控器，並在不啟動 Autoware 的情況下啟動車輛介面：
 
 ```bash
-just control basic vehicle_id:=car_c     # 終端機 1：致動器、velocity_report、檔位管理器、提供 IMU 的 ZED
+just control basic vehicle_id:=my_car    # 終端機 1：致動器、velocity_report、檔位管理器、提供 IMU 的 ZED
 just tool controller                     # 終端機 2：鍵盤視窗（需要顯示器）
 ```
 
@@ -180,8 +180,8 @@ $$
 這項測試只執行 `velocity_report` 與致動器，載入方式與堆疊相同，並代替 Autoware 把一段速度曲線發佈到 `/control/command/control_cmd`。停止堆疊，把車放在前方有 3 m 淨空的地面上，手持遙控器：
 
 ```bash
-scripts/testing/speed_control/run_trial.sh car_c base                     # 該車目前的調校
-scripts/testing/speed_control/run_trial.sh car_c kp8 -p kp_speed:=8.0 -p ki_speed:=4.0
+scripts/testing/speed_control/run_trial.sh my_car base                    # 該車目前的調校
+scripts/testing/speed_control/run_trial.sh my_car kp8 -p kp_speed:=8.0 -p ki_speed:=4.0
 ```
 
 `--` 之前的引數會覆寫致動器參數，不必編輯檔案；`--` 之後的則交給 `step_test.py`（`--help` 會列出它們）。預設的速度曲線是停止 2 s、以 0.3 m/s 行駛 3 s、以 0.5 m/s 行駛 3 s、停止 3 s。它的防護如下：
@@ -195,10 +195,10 @@ scripts/testing/speed_control/run_trial.sh car_c kp8 -p kp_speed:=8.0 -p ki_spee
 | 失去速度訊號 | 0.5 s 沒有回報 |
 | 執行時間 | 20 s；整個測試在 30 s 時會被強制終止 |
 
-它會拒絕沒有量測 `forward_start_pwm` 的車。若要以更接近後續章節的速度測試，請像規劃器那樣以斜坡加速，並給予更多空間與 PWM（以下為 car C 的數值）：
+它會拒絕沒有量測 `forward_start_pwm` 的車。若要以更接近後續章節的速度測試，請像規劃器那樣以斜坡加速，並給予更多空間與 PWM（以下為範例車的數值）：
 
 ```bash
-MAX_PWM=415 scripts/testing/speed_control/run_trial.sh car_c ramp08 -- \
+MAX_PWM=415 scripts/testing/speed_control/run_trial.sh my_car ramp08 -- \
     --profile 0:1,0.8:4,0:3 --ramp 0.5 --max-distance 5.0
 ```
 
@@ -229,10 +229,10 @@ MAX_PWM=415 scripts/testing/speed_control/run_trial.sh car_c ramp08 -- \
 
 ### 調校結果儲存
 
-把調校結果寫入該車的檔案。以下是 car C 的：
+把調校結果寫入該車的檔案。以下是範例車的：
 
 ```yaml
-# individual_params/config/car_c/autosdv_vehicle/speed_controller.param.yaml
+# individual_params/config/my_car/autosdv_vehicle/speed_controller.param.yaml
 /**:
   ros__parameters:
     kp_speed: 12.0
@@ -241,14 +241,14 @@ MAX_PWM=415 scripts/testing/speed_control/run_trial.sh car_c ramp08 -- \
     drive_floor_pwm: 397      # 介於 forward_hold_pwm (390) .. forward_start_pwm (400) 之間
 ```
 
-空的檔案（`ros__parameters: {}`，car A 與 B 隨附的就是如此）表示採用 `actuator.yaml` 中的預設值：`kp_speed` 12.0、`ki_speed` 10.0、`kd_speed` 0.001、`integral_limit` 50、`enable_conditional_integration` true、`derivative_filter_alpha` 0.15，沒有補償。
+空的檔案（`ros__parameters: {}`，`sim` 隨附的就是如此）表示採用 `actuator.yaml` 中的預設值：`kp_speed` 12.0、`ki_speed` 10.0、`kd_speed` 0.001、`integral_limit` 50、`enable_conditional_integration` true、`derivative_filter_alpha` 0.15，沒有補償。
 
 ## 步驟 7：完整堆疊驗證
 
 `just launch` 透過 `autosdv_vehicle_launch/launch/vehicle_interface.launch.xml`，以和步階測試相同的順序載入該車的兩個檔案。確認一下：
 
 ```bash
-just launch vehicle_id:=car_c                              # 終端機 1
+just launch vehicle_id:=my_car                             # 終端機 1
 ros2 param get /autosdv/actuator_node kp_speed             # 終端機 2：你的值
 ros2 param get /autosdv/actuator_node esc_deadzone_compensation
 ```
@@ -260,7 +260,7 @@ ros2 param get /autosdv/actuator_node esc_deadzone_compensation
 | 症狀 | 原因或處理方式 |
 |---|---|
 | `hall_edges.py` 什麼都沒計到 | 車子在支架上（車輪下垂而遠離感測器），或訊號沒有到達腳位 16 |
-| 致動器拒絕啟動，並提到 `vehicle_id` | 在車上的每次啟動都需要 `vehicle_id:=car_x`；沒有預設值 |
+| 致動器拒絕啟動，並提到 `vehicle_id` | 在車上的每次啟動都需要 `vehicle_id:=my_car`（你的實例）；沒有預設值 |
 | 致動器拒絕該組設定，並提到 `brake_pwm` 或 `init_pwm` | 設定了倒車門檻時，煞車必須保持高於 `reverse_arm_pwm`，空檔則必須在 `reverse_stop_pwm..forward_start_pwm - 1` 之內 |
 | 致動器拒絕 `esc_deadzone_compensation` | `forward_hold_pwm` 沒有量測，或 `drive_floor_pwm` 在死區之外 |
 | 車子在空檔時緩慢移動 | `init_pwm` 在靜止區間之外；重新量測（步驟 2） |

@@ -6,13 +6,13 @@ frame sits where the sensor really is. The powertrain stays switched off through
 
 | | |
 |---|---|
-| **You need** | an AutoSDV car with a charged computer battery (car A: VLP-16 and ZED X Mini; car B or C: Robin-W and ZED X Mini), a stand or box that lifts the wheels off the floor, a laptop that can join the car's Wi-Fi |
+| **You need** | an AutoSDV car with a charged computer battery (a VLP-16 or Robin-W LiDAR, and a ZED X Mini), a stand or box that lifts the wheels off the floor, a laptop that can join the car's Wi-Fi |
 | **Time** | about an hour |
 | **Builds on** | [play_launch](06-play-launch.md), [ROS 2 Nodes, Topics and Launch](07-ros2-instrumenting-a-drive.md), [Runtime Inspection](../concepts/inspecting.md) |
 
-![Car A, with a Velodyne VLP-16 on its top mount](../figures/vehicles/car-a/front-three-quarter.webp)
+![An AutoSDV car with a Velodyne VLP-16 on its top mount](../figures/vehicles/car-a/front-three-quarter.webp)
 
-*Car A, which carries a Velodyne VLP-16 on its top mount.*
+*An AutoSDV car carrying a Velodyne VLP-16 on its top mount.*
 
 ## Sensor Kit
 
@@ -49,24 +49,44 @@ pinned to its loopback interface, so RViz on your laptop sees no topics.
 
 ## Step 2: Per-Car Sensor Configuration
 
-`vehicle_id` selects a folder of per-car files in
-`src/param/autoware_individual_params/individual_params/config/<vehicle_id>/`. Its
-`autosdv.preset.yaml` chooses the sensor suite, and the suite chooses each sensor:
+Every launch on the car takes a `vehicle_id`, which names the car's **instance**: a
+folder of its own values in
+`src/param/autoware_individual_params/individual_params/config/<vehicle_id>/` (the
+`individual_params` package). It is required and has no default, because cars differ in
+their stop PWM and the wrong value drives the car instead of stopping it.
 
-| `vehicle_id` | `sensor_suite` | LiDAR | camera | IMU | GNSS |
-|---|---|---|---|---|---|
-| `car_a` | `vlp16_zed` | `vlp16` | `zedxm` | the ZED's | off |
-| `car_b` | `robin_zed` | `robin-w` | `zedxm` | the ZED's | off |
-| `car_c` | `robin_zed` | `robin-w` | `zedxm` | the ZED's | off |
+Create yours by copying `sim`, the simulated nominal car, to a new name, then rebuild the
+package so the launch files and tools find it:
 
-Two more files in that folder matter here:
+```bash
+cd ~/AutoSDV/src/param/autoware_individual_params/individual_params/config
+cp -r sim my_car
+cd ~/AutoSDV
+colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release \
+  --packages-select individual_params
+```
 
+`just build` works too. Tools that take `--vehicle-id` list the installed folders, so
+`my_car` appears among their choices after the build. The files in it:
+
+- `autosdv.preset.yaml`: the sensor suite (below) and `use_gnss`
+- `autosdv_vehicle/actuator.param.yaml`: the stop PWM and the other values
+  [chapter 9](09-drive-the-vehicle.md) measures; `sim`'s are nominal placeholders
 - `autosdv_sensor_kit/sensors_calibration.yaml`: `base_link` to `sensor_kit_base_link`
 - `autosdv_sensor_kit/sensor_kit_calibration.yaml`: `sensor_kit_base_link` to each
   sensor frame (`vlp16`, `robin_w`, `zedxm_camera_link`, ...)
 
-Read the header comment of your car's second file: it says which entries were measured
-on that car and which were copied from the kit default.
+Replace the header comments copied from `sim` as you edit: each file's header should say
+which entries were measured on your car and which are still the kit default. The suite
+chooses each sensor:
+
+| `sensor_suite` | LiDAR | camera | IMU | GNSS |
+|---|---|---|---|---|
+| `vlp16_zed` | `vlp16` | `zedxm` | the ZED's | off |
+| `robin_zed` | `robin-w` | `zedxm` | the ZED's | off |
+
+`sim` starts with `robin_zed`; set `vlp16_zed` for a VLP-16 car.
+[On the Vehicle](../running/on-the-vehicle.md) covers instances in full.
 
 ## Step 3: Sensors-Only Launch
 
@@ -74,13 +94,13 @@ Bring up sensing and the vehicle description (which publishes `/tf_static`), wit
 everything else off:
 
 ```bash
-just launch "vehicle_id:=car_b launch_system:=false launch_map:=false \
+just launch "vehicle_id:=my_car launch_system:=false launch_map:=false \
   launch_localization:=false launch_perception:=false launch_planning:=false \
   launch_control:=false launch_system_monitor:=false"
 ```
 
-Replace `car_b` with your car. `vehicle_id` is required and has no default, because the
-cars differ in their stop PWM. Everything goes inside **one quoted string**. This starts:
+`my_car` is the instance from Step 2. Everything goes inside **one quoted string**. This
+starts:
 
 - **sensing**: the LiDAR driver, the ZED, `imu_corrector`, and the passthrough that moves
   the LiDAR cloud into `base_link`.
@@ -99,9 +119,8 @@ Override a single sensor when the car's hardware differs from its preset, for ex
 
 ??? note "The ZED's object detection is on for `robin_zed`"
 
-    The `robin_zed` suite (cars B and C) turns on the ZED's object detection, which loads
-    a model and publishes the image at 15 Hz. With `vlp16_zed` (car A) the image follows
-    the camera's 30 Hz. Add `enable_zed_object_detection:=false` for a lighter run.
+    The `robin_zed` suite turns on the ZED's object detection, which loads a model and
+    publishes the image at 15 Hz. With `vlp16_zed` the image follows the camera's 30 Hz. Add `enable_zed_object_detection:=false` for a lighter run.
 
 ## Step 4: Topic, Rate and Frame Checks
 
@@ -148,8 +167,8 @@ The robot description publishes one static transform per sensor from your car's
 `sensor_kit_calibration.yaml`. Check each frame from Step 4:
 
 ```bash
-ros2 run tf2_ros tf2_echo base_link robin_w             # car B or C
-ros2 run tf2_ros tf2_echo base_link vlp16               # car A
+ros2 run tf2_ros tf2_echo base_link robin_w             # Robin-W car
+ros2 run tf2_ros tf2_echo base_link vlp16               # VLP-16 car
 ros2 run tf2_ros tf2_echo base_link zedxm_camera_link
 ros2 run tf2_ros tf2_echo base_link zedxm_imu_link
 ```
@@ -167,9 +186,10 @@ cd ~/AutoSDV/tmp && ros2 run tf2_tools view_frames      # writes frames_<date>.p
   degrees points here first.
 - **The ZED's IMU frame comes from the ZED driver** on `/tf`, not from the YAML. Without
   it, `imu_corrector` drops every IMU message.
-- **Some poses are placeholders.** On cars B and C the LiDAR sits at
-  `sensor_kit_base_link`'s origin with only its rotation right. Treat any entry the
-  header comment calls unmeasured as approximate; chapter 10 measures the camera.
+- **Some poses are placeholders.** In the kit default, which `sim` and so your copy
+  start from, each LiDAR sits at `sensor_kit_base_link`'s origin with only its rotation
+  right. Treat any entry the header comment calls unmeasured as approximate; chapter 10
+  measures the camera.
 
 ## Step 6: RViz Visualization
 
@@ -213,7 +233,8 @@ backwards also reads positive. Wheel size and magnet count are in the vehicle in
 ## Step 8: Sensor Recording
 
 Record ten to twenty seconds while you walk around the car, naming exactly the topics you
-checked (replace the LiDAR topic for car A):
+checked (on a VLP-16 car, replace `/sensing/lidar/iv_points` with
+`/sensing/lidar/velodyne_points`):
 
 ```bash
 mkdir -p ~/AutoSDV/rosbags
@@ -255,7 +276,7 @@ Switch the upper battery off before removing it.
 
 | symptom | cause | fix |
 |---|---|---|
-| the launch fails with an error naming `vehicle_id` | the argument is required | add `vehicle_id:=car_a`, `car_b` or `car_c` inside the quoted string |
+| the launch fails with an error naming `vehicle_id` | the argument is required | add `vehicle_id:=my_car` (your instance, Step 2) inside the quoted string |
 | the launch runs with defaults, ignoring your arguments | written as `just launch ARGS="..."` | write `just launch "..."`; the recipe refuses the `ARGS=` spelling |
 | a second terminal sees no topics | different middleware or `ROS_DOMAIN_ID` from the launch terminal | open it the same way as the first (`cd ~/AutoSDV`), then `ros2 topic list` again |
 | no `/sensing/lidar/iv_points` (Robin-W) | the LiDAR is not reachable | `ping 172.168.1.10`; check the Ethernet cable and the computer's address on that link; read the driver's log in the web UI |

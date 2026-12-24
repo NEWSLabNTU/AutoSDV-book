@@ -58,7 +58,7 @@ LiDAR 開機約 2.5 分鐘後同步。它自己的 PTP 設定，以及一直無�
 
 驅動程式不會設定感測器（`setup_sensor: false`）：請自行把感測器設定為送資料到這台電腦。
 
-`calibration_file` 是 `VLP16_hires.yaml`：car A 上的是 **Hi-Res** 型號，16 道雷射涵蓋 ±10°。標準 VLP-16 涵蓋 ±15°，需要 `VLP16.yaml`；用錯檔案會讓每個仰角偏差三分之一以上。
+`calibration_file` 是 `VLP16_hires.yaml`，對應 **Hi-Res** 型號：16 道雷射涵蓋 ±10°。標準 VLP-16 涵蓋 ±15°，需要 `VLP16.yaml`；用錯檔案會讓每個仰角偏差三分之一以上。
 
 ## Velodyne VLP-32C
 
@@ -125,7 +125,7 @@ ros2 launch nebula_ros velodyne_launch_all_hw.xml sensor_model:=VLP16 \
 | `localization_pointcloud_backend` | `cpu` | NDT 輸入鏈：裁切盒、體素網格、隨機降採樣 |
 
 ```bash
-just launch "vehicle_id:=car_b pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"
+just launch "vehicle_id:=my_car pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"
 ```
 
 - 去畸變需要每點時間，所以 `pointcloud_backend:=cuda` 可搭配 `robin-w`（參閱 [Robin-W 驅動程式](#robin-w-驅動程式)）、`vlp16` 與 `vlp32c`；使用 `cube1` 時，啟動會以錯誤中止。

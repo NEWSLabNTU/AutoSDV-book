@@ -22,16 +22,16 @@ committed to the repository. The 2.8 GB recording is not:
 just coss download-rosbag    # once
 ```
 
-It downloads a 1.6 GiB zip from the lab's Synology Drive with `synology-dl` (installed
+It downloads a 1.6 GiB zip from NEWSLab's Synology Drive with `synology-dl` (installed
 with `cargo install`, so [Rust](https://rustup.rs/) must be present), extracts
 `data/rosbags/outdoor_20251226_153115`, and verifies its SHA-256. It needs about
 4.4 GiB free while it works. Re-running only checks the checksum, so it is safe after
 an interrupted download. `just demo run` fetches it too, so you may already have it.
 
-!!! tip "Teaching a class"
+!!! tip "Setting up many machines"
 
-    Fifty people pulling 1.6 GiB from one NAS is the slowest part of a workshop. Copy
-    the extracted `data/rosbags/outdoor_20251226_153115` directory to each machine
+    Many machines pulling 1.6 GiB from one file server at once is slow. Copy the
+    extracted `data/rosbags/outdoor_20251226_153115` directory to each machine
     beforehand; the checksum check then makes `just coss download-rosbag` a no-op.
 
 ## Launch

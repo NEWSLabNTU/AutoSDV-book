@@ -15,7 +15,7 @@ is mostly about building and checking.
 A map directory is passed with `map_path`:
 
 ```bash
-just launch "vehicle_id:=car_b map_path:=data/my_site"
+just launch "vehicle_id:=my_car map_path:=data/my_site"
 ```
 
 ### Map Artefact Relationships
@@ -43,18 +43,17 @@ data/COSS-map-planning/
 `pointcloud_map.pcd` comes from driving the site with the LiDAR and IMU running and putting
 the recording through GLIM, a SLAM mapper that closes loops before it stacks the scans.
 [Tutorial 11](../tutorial/11-build-the-map.md) walks through one map; this section is the
-reference for its steps. They are set up for the VLP-16 (car A) and the Robin-W (cars B and
-C), with GLIM tuned for indoor sites at walking pace.
+reference for its steps. They are set up for the VLP-16 and the Robin-W, with GLIM tuned for indoor sites at walking pace.
 
 | Step | Command | Writes |
 |---|---|---|
-| sensors on, motor off | `just map stack car_b` | |
-| recording, in a second terminal | `just map record --vehicle-id car_b` | `rosbags/map_<date>_<time>` |
+| sensors on, motor off | `just map stack my_car` | |
+| recording, in a second terminal | `just map record --vehicle-id my_car` | `rosbags/map_<date>_<time>` |
 | point cloud | `just map glim <bag>` | `<bag>_glim/raw_map.pcd` |
 | map directory | `just map downsample <cloud> <map_dir> --voxel 0.1` | `pointcloud_map.pcd`, `map_projector_info.yaml` |
 | lanes | [Vector Map Builder](../tutorial/vector-map-builder.md), in a browser | `lanelet2_map.osm` |
 | lane check | `just map check-lanelet <map_dir>` | |
-| replay against the map | `just map replay car_b <map_dir> <bag>` | a localization report |
+| replay against the map | `just map replay my_car <map_dir> <bag>` | a localization report |
 
 ### Drive Recording
 
@@ -70,7 +69,7 @@ C), with GLIM tuned for indoor sites at walking pace.
 
 Ctrl-C ends the recording and checks it; read the result before leaving the site.
 `just map check-bag <bag>` repeats the check. A general recording works too: `just bag
-record` keeps the same topics, and `just bag map car_b` runs GLIM on the newest one.
+record` keeps the same topics, and `just bag map my_car` runs GLIM on the newest one.
 
 !!! warning "Robin-W clock"
 
@@ -174,7 +173,7 @@ confidently, off by a constant offset. `--grid-yaml NAME` checks a grid other th
 The best test of a map is to localize on it, without the car:
 
 ```bash
-just map replay car_b data/my_site rosbags/map_20261221_101500
+just map replay my_car data/my_site rosbags/map_20261221_101500
 ```
 
 The recipe starts the logging simulation on the map with the indoor localization preset

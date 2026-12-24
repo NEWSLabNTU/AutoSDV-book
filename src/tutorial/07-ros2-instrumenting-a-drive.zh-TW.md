@@ -18,12 +18,12 @@ Translation Metadata:
 
 ## 系統總覽
 
-![播放中的 drive_bag 將 /localization/kinematic_state 與 /vehicle/status/velocity_status 送入 vehicle_monitor，後者向 dashboard 節點發佈 /lab0/distance、/lab0/max_speed 與 /lab0/seconds_over，並回應 ros2 service call 對 ~/reset 的呼叫](../figures/diagrams/ros2-monitor.webp)
+![播放中的 drive_bag 將 /localization/kinematic_state 與 /vehicle/status/velocity_status 送入 vehicle_monitor，後者向 dashboard 節點發佈 /drive_monitor/distance、/drive_monitor/max_speed 與 /drive_monitor/seconds_over，並回應 ros2 service call 對 ~/reset 的呼叫](../figures/diagrams/ros2-monitor.webp)
 
 | 節點 | 訂閱 | 發佈 |
 |---|---|---|
-| `vehicle_monitor` | `/localization/kinematic_state`（`nav_msgs/msg/Odometry`）、`/vehicle/status/velocity_status`（`autoware_vehicle_msgs/msg/VelocityReport`） | `/lab0/distance`、`/lab0/max_speed`、`/lab0/seconds_over`（皆為 `std_msgs/msg/Float32`） |
-| `dashboard` | 三個 `/lab0/...` 主題 | 終端機 |
+| `vehicle_monitor` | `/localization/kinematic_state`（`nav_msgs/msg/Odometry`）、`/vehicle/status/velocity_status`（`autoware_vehicle_msgs/msg/VelocityReport`） | `/drive_monitor/distance`、`/drive_monitor/max_speed`、`/drive_monitor/seconds_over`（皆為 `std_msgs/msg/Float32`） |
+| `dashboard` | 三個 `/drive_monitor/...` 主題 | 終端機 |
 
 | 參數（屬於 `vehicle_monitor`） | 型別 | 預設 | 意義 |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Translation Metadata:
 錄製檔會代替車輛：訂閱者無法分辨重播與車輛。依照[路徑規劃模擬](../tutorial/02-planning-simulation.md)啟動模擬器，設定姿態與目標，並在車輛行駛時執行：
 
 ```bash
-ros2 bag record -o ~/lab0/drive_bag \
+ros2 bag record -o ~/drive_monitor_ws/drive_bag \
     /localization/kinematic_state /vehicle/status/velocity_status
 ```
 
@@ -47,7 +47,7 @@ ros2 bag record -o ~/lab0/drive_bag \
 ## 步驟 1：Bag 檢視
 
 ```bash
-cd ~/lab0
+cd ~/drive_monitor_ws
 ros2 bag info drive_bag          # 時長、主題、訊息數；不發佈任何東西
 ros2 bag play drive_bag          # 以錄製時的頻率把訊息放回 ROS 圖上
 ```
@@ -73,25 +73,25 @@ ros2 interface show autoware_vehicle_msgs/msg/VelocityReport
 ## 步驟 2：套件設定
 
 ```bash
-mkdir -p ~/lab0/src && cd ~/lab0/src
-ros2 pkg create --build-type ament_python --license Apache-2.0 lab0_monitor \
+mkdir -p ~/drive_monitor_ws/src && cd ~/drive_monitor_ws/src
+ros2 pkg create --build-type ament_python --license Apache-2.0 drive_monitor \
   --dependencies rclpy nav_msgs autoware_vehicle_msgs std_msgs std_srvs
-cd lab0_monitor && mkdir -p launch config
+cd drive_monitor && mkdir -p launch config
 ```
 
 ```
-lab0_monitor/
+drive_monitor/
 ├── package.xml
-├── setup.py                 ← entry_points and data_files to edit
-├── lab0_monitor/            the Python module: the nodes are files in it
-│   ├── vehicle_monitor.py   ← to write
-│   ├── dashboard.py         ← to write
-│   └── sensor_echo.py       ← Step 7
-├── launch/lab0.launch.xml   ← to write
-└── config/params.yaml       ← to write
+├── setup.py                        ← entry_points and data_files to edit
+├── drive_monitor/                  the Python module: the nodes are files in it
+│   ├── vehicle_monitor.py          ← to write
+│   ├── dashboard.py                ← to write
+│   └── sensor_echo.py              ← Step 7
+├── launch/drive_monitor.launch.xml ← to write
+└── config/params.yaml              ← to write
 ```
 
-模組 `lab0_monitor/lab0_monitor/` 中的檔案在 `setup.py` 的 `entry_points` 底下宣告之前，**無法** 用 `ros2 run` 執行。要安裝 launch 與 config 目錄，在 `setup.py` 開頭加入 `import os` 與 `from glob import glob`，並在 `data_files` 加入：
+模組 `drive_monitor/drive_monitor/` 中的檔案在 `setup.py` 的 `entry_points` 底下宣告之前，**無法** 用 `ros2 run` 執行。要安裝 launch 與 config 目錄，在 `setup.py` 開頭加入 `import os` 與 `from glob import glob`，並在 `data_files` 加入：
 
 ```python
 (os.path.join('share', package_name, 'launch'), glob('launch/*.xml')),
@@ -99,10 +99,10 @@ lab0_monitor/
 ```
 
 ```bash
-cd ~/lab0
+cd ~/drive_monitor_ws
 colcon build --symlink-install
 source install/setup.bash
-ros2 pkg list | grep lab0_monitor
+ros2 pkg list | grep drive_monitor
 ```
 
 !!! tip "`source install/setup.bash` 只對單一終端機有效"
@@ -134,7 +134,7 @@ class VehicleMonitor(Node):
         self.declare_parameter('window_seconds', 30.0)
         rate = self.declare_parameter('publish_rate_hz', 2.0).value
 
-        self.pub_distance = self.create_publisher(Float32, '/lab0/distance', 10)
+        self.pub_distance = self.create_publisher(Float32, '/drive_monitor/distance', 10)
         # ... 另外兩個發佈者
         self.create_subscription(Odometry, '/localization/kinematic_state', self.on_odom, 10)
         # ... VelocityReport 的訂閱
@@ -166,7 +166,7 @@ def main():
 ```python
 entry_points={
     'console_scripts': [
-        'vehicle_monitor = lab0_monitor.vehicle_monitor:main',
+        'vehicle_monitor = drive_monitor.vehicle_monitor:main',
     ],
 },
 ```
@@ -174,9 +174,9 @@ entry_points={
 建置、啟動監控節點，然後在另一個終端機把 bag 播放 **一次**：
 
 ```bash
-ros2 run lab0_monitor vehicle_monitor --ros-args -p speed_threshold:=2.4
-ros2 bag play ~/lab0/drive_bag            # 終端機 2
-ros2 topic echo /lab0/distance            # 終端機 3
+ros2 run drive_monitor vehicle_monitor --ros-args -p speed_threshold:=2.4
+ros2 bag play ~/drive_monitor_ws/drive_bag   # 終端機 2
+ros2 topic echo /drive_monitor/distance      # 終端機 3
 ```
 
 bag 播放時距離會增加，播完就停止。每個數字都要在恰好播放一次之後讀取（播放兩次會回報兩倍的距離）。接著試試 `ros2 bag play drive_bag -r 5`：三個數字都不應改變。
@@ -194,7 +194,7 @@ ros2 service call /vehicle_monitor/reset std_srvs/srv/Trigger
 
 ## 步驟 5：儀表板、啟動檔與參數
 
-`dashboard.py` 訂閱三個 `/lab0/...` 主題，並以計時器重新繪製一張表，不做任何計算。它從 **自己的** `speed_threshold` 參數顯示門檻，因為節點只會讀取它自己宣告的參數。把它註冊在監測節點旁邊：`'dashboard = lab0_monitor.dashboard:main',`。播放一次結束時：
+`dashboard.py` 訂閱三個 `/drive_monitor/...` 主題，並以計時器重新繪製一張表，不做任何計算。它從 **自己的** `speed_threshold` 參數顯示門檻，因為節點只會讀取它自己宣告的參數。把它註冊在監測節點旁邊：`'dashboard = drive_monitor.dashboard:main',`。播放一次結束時：
 
 ```
   AutoSDV monitor           threshold 2.4 m/s
@@ -214,24 +214,24 @@ vehicle_monitor:
     publish_rate_hz: 2.0
 ```
 
-`launch/lab0.launch.xml` 會啟動兩個節點並載入該檔案：
+`launch/drive_monitor.launch.xml` 會啟動兩個節點並載入該檔案：
 
 ```xml
 <launch>
   <arg name="speed_threshold" default="2.4"/>
-  <node pkg="lab0_monitor" exec="vehicle_monitor" name="vehicle_monitor">
-    <param from="$(find-pkg-share lab0_monitor)/config/params.yaml"/>
+  <node pkg="drive_monitor" exec="vehicle_monitor" name="vehicle_monitor">
+    <param from="$(find-pkg-share drive_monitor)/config/params.yaml"/>
     <param name="speed_threshold" type="float" value="$(var speed_threshold)"/>
   </node>
-  <node pkg="lab0_monitor" exec="dashboard" name="dashboard" output="screen">
+  <node pkg="drive_monitor" exec="dashboard" name="dashboard" output="screen">
     <param name="speed_threshold" type="float" value="$(var speed_threshold)"/>
   </node>
 </launch>
 ```
 
 ```bash
-ros2 launch lab0_monitor lab0.launch.xml
-ros2 launch lab0_monitor lab0.launch.xml speed_threshold:=8.0
+ros2 launch drive_monitor drive_monitor.launch.xml
+ros2 launch drive_monitor drive_monitor.launch.xml speed_threshold:=8.0
 ```
 
 儀表板應該先回報 2.4，再回報 8.0。
@@ -247,16 +247,17 @@ ros2 launch lab0_monitor lab0.launch.xml speed_threshold:=8.0
 在那段行駛流經你的節點時，錄製你的節點所發佈的內容。使用三個終端機：
 
 ```bash
-ros2 launch lab0_monitor lab0.launch.xml                                     # 1
-ros2 bag record -o ~/lab0/monitor_bag /lab0/distance /lab0/max_speed /lab0/seconds_over   # 2，在 3 之前
-ros2 bag play ~/lab0/drive_bag -r 5                                          # 3
+ros2 launch drive_monitor drive_monitor.launch.xml   # 1
+ros2 bag record -o ~/drive_monitor_ws/monitor_bag \
+  /drive_monitor/distance /drive_monitor/max_speed /drive_monitor/seconds_over   # 2，在 3 之前
+ros2 bag play ~/drive_monitor_ws/drive_bag -r 5      # 3
 ```
 
 重播結束後停止錄製；`ros2 bag info monitor_bag` 應該顯示三個主題，且訊息數相同。停止 launch，把新的 bag 重播給單獨執行的儀表板：
 
 ```bash
-ros2 run lab0_monitor dashboard
-ros2 bag play ~/lab0/monitor_bag
+ros2 run drive_monitor dashboard
+ros2 bag play ~/drive_monitor_ws/monitor_bag
 ```
 
 數字會和先前一樣地填入，而此時沒有監控節點，也沒有車輛。對訂閱者來說，重播與即時的發佈者是同一回事，這就是為什麼你可以在桌前對著 bag 開發。
@@ -325,13 +326,13 @@ ros2 topic info -v /sensing/speed_raw     # 比較兩個端點的 QoS
 
 | 症狀 | 原因或處理方式 |
 |---|---|
-| `Package 'lab0_monitor' not found` | 這個終端機在建置之後沒有重新 source，或建置失敗 |
+| `Package 'drive_monitor' not found` | 這個終端機在建置之後沒有重新 source，或建置失敗 |
 | `ros2 run` 找不到執行檔 | 節點不在 `setup.py` 的 `entry_points` 底下，或新增檔案後沒有重新建置 |
 | 每項統計值都停在零 | 訂閱從未觸發：檢查主題名稱，再對兩端執行 `ros2 topic info -v` |
 | 距離大了許多倍 | 同時有兩個重播，或節點在兩次播放之間一直執行 |
 | `-r 5` 時 `seconds_over` 小五倍 | 用了系統時鐘而不是 `header.stamp` |
 | 距離太小，而且三項都差了相同的比例 | 統計值採用時間視窗，而不是累計 |
-| 名為 `lab0/distance` 的主題出現在節點的命名空間底下 | 少了開頭的斜線 |
+| 名為 `drive_monitor/distance` 的主題出現在節點的命名空間底下 | 少了開頭的斜線 |
 | 在 `ros2 launch` 下儀表板什麼都沒印出 | 缺少 `output="screen"` |
 | `ValueError: Got invalid type identifier 'double'` | 在 XML 中，double 要寫成 `type="float"` |
 | `speed_threshold:=8.0` 沒有效果 | `<param from=…>` 寫在覆寫項之後 |
