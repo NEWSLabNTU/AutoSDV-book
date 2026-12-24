@@ -11,7 +11,7 @@
         <link rel="prev" href="../../../guides/sensor-integration/gnss/">
       
       
-        <link rel="next" href="../../../guides/cuda-pipeline/">
+        <link rel="next" href="../../../guides/sensor-integration/troubleshooting/">
       
       
         
@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2601,49 +2629,10 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#selection-by-requirement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Selection by Requirement
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -3206,8 +3195,6 @@
       
         
       
-        
-      
     
     
     
@@ -3530,34 +3517,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3618,17 +3577,6 @@
     <span class="md-ellipsis">
       
         LiDAR Stack Support
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#selection-by-requirement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Selection by Requirement
       
     </span>
   </a>
@@ -3743,9 +3691,8 @@
 
 
 <div><h1 id="sensor-capability-matrix">Sensor Capability Matrix<a class="headerlink" href="#sensor-capability-matrix" title="Permanent link">#</a></h1>
-<p>The LiDAR models side by side: what each publishes, and which part of the stack can use it.
-Their configuration is in <a href="../../../guides/sensor-integration/lidar/">LiDAR Sensors</a>; the
-suites that select them are in
+<p>The LiDAR models side by side: what each publishes and which stack parts can use it.
+Configuration: <a href="../../../guides/sensor-integration/lidar/">LiDAR Sensors</a>; suites:
 <a href="../../../guides/sensor-integration/using-sensors/#sensor-suites">Using Sensors</a>.</p>
 <h2 id="lidar-hardware">LiDAR Hardware<a class="headerlink" href="#lidar-hardware" title="Permanent link">#</a></h2>
 <table>
@@ -3782,7 +3729,7 @@ suites that select them are in
 </tr>
 <tr>
 <td>Vertical field of view</td>
-<td>unverified: 25° or 70°</td>
+<td></td>
 <td>30°, or 20° for the Hi-Res version</td>
 <td>40°</td>
 <td>30°</td>
@@ -3803,10 +3750,8 @@ suites that select them are in
 </tr>
 </tbody>
 </table>
-<p>"As configured" is <code>max_range</code> in the parameter file, not a measured range; the other ranges
-and the Cube1's fields of view are vendor figures. The Robin-W's vertical field of
-view is discussed in
-<a href="../../../guides/sensor-integration/lidar/#vertical-field-of-view">LiDAR Sensors</a>.</p>
+<p>"As configured" is the parameter file's <code>max_range</code>, not a measurement; the other ranges and
+the Cube1's fields of view are vendor figures.</p>
 <h2 id="lidar-driver-output">LiDAR Driver Output<a class="headerlink" href="#lidar-driver-output" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3883,29 +3828,6 @@ view is discussed in
 <td>no</td>
 </tr>
 </tbody>
-</table>
-<h2 id="selection-by-requirement">Selection by Requirement<a class="headerlink" href="#selection-by-requirement" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>You need</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CUDA sensing and localization end to end</td>
-<td><code>robin-w</code>, <code>vlp16</code> or <code>vlp32c</code></td>
-</tr>
-<tr>
-<td>2-D MCL against an occupancy grid</td>
-<td><code>vlp16</code> or <code>vlp32c</code>, or a 2-D LiDAR</td>
-</tr>
-<tr>
-<td>a view all around, for mapping</td>
-<td><code>vlp16</code> or <code>vlp32c</code></td>
-</tr>
-</tbody>
 </table></div>
 
 
@@ -3959,13 +3881,13 @@ view is discussed in
         
         
           
-          <a href="../../../guides/cuda-pipeline/" class="md-footer__link md-footer__link--next" aria-label="Next: CUDA Point Cloud Pipeline">
+          <a href="../../../guides/sensor-integration/troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Sensor Troubleshooting">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                CUDA Point Cloud Pipeline
+                Sensor Troubleshooting
               </div>
             </div>
             <div class="md-footer__button md-icon">

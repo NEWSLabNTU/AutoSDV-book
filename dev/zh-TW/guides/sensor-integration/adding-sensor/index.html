@@ -11,8 +11,6 @@
         <link rel="prev" href="../../customizing/extending/">
       
       
-        <link rel="next" href="../integration-walkthrough/">
-      
       
         
           <link rel="alternate" href="../../../../guides/sensor-integration/adding-sensor/" hreflang="en">
@@ -1132,6 +1130,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1603,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1688,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2297,8 +2325,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2525,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3090,8 +3088,6 @@
       
         
       
-        
-      
     
     
     
@@ -3459,17 +3455,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#需求" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        需求
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#整合檢查清單" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3594,34 +3579,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3654,17 +3611,6 @@
       目錄
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#需求" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        需求
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#整合檢查清單" class="md-nav__link">
@@ -3864,13 +3810,8 @@
 
 
 <div><h1 id="新增感測器">新增感測器<a class="headerlink" href="#%E6%96%B0%E5%A2%9E%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h1>
-<p>讓 AutoSDV 支援一種它尚未支援的感測器的檢查清單。<a href="../integration-walkthrough/">整合範例</a>會跟著一種感測器（Robin-W）走過相同的檔案；請先閱讀它。</p>
-<p>在以下路徑中，<code>&lt;kit&gt;</code> 是 <code>src/sensor_kit/autosdv_sensor_kit_launch</code>，<code>&lt;car&gt;</code> 是 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;</code>。</p>
-<h2 id="需求">需求<a class="headerlink" href="#%E9%9C%80%E6%B1%82" title="Permanent link">#</a></h2>
-<ul>
-<li>感測器本身，且已知其電源、介面與資料格式</li>
-<li>一個 ROS 2 驅動程式套件，由廠商提供或由你自行撰寫</li>
-</ul>
+<p>讓 AutoSDV 支援一種它尚未支援的感測器的檢查清單。每一步都以 <strong>Seyond Robin-W</strong> LiDAR 為例，說明它如何經過同一個檔案接入。</p>
+<p>在以下路徑中，<code>&lt;kit&gt;</code> 是 <a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764"><code>src/sensor_kit/autosdv_sensor_kit_launch</code></a>，<code>&lt;car&gt;</code> 是 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;</code>。</p>
 <h2 id="整合檢查清單">整合檢查清單<a class="headerlink" href="#%E6%95%B4%E5%90%88%E6%AA%A2%E6%9F%A5%E6%B8%85%E5%96%AE" title="Permanent link">#</a></h2>
 <h3 id="1-驅動程式">1. 驅動程式<a class="headerlink" href="#1-%E9%A9%85%E5%8B%95%E7%A8%8B%E5%BC%8F" title="Permanent link">#</a></h3>
 <p>把驅動程式加入為子模組，並在更動 AutoSDV 之前先單獨執行它：</p>
@@ -3885,10 +3826,38 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/&lt;driver_topic&gt;
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/&lt;driver_topic&gt;<span class="w"> </span>--once
 </span></code></pre></div>
+<p>Robin-W 的驅動程式是 <a href="https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed"><code>src/sensor_component/external/seyond_ros_driver/</code></a>。它以 <code>PointXYZIRCAEDT</code> 配置發佈 <code>sensor_msgs/PointCloud2</code>，其中每個點的時間偏移量讓 CUDA 管線能修正掃描期間的車輛運動。它的網路設定在 <a href="../lidar/">LiDAR 感測器</a>中。</p>
 <h3 id="2-安裝位置">2. 安裝位置<a class="headerlink" href="#2-%E5%AE%89%E8%A3%9D%E4%BD%8D%E7%BD%AE" title="Permanent link">#</a></h3>
-<p>量測感測器相對於 <code>sensor_kit_base_link</code> 的位置：<code>x</code> 向前、<code>y</code> 向左、<code>z</code> 向上，單位為公尺。如果它的軸向不是 x 向前、y 向左、z 向上，也要求出旋轉；參閱<a href="../integration-walkthrough/#%E5%AE%89%E8%A3%9D%E6%97%8B%E8%BD%89">安裝旋轉</a>。</p>
+<p>量測感測器相對於 <code>sensor_kit_base_link</code> 的位置：<code>x</code> 向前、<code>y</code> 向左、<code>z</code> 向上，單位為公尺。如果感測器自己的軸向不同，也要求出旋轉。Robin-W 就是如此：</p>
+<table>
+<thead>
+<tr>
+<th>軸</th>
+<th>Robin-W</th>
+<th>ROS (REP-103)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>上</td>
+<td>前</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>右</td>
+<td>左</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>前</td>
+<td>上</td>
+</tr>
+</tbody>
+</table>
+<p>180° 的 roll 與 -90° 的 pitch 會把一組軸向轉成另一組；沒有它們，點雲在 RViz 中會直立起來。</p>
 <h3 id="3-校正項目">3. 校正項目<a class="headerlink" href="#3-%E6%A0%A1%E6%AD%A3%E9%A0%85%E7%9B%AE" title="Permanent link">#</a></h3>
-<p>每台車都有自己的校正檔。請把感測器加入 <strong>每一台</strong> 車的檔案以及 <code>config/default</code>：機器人描述是共用的，所以缺少該項目的車會無法啟動。</p>
+<p>請把感測器加入 <strong>每一台</strong> 車的校正檔以及 <code>config/default</code>：機器人描述是共用的，所以缺少該項目的車會無法啟動。</p>
 <p><strong>檔案</strong>：<code>&lt;car&gt;/autosdv_sensor_kit/sensor_kit_calibration.yaml</code></p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">sensor_kit_base_link</span><span class="p">:</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">your_sensor</span><span class="p">:</span>
@@ -3899,8 +3868,9 @@
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">pitch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">yaw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </span></code></pre></div>
+<p>所附的 Robin-W 項目是 <code>roll: 3.14159</code>、<code>pitch: -1.5708</code>，位置仍然是零，因為還沒有量測過。</p>
 <h3 id="4-機器人描述">4. 機器人描述<a class="headerlink" href="#4-%E6%A9%9F%E5%99%A8%E4%BA%BA%E6%8F%8F%E8%BF%B0" title="Permanent link">#</a></h3>
-<p><strong>檔案</strong>：<code>&lt;kit&gt;/autosdv_sensor_kit_description/urdf/sensor_kit.xacro</code></p>
+<p><strong>檔案</strong>：<code>&lt;kit&gt;/autosdv_sensor_kit_description/urdf/sensor_kit.xacro</code>，它由這六個數字建立感測器的座標系（Robin-W 是 <code>robin_w</code>）：</p>
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"your_sensor_joint"</span><span class="w"> </span><span class="na">type=</span><span class="s">"fixed"</span><span class="nt">&gt;</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&lt;origin</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="na">xyz=</span><span class="s">"${calibration['sensor_kit_base_link']['your_sensor']['x']}</span>
@@ -3920,7 +3890,7 @@
 <p>不要在這裡的 XML 註解中寫半形冒號後接空格。註解最後會進入一個啟動參數，然後堆疊就永遠無法啟動。</p>
 </div>
 <h3 id="5-啟動項目">5. 啟動項目<a class="headerlink" href="#5-%E5%95%9F%E5%8B%95%E9%A0%85%E7%9B%AE" title="Permanent link">#</a></h3>
-<p><strong>檔案</strong>：<code>&lt;kit&gt;/autosdv_sensor_kit_launch/launch/&lt;type&gt;.launch.xml</code>，其中 <code>&lt;type&gt;</code> 是 <code>lidar</code>、<code>camera</code>、<code>imu</code> 或 <code>gnss</code>。以 LiDAR 為例：</p>
+<p><strong>檔案</strong>：<code>&lt;kit&gt;/autosdv_sensor_kit_launch/launch/&lt;type&gt;.launch.xml</code>，其中 <code>&lt;type&gt;</code> 是 <code>lidar</code>、<code>camera</code>、<code>imu</code> 或 <code>gnss</code>。它會啟動所選型號的驅動程式；對 LiDAR 而言是 <code>lidar_model</code>，它來自該車的 <code>sensor_suite</code>（例如 <code>robin_zed</code>）：</p>
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">&lt;group</span><span class="w"> </span><span class="na">if=</span><span class="s">"$(eval &amp;quot;'$(var lidar_model)'=='your_sensor'&amp;quot;)"</span><span class="nt">&gt;</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">file=</span><span class="s">"$(find-pkg-share your_driver)/launch/your_sensor.launch.xml"</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">           </span><span class="na">if=</span><span class="s">"$(var launch_driver)"</span><span class="nt">&gt;</span>
@@ -3928,14 +3898,17 @@
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">&lt;/include&gt;</span>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">&lt;/group&gt;</span>
 </span></code></pre></div>
-<p>驅動程式的 <code>frame_id</code> 必須是步驟 4 中的 link 名稱。這個檔案在 <code>/sensing/lidar</code> 命名空間中執行，所以發佈相對主題 <code>points</code> 的驅動程式，最後會位於 <code>/sensing/lidar/points</code>。請把驅動程式自己的參數放在 <code>&lt;kit&gt;/autosdv_sensor_kit_launch/config/</code> 中。</p>
+<p>驅動程式的 <code>frame_id</code> 必須是步驟 4 中的 link 名稱。這個檔案在 <code>/sensing/lidar</code> 命名空間中執行，所以相對主題 <code>points</code> 最後會位於 <code>/sensing/lidar/points</code>，而 Robin-W 的 <code>iv_points</code> 位於 <code>/sensing/lidar/iv_points</code>。請把驅動程式自己的參數放在 <code>&lt;kit&gt;/autosdv_sensor_kit_launch/config/</code> 中。</p>
 <h3 id="6-點雲前處理器">6. 點雲前處理器<a class="headerlink" href="#6-%E9%BB%9E%E9%9B%B2%E5%89%8D%E8%99%95%E7%90%86%E5%99%A8" title="Permanent link">#</a></h3>
-<p>僅適用於 LiDAR。Autoware 讀取 <code>/sensing/lidar/concatenated/pointcloud</code>，它由前處理器從原始主題產生，所以前處理器必須知道那個主題。</p>
+<p>僅適用於 LiDAR。Autoware 讀取 <code>/sensing/lidar/concatenated/pointcloud</code>，它由前處理器依型號查出原始主題，並以 <code>base_link</code> 發佈。</p>
 <p><strong>檔案</strong>：<code>&lt;kit&gt;/autosdv_sensor_kit_launch/launch/pointcloud_preprocessor.launch.py</code></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">LIDAR_TOPICS</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="o">...</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">"your_sensor"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/points"</span><span class="p">,</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">}</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">"vlp32c"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/velodyne_points"</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">"vlp16"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/velodyne_points"</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="s2">"cube1"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/bf_lidar/points_raw"</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="s2">"robin-w"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/iv_points"</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="s2">"your_sensor"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/points"</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>只有當它的點帶有時間偏移量（<code>PointXYZIRCAEDT</code>）時，才把該型號也加入 <code>DESKEWABLE</code>；<code>pointcloud_backend:=cuda</code> 需要它。</p>
 <h3 id="7-感測器組合">7. 感測器組合<a class="headerlink" href="#7-%E6%84%9F%E6%B8%AC%E5%99%A8%E7%B5%84%E5%90%88" title="Permanent link">#</a></h3>
@@ -4031,22 +4004,6 @@
             </div>
           </a>
         
-        
-          
-          <a href="../integration-walkthrough/" class="md-footer__link md-footer__link--next" aria-label="下一頁: 整合範例">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                下一頁
-              </span>
-              <div class="md-ellipsis">
-                整合範例
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
-            </div>
-          </a>
         
       </nav>
     

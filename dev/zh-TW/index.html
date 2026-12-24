@@ -1138,6 +1138,8 @@
       
         
       
+        
+      
     
     
     
@@ -1609,6 +1611,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1627,10 +1657,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1648,8 +1678,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1666,14 +1696,14 @@
   
   
     <li class="md-nav__item">
-      <a href="tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2303,8 +2333,6 @@
       
         
       
-        
-      
     
     
     
@@ -2505,34 +2533,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3094,8 +3094,6 @@
       
         
       
-        
-      
     
     
     
@@ -3418,34 +3416,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3637,9 +3607,9 @@
 </figure>
 
 <h1 id="autosdv-文件">AutoSDV 文件<a class="headerlink" href="#autosdv-%E6%96%87%E4%BB%B6" title="Permanent link">#</a></h1>
-<p>歡迎來到 AutoSDV 文件。</p>
-<p>AutoSDV 專案，即 <em>Autoware 軟體定義車輛</em>，提供了一個經濟實惠的自動駕駛平台，配備實用的車輛設備，專為教育和研究機構設計。本專案讓你能夠在家中建置自動駕駛平台，並在真實的戶外道路環境中使用。採用領先的開源自動駕駛軟體專案 Autoware 驅動，為車輛軟體提供極大的靈活性和可擴展性。</p>
-<p>AutoSDV 提供從硬體規格到軟體實作的完整堆疊，使用業界標準工具和實踐，為真實世界的自動駕駛系統提供易於接觸的切入點。</p>
+<p>AutoSDV，即 <em>Autoware 軟體定義車輛</em>，是一個為教育與研究設計的平價自動駕駛平台：
+一台你可以自己組裝、在真實戶外道路上行駛的小型車輛，執行領先的開源自動駕駛軟體
+Autoware。本專案涵蓋從硬體規格到軟體的完整堆疊。</p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 640px;">
   <video autoplay="" loop="" muted="" playsinline="" style="width: 100%; border-radius: 8px;">
     <source src="../figures/coss_outdoor_run_video/coss_outdoor_run.webm" type="video/webm">
@@ -3668,40 +3638,30 @@
 
 <h2 id="入門路徑">入門路徑<a class="headerlink" href="#%E5%85%A5%E9%96%80%E8%B7%AF%E5%BE%91" title="Permanent link">#</a></h2>
 <h3 id="不需要車輛的模擬">不需要車輛的模擬<a class="headerlink" href="#%E4%B8%8D%E9%9C%80%E8%A6%81%E8%BB%8A%E8%BC%9B%E7%9A%84%E6%A8%A1%E6%93%AC" title="Permanent link">#</a></h3>
-<p>你只需要一台執行 Ubuntu 22.04 的機器，其餘什麼都不用。路徑規劃模擬不需要感測器、
-不需要 GPU，也不需要 rosbag。</p>
+<p>你只需要一台執行 Ubuntu 22.04 的機器：路徑規劃模擬不需要感測器、GPU 或 rosbag。</p>
 <ol>
-<li><strong><a href="getting-started/installation/overview/">軟體安裝</a></strong>：在 Ubuntu 或 Jetson
-   上設定環境</li>
-<li><strong><a href="getting-started/installation/verify/">驗證安裝</a></strong>：四項檢查，依它們能證明
-   的事情排序</li>
-<li><strong><a href="tutorial/00-what-you-will-build/">開始教學</a></strong>：在模擬中駕駛兩次，並理解
-   每一次各自教你什麼</li>
-<li><strong><a href="concepts/environment/">認識 AutoSDV</a></strong>：環境、啟動檔與 Autoware 管線，
-   對照你剛剛執行過的檔案來讀</li>
+<li><strong><a href="getting-started/installation/overview/">軟體安裝</a></strong>：在 Ubuntu 或 Jetson 上</li>
+<li><strong><a href="getting-started/installation/verify/">驗證安裝</a></strong>：四項檢查</li>
+<li><strong><a href="tutorial/00-what-you-will-build/">開始教學</a></strong>：在模擬中駕駛兩次</li>
 </ol>
 <h3 id="組裝與駕駛車輛">組裝與駕駛車輛<a class="headerlink" href="#%E7%B5%84%E8%A3%9D%E8%88%87%E9%A7%95%E9%A7%9B%E8%BB%8A%E8%BC%9B" title="Permanent link">#</a></h3>
 <ol>
-<li><strong><a href="getting-started/hardware-assembly/">車輛組裝</a></strong>：組裝車輛平台</li>
-<li><strong><a href="getting-started/installation/overview/">軟體安裝</a></strong>：使用 <code>vehicle</code>
+<li><strong><a href="getting-started/hardware-assembly/">車輛組裝</a></strong></li>
+<li><strong><a href="getting-started/installation/overview/">軟體安裝</a></strong>，使用 <code>vehicle</code>
    設定檔</li>
-<li><strong><a href="getting-started/installation/zed-sdk/">ZED SDK 安裝</a></strong>：如果你有 ZED 相機</li>
-<li><strong><a href="running/on-the-vehicle/">在車上執行</a></strong>：啟動系統、監看與錄製資料</li>
+<li><strong><a href="getting-started/installation/zed-sdk/">ZED SDK 安裝</a></strong>，如果你有 ZED 相機</li>
+<li><strong><a href="running/on-the-vehicle/">在車上執行</a></strong>：啟動、監看與錄製</li>
 </ol>
 <h2 id="文件章節">文件章節<a class="headerlink" href="#%E6%96%87%E4%BB%B6%E7%AB%A0%E7%AF%80" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="concepts/environment/"><strong>認識 AutoSDV</strong></a>：軟體如何組成，包括環境、啟動檔與
-  Autoware 管線。每一頁都會請你打開某個路徑或執行某道指令，所以閱讀時手邊要有一份
-  儲存庫。</li>
-<li><a href="tutorial/00-what-you-will-build/"><strong>教學</strong></a>：依照車輛啟用的順序學習這套系統，
-  從在桌前執行兩種模擬，到在車上完成自動駕駛繞圈與遇障礙物停車。</li>
-<li><a href="running/on-the-vehicle/"><strong>使用手冊</strong></a>：依子系統編排的參考資料，涵蓋執行、
-  車輛、感測、定位、規劃、控制與安全。需要查詢時請看這裡。</li>
-<li><a href="guides/development/"><strong>開發者指南</strong></a>：為你自己的專案修改 AutoSDV，涵蓋原始碼
-  結構、設定、除錯，以及新增感測器與估測器。</li>
+<li><a href="concepts/environment/"><strong>認識 AutoSDV</strong></a>：軟體如何組成；閱讀時手邊要有一份儲存庫。</li>
+<li><a href="tutorial/00-what-you-will-build/"><strong>教學</strong></a>：依車輛啟用的順序學習這套系統，從
+  桌前的兩種模擬到自動駕駛繞圈。</li>
+<li><a href="running/on-the-vehicle/"><strong>使用手冊</strong></a>：依子系統編排的參考資料。</li>
+<li><a href="guides/development/"><strong>開發者指南</strong></a>：為你自己的專案修改 AutoSDV。</li>
 </ul>
 <h2 id="引用">引用<a class="headerlink" href="#%E5%BC%95%E7%94%A8" title="Permanent link">#</a></h2>
-<p>如果你在研究或教育專案中使用 AutoSDV，請使用以下 BibTeX 條目引用我們的工作：</p>
+<p>如果你在研究或教學中使用 AutoSDV，請引用：</p>
 <div class="language-latex highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>@misc<span class="nb">{</span>autosdv2025,
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  author = <span class="nb">{</span>Hsiang-Jui Lin, Chi-Sheng Shih<span class="nb">}</span>,
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  title = <span class="nb">{</span>AutoSDV: A Software-Defined Vehicle Platform for Research and Education<span class="nb">}</span>,
@@ -3713,12 +3673,9 @@
 </span></code></pre></div>
 <h2 id="取得協助">取得協助<a class="headerlink" href="#%E5%8F%96%E5%BE%97%E5%8D%94%E5%8A%A9" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>文件</strong>：你正在閱讀！</li>
 <li><strong>問題回報</strong>：<a href="https://github.com/NEWSLabNTU/AutoSDV/issues">GitHub Issues</a></li>
 <li><strong>原始碼</strong>：<a href="https://github.com/NEWSLabNTU/AutoSDV">GitHub Repository</a></li>
-</ul>
-<hr>
-<p><em>本文件由 AutoSDV 專案團隊維護。</em></p></div>
+</ul></div>
 
 
 

@@ -11,7 +11,7 @@
         <link rel="prev" href="../13-ndt-lap/">
       
       
-        <link rel="next" href="../15-aruco-waypoint-pursuit/">
+        <link rel="next" href="../15-integration-test/">
       
       
         
@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1743,6 +1745,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1764,10 +1794,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1785,8 +1815,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1803,14 +1833,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2440,8 +2470,6 @@
       
         
       
-        
-      
     
     
     
@@ -2642,34 +2670,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3231,8 +3231,6 @@
       
         
       
-        
-      
     
     
     
@@ -3555,34 +3553,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3788,9 +3758,8 @@
 <div><h1 id="14-obstacle-detection-and-stopping">14. Obstacle Detection and Stopping<a class="headerlink" href="#14-obstacle-detection-and-stopping" title="Permanent link">#</a></h1>
 <p>Put a cardboard box in the lane of your loop and let the car find it: the LiDAR sees it,
 Autoware's perception turns the points into an object, and the planner stops the car in
-front of it. Nothing in this chapter is written for AutoSDV; it is Autoware's own
-obstacle pipeline, the one a full-size vehicle runs, with the margins it ships with and
-the reasons to change them on a 1:10 car.</p>
+front of it. This is Autoware's own obstacle pipeline, with its shipped margins and the
+reasons to change them on a 1:10 car.</p>
 <table>
 <thead>
 <tr>
@@ -3799,10 +3768,6 @@ the reasons to change them on a 1:10 car.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>You will</strong></td>
-<td>follow an object from point cloud to stop, rehearse the stop in the RC simulator on your own map, check that the box is detected, stop the car in front of it, measure the stop distance, tune the margins</td>
-</tr>
 <tr>
 <td><strong>You need</strong></td>
 <td>the map folder and the loop that drove a lap in <a href="../13-ndt-lap/">chapter 13</a>; the car; a cardboard box; a tape measure; <strong>a second person on the transmitter</strong></td>
@@ -3827,15 +3792,13 @@ to switch to manual.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">What has been tested</p>
-<p>The whole chain, from LiDAR points to the stop, has been seen working on car A's
-simulated twin only. Nobody has recorded it on a real car yet, so treat every
-distance in this chapter as something to measure, not as a promise.</p>
+<p>The chain from LiDAR points to the stop has been seen working only on the digital
+twin in Isaac Sim, not yet recorded on a real car: measure every distance here yourself.</p>
 </div>
 <h2 id="step-1-object-to-stop-pipeline">Step 1: Object-to-Stop Pipeline<a class="headerlink" href="#step-1-object-to-stop-pipeline" title="Permanent link">#</a></h2>
 <p>The car stops for a box because five stages agree that it is there and in the way:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/obstacle-stop.webp" data-desc-position="bottom"><img alt="From LiDAR points through obstacle segmentation, clustering, tracking and prediction to obstacle_stop in the motion velocity planner, which outputs a trajectory with speed 0 before the box; AEB in control reads the obstacle segmentation cloud directly" src="../../figures/diagrams/obstacle-stop.webp"></a></p>
-<p><strong>Obstacle segmentation</strong> keeps the points that are neither ground nor part of the map.
-Three settings decide what survives:</p>
+<p><strong>Obstacle segmentation</strong> keeps the points that are neither ground nor part of the map:</p>
 <table>
 <thead>
 <tr>
@@ -3866,26 +3829,29 @@ Three settings decide what survives:</p>
 </tr>
 </tbody>
 </table>
-<p>Paths starting <code>config/</code> are under <code>src/launcher/autosdv_launch/</code>. Both ground settings
-are AutoSDV's changes to Autoware's file. With Autoware's own values only points between
-0.20 and 0.262 m survived, and on car A's simulated twin a 1.7 m box went undetected
-(<code>docs/known-config-defects.md</code>, section 11, in the AutoSDV repository). The price of the
-lower ground threshold may be a false stop at a kerb or a door sill; watch for it.</p>
-<p><strong>Clustering and tracking.</strong> The <code>lidar_only</code> perception preset, the default, has no
-neural detector that works at this scale: CenterPoint is trained on roof-mounted LiDARs
-of full-size cars. The clusters themselves go to the tracker, so a box arrives at the
-planner as an object of class <code>UNKNOWN</code> on <code>/perception/object_recognition/objects</code>. The
-preset's comments say why (<code>config/perception/preset/lidar_only_preset.yaml</code>).</p>
+<p>Paths starting <code>config/</code> are under <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch/</code></a>. Both ground settings
+are AutoSDV's changes. Autoware drops ground points below 0.20 m and crops obstacles at
+the vehicle height, 0.262 m on this car, so only a 6 cm slice of anything on the road
+survived: a 1.7 m box on the digital twin left two points and was never detected
+(<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/known-config-defects.md"><code>docs/known-config-defects.md</code></a>, section 11; the tracker setting
+below was the other half of that miss). The lower ground threshold may cause a false
+stop at a kerb or a door sill.</p>
+<p><strong>Clustering and tracking.</strong> The default <code>lidar_only</code> preset has no neural detector that
+works at this scale (CenterPoint is trained on roof-mounted LiDARs of full-size cars), so
+the clusters go straight to the tracker and a box reaches the planner as an <code>UNKNOWN</code>
+object on <code>/perception/object_recognition/objects</code>. This needs
+<code>use_multi_channel_tracker_merger:=false</code>, which the preset sets: with Autoware's <code>true</code>,
+the tracker reads only CenterPoint and the clusters reach nothing
+(<code>config/perception/preset/lidar_only_preset.yaml</code> explains why).</p>
 <p><strong>The stop.</strong> The motion velocity planner's <code>obstacle_stop</code> module looks for objects in
-the band the car will sweep: the car's footprint along the trajectory, widened by a
-lateral margin on each side. For an object in that band it puts a stop point
-<code>stop_margin</code> before it, measured from the car's front. Its settings are in
+the band the car will sweep: its footprint along the trajectory, widened by a lateral
+margin on each side. For an object in that band it puts a stop point <code>stop_margin</code>
+before it, measured from the car's front. Its settings are in
 <code>obstacle_stop.param.yaml</code>, in the folder</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>config/planning/scenario_planning/lane_driving/motion_planning/motion_velocity_planner/
 </span></code></pre></div>
-<p>The values are Autoware 1.5.0's own. AutoSDV changes seven planning files for its cars
-(<code>autosdv_vehicle_description/config/planning/</code>, see its <code>README.md</code>), and the obstacle
-margins are not among them:</p>
+<p>The values are Autoware 1.5.0's own; AutoSDV's seven changed planning files
+(<code>autosdv_vehicle_description/config/planning/</code>, see its <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/README.md"><code>README.md</code></a>) do not include them:</p>
 <table>
 <thead>
 <tr>
@@ -3922,28 +3888,26 @@ margins are not among them:</p>
 </tr>
 </tbody>
 </table>
-<p>Its neighbour <code>obstacle_slow_down</code> ignores <code>UNKNOWN</code> objects entirely
-(<code>obstacle_filtering.object_type.unknown: false</code> in <code>obstacle_slow_down.param.yaml</code>, same folder),
-so a real box beside the lane neither slows nor stops the car.</p>
-<p><strong>Why the car stops rather than steering round.</strong> Autoware's static obstacle avoidance
-(behaviour path planner) would shift the path sideways around a parked object. In a
-1 m lane its margins for <code>UNKNOWN</code> objects and the drivable area leave no room, so
-<code>obstacle_stop</code> acts first. That was measured in simulation only, see
-<a href="../../guides/customizing/planning-recipes/#obstacle-avoidance">Planning Recipes, Obstacle avoidance</a>.</p>
+<p><code>obstacle_slow_down</code> ignores <code>UNKNOWN</code> objects entirely
+(<code>obstacle_filtering.object_type.unknown: false</code> in <code>obstacle_slow_down.param.yaml</code>, same
+folder), so a real box beside the lane neither slows nor stops the car.</p>
+<p><strong>Why the car stops rather than steering round.</strong> In a 1 m lane, the static obstacle
+avoidance module's margins for <code>UNKNOWN</code> objects leave no room to shift the path, so
+<code>obstacle_stop</code> acts first (measured in simulation; see
+<a href="../../guides/customizing/planning-recipes/#obstacle-avoidance">Planning Recipes, Obstacle avoidance</a>).</p>
 <p><strong>A second, independent check.</strong> Control's autonomous emergency braking (AEB) reads the
 raw obstacle cloud (<code>use_pointcloud_data: true</code> in
 <code>config/control/autoware_autonomous_emergency_braking/autonomous_emergency_braking.param.yaml</code>)
 and triggers an emergency stop if the predicted path runs into points. With a 5 m
-<code>stop_margin</code> the planner stops the car long before AEB has a reason to act.</p>
+<code>stop_margin</code> the planner stops the car long before that.</p>
 <h2 id="step-2-simulator-rehearsal">Step 2: Simulator Rehearsal<a class="headerlink" href="#step-2-simulator-rehearsal" title="Permanent link">#</a></h2>
-<p>Use the <a href="../../guides/rc-simulator/">RC simulator</a> of <a href="../13-ndt-lap/">chapter 13</a> on your
-map, with object recognition switched on. By default the simulator publishes an empty
-object list, so a dummy object never reaches <code>obstacle_stop</code>; the argument changes that:</p>
+<p>Run the <a href="../../guides/rc-simulator/">RC simulator</a> of <a href="../13-ndt-lap/">chapter 13</a> on your
+map with object recognition on; by default it publishes an empty object list, so a dummy
+object never reaches <code>obstacle_stop</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>map:<span class="o">=</span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>enable_object_recognition:<span class="o">=</span><span class="nb">true</span>
 </span></code></pre></div>
-<p><code>$HOME/maps/corridor</code> is the map folder of <a href="../11-build-the-map/">chapter 11</a>. The simulator loads the same planning files as the car, so the one-goal lap of
-chapter 13 works here too. One thing differs: the 3 km/h overall limit does not run
-here, so the car drives at the speed limits of your lanelets.</p>
+<p>The simulator loads the car's planning files, so chapter 13's one-goal lap works here,
+but without the 3 km/h overall limit: the car drives at the lanelet limits.</p>
 <ol>
 <li>The car appears at the map origin, facing +x. If your loop leaves the start mark in
    another direction, set a <strong>2D Pose Estimate</strong> there first. Then set the
@@ -3951,38 +3915,31 @@ here, so the car drives at the speed limits of your lanelets.</p>
 <li><strong>2D Dummy Pedestrian</strong> (or <strong>2D Dummy Car</strong>) in the lane on the first straight,
    then <strong>Auto</strong>.</li>
 </ol>
-<p>The car should drive towards the dummy and stop in front of it, about <code>stop_margin</code>
-(5.0 m as shipped) before it.</p>
-<p><strong>See the stop point.</strong> The simulator's RViz layout already shows it: a wall appears
-across the lane where the car will come to rest, from the <em>PlanningFactor(ObstacleStop)</em>
-display. Move the dummy (drag it with the same tool, or place a new one) and watch the
-wall follow it. The layout used on the car has no such display. Add it there with
-<strong>Add</strong>, <strong>By topic</strong>, then the marker array</p>
+<p>The car should stop about <code>stop_margin</code> (5.0 m as shipped) before the dummy. If no stop
+appears, check that <code>/perception/object_recognition/objects</code> lists the dummy
+(<code>ros2 topic echo --once</code>); as a fallback, try the planning simulator,
+<code>just sim planning map_path:=$HOME/maps/corridor</code>, where object recognition is on by
+default.</p>
+<p><strong>See the stop point.</strong> In the simulator's RViz layout the <em>PlanningFactor(ObstacleStop)</em>
+display draws a wall across the lane where the car will rest; move the dummy and the wall
+follows. On the car's layout, add it with <strong>Add</strong>, <strong>By topic</strong>, then the marker array</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/planning/scenario_planning/lane_driving/motion_planning/motion_velocity_planner/obstacle_stop/virtual_walls
 </span></code></pre></div>
 <p>Then ask the planner which module is holding the car:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/api/planning/velocity_factors
 </span></code></pre></div>
-<p>Two differences from the real box to keep in mind: a dummy pedestrian or car has a
-class, so <code>obstacle_slow_down</code> also reacts to one placed beside the lane, which a real
-<code>UNKNOWN</code> box does not; and its footprint is a full-size road user's.</p>
-<div class="admonition note">
-<p class="admonition-title">Not yet measured</p>
-<p><code>enable_object_recognition</code> has not been tried with a dummy object on an indoor map.
-If no stop appears, check that <code>/perception/object_recognition/objects</code> lists the
-dummy (<code>ros2 topic echo --once</code>). As a fallback, try the planning simulator on your
-map, <code>just sim planning map_path:=$HOME/maps/corridor</code>, where object recognition is on by default.</p>
-</div>
+<p>Unlike the real box, a dummy has a class, so <code>obstacle_slow_down</code> also reacts to one
+beside the lane, and its footprint is a full-size road user's.</p>
 <h2 id="step-3-detection-check">Step 3: Detection Check<a class="headerlink" href="#step-3-detection-check" title="Permanent link">#</a></h2>
-<p>Before the car drives anywhere near the box, check perception with the car standing
-still. Place the car on the loop, then:</p>
+<p>Check perception with the car standing still before it drives near the box. Place the car
+on the loop, then:</p>
 <ol>
-<li><strong>Terminal 1:</strong> the launch of chapter 13, with your car's instance:<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b map_path:=</span><span class="nv">$HOME</span><span class="s2">/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"</span>
+<li><strong>Terminal 1:</strong> the launch of chapter 13, with your car's instance:<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car map_path:=</span><span class="nv">$HOME</span><span class="s2">/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"</span>
 </span></code></pre></div>
-<p>then <strong>2D Pose Estimate</strong> until the panel reads <strong>Localization | Initialized</strong>. The
-  compare-map filter needs the car localized: until then the walls are obstacles too.
-2. Set no goal. Put the box in the lane, 2-3 m ahead of the car, at least 0.5 m away from
- any wall.
+<p>then <strong>2D Pose Estimate</strong> until the panel reads <strong>Localization | Initialized</strong>. Until
+  the car is localized, the compare-map filter treats the walls as obstacles too.
+2. Set no goal. Put the box in the lane, 2-3 m ahead of the car, at least 0.5 m from any
+ wall.
 3. <strong>Terminal 2:</strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/perception/object_recognition/objects
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/perception/object_recognition/objects
@@ -3992,7 +3949,7 @@ still. Place the car on the loop, then:</p>
   size in <code>shape.dimensions</code>. In RViz the object appears as a marker on the box.</p>
 </li>
 </ol>
-<p>If the list is empty, follow the box back up the pipeline, one topic at a time:</p>
+<p>If the list is empty, follow the box back up the pipeline:</p>
 <table>
 <thead>
 <tr>
@@ -4015,74 +3972,61 @@ still. Place the car on the loop, then:</p>
 </tr>
 </tbody>
 </table>
-<p><strong>What the LiDAR can see from the car's height.</strong> The box has to put points into the
-band between 0.10 and 1.26 m above the ground, more than 0.5 m from anything the map
-holds. If your map holds the floor, the lowest part of the box lies close to the floor's
-points and may be dropped by the map comparison as well, so a tall box is detected more
-easily than a flat one. The Robin-W of cars B and C sees a 120° wedge ahead, so a box beside the car
-or behind it is invisible. Measure your own limits rather than trusting a size:</p>
+<p><strong>What the LiDAR can see.</strong> The box must put points between 0.10 and 1.26 m above the
+ground, more than 0.5 m from anything the map holds. If the map holds the floor, the box's
+lowest part may be dropped too, so a tall box is detected more easily than a flat one.
+A Robin-W sees only a 120° wedge ahead, so a box beside or behind a Robin-W car is
+invisible. Measure your own limits:</p>
 <ul>
 <li><strong>range</strong>: walk the box away along the lane and note where the object disappears;</li>
 <li><strong>near limit</strong>: bring it towards the car and note where it disappears again;</li>
-<li><strong>height</strong>: try a lower box, and find the smallest one that is reported steadily.</li>
+<li><strong>height</strong>: find the lowest box that is reported steadily.</li>
 </ul>
-<p>Note the three in your log; they decide how close to a corner you may put the box.</p>
+<p>Log all three; they decide how close to a corner you may put the box.</p>
 <h2 id="step-4-real-obstacle-stop">Step 4: Real Obstacle Stop<a class="headerlink" href="#step-4-real-obstacle-stop" title="Permanent link">#</a></h2>
-<p>Choose a straight leg with at least 8 m of lane before the box, so the car is up to
-speed and the 5 m <code>stop_margin</code> lies on the straight, and the box more than 0.5 m from
-any wall.</p>
+<p>Choose a straight with at least 8 m of lane before the box, so the car is up to speed and
+the 5 m <code>stop_margin</code> lies on the straight, and the box more than 0.5 m from any wall.</p>
 <ol>
 <li>With the box <strong>not yet</strong> on the loop, start as in chapter 13: the launch of Step 3,
-   then the recorder in a second terminal, then <strong>2D Pose Estimate</strong>:<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>car_b<span class="w"> </span>--kind<span class="w"> </span>run<span class="w"> </span>--map<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor
+   the recorder in a second terminal, then <strong>2D Pose Estimate</strong>:<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>my_car<span class="w"> </span>--kind<span class="w"> </span>run<span class="w"> </span>--map<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor
 </span></code></pre></div>
 <p>The bag, <code>rosbags/run_&lt;date&gt;_&lt;time&gt;</code>, holds the LiDAR, the trajectory,
   <code>/api/planning/velocity_factors</code> and <code>/api/fail_safe/mrm_state</code>.
 2. Put the box in the lane at the chosen place. Check in RViz that it shows as an object.
 3. <strong>2D Goal Pose</strong> about 1.0 m behind the start, as for a lap, then <strong>Auto</strong>.
 4. The car drives the loop, reaches the straight, slows and stops in front of the box.
- The transmitter person takes over at once if it does not slow by the time it is 3 m
- from the box.
+ The transmitter person takes over at once if it has not slowed by 3 m from the box.
 5. <strong>Measure</strong> with the tape: from the car's front bumper to the face of the box.
-6. Take the box away <strong>only when the transmitter person is ready</strong>: the planner no
- longer sees anything in the way, and the car drives on by itself. Let it finish the
- lap, or switch to manual.
+6. Take the box away <strong>only when the transmitter person is ready</strong>: the car then drives
+ on by itself. Let it finish the lap, or switch to manual.
 7. Ctrl-C the recorder first, then the launch.</p>
 </li>
 </ol>
-<p>Do it three times and write the distances down. Expect them near the 5.0 m
-<code>stop_margin</code>, possibly a few tenths of a metre more: at a goal the car stops about
-0.3 m short because of the longitudinal controller's smooth stop
-(<code>autosdv_vehicle_description/config/planning/README.md</code>), and an obstacle stop may end
-the same way. On car A's simulated twin, driving at 1.95 m/s, <code>obstacle_stop</code> engaged
-10 m before a 1.7 m tall box and the car halted 6.0 m short of it
-(<code>docs/guides/isaac-twin.md</code>). No measurement on a real car is recorded yet; yours is the
-first number for your car.</p>
-<p>At 3 km/h (0.83 m/s) braking at the module's -1.2 m/s² takes about 0.3 m, so the margin,
+<p>Do it three times and write the distances down. Expect them near the 5.0 m <code>stop_margin</code>,
+possibly a few tenths more, since the longitudinal controller's smooth stop ends about
+0.3 m short at a goal (<code>autosdv_vehicle_description/config/planning/README.md</code>). The digital
+twin, at 1.95 m/s, halted 6.0 m short of a box
+(<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/isaac-twin.md"><code>docs/guides/isaac-twin.md</code></a>). At 3 km/h, braking at -1.2 m/s² takes about 0.3 m, so the margin,
 not the braking, decides where the car ends up.</p>
 <h2 id="step-5-stop-and-lateral-margins">Step 5: Stop and Lateral Margins<a class="headerlink" href="#step-5-stop-and-lateral-margins" title="Permanent link">#</a></h2>
-<p>5 m is a car's length on a city street; on a 1:10 car it is most of a corridor leg, and
-a box that close to a corner may put the stop point in the curve. Two parameters in
-<code>obstacle_stop.param.yaml</code> (Step 1 names the folder) are worth tuning. Every vehicle
-model launched from your clone reads this file, the simulators included:</p>
-<p><strong><code>stop_margin</code></strong> (5.0 m). Lower it in steps, for example 3.0, then 2.0, then 1.0, and
-repeat Step 4 at each value. <code>terminal_stop_margin</code> and <code>min_behavior_stop_margin</code>
-(3.0 m) may not exceed <code>stop_margin</code>, so lower them with it: the planning recipes used
-1.0 m and 0.5 m in the simulator. Stop lowering before the measured stop distance gets
-close to your localization error and the AEB's own reach: AEB keeps
-<code>longitudinal_offset_margin</code> (1.0 m) to points in the path, and when the planner stops
-the car inside that distance AEB triggers an emergency stop, which the panel shows as
-<em>MRM Behavior</em> <code>emergency_stop</code>.</p>
-<p><strong><code>lateral_margin.nominal.unknown</code></strong> (0.3 m). The car is 0.333 m wide
-(<code>wheel_tread</code> 0.263 m plus two 0.035 m overhangs in <code>vehicle_info.param.yaml</code>), so with
-0.3 m on each side the band it checks is about 0.93 m wide: almost exactly a 1 m lane.
-Anything inside the lane stops the car; a box just outside it does not. Lower the
-margin only for a reason, for example a narrow passage with an object you mean to pass;
-raise it if the car's tracking error puts it closer to the lane edge than the margin
-assumes.</p>
-<p>After each edit restart the launch; no rebuild is needed. Parameter files are read at
-start-up, and a <code>ros2 param set</code> on the obstacle-stop parameters did not move the stop in the planning
-recipes' tests. Change one value at a time and keep each run's bag, so you can compare
-<code>/api/planning/velocity_factors</code> across them.</p>
+<p>On a 1:10 car, 5 m is most of a corridor leg, and a box near a corner may put the stop
+point in the curve. Two parameters in <code>obstacle_stop.param.yaml</code> (folder in Step 1) are
+worth tuning; every vehicle model launched from your clone reads this file, the
+simulators included:</p>
+<p><strong><code>stop_margin</code></strong> (5.0 m). Lower it in steps, for example 3.0, 2.0, then 1.0, repeating
+Step 4 at each. <code>terminal_stop_margin</code> and <code>min_behavior_stop_margin</code> (3.0 m) may not
+exceed <code>stop_margin</code>, so lower them with it (the planning recipes used 1.0 m and 0.5 m in
+simulation). Stop before the stop distance nears your localization error or AEB's reach:
+AEB keeps <code>longitudinal_offset_margin</code> (1.0 m) to points in the path, and a planner stop
+inside it triggers an emergency stop, shown as <em>MRM Behavior</em> <code>emergency_stop</code>.</p>
+<p><strong><code>lateral_margin.nominal.unknown</code></strong> (0.3 m). The car is 0.333 m wide (<code>wheel_tread</code>
+0.263 m plus two 0.035 m overhangs in <code>vehicle_info.param.yaml</code>), so the checked band is
+about 0.93 m: almost exactly a 1 m lane. Anything in the lane stops the car; a box just
+outside does not. Lower it only to pass an object in a narrow passage; raise it if the
+car's tracking error brings it nearer the lane edge than the margin assumes.</p>
+<p>Restart the launch after each edit (no rebuild): parameter files are read at startup,
+and <code>ros2 param set</code> on these parameters did not move the stop. Change one value at a
+time and keep each run's bag to compare <code>/api/planning/velocity_factors</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Not a tuning</p>
 <p>Setting a margin so small that the car stops against the box, or turning AEB off
@@ -4090,15 +4034,12 @@ so it stops interrupting, disables a safety check. The box is cardboard; the nex
 obstacle may not be.</p>
 </div>
 <h2 id="step-6-optional-obstacle-avoidance">Step 6 (optional): Obstacle Avoidance<a class="headerlink" href="#step-6-optional-obstacle-avoidance" title="Permanent link">#</a></h2>
-<p>Making the car shift sideways past the box is a change to the static obstacle avoidance
-module's margins, together with a much
-smaller <code>stop_margin</code> and obstacle-stop lateral margin so the stop does not block the
-shifted path. The values that worked, measured in simulation in 1 m lanes,
-and the pitfalls (no avoidance within 20 m of the goal, so not on the last part of a
-one-goal lap) are in
+<p>To shift past the box, change the static obstacle avoidance module's margins and lower
+<code>stop_margin</code> and the obstacle-stop lateral margin so the stop does not block the
+shifted path. The values that worked in simulation in 1 m lanes, and the pitfalls (no
+avoidance within 20 m of the goal, so not on the last part of a one-goal lap), are in
 <a href="../../guides/customizing/planning-recipes/#obstacle-avoidance">Planning Recipes, Obstacle avoidance</a>.
-They were tested in simulation only; the clearance there was about 9 cm, which a real
-car's localization error can eat.</p>
+The clearance there was about 9 cm, which a real car's localization error can eat.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/guides/customizing/avoid-shift.webp" data-desc-position="bottom"><img alt="Stock stop versus tuned shift" src="../../figures/guides/customizing/avoid-shift.webp"></a></p>
 <p><em>From the planning recipes: with the shipped values the car stops 5 m before a 0.3 m
 box (red); with the tuned values it shifts and passes (green).</em></p>
@@ -4150,16 +4091,12 @@ box (red); with the tuned values it shifts and passes (green).</em></p>
 </tbody>
 </table>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">#</a></h2>
-<p>The car now does what the main path set out to build: it localizes against its own map,
-plans round its own lanes, drives the loop by itself and stops for what is in the way,
-all with Autoware's built-in modules and parameters you can read and change. That is the
-end of the main path.</p>
-<p>From here, <a href="../../guides/customizing/">Customizing AutoSDV</a> covers changing the
-stack itself: settings and where each comes from, debugging a car that will not drive,
-plugging in your own perception or pose estimator, and the planning recipes for speed,
-U-turns, parking and avoidance in small lanes. The add-on
-<a href="../15-aruco-waypoint-pursuit/">chapter 15</a> leaves Autoware's built-in planning: it
-localizes with ArUco markers and follows waypoints with pure pursuit.</p></div>
+<p>The car now localizes against its own map, plans round its own lanes, drives the loop by
+itself and stops for what is in the way, all with Autoware's built-in modules.
+<a href="../15-integration-test/">Chapter 15</a> tests it together on a four-stage course in the
+simulator. <a href="../../guides/customizing/">Customizing AutoSDV</a> covers changing the stack
+itself, and the add-on <a href="../16-aruco-waypoint-pursuit/">chapter 16</a> replaces Autoware's
+planning with ArUco localization and pure-pursuit waypoint following.</p></div>
 
 
 
@@ -4212,13 +4149,13 @@ localizes with ArUco markers and follows waypoints with pure pursuit.</p></div>
         
         
           
-          <a href="../15-aruco-waypoint-pursuit/" class="md-footer__link md-footer__link--next" aria-label="Next: 15. ArUco Localization and Waypoint Pursuit">
+          <a href="../15-integration-test/" class="md-footer__link md-footer__link--next" aria-label="Next: 15. Integration Test: The Full Course">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                15. ArUco Localization and Waypoint Pursuit
+                15. Integration Test: The Full Course
               </div>
             </div>
             <div class="md-footer__button md-icon">

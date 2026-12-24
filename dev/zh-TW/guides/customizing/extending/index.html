@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3574,34 +3572,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3840,11 +3810,11 @@
 
 
 <div><h1 id="擴充感知與定位">擴充感知與定位<a class="headerlink" href="#%E6%93%B4%E5%85%85%E6%84%9F%E7%9F%A5%E8%88%87%E5%AE%9A%E4%BD%8D" title="Permanent link">#</a></h1>
-<p>你自己的偵測器、感測器、節點或姿態估測器要接在 AutoSDV 的哪裡，以及各自必須發佈什麼才會被使用。完整的示範會拿 ZED X Mini 內建的物件偵測器，換上你自己的 YOLO 模型，並把它的物件接到 Autoware 的追蹤器，讓它們到達規劃。</p>
+<p>你自己的偵測器、感測器、節點或姿態估測器要接在哪裡，以及各自必須發佈什麼。範例把你自己的 YOLO 模型放進 ZED X Mini 的偵測器，並把它的物件接到 Autoware 的追蹤器。</p>
 <h2 id="感知資料流">感知資料流<a class="headerlink" href="#%E6%84%9F%E7%9F%A5%E8%B3%87%E6%96%99%E6%B5%81" title="Permanent link">#</a></h2>
-<p>使用預設的 <code>perception_preset:=lidar_only</code> 時，LiDAR 物件來自兩個偵測器，合併到 <code>/perception/object_recognition/detection/objects</code>，經過追蹤，再發佈到 <code>/perception/object_recognition/objects</code> 供規劃使用。另外，障礙物分割點雲（<code>/perception/obstacle_segmentation/pointcloud</code>）供應佔據網格（<code>/perception/occupancy_grid_map/map</code>）與緊急煞車。規劃只使用物件、點雲與網格，除此之外都不用。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/diagrams/extending-plugins.webp" data-desc-position="bottom"><img alt="LiDAR 進入 CenterPoint 與分群，合併為 detection/objects，經過追蹤與預測成為 object_recognition/objects；旁邊是障礙物分割點雲與佔據網格；三者都供應規劃與 AEB；你的偵測器以 DetectedObjects 在 multi_object_tracker 加入" src="../../../../figures/diagrams/extending-plugins.webp"></a></p>
-<p>有三個地方可以接入：</p>
+<p>使用預設的 <code>perception_preset:=lidar_only</code> 時，兩個 LiDAR 偵測器的結果合併到 <code>/perception/object_recognition/detection/objects</code>，經過追蹤，再發佈到 <code>/perception/object_recognition/objects</code>。障礙物分割點雲（<code>/perception/obstacle_segmentation/pointcloud</code>）供應佔據網格（<code>/perception/occupancy_grid_map/map</code>）與緊急煞車。規劃只使用物件、點雲與網格。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/diagrams/extending-plugins.webp" data-desc-position="bottom"><img alt="感知資料流：LiDAR 偵測結果經合併、追蹤與預測成為 object_recognition/objects，旁邊是障礙物點雲與佔據網格，三者都供應規劃與 AEB；你的偵測器在 multi_object_tracker 加入" src="../../../../figures/diagrams/extending-plugins.webp"></a></p>
+<p>三個接入點：</p>
 <table>
 <thead>
 <tr>
@@ -3857,7 +3827,7 @@
 <tr>
 <td>感知<strong>之前</strong>：新的或不同的感測器</td>
 <td>加入驅動程式，並把它的點雲或影像送進感測</td>
-<td>只要主題與座標系符合感測的預期，下游的一切都照常運作</td>
+<td>主題與座標系符合感測的預期時，下游照常運作</td>
 </tr>
 <tr>
 <td>感知<strong>之中</strong>：新的偵測器</td>
@@ -3871,31 +3841,51 @@
 </tr>
 </tbody>
 </table>
-<p>沒有節點訂閱的主題是一條死路，不論它的內容多麼正確。請以 <code>ros2 topic info -v &lt;topic&gt;</code> 檢查你的輸出是否有你預期的訂閱者。</p>
+<p>請以 <code>ros2 topic info -v &lt;topic&gt;</code> 檢查你的輸出是否有你預期的訂閱者；沒有訂閱者的主題是一條死路。</p>
 <h2 id="範例以自訂模型進行-zed-物件偵測">範例：以自訂模型進行 ZED 物件偵測<a class="headerlink" href="#%E7%AF%84%E4%BE%8B%E4%BB%A5%E8%87%AA%E8%A8%82%E6%A8%A1%E5%9E%8B%E9%80%B2%E8%A1%8C-zed-%E7%89%A9%E4%BB%B6%E5%81%B5%E6%B8%AC" title="Permanent link">#</a></h2>
-<p>ZED X Mini 能在 ZED SDK 內執行物件偵測器，並回報已經過追蹤、深度來自立體視覺的 3-D 框。使用 <code>sensor_suite:=robin_zed</code> 時，偵測器<strong>預設是開啟的</strong>（感測器套件的 <code>sensing.launch.xml</code> 中的 <code>suite_enable_zed_od</code>），而它的輸出目前沒有到達任何地方：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ZED SDK detector (in the ZED node)  → /sensing/camera/zedxm/obj_det/objects                  (zed_msgs/ObjectsStamped)
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>autoware_zed_converter              → /perception/object_recognition/detection/camera_objects   (DetectedObjects)
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                                    → nothing: no Autoware 1.5.0 node subscribes to it
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>LiDAR: CenterPoint + clustering     → /perception/object_recognition/detection/objects
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                                    → multi_object_tracker → prediction → /perception/object_recognition/objects → planning
-</span></code></pre></div>
-<p>如果你不用它，請以 <code>enable_zed_object_detection:=false</code> 關閉它，把 GPU 還給堆疊的其餘部分。</p>
+<p>ZED SDK 能執行物件偵測器，回報已追蹤、深度來自立體視覺的 3-D 框。使用 <code>sensor_suite:=robin_zed</code> 時它<strong>預設是開啟的</strong>（感測器套件的 <code>sensing.launch.xml</code> 中的 <code>suite_enable_zed_od</code>），但它的輸出沒有到達任何地方：</p>
+<table>
+<thead>
+<tr>
+<th>來源</th>
+<th>發佈</th>
+<th>讀取者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZED SDK 偵測器，在 ZED 節點內</td>
+<td><code>/sensing/camera/zedxm/obj_det/objects</code>（<code>zed_msgs/ObjectsStamped</code>）</td>
+<td><code>autoware_zed_converter</code></td>
+</tr>
+<tr>
+<td><code>autoware_zed_converter</code></td>
+<td><code>/perception/object_recognition/detection/camera_objects</code>（<code>DetectedObjects</code>）</td>
+<td><strong>沒有</strong>：Autoware 1.5.0 中沒有節點訂閱它</td>
+</tr>
+<tr>
+<td>光達：CenterPoint + 分群</td>
+<td><code>/perception/object_recognition/detection/objects</code></td>
+<td><code>multi_object_tracker</code>，接著 prediction，再到 <code>/perception/object_recognition/objects</code>，由規劃讀取</td>
+</tr>
+</tbody>
+</table>
+<p>如果你不用它，請以 <code>enable_zed_object_detection:=false</code> 釋出 GPU。</p>
 <h3 id="步驟-1自訂-yolo-模型">步驟 1：自訂 YOLO 模型<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-1%E8%87%AA%E8%A8%82-yolo-%E6%A8%A1%E5%9E%8B" title="Permanent link">#</a></h3>
 <p>SDK 會自行執行類似 YOLO 的 ONNX 模型（<code>CUSTOM_YOLOLIKE_BOX_OBJECTS</code>）。以固定的輸入尺寸匯出 Ultralytics 模型：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>yolo<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">model</span><span class="o">=</span>best.pt<span class="w"> </span><span class="nv">format</span><span class="o">=</span>onnx<span class="w"> </span><span class="nv">simplify</span><span class="o">=</span>True<span class="w"> </span><span class="nv">dynamic</span><span class="o">=</span>False<span class="w"> </span><span class="nv">imgsz</span><span class="o">=</span><span class="m">512</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>yolo<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">model</span><span class="o">=</span>best.pt<span class="w"> </span><span class="nv">format</span><span class="o">=</span>onnx<span class="w"> </span><span class="nv">simplify</span><span class="o">=</span>True<span class="w"> </span><span class="nv">dynamic</span><span class="o">=</span>False<span class="w"> </span><span class="nv">imgsz</span><span class="o">=</span><span class="m">512</span>
 </span></code></pre></div>
-<p>把 <code>.onnx</code> 複製到車上。ZED 節點依序載入它的參數檔，以最後一個為準；AutoSDV 自己的 <code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/config/zed_object_detection.yaml</code> 排在最後，因此不需要修改 ZED 驅動程式：</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">    </span><span class="nt">object_detection</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">      </span><span class="nt">detection_model</span><span class="p">:</span><span class="w"> </span><span class="s">'CUSTOM_YOLOLIKE_BOX_OBJECTS'</span><span class="w">    </span><span class="c1"># 取代 MULTI_CLASS_BOX_ACCURATE</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">      </span><span class="nt">custom_onnx_file</span><span class="p">:</span><span class="w"> </span><span class="s">'/home/&lt;user&gt;/models/best.onnx'</span><span class="w"> </span><span class="c1"># 絕對路徑；留空會讓節點停止</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="nt">custom_onnx_input_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span><span class="w">                       </span><span class="c1"># 你匯出時使用的 imgsz</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">custom_class_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">                             </span><span class="c1"># 你的模型的類別數</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">class_000</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="s">'person'</span><span class="p p-Indicator">,</span><span class="nt"> model_class_id</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> confidence_threshold</span><span class="p">:</span><span class="w"> </span><span class="nv">50.0</span><span class="p p-Indicator">}</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">class_001</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="s">'car'</span><span class="p p-Indicator">,</span><span class="nt">    model_class_id</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> confidence_threshold</span><span class="p">:</span><span class="w"> </span><span class="nv">50.0</span><span class="p p-Indicator">}</span>
+<p>把 <code>.onnx</code> 複製到車上，並在 ZED 節點的最後一個參數檔 <a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/blob/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch/config/zed_object_detection.yaml"><code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/config/zed_object_detection.yaml</code></a> 中設定它，因此不需要修改驅動程式：</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">    </span><span class="nt">object_detection</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">      </span><span class="nt">detection_model</span><span class="p">:</span><span class="w"> </span><span class="s">'CUSTOM_YOLOLIKE_BOX_OBJECTS'</span><span class="w">    </span><span class="c1"># 取代 MULTI_CLASS_BOX_ACCURATE</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">      </span><span class="nt">custom_onnx_file</span><span class="p">:</span><span class="w"> </span><span class="s">'/home/&lt;user&gt;/models/best.onnx'</span><span class="w"> </span><span class="c1"># 絕對路徑；留空會讓節點停止</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">      </span><span class="nt">custom_onnx_input_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span><span class="w">                       </span><span class="c1"># 你匯出時使用的 imgsz</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="nt">custom_class_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">                             </span><span class="c1"># 你的模型的類別數</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="nt">class_000</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="s">'person'</span><span class="p p-Indicator">,</span><span class="nt"> model_class_id</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> confidence_threshold</span><span class="p">:</span><span class="w"> </span><span class="nv">50.0</span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">class_001</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="s">'car'</span><span class="p p-Indicator">,</span><span class="nt">    model_class_id</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> confidence_threshold</span><span class="p">:</span><span class="w"> </span><span class="nv">50.0</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
-<p>只會讀取 <code>class_000</code> 到 <code>class_&lt;count-1&gt;</code>；其他逐類別的鍵列在 ZED wrapper 的 <code>custom_object_detection.yaml</code> 中。第一次啟動時，SDK 會把模型最佳化為適合這顆 GPU 的 TensorRT 引擎（需要數分鐘，期間不會發佈任何物件）。請在車上做這件事，而且每當權重改變時都會再發生一次。檢查：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/sensing/camera/zedxm/obj_det/objects<span class="w"> </span>--field<span class="w"> </span>objects
+<p>只會讀取 <code>class_000</code> 到 <code>class_&lt;count-1&gt;</code>；其他逐類別的鍵在 ZED wrapper 的 <code>custom_object_detection.yaml</code> 中。第一次在車上啟動、以及每次權重改變時，會花數分鐘建置 TensorRT 引擎，期間不會發佈任何物件。檢查：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/sensing/camera/zedxm/obj_det/objects<span class="w"> </span>--field<span class="w"> </span>objects
 </span></code></pre></div>
 <h3 id="步驟-2偵測結果轉換器">步驟 2：偵測結果轉換器<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-2%E5%81%B5%E6%B8%AC%E7%B5%90%E6%9E%9C%E8%BD%89%E6%8F%9B%E5%99%A8" title="Permanent link">#</a></h3>
 <p><code>/sensing/zed_object_converter</code> 把 ZED 物件轉換成 Autoware 的 <code>DetectedObjects</code>：</p>
@@ -3911,7 +3901,7 @@
 <tr>
 <td><code>label</code>、<code>sublabel</code></td>
 <td><code>classification</code></td>
-<td>先看 <code>label_map</code> 參數；接著是 Autoware 類別名稱與它們在 ZED 的寫法，不分大小寫（<code>person</code> → PEDESTRIAN、<code>car</code>、<code>truck</code>、<code>bus</code>、<code>bicycle</code>、<code>motorbike</code>、<code>animal</code>、…）；內建偵測器的 <code>Vehicle</code> 依它的 sublabel；其他都是 UNKNOWN</td>
+<td>先看 <code>label_map</code>；接著是 Autoware 類別名稱與 ZED 的寫法，不分大小寫（<code>person</code> → PEDESTRIAN、<code>car</code>、<code>truck</code>、<code>bus</code>、<code>bicycle</code>、<code>motorbike</code>、<code>animal</code>、…）；內建的 <code>Vehicle</code> 依 sublabel；其他為 UNKNOWN</td>
 </tr>
 <tr>
 <td><code>dimensions_3d</code>（寬、高、長）</td>
@@ -3930,59 +3920,54 @@
 </tr>
 </tbody>
 </table>
-<p>類別名稱已經是 Autoware 名稱的模型不需要對映。其他模型可用 <code>label_map</code>，它接受 <code>"zed_name:AUTOWARE_NAME"</code> 形式的條目。目前還沒有啟動檔會轉送它；若不想編輯子模組，請以 <code>use_autoware_converter:=false</code> 關閉堆疊的轉換器，並在堆疊旁執行你自己的：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>autoware_zed_converter<span class="w"> </span>autoware_zed_converter_node<span class="w"> </span>--ros-args<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>-r<span class="w"> </span>__node:<span class="o">=</span>zed_object_converter<span class="w"> </span>-r<span class="w"> </span>__ns:<span class="o">=</span>/sensing<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>-p<span class="w"> </span>input_topic:<span class="o">=</span>/sensing/camera/zedxm/obj_det/objects<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>-p<span class="w"> </span>output_topic:<span class="o">=</span>/perception/object_recognition/detection/camera_objects<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>-p<span class="w"> </span>existence_probability_threshold:<span class="o">=</span><span class="m">0</span>.4<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span>-p<span class="w"> </span><span class="s1">'label_map:=["cone:UNKNOWN", "rc_car:CAR"]'</span>
+<p>其他類別名稱以 <code>label_map</code> 的 <code>"zed_name:AUTOWARE_NAME"</code> 條目對映。目前還沒有啟動檔會轉送它，所以請以 <code>use_autoware_converter:=false</code> 關閉堆疊的轉換器，並在堆疊旁執行你自己的：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>autoware_zed_converter<span class="w"> </span>autoware_zed_converter_node<span class="w"> </span>--ros-args<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>-r<span class="w"> </span>__node:<span class="o">=</span>zed_object_converter<span class="w"> </span>-r<span class="w"> </span>__ns:<span class="o">=</span>/sensing<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>-p<span class="w"> </span>input_topic:<span class="o">=</span>/sensing/camera/zedxm/obj_det/objects<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>-p<span class="w"> </span>output_topic:<span class="o">=</span>/perception/object_recognition/detection/camera_objects<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span>-p<span class="w"> </span>existence_probability_threshold:<span class="o">=</span><span class="m">0</span>.4<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span>-p<span class="w"> </span><span class="s1">'label_map:=["cone:UNKNOWN", "rc_car:CAR"]'</span>
 </span></code></pre></div>
 <h3 id="步驟-3追蹤器整合">步驟 3：追蹤器整合<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-3%E8%BF%BD%E8%B9%A4%E5%99%A8%E6%95%B4%E5%90%88" title="Permanent link">#</a></h3>
-<p><code>multi_object_tracker</code> 最多接受十二個輸入通道。使用 <code>perception_preset:=lidar_only</code> 時，它只讀取一個：合併後的 LiDAR 物件，包含分群結果。Autoware 的追蹤啟動檔從不設定第 08 到 12 個插槽，所以相機可以從命令列使用第 08 個插槽：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b \</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="s2">  input/detection08/objects:=/perception/object_recognition/detection/camera_objects \</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="s2">  input/detection08/channel:=camera_vru"</span>
+<p><code>multi_object_tracker</code> 最多接受十二個輸入通道；<code>lidar_only</code> 只用一個，即合併後的 LiDAR 物件。Autoware 的啟動檔從不設定第 08 到 12 個插槽，所以相機可以從命令列使用第 08 個插槽：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car \</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">  input/detection08/objects:=/perception/object_recognition/detection/camera_objects \</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s2">  input/detection08/channel:=camera_vru"</span>
 </span></code></pre></div>
-<p>通道名稱必須存在於 <code>src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml</code>。<code>camera_vru</code> 可以開始新的追蹤，並信任類別與存在機率，但不信任尺寸或方向。若要用你自己的通道，請在該檔案中加入一個條目（<a href="../settings/#%E5%8F%83%E6%95%B8%E6%AA%94%E7%B7%A8%E8%BC%AF">參數檔編輯</a>）。</p>
-<p>拼錯的參數會被默默忽略。啟動之前，先以相同的參數做一次 <code>play_launch dump</code>，並閱讀追蹤器自己的條目：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nv">node</span><span class="o">=</span>/perception/object_recognition/tracking/multi_object_tracker
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">"\#^    </span><span class="nv">$node</span><span class="s2">:#,\#^    /#p"</span><span class="w"> </span>tmp/dump.yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>input/detection08
+<p>通道名稱必須存在於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml"><code>src/launcher/autosdv_launch/config/perception/object_recognition/tracking/multi_object_tracker/input_channels.param.yaml</code></a>。<code>camera_vru</code> 可以開始新的追蹤，並信任類別與存在機率，不信任尺寸或方向。若要用你自己的通道，請在該檔案中加入一個條目（<a href="../settings/#%E5%8F%83%E6%95%B8%E6%AA%94%E7%B7%A8%E8%BC%AF">參數檔編輯</a>）。</p>
+<p>拼錯的參數會被默默忽略，所以請以相同的參數做一次 <code>play_launch dump</code>，檢查追蹤器的條目：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">node</span><span class="o">=</span>/perception/object_recognition/tracking/multi_object_tracker
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">"\#^    </span><span class="nv">$node</span><span class="s2">:#,\#^    /#p"</span><span class="w"> </span>tmp/dump.yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>input/detection08
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">這種接法的風險</p>
 <ul>
 <li>一個人可能產生兩條追蹤（一個 <code>UNKNOWN</code> 分群與一個 <code>PEDESTRIAN</code> 相機物件），而追蹤器不會把它們合併。請在 RViz 中檢查。</li>
-<li>在你信任這項修改之前，先在你的路線上與單純的 <code>lidar_only</code> 比較，並先在偵測器開啟時錄一份 bag，好讓你能重播它。</li>
+<li>這種接法只以 <code>play_launch dump</code> 檢查過，從未在車上行駛。信任它之前，先在偵測器開啟時錄一份 bag，並在你的路線上與單純的 <code>lidar_only</code> 比較。</li>
 </ul>
 </div>
-<p>這種接法是以 <code>play_launch dump</code> 解析的，沒有在車上行駛過；依賴它之前請先量測。</p>
 <h3 id="自訂偵測器">自訂偵測器<a class="headerlink" href="#%E8%87%AA%E8%A8%82%E5%81%B5%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h3>
-<p>你自己的偵測器接到同一個插槽。發佈 <code>autoware_perception_msgs/msg/DetectedObjects</code>，並包含：</p>
+<p>你自己的偵測器使用同一個插槽，發佈 <code>autoware_perception_msgs/msg/DetectedObjects</code>，並包含：</p>
 <ul>
 <li><code>header.stamp</code> 為擷取時間，以及一個有 TF 通往 <code>map</code> 的 <code>header.frame_id</code>；</li>
 <li>每個物件都有 <code>existence_probability</code>，以及至少一個 <code>classification</code>；</li>
 <li>帶有正規化四元數的位置，以及 <code>shape.type</code> 為 <code>BOUNDING_BOX</code>，其中 x = 長、y = 寬、z = 高，全都為正。</li>
 </ul>
-<p>2-D 影像偵測器仍需要 3-D 位置，可由 ZED 的深度點雲（<code>/sensing/camera/zedxm/point_cloud/cloud_registered</code>）取得，或投影到地面。沒有看到任何東西時，請發佈空陣列，而不是什麼都不發佈。</p>
-<p>**代價。**偵測器與 LiDAR 感知及 CUDA NDT 共用 Orin 的 GPU。請以 <code>scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu_on.csv</code> 量測，偵測器開啟與關閉各一次，並回報數字。</p>
+<p>2-D 影像偵測器的 3-D 位置可由 ZED 的深度點雲（<code>/sensing/camera/zedxm/point_cloud/cloud_registered</code>）取得，或投影到地面。沒有看到任何東西時，請發佈空陣列。</p>
+<p>**代價。**偵測器與 LiDAR 感知及 CUDA NDT 共用 Orin 的 GPU；請以 <code>scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu_on.csv</code> 量測，偵測器開啟與關閉各一次。</p>
 <h2 id="堆疊旁的自訂節點">堆疊旁的自訂節點<a class="headerlink" href="#%E5%A0%86%E7%96%8A%E6%97%81%E7%9A%84%E8%87%AA%E8%A8%82%E7%AF%80%E9%BB%9E" title="Permanent link">#</a></h2>
-<p><code>autosdv.launch.yaml</code> 內沒有供額外節點使用的通用掛點。等堆疊啟動後，在同一份複製中，從第二個終端機啟動你的節點：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>my_pkg<span class="w"> </span>my_node
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ros2<span class="w"> </span>launch<span class="w"> </span>my_pkg<span class="w"> </span>my_node.launch.xml
+<p><code>autosdv.launch.yaml</code> 沒有供額外節點使用的掛點；等堆疊啟動後，在同一份複製中從第二個終端機啟動你的節點：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>my_pkg<span class="w"> </span>my_node
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ros2<span class="w"> </span>launch<span class="w"> </span>my_pkg<span class="w"> </span>my_node.launch.xml
 </span></code></pre></div>
-<p>當堆疊依 bag 的時鐘執行時（<code>just map replay</code>、<code>just coss logging-sim</code>），請使用 <code>use_sim_time:=true</code>。如果你的節點必須隨堆疊啟動，請在你的 fork 中，從 <code>autosdv.launch.yaml</code> 引入你的啟動檔。</p>
+<p>依 bag 的時鐘執行時（<code>just map replay</code>、<code>just coss logging-sim</code>），請使用 <code>use_sim_time:=true</code>。若要隨堆疊啟動，請在你的 fork 中從 <code>autosdv.launch.yaml</code> 引入你的啟動檔。</p>
 <h2 id="替換姿態估測器">替換姿態估測器<a class="headerlink" href="#%E6%9B%BF%E6%8F%9B%E5%A7%BF%E6%85%8B%E4%BC%B0%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h2>
-<p>定位有一個接入點：提供 <code>launch/pose_estimator.launch.xml</code> 的套件可以取代 NDT。CUDA 匹配器就使用它；請從 <code>src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml</code> 複製它的介面，其中宣告了你的啟動檔會收到的參數（<code>input_pointcloud</code>、<code>input_initial_pose_topic</code>、<code>output_pose_with_covariance_topic</code>、…）。你的估測器必須在它得到的 <code>output_pose_with_covariance_topic</code> 上發佈 <code>geometry_msgs/msg/PoseWithCovarianceStamped</code>；EKF 會融合它。以下列方式選用：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pose_source:<span class="o">=</span>ndt<span class="w"> </span>pose_source_package:<span class="o">=</span>my_pose_estimator
+<p>提供 <code>launch/pose_estimator.launch.xml</code> 的套件可以取代 NDT，CUDA 匹配器就是如此；請從 <a href="https://github.com/NEWSLabNTU/cuda_ndt_matcher/blob/6cd9cca6927c58c5c86f8879f775779c830fbff0/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml"><code>src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/launch/pose_estimator.launch.xml</code></a> 複製它的介面，其中宣告了你的啟動檔會收到的參數（<code>input_pointcloud</code>、<code>input_initial_pose_topic</code>、<code>output_pose_with_covariance_topic</code>、…）。你的估測器必須在它得到的 <code>output_pose_with_covariance_topic</code> 上發佈 <code>geometry_msgs/msg/PoseWithCovarianceStamped</code>；EKF 會融合它。以下列方式選用：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pose_source:<span class="o">=</span>ndt<span class="w"> </span>pose_source_package:<span class="o">=</span>my_pose_estimator
 </span></code></pre></div>
-<p><code>pose_source:=ndt</code> 是必要的：這個外掛取代的是 NDT 的位置。背景說明：<a href="../../localization-methods/">定位方法</a>。</p>
+<p><code>pose_source:=ndt</code> 是必要的，因為這個外掛取代的是 NDT 的位置。參閱<a href="../../localization-methods/">定位方法</a>。</p>
 <h2 id="tensorrt-引擎">TensorRT 引擎<a class="headerlink" href="#tensorrt-%E5%BC%95%E6%93%8E" title="Permanent link">#</a></h2>
-<p>感知的網路以 TensorRT 引擎執行，而引擎是針對確切的 GPU 與 TensorRT 版本編譯的，所以要在車上建置，不能從工作站複製。模型目錄必須可寫入（<code>data/autoware_data</code>，也就是預設的 <code>data_path</code>）：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>just<span class="w"> </span>setup-autoware-data<span class="w">     </span><span class="c1"># 每份複製一次，以及 Autoware 升級之後</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>just<span class="w"> </span>build-engines<span class="w">           </span><span class="c1"># 需要數分鐘；在車上執行</span>
-</span></code></pre></div>
-<p>你自己的新 ONNX 模型也遵循同樣的規則：第一次啟動會編譯它，而引擎會寫在 <code>.onnx</code> 檔的旁邊。</p></div>
+<p>你自己的新 ONNX 模型會在第一次啟動時，針對確切的 GPU 與 TensorRT 版本編譯成引擎，寫在 <code>.onnx</code> 檔的旁邊；所以請在車上、在可寫入的模型目錄中建置（<code>just setup-autoware-data</code>）。參閱 <a href="../../../getting-started/installation/recommended/#tensorrt-%E5%BC%95%E6%93%8E">TensorRT 引擎</a>。</p></div>
 
 
 

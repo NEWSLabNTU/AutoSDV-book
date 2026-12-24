@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2442,8 +2472,6 @@
       
         
       
-        
-      
     
     
     
@@ -2647,34 +2675,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3245,8 +3245,6 @@
       
         
       
-        
-      
     
     
     
@@ -3569,34 +3567,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3821,18 +3791,16 @@
 
 
 <div><h1 id="vehicle-assembly">Vehicle Assembly<a class="headerlink" href="#vehicle-assembly" title="Permanent link">#</a></h1>
-<p>How the vehicle is built up on its 16 × 11 × 5 inch chassis, and how to install and switch on
-its batteries. Get the parts from
-<a href="../../reference/hardware/core-components/">Core Components</a>, and connect them as in
+<p>Building the vehicle on its 16 × 11 × 5 inch chassis, and installing and switching on its
+batteries. Parts: <a href="../../reference/hardware/core-components/">Core Components</a>; connections:
 <a href="../../reference/hardware/wiring-diagrams/">Wiring Diagrams</a>.</p>
 <h2 id="vehicle-layers">Vehicle Layers<a class="headerlink" href="#vehicle-layers" title="Permanent link">#</a></h2>
-<p>The vehicle has three layers, from top to bottom:</p>
+<p>Three layers, from top to bottom:</p>
 <ul>
-<li><span style="color: Yellow">Yellow</span>: the onboard computer, the sensors and the
-  additional mounts.</li>
-<li><span style="color: Red">Red</span>: the power supply of the yellow layer.</li>
-<li><span style="color: DodgerBlue">Blue</span>: the powertrain with its own battery, because it
-  needs a different voltage.</li>
+<li><span style="color: Yellow">Yellow</span>: the onboard computer, sensors and additional mounts.</li>
+<li><span style="color: Red">Red</span>: the yellow layer's power supply.</li>
+<li><span style="color: DodgerBlue">Blue</span>: the powertrain, with its own battery for its
+  different voltage.</li>
 </ul>
 <figure style="width: 80%; text-align: center;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicle_parts.jpg" data-desc-position="bottom"><img src="../../figures/vehicle_parts.jpg" alt="Vehicle parts."></a>
@@ -3842,7 +3810,7 @@ its batteries. Get the parts from
 <h2 id="steering-servo">Steering Servo<a class="headerlink" href="#steering-servo" title="Permanent link">#</a></h2>
 <ol>
 <li>Secure the servo to the chassis.</li>
-<li>Centre the servo before you connect the linkage: send it the car's <code>init_steer</code> count
+<li>Before connecting the linkage, centre the servo with the car's <code>init_steer</code> count
    (see <a href="../../guides/vehicle-control/hardware/#steering-servo">Steering Servo</a>).</li>
 <li>Connect the servo horn to the steering linkage with the front wheels straight.</li>
 <li>Check that the wheels reach both ends without binding.</li>
@@ -3851,26 +3819,24 @@ its batteries. Get the parts from
 <h2 id="hall-sensor-and-magnets">Hall Sensor and Magnets<a class="headerlink" href="#hall-sensor-and-magnets" title="Permanent link">#</a></h2>
 <ol>
 <li>Clean the rim of the rear wheel.</li>
-<li>Glue the 12 magnets around it, evenly spaced (one every 30°), all with the same pole
-   facing the sensor.</li>
-<li>Fix the KY-003 module to the chassis, less than 5 mm from the path of the magnets. It must
-   not touch the wheel.</li>
-<li>With the sensor powered, turn the wheel by hand. The module's LED must blink once per
-   magnet. If it does not, adjust the position or the gap.</li>
+<li>Glue the 12 magnets around it, one every 30°, all with the same pole facing the sensor.</li>
+<li>Fix the KY-003 module to the chassis less than 5 mm from the magnets' path, not touching
+   the wheel.</li>
+<li>With the sensor powered, turn the wheel by hand: the LED must blink once per magnet.
+   Otherwise adjust the position or the gap.</li>
 </ol>
 <p>Then <a href="../../tutorial/09-drive-the-vehicle/#step-1-wheel-speed-sensor-check">check the wheel speed</a>
 with the car on the floor.</p>
 <h2 id="batteries">Batteries<a class="headerlink" href="#batteries" title="Permanent link">#</a></h2>
-<p>The <em>upper</em> battery (1 in Figure 2) powers the computer and the sensors. The <em>lower</em> battery
-(2) powers the motor and the steering. Voltages and loads are in
-<a href="../../reference/hardware/wiring-diagrams/#power">Power</a>.</p>
+<p>The <em>upper</em> battery (1 in Figure 2) powers the computer and sensors, the <em>lower</em> (2) the motor
+and steering. Voltages and loads: <a href="../../reference/hardware/wiring-diagrams/#power">Power</a>.</p>
 <figure style="width: 80%; text-align: center; margin: auto;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/lipo_batteries.webp" data-desc-position="bottom"><img src="../../figures/lipo_batteries.webp" alt="Lithium polymer battery examples."></a>
     <figcaption>Figure 2. Battery examples. The lower battery in the photo is a 2S pack; the vehicle now uses 3S.</figcaption>
 </figure>
 
 <p>Each battery has a yellow XT60 power plug and a white JST-XH balance plug (Figure 3). Plug the
-JST-XH into a voltage monitor (Figure 4). It beeps when the voltage is low.</p>
+JST-XH into a voltage monitor (Figure 4), which beeps at low voltage.</p>
 <figure style="width: 50%; text-align: center; margin: auto;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/battery_connectors.webp" data-desc-position="bottom"><img src="../../figures/battery_connectors.webp" alt="Battery connectors."></a>
     <figcaption>Figure 3. XT60 and JST-XH connectors.</figcaption>
@@ -3884,7 +3850,7 @@ JST-XH into a voltage monitor (Figure 4). It beeps when the voltage is low.</p>
 <h3 id="upper-power">Upper Power<a class="headerlink" href="#upper-power" title="Permanent link">#</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Switch the power off before you install or remove the battery</p>
-<p>This protects the computer and the sensors from voltage spikes.</p>
+<p>This protects the computer and sensors from voltage spikes.</p>
 </div>
 <ol>
 <li>Put the battery in its dock (1 in Figure 5).</li>
@@ -3912,8 +3878,8 @@ JST-XH into a voltage monitor (Figure 4). It beeps when the voltage is low.</p>
 </figure>
 
 <h2 id="docks">Docks<a class="headerlink" href="#docks" title="Permanent link">#</a></h2>
-<p>The vehicle has three docks for sensors and communication equipment: the front dock (1), the
-top dock (2) and the rear dock (3). The figure shows two builds.</p>
+<p>Three docks hold sensors and communication equipment: front (1), top (2) and rear (3). The
+figure shows two builds.</p>
 <table align="center" border="0">
   <tbody>
     <tr>
@@ -3927,7 +3893,6 @@ top dock (2) and the rear dock (3). The figure shows two builds.</p>
   </tbody>
 </table>
 
-<p>What each build carries:</p>
 <table align="center" border="0">
   <thead>
     <tr>
@@ -3975,7 +3940,7 @@ top dock (2) and the rear dock (3). The figure shows two builds.</p>
   </tbody>
 </table>
 
-<p>The usual combinations are in <a href="../../platform-models/">Vehicle Build Variants</a>.</p></div>
+<p>Usual combinations: <a href="../../platform-models/">Vehicle Build Variants</a>.</p></div>
 
 
 

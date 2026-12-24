@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1732,6 +1734,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1753,10 +1783,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1774,8 +1804,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1792,14 +1822,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2429,8 +2459,6 @@
       
         
       
-        
-      
     
     
     
@@ -2631,34 +2659,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3220,8 +3220,6 @@
       
         
       
-        
-      
     
     
     
@@ -3544,34 +3542,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3765,10 +3735,9 @@
 
 <div><h1 id="13-route-planning-and-autonomous-driving">13. Route Planning and Autonomous Driving<a class="headerlink" href="#13-route-planning-and-autonomous-driving" title="Permanent link">#</a></h1>
 <p>Put the car on the start mark, tell Autoware where it is, give it one goal, and press
-<strong>Auto</strong>: it localizes against the map from <a href="../11-build-the-map/">Tutorial 11</a> with NDT, plans
-round the loop, and drives a lap by itself.</p>
-<p>This is how Autoware is operated on a full-size vehicle (the same launch, the same
-RViz tools, the same panel) on a 1:10 car in a corridor.</p>
+<strong>Auto</strong>: it localizes with NDT against the map from <a href="../11-build-the-map/">Tutorial 11</a>,
+plans round the loop, and drives a lap by itself, operated exactly as Autoware is on a
+full-size vehicle.</p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay="" loop="" muted="" playsinline="" controls="" poster="../../figures/labs/lab3/auto-lap-phone.poster.webp" style="width: 100%; border-radius: 8px;">
     <source src="../../figures/labs/lab3/auto-lap-phone.webm" type="video/webm">
@@ -3784,10 +3753,6 @@ RViz tools, the same panel) on a 1:10 car in a corridor.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>You will</strong></td>
-<td>rehearse the lap in the RC simulator, launch Autoware on your map, initialize localization, set one goal, drive and record a lap, and read back how it went</td>
-</tr>
 <tr>
 <td><strong>You need</strong></td>
 <td>the map folder from Tutorial 11 (check passing) and a good localization report from Tutorial 12; the car; <strong>a second person on the transmitter</strong>, ready to take over</td>
@@ -3808,10 +3773,9 @@ RViz tools, the same panel) on a 1:10 car in a corridor.</p>
 moment anything looks wrong. Never reach onto the loop to catch a moving car.</p>
 </div>
 <h2 id="simulator-rehearsal">Simulator Rehearsal<a class="headerlink" href="#simulator-rehearsal" title="Permanent link">#</a></h2>
-<p>Before the real car goes anywhere near the loop, drive it in the
-<a href="../../guides/rc-simulator/">RC simulator</a>: the same planning settings and the car's own
-vehicle interface, with no sensors and no localization to go wrong. This is the
-procedure below, rehearsed:</p>
+<p>First drive the loop in the <a href="../../guides/rc-simulator/">RC simulator</a>: the same planning
+settings and the car's own vehicle interface, with no sensors or localization to go
+wrong.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>map:<span class="o">=</span><span class="nv">$HOME</span>/maps/corridor
 </span></code></pre></div>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
@@ -3823,14 +3787,13 @@ procedure below, rehearsed:</p>
 
 <ol>
 <li><strong>Initial pose.</strong> The simulator places the car on the map origin, facing +x. If your
-   loop leaves the start mark another way, use <strong>2D Pose Estimate</strong>: press on the
-   origin and drag in the start direction. The AutowareStatePanel reads
-   <strong>Localization | Initialized</strong>.</li>
+   loop leaves the start mark another way, use <strong>2D Pose Estimate</strong>: press on the origin
+   and drag in the start direction. The panel reads <strong>Localization | Initialized</strong>.</li>
 <li><strong>2D Goal Pose</strong>: press on the loop about <strong>1.0 m behind the car</strong>, in the lanelet
-   before the start's, and drag the way of travel. The route runs round the whole
-   loop; the panel reads <strong>Routing | Set</strong>.</li>
-<li><strong>Auto</strong>. The car drives the loop and stops at the goal. If it does not move, set
-   the goal about 0.3 m further back and press Auto again.</li>
+   before the start's, and drag the way of travel. The route runs round the whole loop;
+   the panel reads <strong>Routing | Set</strong>.</li>
+<li><strong>Auto</strong>. The car drives the loop and stops at the goal. If it does not move, set the
+   goal about 0.3 m further back and press Auto again.</li>
 </ol>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Initial pose</label><label for="__tabbed_1_2">Goal</label><label for="__tabbed_1_3">Auto</label></div>
 <div class="tabbed-content">
@@ -3847,9 +3810,9 @@ procedure below, rehearsed:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">What the rehearsal does not show</p>
-<p>The simulator has no perception, so it knows nothing of your walls: a lane drawn too
-close to one still drives perfectly here. It also has no overall speed limit; the car
-drives at the limits of your lanelets.</p>
+<p>The simulator has no perception, so a lane drawn too close to a wall still drives
+perfectly here. It also has no overall speed limit; the car drives at the lanelet
+limits.</p>
 </div>
 <h2 id="lap-procedure-on-the-car">Lap Procedure on the Car<a class="headerlink" href="#lap-procedure-on-the-car" title="Permanent link">#</a></h2>
 <ol>
@@ -3857,46 +3820,46 @@ drives at the limits of your lanelets.</p>
 <li>
 <p><strong>Terminal 1: launch Autoware on your map.</strong> Keep the quotes: <code>just launch</code> takes all
    launch arguments as one.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b map_path:=</span><span class="nv">$HOME</span><span class="s2">/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car map_path:=</span><span class="nv">$HOME</span><span class="s2">/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"</span>
 </span></code></pre></div>
+<p><code>my_car</code> is your car's instance folder; see <a href="../08-bring-up-sensors/">Sensor Bring-up</a> or
+  <a href="../../running/on-the-vehicle/">On the Vehicle</a>.</p>
 <p>RViz opens with it when the terminal has a display.</p>
 </li>
 <li>
 <p><strong>Terminal 2: start recording the lap</strong>, before setting the initial pose. The bag goes
    to <code>rosbags/run_&lt;date&gt;_&lt;time&gt;</code>.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>car_b<span class="w"> </span>--kind<span class="w"> </span>run<span class="w"> </span>--map<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>my_car<span class="w"> </span>--kind<span class="w"> </span>run<span class="w"> </span>--map<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor
 </span></code></pre></div>
 </li>
 <li>
-<p><strong>2D Pose Estimate</strong>: press at the car's position on the start mark and drag in the
-   start direction, the axis the loop check's hint named. Wait until the panel
-   reads <strong>Localization | Initialized</strong> and the LiDAR scan lies on the walls of the
-   map.</p>
+<p><strong>2D Pose Estimate</strong>: press at the car's position and drag in the start direction the
+   loop check named. Wait for <strong>Localization | Initialized</strong> and the LiDAR scan lying on
+   the map's walls.</p>
 </li>
 <li>
 <p><strong>2D Goal Pose</strong> about <strong>1.0 m behind the car</strong>, in the lanelet before the start's,
-   dragged the way of travel. The panel reads <strong>Routing | Set</strong> and the route runs
-   round the whole loop. Press <strong>Auto</strong>. The car drives the loop and stops at the
-   goal.</p>
-<p>If the car does not move after Auto, set the goal again about 0.3 m further back
-  and press Auto again. If <strong>Auto</strong> is greyed out, <code>just tool preflight</code> in another
-  terminal checks the running stack step by step and names what blocks it.</p>
+   dragged the way of travel. The panel reads <strong>Routing | Set</strong> and the route runs round
+   the whole loop. Press <strong>Auto</strong>. The car drives the loop and stops at the goal.</p>
+<p>If the car does not move after Auto, set the goal about 0.3 m further back and press
+  Auto again. If <strong>Auto</strong> is greyed out, <code>just tool preflight</code> in another terminal
+  names what blocks it.</p>
 </li>
 <li>
-<p><strong>Stop the recording first.</strong> Once the car has stopped, Ctrl-C terminal 2 and wait
-   for the recorder to exit; only then Ctrl-C terminal 1. Stopping Autoware first ends
-   the lap's topics before the bag closes, and the end of the lap is lost.</p>
+<p><strong>Stop the recording first.</strong> Once the car has stopped, Ctrl-C terminal 2 and wait for
+   the recorder to exit; only then Ctrl-C terminal 1. Stopping Autoware first loses the
+   end of the lap.</p>
 </li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab3/rviz-corridor.webp" data-desc-position="bottom"><img alt="RViz during an autonomous lap: the route round the loop, the LiDAR scan on the walls" src="../../figures/labs/lab3/rviz-corridor.webp"></a></p>
 <div class="admonition warning">
 <p class="admonition-title">One recorder only</p>
-<p>On ROS 2 Humble every <code>ros2 bag record</code> is the node <code>/rosbag2_recorder</code>. Start a
-second one (another <code>just map record</code>, <code>just bag record</code>, anything) and Autoware's
-duplicated-node check reports an ERROR that keeps <strong>Auto</strong> unavailable.</p>
+<p>On ROS 2 Humble every <code>ros2 bag record</code> is the node <code>/rosbag2_recorder</code>. A second
+recorder of any kind makes Autoware's duplicated-node check report an ERROR that
+keeps <strong>Auto</strong> unavailable.</p>
 </div>
 <h2 id="indoor-launch-settings">Indoor Launch Settings<a class="headerlink" href="#indoor-launch-settings" title="Permanent link">#</a></h2>
-<p>The launch is AutoSDV's ordinary one, with four arguments beside the car:</p>
+<p>Beside the car, the launch takes four arguments:</p>
 <table>
 <thead>
 <tr>
@@ -3923,7 +3886,8 @@ duplicated-node check reports an ERROR that keeps <strong>Auto</strong> unavaila
 </tr>
 </tbody>
 </table>
-<p>The <strong>indoor preset</strong> is there because the stock settings fail in a corridor:</p>
+<p>The <strong>indoor preset</strong> (<code>config/localization/indoor/</code> of <code>autosdv_launch</code>) fixes stock
+settings that fail in a corridor:</p>
 <table>
 <thead>
 <tr>
@@ -3934,49 +3898,45 @@ duplicated-node check reports an ERROR that keeps <strong>Auto</strong> unavaila
 <tbody>
 <tr>
 <td>NDT's <code>required_distance</code>, 10 m to 3 m</td>
-<td>a scan whose farthest point is nearer than this is skipped. A corridor's farthest point after cropping is about 5 m, so <em>every</em> scan was skipped</td>
+<td>scans whose farthest point is nearer are skipped; a cropped corridor scan reaches about 5 m, so <em>every</em> scan was skipped</td>
 </tr>
 <tr>
 <td>NDT's input: 0.2 m voxels and 3000 points</td>
-<td>with the stock 0.5 m voxel, a 120° Robin-W scan in a 2 m corridor left NDT about 180 points</td>
+<td>the stock 0.5 m voxel left NDT about 180 points from a Robin-W scan in a 2 m corridor</td>
 </tr>
 <tr>
 <td>the map filter loads the whole map</td>
-<td>the stock dynamic loader, built for city maps, crashed on a small map and took the point-cloud container down</td>
+<td>the stock dynamic loader crashed on a small map, taking the point-cloud container down</td>
 </tr>
 </tbody>
 </table>
-<p>The files are in <code>config/localization/indoor/</code> of <code>autosdv_launch</code>.</p>
-<p><strong>The planning settings need no argument.</strong> They follow the car's model: with
-<code>vehicle_model:=autosdv_vehicle</code>, which every AutoSDV car uses, the launch loads the
-small-car files from the vehicle package. With Autoware's stock files, a goal just behind
-the start counts as <em>arrived</em> the moment you press Auto. The simulator loads the same
-files, which is what makes the rehearsal meaningful.</p>
+<p><strong>The planning settings need no argument.</strong> With <code>vehicle_model:=autosdv_vehicle</code>, which
+every AutoSDV car uses, the launch loads small-car planning files from the vehicle
+package; with Autoware's stock files, a goal just behind the start counts as <em>arrived</em>
+the moment you press Auto. The simulator loads the same files.</p>
 <div class="admonition note">
 <p class="admonition-title">The stack needs perception</p>
 <p>Behaviour planning waits for the occupancy grid and emergency braking for the
 obstacle cloud, so <code>launch_perception:=false</code> drives nowhere.</p>
 </div>
 <h2 id="speed-limit">Speed Limit<a class="headerlink" href="#speed-limit" title="Permanent link">#</a></h2>
-<p>On each lanelet the car drives at the lower of two limits: the lanelet's own
-<code>speed_limit</code> from Vector Map Builder, and an <strong>overall limit</strong> read from
-<code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code>:</p>
+<p>On each lanelet the car drives at the lower of the lanelet's own <code>speed_limit</code> and an
+<strong>overall limit</strong> read from
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_speed_limit/config/speed_limit.yaml"><code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code></a>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">max_speed_kmh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
 </span></code></pre></div>
-<p>It starts at 3 km/h. Keep it there until the car laps reliably, then raise it: edit,
-save, and the stack applies it <strong>within a second, without a restart</strong>. A value above
-10 km/h or one that is not a positive number is refused, and the previous limit stays;
-the node <code>autosdv_speed_limit</code>'s log in play_launch's web UI says which.</p>
-<p>Raise it in steps. NDT's error grows with speed, and first in the corners: each scan is
-swept over 0.1 s of a turning car but placed with one pose. Lanelet limits, by contrast,
-are read when the stack starts; after re-exporting the map or running
-<code>just map lanelet-speed</code>, restart.</p>
+<p>Keep 3 km/h until the car laps reliably, then raise it in steps: edit and save, and the
+stack applies it <strong>within a second, without a restart</strong>. A value above 10 km/h or not a
+positive number is refused and the previous limit stays; the <code>autosdv_speed_limit</code>
+node's log in play_launch's web UI says which. NDT's error grows with speed, first in
+the corners, where each scan is swept over 0.1 s of turning but placed with one pose.
+Lanelet limits are read at startup; after changing the map, restart.</p>
 <h2 id="lap-review">Lap Review<a class="headerlink" href="#lap-review" title="Permanent link">#</a></h2>
 <p>The run bag holds the localization output and the map, so the report of
 <a href="../12-localize-on-the-map/#step-4-localization-report">Tutorial 12</a> works on it directly:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>autosdv_map_tools<span class="w"> </span>localization_report<span class="w"> </span>rosbags/run_20261127_101500
 </span></code></pre></div>
-<p>For the driving itself, open the bag in PlotJuggler (<code>just tool plotjuggler</code>) and look at:</p>
+<p>For the driving, open the bag in PlotJuggler (<code>just tool plotjuggler</code>):</p>
 <table>
 <thead>
 <tr>
@@ -4003,18 +3963,16 @@ are read when the stack starts; after re-exporting the map or running
 </tr>
 </tbody>
 </table>
-<p>Two things the bag <strong>cannot</strong> show: a collision, and a takeover on the transmitter;
-the operation mode stays autonomous. Whoever holds the transmitter notes those.</p>
-<p>Keep every bag, practice laps included: comparing laps driven with different settings
-is how tuning is judged. A lap that started on the start mark also replays against the
-map exactly as the mapping bag did:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>rosbags/run_20261127_101500
+<p>The bag <strong>cannot</strong> show a collision or a takeover on the transmitter (the operation mode
+stays autonomous); whoever holds the transmitter notes those. Keep every bag: comparing
+laps is how tuning is judged. A lap started on the start mark replays against the map
+like the mapping bag:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>rosbags/run_20261127_101500
 </span></code></pre></div>
 <h2 id="drive-tuning">Drive Tuning<a class="headerlink" href="#drive-tuning" title="Permanent link">#</a></h2>
-<p>Autoware's planning and control parameters were set for road vehicles; on a 1:10 car in
-a corridor they cause friction. Before touching a parameter, check the loop's design
-(<a href="../11-build-the-map/#loop-design">Tutorial 11</a>) and the map: a wall the map does not hold is
-seen as an obstacle. Then:</p>
+<p>Autoware's planning and control parameters were set for road vehicles. Before touching
+one, check the loop's design (<a href="../11-build-the-map/#loop-design">Tutorial 11</a>) and the map:
+a wall the map does not hold is seen as an obstacle. Then:</p>
 <table>
 <thead>
 <tr>
@@ -4060,16 +4018,15 @@ seen as an obstacle. Then:</p>
 <p>The files are in two places:</p>
 <ul>
 <li><strong>small-car files</strong>, seven planning files that differ from Autoware's:
-  <code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code>.
-  Its README says why each one changed. The files of the same names in
-  <code>src/launcher/autosdv_launch/config/planning/</code> are not read on the car;</li>
-<li><strong>everything else</strong>: <code>src/launcher/autosdv_launch/config/</code>, laid out exactly like
-  Autoware's own <code>autoware_launch/config/</code>.</li>
+  <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code></a>,
+  whose README says why each changed. The same-named files in
+  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/planning"><code>src/launcher/autosdv_launch/config/planning/</code></a> are not read on the car;</li>
+<li><strong>everything else</strong>: <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config"><code>src/launcher/autosdv_launch/config/</code></a>, laid out like Autoware's
+  <code>autoware_launch/config/</code>.</li>
 </ul>
-<p>Change one value at a time, and judge it by a recorded lap. Parameter files are read at
-start-up, so restart the stack after an edit.
-AutoSDV's <code>docs/guides/planning-rc-tuning.md</code> lists the parameters behind each kind of
-stop, with their values.</p>
+<p>Change one value at a time, restart the stack (files are read at startup), and judge it
+by a recorded lap. AutoSDV's <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/planning-rc-tuning.md"><code>docs/guides/planning-rc-tuning.md</code></a> lists the
+parameters behind each kind of stop.</p>
 <div class="admonition warning">
 <p class="admonition-title">Not a tuning</p>
 <p>The emergency checks protect the car and the corridor. A value that in effect

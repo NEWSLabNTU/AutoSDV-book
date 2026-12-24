@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3500,34 +3498,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3676,35 +3646,29 @@
 
 
 <div><h1 id="version-control">Version Control<a class="headerlink" href="#version-control" title="Permanent link">#</a></h1>
-<p>The project adopts the <strong>superproject</strong> approach to manage a large number of Git repositories. The AutoSDV repository itself, the said superproject, saves the sub-projects as <em>Git submodules</em> but does not store their actual data. You can learn from the tutorial <a href="https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects">here</a> to get the impression of superproject.</p>
-<p>A Git submodule works as though it is a hyperlink within the mother repository. The mother repository stores information about submodules in the <code>.gitmodules</code> file. You can list them by:</p>
+<p>The AutoSDV repository is a <strong>superproject</strong>: it stores its sub-projects as <em>Git submodules</em>, recording each one's URL in <code>.gitmodules</code> and a commit hash, but not their files (<a href="https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects">tutorial</a>). Official Autoware uses a different strategy; do not confuse the two.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>status
 </span></code></pre></div>
-<blockquote>
-<p><strong>Notice</strong></p>
-<p>The official Autoware adopts a different version control strategy from ours. Do not confuse them.</p>
-</blockquote>
 <h2 id="cloning-with-submodules">Cloning with Submodules<a class="headerlink" href="#cloning-with-submodules" title="Permanent link">#</a></h2>
-<p>Always add the <code>--recursive</code> option when downloading a repository containing submodules.</p>
+<p>Clone with <code>--recursive</code>:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/NEWSLabNTU/AutoSDV.git
 </span></code></pre></div>
-<p>If you forget to add the option, the submodule directories will be empty. You can get the submodule contents afterwards.</p>
+<p>Without it the submodule directories are empty; fill them afterwards with:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>AutoSDV/
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
 </span></code></pre></div>
 <h2 id="submodule-inspection">Submodule Inspection<a class="headerlink" href="#submodule-inspection" title="Permanent link">#</a></h2>
-<p>Let's check the <code>src/sensor_kit/autosdv_sensor_kit_launch</code> submodule for example. Open the <code>.gitmodules</code> and you can see the section below. It tells the directory location to the submodule and also the upstream URL.</p>
+<p>Each submodule has a section in <code>.gitmodules</code> giving its path and upstream URL, for example <a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764"><code>src/sensor_kit/autosdv_sensor_kit_launch</code></a>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[submodule "src/sensor_kit/autosdv_sensor_kit_launch"]
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>        path = src/sensor_kit/autosdv_sensor_kit_launch
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        url = https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch.git
 </span></code></pre></div>
-<p>The path <code>src/sensor_kit/autosdv_sensor_kit_launch</code> is treated as a link file in the viewpoint of the mother repo. It stores the commit hash to the tracked Git repository. You can show the commit hash with the command below. If the commit hash changes, we go through the usual git add &amp; commit to save it.</p>
+<p>To the superproject, that path is a link storing a commit hash. When the hash changes, save it with the usual <code>git add</code> and <code>git commit</code>.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>git<span class="w"> </span>submodule<span class="w"> </span>status<span class="w"> </span>src/sensor_kit/autosdv_sensor_kit_launch
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w"> </span>a1b2c3d4e5f6...<span class="w"> </span>src/sensor_kit/autosdv_sensor_kit_launch<span class="w"> </span><span class="o">(</span>heads/main<span class="o">)</span>
 </span></code></pre></div>
 <h2 id="submodule-commits">Submodule Commits<a class="headerlink" href="#submodule-commits" title="Permanent link">#</a></h2>
-<p>To save the changes within a submodule, you must commit the changes both in the submodule repo and in the mother repo in a two-step fashion.</p>
-<p>Let's see the <code>src/sensor_kit/autosdv_sensor_kit_launch</code> submodule for example.</p>
+<p>A change inside a submodule is committed twice, and pushed in this order:</p>
 <table>
 <thead>
 <tr>
@@ -3723,7 +3687,7 @@
 </tr>
 </tbody>
 </table>
-<p>The walk through goes like this.</p>
+<p>Push the submodule first: a pinned hash that exists only in your local checkout cannot be resolved by anyone else, so their <code>git submodule update</code> fails, and CI with it.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Go into the submodule and checkout the branch we want to work on.</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">cd</span><span class="w"> </span>src/sensor_kit/autosdv_sensor_kit_launch
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>git<span class="w"> </span>checkout<span class="w"> </span>main

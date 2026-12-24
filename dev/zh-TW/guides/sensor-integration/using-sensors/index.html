@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2472,17 +2500,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2619,34 +2636,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3217,8 +3206,6 @@
       
         
       
-        
-      
     
     
     
@@ -3541,34 +3528,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3640,17 +3599,6 @@
     <span class="md-ellipsis">
       
         主題
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
       
     </span>
   </a>
@@ -3765,36 +3713,36 @@
 
 
 <div><h1 id="使用感測器">使用感測器<a class="headerlink" href="#%E4%BD%BF%E7%94%A8%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h1>
-<p>感測器組合、每台車選用哪一種，以及感測器發佈什麼。若要在車上啟動感測器並逐一檢查，請依照<a href="../../../tutorial/08-bring-up-sensors/">感測器啟動</a>進行。</p>
+<p>感測器組合、每台車選用哪一種，以及感測器發佈什麼。若要在車上逐一啟動並檢查，請依照<a href="../../../tutorial/08-bring-up-sensors/">感測器啟動</a>。</p>
 <h2 id="各車預設值">各車預設值<a class="headerlink" href="#%E5%90%84%E8%BB%8A%E9%A0%90%E8%A8%AD%E5%80%BC" title="Permanent link">#</a></h2>
-<p><code>vehicle_id</code> 會選擇 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>，其中的 <code>autosdv.preset.yaml</code> 會設定感測器組合：</p>
+<p><code>vehicle_id</code> 會選擇 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>，其中的 <code>autosdv.preset.yaml</code> 會設定感測器組合（參閱<a href="../../../running/on-the-vehicle/#%E8%BB%8A%E8%BC%9B%E5%AF%A6%E4%BE%8B">車輛實例</a>）。所附的實例：</p>
 <table>
 <thead>
 <tr>
-<th><code>vehicle_id</code></th>
+<th>實例</th>
 <th><code>sensor_suite</code></th>
 <th><code>use_gnss</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>car_a</code></td>
-<td><code>vlp16_zed</code></td>
-<td><code>false</code></td>
-</tr>
-<tr>
-<td><code>car_b</code></td>
+<td><code>sim</code>，標稱車</td>
 <td><code>robin_zed</code></td>
 <td><code>false</code></td>
 </tr>
 <tr>
-<td><code>car_c</code></td>
+<td>VLP-16 車</td>
+<td><code>vlp16_zed</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>Robin-W 車</td>
 <td><code>robin_zed</code></td>
 <td><code>false</code></td>
 </tr>
 </tbody>
 </table>
-<p>同一個資料夾的 <code>autosdv_sensor_kit/</code> 中放著該車的校正：</p>
+<p>其中的 <code>autosdv_sensor_kit/</code> 放著該車的校正：</p>
 <table>
 <thead>
 <tr>
@@ -3889,14 +3837,14 @@
 </tr>
 </tbody>
 </table>
-<p>車輛的預設組態會覆寫感測器組合的 <code>use_gnss</code>，所以除非你傳入 <code>use_gnss:=true</code>，否則三台車的 GNSS 都是關閉的。<code>mpu9250</code> 是一顆外接 IMU，目前的車輛並未搭載：使用 <code>cube1_usb</code> 或 <code>custom</code> 時，請傳入 <code>imu_source:=zed</code>。<code>robin_zed_mpu</code> 與 <code>vlp32c_zed_mpu</code> 兩種組合與 <code>robin_zed</code> 及 <code>vlp32c_zed</code> 的差別只在那顆 IMU。</p>
+<p>車輛的預設組態會覆寫感測器組合的 <code>use_gnss</code>，所以除非你傳入 <code>use_gnss:=true</code>，否則所附每個實例的 GNSS 都是關閉的。沒有任何所附的實例使用外接 IMU <code>mpu9250</code>：使用 <code>cube1_usb</code> 或 <code>custom</code> 時，請傳入 <code>imu_source:=zed</code>。<code>robin_zed_mpu</code> 與 <code>vlp32c_zed_mpu</code> 與 <code>robin_zed</code> 及 <code>vlp32c_zed</code> 的差別只在那顆 IMU。</p>
 <h2 id="感測器覆寫">感測器覆寫<a class="headerlink" href="#%E6%84%9F%E6%B8%AC%E5%99%A8%E8%A6%86%E5%AF%AB" title="Permanent link">#</a></h2>
 <p>個別參數會覆寫感測器組合：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b use_gnss:=true"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b camera_model:=none"</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_a enable_zed_object_detection:=true"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car use_gnss:=true"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car camera_model:=none"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car enable_zed_object_detection:=true"</span>
 </span></code></pre></div>
-<p>這些參數與可用值在<a href="../../../running/on-the-vehicle/#%E9%81%B8%E6%93%87%E6%84%9F%E6%B8%AC%E5%99%A8">選擇感測器</a>中。</p>
+<p>參數與可用值：<a href="../../../running/on-the-vehicle/#%E9%81%B8%E6%93%87%E6%84%9F%E6%B8%AC%E5%99%A8">選擇感測器</a>。</p>
 <h2 id="主題">主題<a class="headerlink" href="#%E4%B8%BB%E9%A1%8C" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3976,14 +3924,8 @@
 </tr>
 </tbody>
 </table>
-<p>ZED 只在有人訂閱影像時才發佈它。</p>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li>各感測器：<a href="../lidar/">LiDAR</a>、<a href="../camera/">相機</a>、<a href="../imu/">IMU</a>、<a href="../gnss/">GNSS</a></li>
-<li><a href="../../../reference/hardware/sensor-capability-matrix/">感測器能力對照表</a>：並排比較各款 LiDAR</li>
-<li><a href="../troubleshooting/">感測器疑難排解</a></li>
-<li><a href="../adding-sensor/">新增感測器</a></li>
-</ul></div>
+<p>ZED 只在影像被訂閱時才發佈。</p>
+<p>各感測器：<a href="../lidar/">LiDAR</a>、<a href="../camera/">相機</a>、<a href="../imu/">IMU</a>、<a href="../gnss/">GNSS</a>；故障：<a href="../troubleshooting/">感測器疑難排解</a>。</p></div>
 
 
 

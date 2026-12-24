@@ -1272,6 +1272,8 @@
       
         
       
+        
+      
     
     
     
@@ -1743,6 +1745,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1761,10 +1791,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1782,8 +1812,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1800,14 +1830,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2437,8 +2467,6 @@
       
         
       
-        
-      
     
     
     
@@ -2639,34 +2667,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3228,8 +3228,6 @@
       
         
       
-        
-      
     
     
     
@@ -3552,34 +3550,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3783,18 +3753,15 @@
 
 
 <div><h1 id="launch-files-and-configuration">Launch Files and Configuration<a class="headerlink" href="#launch-files-and-configuration" title="Permanent link">#</a></h1>
-<p>One command starts the whole driving system: <code>just launch vehicle_id:=car_b</code>. Behind it
-is one entry launch file, a launch file per Autoware component, and settings in four
-places of the repository. This page is the map of those files, so you know where to look
-before you change anything.</p>
-<p>It assumes the ROS 2 launch basics (launch files, arguments, parameters,
-substitutions); the ROS 2 tutorials teach them:
+<p><code>just launch vehicle_id:=my_car</code> starts the whole driving system from one entry launch
+file, a launch file per Autoware component, and settings in four places of the
+repository. This page maps those files. It assumes the ROS 2 launch basics:
 <a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html">Launch</a>,
 <a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-Substitutions.html">Substitutions</a>,
 <a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Parameters</a>.</p>
 <h2 id="entry-point-autosdv_launch">Entry Point: <code>autosdv_launch</code><a class="headerlink" href="#entry-point-autosdv_launch" title="Permanent link">#</a></h2>
-<p>Every way of running AutoSDV starts in one package, <code>src/launcher/autosdv_launch</code>.
-Its <code>launch/</code> folder holds the entry files:</p>
+<p>Every way of running AutoSDV starts in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch</code></a>, whose <code>launch/</code>
+folder holds the entry files:</p>
 <table>
 <thead>
 <tr>
@@ -3811,23 +3778,23 @@ Its <code>launch/</code> folder holds the entry files:</p>
 </tr>
 <tr>
 <td><code>logging_simulator.launch.yaml</code></td>
-<td>the full stack fed from a rosbag, no drivers, no vehicle</td>
+<td>the full stack fed from a rosbag</td>
 <td><code>just coss logging-sim</code>, <a href="../../tutorial/03-logging-simulation/">Tutorial 3</a></td>
 </tr>
 <tr>
 <td><code>planning_simulator.launch.xml</code></td>
-<td>planning and control with a simple model of the car</td>
+<td>planning and control with a simple car model</td>
 <td><code>just sim planning</code>, <a href="../../tutorial/02-planning-simulation/">Tutorial 2</a></td>
 </tr>
 <tr>
 <td><code>mapping.launch.xml</code></td>
-<td>the car's sensors alone, for a mapping drive</td>
+<td>the sensors alone, for a mapping drive</td>
 <td><code>just map stack</code>, <a href="../../tutorial/11-build-the-map/">Tutorial 11</a></td>
 </tr>
 <tr>
 <td><code>waypoint_follow.launch.xml</code>, <code>waypoint_follow_bench.launch.xml</code></td>
-<td>AutoSDV's own waypoint stack, on the car and on a computer</td>
-<td><code>just waypoint stack</code> and <code>bench</code>, the <a href="../../tutorial/15-aruco-waypoint-pursuit/">add-on chapter</a></td>
+<td>AutoSDV's waypoint stack, on the car and on a computer</td>
+<td><code>just waypoint stack</code> and <code>bench</code>, <a href="../../tutorial/16-aruco-waypoint-pursuit/">Tutorial 16</a></td>
 </tr>
 </tbody>
 </table>
@@ -3835,13 +3802,13 @@ Its <code>launch/</code> folder holds the entry files:</p>
 arguments (<a href="../../tutorial/06-play-launch/">why play_launch</a>).</p>
 <div class="admonition note">
 <p class="admonition-title">Two files named <code>logging_simulator</code></p>
-<p>The replay entry point is the <code>.yaml</code>. The <code>logging_simulator.launch.xml</code> beside it is
-Autoware's version, kept as part of the copy described
-<a href="#component-launch-files">below</a>. It does not know AutoSDV's sensors.</p>
+<p>The replay entry point is the <code>.yaml</code>. The <code>.xml</code> beside it is Autoware's version,
+part of the copy described <a href="#component-launch-files">below</a>, and does not know
+AutoSDV's sensors.</p>
 </div>
 <h2 id="launch-tree">Launch Tree<a class="headerlink" href="#launch-tree" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/launch-tree.webp" data-desc-position="bottom"><img alt="What just launch starts: the include tree of autosdv.launch.yaml" src="../../figures/diagrams/launch-tree.webp"></a></p>
-<p><code>autosdv.launch.yaml</code> is read top to bottom:</p>
+<p><code>autosdv.launch.yaml</code>, top to bottom:</p>
 <ol>
 <li><strong>The car.</strong> <code>vehicle_id</code> selects <code>individual_params/config/&lt;vehicle_id&gt;/</code> and its
    <code>autosdv.preset.yaml</code>, which sets this car's defaults (sensor suite, vehicle and
@@ -3853,33 +3820,30 @@ Autoware's version, kept as part of the copy described
 <li><strong>AutoSDV's additions.</strong> The speed limit (<code>use_speed_limit</code>, on by default) and the
    system monitor.</li>
 </ol>
-<p>Every value is a default until the command line says otherwise:
-<code>just launch "vehicle_id:=car_b pose_source:=ndt"</code> wins over the car's preset and over
-every file.</p>
+<p>The command line wins over the car's preset and every file:
+<code>just launch "vehicle_id:=my_car pose_source:=ndt"</code>.</p>
 <h2 id="component-launch-files">Component Launch Files<a class="headerlink" href="#component-launch-files" title="Permanent link">#</a></h2>
-<p>Autoware starts each component with a file named <code>tier4_&lt;component&gt;_component.launch.xml</code>
-from its launcher package, <code>autoware_launch</code>. AutoSDV carries its own copy of that whole
-package: <code>autosdv_launch/launch/</code> and <code>autosdv_launch/config/</code> have the same files at the
-same paths. So to find what starts a component or which file configures it, look in
-<code>autosdv_launch</code>; the <a href="https://autowarefoundation.github.io/autoware-documentation/main/">Autoware documentation</a>
+<p>Autoware starts each component with a <code>tier4_&lt;component&gt;_component.launch.xml</code> from its
+launcher package, <code>autoware_launch</code>. AutoSDV carries a copy of that whole package, with
+the same files at the same paths under <code>autosdv_launch/launch/</code> and
+<code>autosdv_launch/config/</code>, so look there for what starts or configures a component; the
+<a href="https://autowarefoundation.github.io/autoware-documentation/main/">Autoware documentation</a>
 describes the same layout.</p>
 <ul>
-<li><strong>What AutoSDV changed is marked.</strong> A changed file starts with a comment that names the
-  Autoware file and the change. <code>scripts/launch/diff-autoware-launch.sh</code> lists the changed,
-  the unchanged and the added files.</li>
-<li><strong>The nodes behind the components are Autoware's.</strong> Each component file includes a
-  package such as <code>tier4_planning_launch</code> from <code>/opt/autoware/1.5.0</code>. Localization is the
-  exception: <code>tier4_localization_launch</code> is AutoSDV's, in <code>src/localization/</code>, because it
-  adds <code>cuda_ndt</code> and <code>mcl</code>.</li>
-<li><strong>The car's hardware is plugged in by name.</strong> Autoware finds the sensor kit as
-  <code>&lt;sensor_model&gt;_launch</code> and the vehicle as <code>&lt;vehicle_model&gt;_launch</code>; AutoSDV's are
-  <code>autosdv_sensor_kit_launch</code> and <code>autosdv_vehicle_launch</code>, selected by the car's preset.</li>
-<li><strong>Planning values follow the vehicle.</strong> For seven planning files, the planning component
-  first looks in the vehicle's description package,
-  <code>autosdv_vehicle_description/config/planning/</code>, and falls back to
-  <code>autosdv_launch/config/planning/</code>. The first holds the values for a small car that cannot
-  reverse. They apply whenever <code>vehicle_model</code> is <code>autosdv_vehicle</code>: on every car and in
-  every simulator.</li>
+<li><strong>Changes are marked.</strong> A changed file starts with a comment naming the Autoware file
+  and the change; <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/launch/diff-autoware-launch.sh"><code>scripts/launch/diff-autoware-launch.sh</code></a> lists changed, unchanged and
+  added files.</li>
+<li><strong>The nodes are Autoware's.</strong> Each component file includes a package such as
+  <code>tier4_planning_launch</code> from <code>/opt/autoware/1.5.0</code>, except localization:
+  <code>tier4_localization_launch</code> is AutoSDV's, in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/localization"><code>src/localization/</code></a>, adding <code>cuda_ndt</code> and
+  <code>mcl</code>.</li>
+<li><strong>Hardware is plugged in by name.</strong> Autoware loads <code>&lt;sensor_model&gt;_launch</code> and
+  <code>&lt;vehicle_model&gt;_launch</code>; the car's preset selects <code>autosdv_sensor_kit_launch</code> and
+  <code>autosdv_vehicle_launch</code>.</li>
+<li><strong>Planning values follow the vehicle.</strong> For seven planning files, planning looks first
+  in <code>autosdv_vehicle_description/config/planning/</code> (values for a small car that cannot
+  reverse), then in <code>autosdv_launch/config/planning/</code>. The first applies whenever
+  <code>vehicle_model</code> is <code>autosdv_vehicle</code>: on every car and in every simulator.</li>
 </ul>
 <h2 id="configuration-locations">Configuration Locations<a class="headerlink" href="#configuration-locations" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/config-map.webp" data-desc-position="bottom"><img alt="Where AutoSDV's settings live" src="../../figures/diagrams/config-map.webp"></a></p>
@@ -3894,27 +3858,27 @@ describes the same layout.</p>
 <tbody>
 <tr>
 <td><strong>1</strong> <code>individual_params/config/&lt;vehicle_id&gt;/</code></td>
-<td>everything that differs between cars: preset, sensor calibration, IMU bias, ESC and servo PWM points, speed tuning</td>
+<td>what differs between cars: preset, sensor calibration, IMU bias, ESC and servo PWM points, speed tuning</td>
 <td>you measured this car: <a href="../../tutorial/09-drive-the-vehicle/">Tutorial 9</a>, <a href="../../tutorial/10-lidar-camera-calibration/">Tutorial 10</a></td>
 </tr>
 <tr>
 <td><strong>2</strong> <code>autosdv_sensor_kit_launch</code></td>
-<td>which drivers each sensor suite starts, driver settings, sensor frames</td>
+<td>drivers per sensor suite, driver settings, sensor frames</td>
 <td>you add or reconfigure a sensor: <a href="../../guides/sensor-integration/adding-sensor/">Adding a Sensor</a></td>
 </tr>
 <tr>
 <td><strong>3</strong> <code>autosdv_vehicle_launch</code></td>
-<td>the vehicle interface, defaults for every car, the car's dimensions, planning values for a car this size</td>
-<td>the hardware changes, not one car; or you tune <a href="../../guides/customizing/planning-recipes/">planning</a></td>
+<td>the vehicle interface, defaults for every car, dimensions, planning values for this size</td>
+<td>the hardware changes; or you tune <a href="../../guides/customizing/planning-recipes/">planning</a></td>
 </tr>
 <tr>
 <td><strong>4</strong> <code>autosdv_launch/config/</code></td>
-<td>the settings of every Autoware component: presets, NDT, planning, control, system</td>
+<td>every Autoware component's settings</td>
 <td>you tune the stack: <a href="../../guides/customizing/settings/">Setting Resolution</a></td>
 </tr>
 <tr>
 <td><strong>5</strong> <code>/opt/autoware/1.5.0/</code></td>
-<td>Autoware itself: the nodes, their launch packages, and the originals of the files copied into place 4</td>
+<td>Autoware itself, including the originals of place 4's files</td>
 <td>never: change the copy in place 4</td>
 </tr>
 </tbody>
@@ -3922,38 +3886,33 @@ describes the same layout.</p>
 <p>The per-car folder and the two hardware packages are git submodules; place 4 is in
 the AutoSDV repository itself.</p>
 <h2 id="launch-resolution">Launch Resolution<a class="headerlink" href="#launch-resolution" title="Permanent link">#</a></h2>
-<p>Do not guess which file or value won. Resolve the launch without running anything:</p>
+<p>Do not guess which file or value won; resolve the launch without running it:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>play_launch<span class="w"> </span>resolve<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>-o<span class="w"> </span>./tmp/resolved.yaml
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>-o<span class="w"> </span>./tmp/resolved.yaml
 </span></code></pre></div>
-<p>The output lists every node that would start and every parameter file it would get.
-<code>ros2 launch autosdv_launch autosdv.launch.yaml --show-args</code> lists the arguments the
-entry file accepts.</p>
+<p>The output lists every node and the parameter files it would get.
+<code>ros2 launch autosdv_launch autosdv.launch.yaml --show-args</code> lists the entry file's
+arguments.</p>
 <h2 id="editing-and-rebuilding">Editing and Rebuilding<a class="headerlink" href="#editing-and-rebuilding" title="Permanent link">#</a></h2>
-<p>The workspace is built with <code>--symlink-install</code>, so <code>install/</code> links to your source
-files:</p>
-<ul>
-<li><strong>Editing an existing</strong> <code>.yaml</code>, <code>.xml</code> or <code>.py</code> takes effect on the next launch,
-  with no rebuild.</li>
-<li><strong>Adding a new file</strong> (a preset, a config copy) needs <code>just build</code> to create its
-  link. Until then ROS does not see it.</li>
-</ul>
+<p>The workspace is built with <code>--symlink-install</code>, so an edit to an existing <code>.yaml</code>,
+<code>.xml</code> or <code>.py</code> takes effect on the next launch. A <strong>new</strong> file (a preset, a config
+copy) needs <code>just build</code> before ROS sees it.</p>
 <h2 id="component-containers">Component Containers<a class="headerlink" href="#component-containers" title="Permanent link">#</a></h2>
 <p>Autoware loads many nodes into shared processes, <strong>component containers</strong>, so point
-clouds pass within one process instead of over the network
+clouds stay in one process
 (<a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Composition.html">ROS 2: composition</a>).
-Two consequences in AutoSDV:</p>
+Two consequences:</p>
 <ul>
-<li>Killing a launch command by PID leaves containers running as orphans, still
-  holding memory and the GPU. Kill the process group instead (<code>play_launch</code> does).</li>
-<li>The CUDA point cloud pipeline <em>requires</em> its stages to be in one container,
-  because they hand each other GPU pointers rather than data. See
-  <a href="../../guides/cuda-pipeline/">the CUDA pipeline</a>.</li>
+<li>Killing a launch by PID leaves containers running as orphans, holding memory and
+  GPU. Kill the process group instead (<code>play_launch</code> does).</li>
+<li>The CUDA point cloud stages <em>must</em> share one container, since they pass GPU
+  pointers, not data
+  (<a href="../../guides/sensor-integration/lidar/#preprocessing-chain">CUDA preprocessing chain</a>).</li>
 </ul>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../inspecting/">Runtime Inspection</a>: now that it is running</li>
-<li><a href="../autoware-conventions/">Autoware Pipeline and Topic Names</a>: what the topic names mean</li>
+<li><a href="../inspecting/">Runtime Inspection</a></li>
+<li><a href="../autoware-conventions/">Autoware Pipeline and Topic Names</a></li>
 <li><a href="../../running/on-the-vehicle/">On the Vehicle</a>: every launch argument</li>
 </ul></div>
 

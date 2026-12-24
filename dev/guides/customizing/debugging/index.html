@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3513,34 +3511,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3718,13 +3688,11 @@
 
 
 <div><h1 id="engage-and-drive-debugging">Engage and Drive Debugging<a class="headerlink" href="#engage-and-drive-debugging" title="Permanent link">#</a></h1>
-<p>Car time is scarce, and a run on the car is the slowest way to learn anything. This page
-gives the order to work in, the tools for each stage, and the checks that find why a car
-will not engage, or engages and does not move. The generic ROS 2 inspection tools are
-in <a href="../../../concepts/inspecting/">Runtime Inspection</a>.</p>
+<p>Why a car will not engage, or engages and does not move, and the order to look in. Generic
+ROS 2 inspection tools are in <a href="../../../concepts/inspecting/">Runtime Inspection</a>.</p>
 <h2 id="debugging-loop">Debugging Loop<a class="headerlink" href="#debugging-loop" title="Permanent link">#</a></h2>
-<p>Move a change through these stages, and promote it only when it works in the previous
-one.</p>
+<p>A change moves to the next stage only when it works in the previous one; the car is the
+slowest place to learn anything.</p>
 <table>
 <thead>
 <tr>
@@ -3738,38 +3706,37 @@ one.</p>
 <tr>
 <td>planning simulator</td>
 <td><code>just sim planning map_path:=MAP_DIR</code></td>
-<td>routing, behaviour and motion planning, control, on your map; no sensors, no GPU</td>
-<td>localization, perception, real vehicle dynamics</td>
+<td>planning and control on your map; no sensors, no GPU</td>
+<td>localization, perception, vehicle dynamics</td>
 </tr>
 <tr>
 <td><a href="../../rc-simulator/">RC simulator</a></td>
 <td><code>just sim rc map:=MAP_DIR</code></td>
-<td>the above plus the real vehicle interface and a model of the car</td>
+<td>the above plus the real vehicle interface and a car model</td>
 <td>sensors</td>
 </tr>
 <tr>
 <td>bag replay</td>
-<td><code>just map replay car_b MAP_DIR BAG</code></td>
-<td>localization and perception on recorded sensor data, on the bag's clock; ends with a localization report</td>
+<td><code>just map replay my_car MAP_DIR BAG</code></td>
+<td>localization and perception on recorded data; ends with a localization report</td>
 <td>closed-loop driving</td>
 </tr>
 <tr>
 <td>car</td>
-<td><code>just launch "vehicle_id:=car_b map_path:=MAP_DIR ..."</code>, and <code>just map record --vehicle-id car_b --kind run --map MAP_DIR</code> in a second terminal</td>
+<td><code>just launch "vehicle_id:=my_car map_path:=MAP_DIR ..."</code>, and <code>just map record --vehicle-id my_car --kind run --map MAP_DIR</code> in a second terminal</td>
 <td>everything</td>
-<td>nothing hidden, but slow to iterate</td>
+<td>nothing, but slow to iterate</td>
 </tr>
 </tbody>
 </table>
 <p>Both simulators load the car's own planning files, so a planning change shows there first.
 Neither starts the <a href="../planning-recipes/#speed-layers">overall speed limit</a>.</p>
-<p><code>just map replay</code> uses <code>localization_preset:=indoor pose_source:=ndt use_gnss:=false</code>. When
-the car ran with other settings, add them after the bag (<code>pose_source:=cuda_ndt</code>), or the
-replay measures a different stack from the one that drove. The recording must start at the
-map's origin; otherwise pass the start pose, as in
+<p><code>just map replay</code> uses <code>localization_preset:=indoor pose_source:=ndt use_gnss:=false</code>; if
+the car ran with other settings, add them after the bag (<code>pose_source:=cuda_ndt</code>). A
+recording that does not start at the map's origin needs its start pose:
 <code>SEED_POSE="1.0 -0.5 3.14" just map replay ...</code>.</p>
-<p><strong>Record every car run</strong>: a bag lets you reproduce the failure at your desk. Only one
-<code>ros2 bag record</code> may run at a time (see the symptoms below).</p>
+<p><strong>Record every car run</strong>, to reproduce failures at your desk, with only one
+<code>ros2 bag record</code> at a time (see the symptoms below).</p>
 <h2 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3781,7 +3748,7 @@ map's origin; otherwise pass the start pose, as in
 <tbody>
 <tr>
 <td>play_launch web UI, <code>http://&lt;car&gt;:8081</code></td>
-<td>every node's state, logs and resource use; issues such as parameters a node never declared; restarts a node you kill</td>
+<td>every node's state, logs and resource use; parameters a node never declared; restarts a node you kill</td>
 </tr>
 <tr>
 <td><code>play_log/latest/node/&lt;name&gt;/{out,err,cmdline}</code></td>
@@ -3789,44 +3756,41 @@ map's origin; otherwise pass the start pose, as in
 </tr>
 <tr>
 <td><code>just tool preflight</code></td>
-<td>reads the running stack and walks the ladder below, PASS / WARN / FAIL with a hint per step; exits 1 on any FAIL. Only reads: no service calls, nothing published. <code>--window 5</code> samples rates for 5 s instead of 3</td>
+<td>walks the ladder below on the running stack, PASS / WARN / FAIL with a hint per step; exits 1 on any FAIL; read-only. <code>--window 5</code> samples rates for 5 s instead of 3</td>
 </tr>
 <tr>
 <td><code>just tool rviz</code></td>
-<td>RViz with AutoSDV's layout, in a second terminal</td>
+<td>RViz with AutoSDV's layout</td>
 </tr>
 <tr>
 <td><code>just tool tui</code></td>
-<td>terminal monitor: localization, route, operation mode, pose, speed, NDT statistics; can initialize, route and engage from poses in <code>scripts/testing/drive/poses.json</code></td>
+<td>terminal monitor of localization, route, mode, pose, speed and NDT; can initialize, route and engage from poses in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/drive/poses.json"><code>scripts/testing/drive/poses.json</code></a></td>
 </tr>
 <tr>
 <td><code>just tool plotjuggler</code></td>
 <td>plot topics against time</td>
 </tr>
 <tr>
-<td><code>scripts/testing/localization/</code></td>
-<td>NDT diagnostics, live and offline; its <code>README.md</code> says what each number means</td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/localization"><code>scripts/testing/localization/</code></a></td>
+<td>NDT diagnostics, live and offline; its <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/README.md"><code>README.md</code></a> says what each number means</td>
 </tr>
 <tr>
-<td>AutoSDV's <code>docs/guides/mrm_troubleshooting.md</code></td>
+<td>AutoSDV's <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/mrm_troubleshooting.md"><code>docs/guides/mrm_troubleshooting.md</code></a></td>
 <td>emergency stops (MRM): causes and a log-reading workflow</td>
 </tr>
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/guides/customizing/play-launch-webui.webp" data-desc-position="bottom"><img alt="The play_launch web UI" src="../../../figures/guides/customizing/play-launch-webui.webp"></a></p>
-<p><em>The play_launch web UI's Health tab: node and container counts, CPU and memory, an
-error burst from one node, and every parameter a launch file set that its node never
-declared, the usual sign of a misspelt key.</em></p>
+<p><em>The play_launch web UI's Health tab, including parameters a launch file set that the node
+never declared, the usual sign of a misspelt key.</em></p>
 <h2 id="engage-failure-ladder">Engage Failure Ladder<a class="headerlink" href="#engage-failure-ladder" title="Permanent link">#</a></h2>
-<p>When the AUTO button stays grey, or the car is in AUTONOMOUS but does not move, run
-<code>just tool preflight</code> in a second terminal. It works on the car, <code>just sim rc</code>, the
-planning simulator or a replay.</p>
+<p>When AUTO stays grey, or the car is in AUTONOMOUS but does not move, run
+<code>just tool preflight</code> in a second terminal, on the car, a simulator or a replay.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/guides/customizing/preflight.webp" data-desc-position="bottom"><img alt="just tool preflight output" src="../../../figures/guides/customizing/preflight.webp"></a></p>
-<p><em><code>just tool preflight</code> on an engaged car that does not move: the MRM step fails and
-names its cause. Here it is the planning validator rejecting a trajectory whose heading jumps
-too fast, the <a href="../planning-recipes/#routes-u-turns-and-ad-api-scripting">U-turn chord problem</a>.</em></p>
-<p><strong>The first FAIL is the step to fix</strong>; the ones below it are usually its consequences.
-To check a step by hand, each is one command in a terminal opened in your clone:</p>
+<p><em>An engaged car that does not move: the MRM step names the planning validator rejecting
+a trajectory, the <a href="../planning-recipes/#routes-u-turns-and-ad-api-scripting">U-turn chord problem</a>.</em></p>
+<p><strong>Fix the first FAIL</strong>; the ones below are usually its consequences. By hand, in a terminal
+opened in your clone:</p>
 <table>
 <thead>
 <tr>
@@ -3900,10 +3864,9 @@ To check a step by hand, each is one command in a terminal opened in your clone:
 </tbody>
 </table>
 <p>When step 3 fails, <code>ros2 topic echo --once /system/operation_mode/availability</code> shows
-which mode is unavailable, and the web UI which nodes are not running. A route whose goal
-lies in the same lanelet as the start never becomes available: put the goal in the
-lanelet <em>before</em> the start's ("one goal per lap" in the <code>README.md</code> of the
-<a href="../settings/#rc-planning-files">RC planning files</a>).</p>
+which mode is unavailable, and the web UI which nodes are not running. A goal in the
+start's lanelet never becomes available: put it in the lanelet <em>before</em> the start's
+("one goal per lap" in the <a href="../settings/#rc-planning-files">RC planning files</a>' <code>README.md</code>).</p>
 <h2 id="symptoms-causes-and-checks">Symptoms, Causes and Checks<a class="headerlink" href="#symptoms-causes-and-checks" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3921,12 +3884,12 @@ lanelet <em>before</em> the start's ("one goal per lap" in the <code>README.md</
 </tr>
 <tr>
 <td>an edited planning file has no effect</td>
-<td>one of the seven files the vehicle description overrides was edited in <code>autosdv_launch</code></td>
+<td>the <code>autosdv_launch</code> copy of an RC planning file was edited</td>
 <td><a href="../settings/#rc-planning-files">RC Planning Files</a></td>
 </tr>
 <tr>
-<td>MRM toggles on and off, or EMERGENCY soon after start</td>
-<td>the EKF's pose input times out: NDT not publishing, or too slow</td>
+<td>MRM toggles, or EMERGENCY soon after start</td>
+<td>the EKF's pose input times out: NDT absent or too slow</td>
 <td><code>ros2 topic hz /localization/pose_twist_fusion_filter/pose</code></td>
 </tr>
 <tr>
@@ -3936,7 +3899,7 @@ lanelet <em>before</em> the start's ("one goal per lap" in the <code>README.md</
 </tr>
 <tr>
 <td>AUTO unavailable although localized and routed</td>
-<td>two <code>ros2 bag record</code> running: both are the node <code>/rosbag2_recorder</code>, and the duplicated-node check reports an error</td>
+<td>two <code>ros2 bag record</code>, both named <code>/rosbag2_recorder</code>, trip the duplicated-node check</td>
 <td><code>ros2 node list \| grep rosbag2_recorder</code></td>
 </tr>
 <tr>
@@ -3946,7 +3909,7 @@ lanelet <em>before</em> the start's ("one goal per lap" in the <code>README.md</
 </tr>
 <tr>
 <td>car stops metres before a wall or a person</td>
-<td>an obstacle module's margin, sized for a full-size car</td>
+<td>an obstacle margin sized for a full-size car</td>
 <td><code>ros2 topic echo /api/planning/velocity_factors</code>; <a href="../planning-recipes/">Planning Recipes</a></td>
 </tr>
 <tr>
@@ -3956,28 +3919,18 @@ lanelet <em>before</em> the start's ("one goal per lap" in the <code>README.md</
 </tr>
 <tr>
 <td>a second terminal sees no topics</td>
-<td>different middleware in the two terminals</td>
+<td>different middleware</td>
 <td><code>echo $RMW_IMPLEMENTATION</code> in both; enter the clone so direnv sets it</td>
 </tr>
 <tr>
-<td>car stops for good shortly after engaging on a route with a U-turn; diagnostics name <code>trajectory_validation_relative_angle</code></td>
-<td>the velocity smoother's sparse resampling turns the U-turn into chords (fixed in the RC planning files; Autoware's value returns with another <code>vehicle_model</code>)</td>
+<td>car stops for good soon after engaging on a U-turn route; diagnostics name <code>trajectory_validation_relative_angle</code></td>
+<td>sparse velocity-smoother resampling turns the U-turn into chords (fixed in the RC planning files, not with another <code>vehicle_model</code>)</td>
 <td><a href="../planning-recipes/#routes-u-turns-and-ad-api-scripting">U-turns</a></td>
 </tr>
 <tr>
-<td>steering looks weak, turns wider than planned</td>
-<td>the default <code>tire_angle_to_steer_ratio</code> saturates the servo at 0.05 rad; every car needs its own measured value in its <code>actuator.param.yaml</code></td>
-<td>AutoSDV's <code>docs/known-config-defects.md</code> §8</td>
-</tr>
-<tr>
-<td>ZED node hangs at <code>CAMERA OPENING</code></td>
-<td>an empty or dead <code>DISPLAY</code></td>
-<td>AutoSDV's <code>docs/guides/zed_camera.md</code></td>
-</tr>
-<tr>
-<td>first launch takes many minutes, or perception engines rebuild every launch</td>
-<td>TensorRT engines missing, or the model directory not writable</td>
-<td><code>just setup-autoware-data</code>, then <code>just build-engines</code></td>
+<td>steering weak, turns wider than planned</td>
+<td>the default <code>tire_angle_to_steer_ratio</code> saturates the servo at 0.05 rad; each car needs its measured value in <code>actuator.param.yaml</code></td>
+<td>AutoSDV's <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/known-config-defects.md"><code>docs/known-config-defects.md</code></a> §8</td>
 </tr>
 <tr>
 <td>a parameter edit has no effect on a running stack</td>
@@ -3985,7 +3938,10 @@ lanelet <em>before</em> the start's ("one goal per lap" in the <code>README.md</
 <td>restart the stack (the speed-limit file is the one exception)</td>
 </tr>
 </tbody>
-</table></div>
+</table>
+<p>Sensor and installation symptoms, such as a ZED that hangs or engines rebuilt on every
+launch, are in <a href="../../sensor-integration/troubleshooting/">Sensor Troubleshooting</a> and the
+installation page's <a href="../../../getting-started/installation/recommended/#troubleshooting">Troubleshooting</a>.</p></div>
 
 
 

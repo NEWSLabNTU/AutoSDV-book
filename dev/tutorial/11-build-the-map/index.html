@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1799,6 +1801,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1820,10 +1850,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1841,8 +1871,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1859,14 +1889,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2496,8 +2526,6 @@
       
         
       
-        
-      
     
     
     
@@ -2698,34 +2726,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3287,8 +3287,6 @@
       
         
       
-        
-      
     
     
     
@@ -3611,34 +3609,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3898,13 +3868,11 @@
 
 
 <div><h1 id="11-point-cloud-and-lanelet-maps">11. Point-Cloud and Lanelet Maps<a class="headerlink" href="#11-point-cloud-and-lanelet-maps" title="Permanent link">#</a></h1>
-<p>Build the map the car will later drive on: record a drive, turn it into a point cloud
-with GLIM, and draw a lane loop on it. The point cloud is what the car localizes
-against; the lane loop is what it plans along.</p>
-<p>This is the standard Autoware order of work, scaled down to a corridor: <strong>a map
-first, then localization on it, then planning and driving.</strong>
-<a href="../12-localize-on-the-map/">Tutorial 12</a> measures localization on this map, and
-<a href="../13-ndt-lap/">Tutorial 13</a> drives the loop you draw here.</p>
+<p>Build the map the car will drive on: record a drive, turn it into a point cloud with
+GLIM, and draw a lane loop on it. The car localizes against the point cloud and plans
+along the loop. This is Autoware's order of work at corridor scale: <strong>a map first, then
+localization on it (<a href="../12-localize-on-the-map/">Tutorial 12</a>), then planning and driving
+(<a href="../13-ndt-lap/">Tutorial 13</a>).</strong></p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay="" loop="" muted="" playsinline="" controls="" poster="../../figures/labs/lab3/mapping-drive.poster.webp" style="width: 100%; border-radius: 8px;">
     <source src="../../figures/labs/lab3/mapping-drive.webm" type="video/webm">
@@ -3920,10 +3888,6 @@ first, then localization on it, then planning and driving.</strong>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>You will</strong></td>
-<td>record a mapping bag, build a point-cloud map, draw and check a clockwise lanelet loop</td>
-</tr>
 <tr>
 <td><strong>You need</strong></td>
 <td>an AutoSDV car with a 3-D LiDAR and a ZED X Mini camera (its IMU is used); a transmitter; a corridor or room you can drive a loop in; a browser for <a href="../vector-map-builder/">Vector Map Builder</a></td>
@@ -3943,9 +3907,8 @@ first, then localization on it, then planning and driving.</strong>
 </tbody>
 </table>
 <h2 id="commands-and-folders">Commands and Folders<a class="headerlink" href="#commands-and-folders" title="Permanent link">#</a></h2>
-<p>Every step is a <code>just map</code> recipe. <code>just --list map</code> shows them all, and each one prints
-or wraps a tool of the package <code>autosdv_map_tools</code>. Run them <strong>from the root of your
-AutoSDV clone</strong>, in a terminal where <code>direnv</code> has loaded the clone's <code>.envrc</code>:</p>
+<p>Every step is a <code>just map</code> recipe wrapping a tool of <code>autosdv_map_tools</code>. Run them <strong>from
+the root of your AutoSDV clone</strong>, in a terminal where <code>direnv</code> has loaded <code>.envrc</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV<span class="w">          </span><span class="c1"># wherever your clone is; direnv loads .envrc on entry</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>--list<span class="w"> </span>map
 </span></code></pre></div>
@@ -3955,7 +3918,6 @@ AutoSDV clone</strong>, in a terminal where <code>direnv</code> has loaded the c
 <code>install/setup.bash</code> by hand instead cannot see the nodes started from the other
 terminals.</p>
 </div>
-<p>Two folders matter:</p>
 <table>
 <thead>
 <tr>
@@ -3974,18 +3936,17 @@ terminals.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Which car.</strong> The commands below name <code>car_b</code>. Put your own instance there
-(<code>car_a</code>, <code>car_c</code>, or one of your own under <code>individual_params</code>): it selects the car's
-sensors and calibration.</p>
+<p>The commands name <code>my_car</code>: put your car's instance folder there (it selects the car's
+sensors and calibration); see <a href="../08-bring-up-sensors/">Sensor Bring-up</a> or
+<a href="../../running/on-the-vehicle/">On the Vehicle</a>.</p>
 <h2 id="step-0-loop-and-start-mark">Step 0: Loop and Start Mark<a class="headerlink" href="#step-0-loop-and-start-mark" title="Permanent link">#</a></h2>
-<p>Choose a closed loop the car can drive: a corridor round a courtyard, or a room with
-furniture moved aside. Then tape a <strong>start mark</strong> on the floor: a T whose stem points
-along the loop, clockwise seen from above.</p>
-<p>The start mark matters because <strong>GLIM fixes the map's coordinate frame where the
-recording begins</strong>: the origin (0, 0, 0) is the IMU's position at the first LiDAR
-scans, z points up, and the horizontal axes are the LiDAR's at that moment. Start the
-recording on the mark, and the map origin is the mark, which is also where every lap
-starts in Tutorial 13.</p>
+<p>Choose a closed loop the car can drive: a corridor round a courtyard, or a room with the
+furniture moved aside. Tape a <strong>start mark</strong> on the floor: a T whose stem points along
+the loop, clockwise seen from above.</p>
+<p><strong>GLIM fixes the map's frame where the recording begins</strong>: the origin is the IMU's
+position at the first scans, z up, the horizontal axes the LiDAR's at that moment. Start
+the recording on the mark, and the map origin is the mark, where every lap in Tutorial 13
+starts.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab3/example_map_lanelets.webp" data-desc-position="bottom"><img alt="The example map from above" src="../../figures/labs/lab3/example_map_lanelets.webp" width="560"></a>
   </p>
@@ -3996,9 +3957,9 @@ starts in Tutorial 13.</p>
 <li><strong>Check both batteries.</strong> Place the car on the start mark: the rear axle over the
    cross of the T, the car pointing along the stem.</li>
 <li>
-<p><strong>Terminal 1: the sensors.</strong> The LiDAR, the ZED's IMU, the wheel speed and the
-   car's transforms. Nothing drives the motor; you steer with the transmitter.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>map<span class="w"> </span>stack<span class="w"> </span>car_b
+<p><strong>Terminal 1: the sensors</strong> (LiDAR, the ZED's IMU, wheel speed, transforms). Nothing
+   drives the motor; you steer with the transmitter.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>map<span class="w"> </span>stack<span class="w"> </span>my_car
 </span></code></pre></div>
 <p>The sensors are up when the LiDAR topic reads about 10 Hz:
   <code>ros2 topic hz /sensing/lidar/iv_points</code> for a Robin-W,
@@ -4007,7 +3968,7 @@ starts in Tutorial 13.</p>
 <li>
 <p><strong>Terminal 2: the recording, with the car still on the mark.</strong> The bag goes to
    <code>rosbags/map_&lt;date&gt;_&lt;time&gt;</code>.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>car_b
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>my_car
 </span></code></pre></div>
 </li>
 <li>
@@ -4017,13 +3978,11 @@ starts in Tutorial 13.</p>
      the loop <strong>at least twice</strong>;
   3. stop, and keep the car still for <strong>10 s</strong>;
   4. Ctrl-C the recording in terminal 2.</p>
-<p>The still periods let GLIM estimate gravity and the IMU's biases; driving the
-  loop twice gives it <em>loop closures</em>, which remove the drift that builds up along
-  the way.</p>
+<p>The still periods let GLIM estimate gravity and the IMU's biases; the second lap
+  gives it <em>loop closures</em>, which remove accumulated drift.</p>
 </li>
 <li>
-<p><strong>Read the check before you leave.</strong> When the recording stops, the bag is checked at
-   once:</p>
+<p><strong>Read the check before you leave.</strong> The bag is checked when the recording stops:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>PASS  LiDAR topic                         /sensing/lidar/iv_points: 1932 scans
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>PASS  LiDAR intensity and per-point time  fields x y z intensity ...
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>PASS  IMU &gt;= 100 Hz                       /sensing/camera/zedxm/imu/data: 199 Hz
@@ -4034,9 +3993,8 @@ starts in Tutorial 13.</p>
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>rosbags/map_20261120_101500: usable for mapping
 </span></code></pre></div>
-<p>Every line must read <code>PASS</code>; otherwise drive again. Re-driving now costs five
-  minutes; discovering a bad bag after GLIM has run costs the session. To check a bag
-  again later, use <code>just map check-bag rosbags/map_20261120_101500</code>.</p>
+<p>Every line must read <code>PASS</code>; otherwise drive again now, while it costs five minutes.
+  To re-check a bag later: <code>just map check-bag rosbags/map_20261120_101500</code>.</p>
 </li>
 <li>
 <p>Ctrl-C terminal 1.</p>
@@ -4050,9 +4008,8 @@ starts in Tutorial 13.</p>
 <h3 id="21-glim-mapping">2.1 GLIM Mapping<a class="headerlink" href="#21-glim-mapping" title="Permanent link">#</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>map<span class="w"> </span>glim<span class="w"> </span>rosbags/map_20261120_101500
 </span></code></pre></div>
-<p>GLIM plays the bag, optimizes the map and quits. The recipe reads everything it needs
-from the bag: which LiDAR it is, and where the IMU sits relative to it. The result goes
-beside the bag:</p>
+<p>GLIM plays the bag, optimizes the map and quits, reading the LiDAR model and the IMU's
+pose relative to it from the bag. The result goes beside the bag:</p>
 <table>
 <thead>
 <tr>
@@ -4075,15 +4032,14 @@ beside the bag:</p>
 </tr>
 </tbody>
 </table>
-<p>It runs a little faster than real time on a desktop GPU and slower on the car. Add
-<code>--cpu</code> after the bag to run without CUDA.</p>
-<p>Check two things in what it prints:</p>
+<p>It runs a little faster than real time on a desktop GPU, slower on the car; add <code>--cpu</code>
+after the bag to run without CUDA. Check two things in its output:</p>
 <ul>
 <li><strong>The <code>T_lidar_imu</code> line names the bag as its source.</strong> A
-  <code>WARNING: T_lidar_imu is identity</code> means the bag has no transform between the LiDAR
-  and the IMU, and the map is not to be trusted.</li>
-<li><strong>The size matches the place you drove.</strong> The last lines give the point count and
-  the extent in metres.</li>
+  <code>WARNING: T_lidar_imu is identity</code> means the bag lacks the LiDAR-IMU transform, and the
+  map is not to be trusted.</li>
+<li><strong>The size matches the place you drove</strong>: the last lines give the point count and the
+  extent in metres.</li>
 </ul>
 <details class="tip">
 <summary>A look at the map in GLIM's viewer</summary>
@@ -4098,26 +4054,23 @@ accepts. If the window stays black on a VNC desktop, put <code>vglrun -d egl</co
 of the command.</p>
 </details>
 <h3 id="22-downsampling">2.2 Downsampling<a class="headerlink" href="#22-downsampling" title="Permanent link">#</a></h3>
-<p>GLIM's map has far more points than Autoware needs. Keep one point per 0.1 m voxel and
-write the result to the map folder:</p>
+<p>Keep one point per 0.1 m voxel and write the result to the map folder:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>map<span class="w"> </span>downsample<span class="w"> </span>rosbags/map_20261120_101500_glim/raw_map.pcd<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>--voxel<span class="w"> </span><span class="m">0</span>.1
 </span></code></pre></div>
-<p>It creates the folder if needed and writes two files:</p>
+<p>It creates the folder and writes:</p>
 <ul>
-<li><code>pointcloud_map.pcd</code>, in the plain binary format Autoware's map loader reads;</li>
-<li><code>map_projector_info.yaml</code> with <code>projector_type: Local</code>. It tells Autoware the lanelet
-  coordinates are the point cloud's own x and y, with no latitude or longitude
-  anywhere, which is what you want indoors.</li>
+<li><code>pointcloud_map.pcd</code>, in the binary format Autoware's map loader reads;</li>
+<li><code>map_projector_info.yaml</code> with <code>projector_type: Local</code>: the lanelet coordinates are
+  the point cloud's own x and y, with no latitude or longitude, as wanted indoors.</li>
 </ul>
-<p>The recipe also prints the new file's size, and fails above 50 MB. The example
-corridor, about 1.6 million points from GLIM, comes to under 1 MB. A larger voxel loads
-faster but averages away the detail NDT matches against.</p>
+<p>It prints the file's size and fails above 50 MB; the example corridor's 1.6 million
+points come to under 1 MB. A larger voxel loads faster but averages away the detail NDT
+matches against.</p>
 <h2 id="step-3-lanelet-loop">Step 3: Lanelet Loop<a class="headerlink" href="#step-3-lanelet-loop" title="Permanent link">#</a></h2>
-<p>The loop is a <strong>lanelet2 map</strong>: a chain of <em>lanelets</em> (lane sections between a left
-and a right boundary), each the successor of the one before. Autoware's planner routes
-along that chain. You draw it in TIER IV's browser-based <strong>Vector Map Builder</strong>; the
-<a href="../vector-map-builder/">Vector Map Builder page</a> shows every operation with
-screenshots.</p>
+<p>The loop is a <strong>lanelet2 map</strong>: a chain of <em>lanelets</em> (lane sections between a left and a
+right boundary), each the successor of the one before, along which Autoware's planner
+routes. Draw it in TIER IV's browser-based <strong>Vector Map Builder</strong>; the
+<a href="../vector-map-builder/">Vector Map Builder page</a> shows every operation.</p>
 <ol>
 <li>Load <code>$HOME/maps/corridor/pointcloud_map.pcd</code> and create a lanelet map with the <strong>Local
    projector</strong>.</li>
@@ -4129,26 +4082,24 @@ screenshots.</p>
 <li><strong>Export</strong> the map and save it as <code>$HOME/maps/corridor/lanelet2_map.osm</code>.</li>
 </ol>
 <h3 id="loop-design">Loop Design<a class="headerlink" href="#loop-design" title="Permanent link">#</a></h3>
-<p>The car follows the lanelets, and Autoware treats every wall, railing and pillar near
-them as an obstacle. Four properties decide whether it can drive your loop:</p>
+<p>Autoware treats every wall, railing and pillar near the lanelets as an obstacle. Four
+properties decide whether the car can drive your loop:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab3/loop-design.webp" data-desc-position="bottom"><img alt="Four ways to draw a corner" src="../../figures/labs/lab3/loop-design.webp"></a></p>
 <ul>
-<li><strong>Follow the middle of the corridor.</strong> A centreline close to a wall puts the wall
-  inside the planner's margins, and the car refuses to move.</li>
-<li><strong>Match the lane's width to the corridor's free width</strong>, less a small margin from
-  each wall. A narrow lane in a wide corridor leaves the car almost no room before it
-  counts as out of its lane.</li>
+<li><strong>Follow the middle of the corridor.</strong> A wall close to the centreline falls inside the
+  planner's margins, and the car refuses to move.</li>
+<li><strong>Match the lane's width to the corridor's free width</strong>, less a small margin from each
+  wall. A narrow lane leaves the car almost no room before it counts as out of its lane.</li>
 <li><strong>Round the corners generously.</strong> End each straight 1.5-2 m before the corner so the
   joint lanelet forms a wide arc; the car cannot steer through a sharp one.</li>
 <li><strong>Keep the loop clear of fixed objects</strong>: pillars, doors, furniture at the edge.</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Why the start boundary</p>
-<p>Tutorial 13 drives a whole lap from <strong>one goal</strong>, set about 1.0 m <em>behind</em> the start.
-Autoware cannot route to a goal behind the car inside the car's own lanelet (it
-would plan the few decimetres backwards and never leave), so the goal must lie in
-the lanelet <em>before</em> the start's. A boundary 0.4-0.6 m behind the start puts it
-there, with room to spare.</p>
+<p>Tutorial 13 drives a whole lap from <strong>one goal</strong>, about 1.0 m <em>behind</em> the start.
+Autoware cannot route to a goal behind the car within the car's own lanelet (it
+would plan the few decimetres backwards and never leave), so the goal must lie in the
+previous lanelet. A boundary 0.4-0.6 m behind the start puts it there.</p>
 </div>
 <h3 id="loop-check">Loop Check<a class="headerlink" href="#loop-check" title="Permanent link">#</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>map<span class="w"> </span>check-lanelet<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>--direction<span class="w"> </span>cw<span class="w"> </span>--start-boundary
@@ -4191,17 +4142,16 @@ there, with room to spare.</p>
 </tr>
 </tbody>
 </table>
-<p>Read the <strong>start direction</strong> hint: it names the map axis the loop leaves the start
-mark along. GLIM aligns the map with the LiDAR, so on one map the car starts facing
-+x and on another -x; every <em>2D Pose Estimate</em> from now on drags in that direction.</p>
-<p>The check reads the map file only. <a href="../13-ndt-lap/#simulator-rehearsal">Tutorial 13</a>
+<p>Note the <strong>start direction</strong> hint: the map axis the loop leaves the start mark along.
+GLIM aligns the map with the LiDAR, so the car may start facing +x or -x; every
+<em>2D Pose Estimate</em> from now on drags that way.</p>
+<p>The check reads the map file only; <a href="../13-ndt-lap/#simulator-rehearsal">Tutorial 13</a>
 drives the loop in simulation.</p>
 <h3 id="speed-limit-changes">Speed Limit Changes<a class="headerlink" href="#speed-limit-changes" title="Permanent link">#</a></h3>
-<p>You can change the limits later without opening the editor:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>just<span class="w"> </span>map<span class="w"> </span>lanelet-speed<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w">                            </span><span class="c1"># list them</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>just<span class="w"> </span>map<span class="w"> </span>lanelet-speed<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>--corners<span class="w"> </span><span class="m">4</span><span class="w"> </span>--straights<span class="w"> </span><span class="m">8</span><span class="w">  </span><span class="c1"># set them, km/h</span>
 </span></code></pre></div>
-<p>Autoware reads the map when it starts, so restart the stack after a change.</p>
+<p>Autoware reads the map at startup, so restart the stack after a change.</p>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">#</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$HOME/maps/corridor/
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    pointcloud_map.pcd          GLIM's map, 0.1 m voxels
@@ -4209,8 +4159,8 @@ drives the loop in simulation.</p>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    map_projector_info.yaml     projector_type: Local
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    map_tools.yaml              a record of how the map was made
 </span></code></pre></div>
-<p>Keep a copy of this folder and of the mapping bag; the next tutorial plays the bag back.</p>
-<p>Next, <a href="../12-localize-on-the-map/">Tutorial 12</a> measures how well the car localizes on it.</p>
+<p>Keep a copy of this folder and of the mapping bag, which the next tutorial plays back to
+measure localization: <a href="../12-localize-on-the-map/">Tutorial 12</a>.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>

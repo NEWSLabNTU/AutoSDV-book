@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1787,6 +1789,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1808,10 +1838,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1829,8 +1859,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1847,14 +1877,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2484,8 +2514,6 @@
       
         
       
-        
-      
     
     
     
@@ -2686,34 +2714,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3275,8 +3275,6 @@
       
         
       
-        
-      
     
     
     
@@ -3599,34 +3597,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3874,11 +3844,9 @@
 
 
 <div><h1 id="8-sensor-bring-up">8. Sensor Bring-up<a class="headerlink" href="#8-sensor-bring-up" title="Permanent link">#</a></h1>
-<p>This is the first chapter on the physical car. You power it on, start its sensors and
-nothing else, and check each one the way every later chapter will rely on it: the topic
-exists, it publishes at the rate it should, its messages name the right frame, and that
-frame sits where the sensor really is. The motor is never commanded here; the powertrain
-stays switched off throughout.</p>
+<p>The first chapter on the physical car. You start its sensors and nothing else, and check
+each one: the topic exists, publishes at the right rate, names the right frame, and that
+frame sits where the sensor really is. The powertrain stays switched off throughout.</p>
 <table>
 <thead>
 <tr>
@@ -3888,12 +3856,8 @@ stays switched off throughout.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>You will</strong></td>
-<td>power the car's computer, launch the sensors with <code>vehicle_id:=&lt;car&gt;</code>, check every sensor's topic, rate and frame, read the sensor kit's TF tree, view the data in RViz, read the wheel speed sensor by hand, record a short bag, and stop the system cleanly</td>
-</tr>
-<tr>
 <td><strong>You need</strong></td>
-<td>an AutoSDV car with a charged computer battery (car A: VLP-16 and ZED X Mini; car B or C: Robin-W and ZED X Mini), a stand or box that lifts the wheels off the floor, a laptop that can join the car's Wi-Fi</td>
+<td>an AutoSDV car with a charged computer battery (a VLP-16 or Robin-W LiDAR, and a ZED X Mini), a stand or box that lifts the wheels off the floor, a laptop that can join the car's Wi-Fi</td>
 </tr>
 <tr>
 <td><strong>Time</strong></td>
@@ -3905,45 +3869,62 @@ stays switched off throughout.</p>
 </tr>
 </tbody>
 </table>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/front-three-quarter.webp" data-desc-position="bottom"><img alt="Car A, with a Velodyne VLP-16 on its top mount" src="../../figures/vehicles/car-a/front-three-quarter.webp"></a></p>
-<p><em>Car A, which carries a Velodyne VLP-16 on its top mount.</em></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/front-three-quarter.webp" data-desc-position="bottom"><img alt="An AutoSDV car with a Velodyne VLP-16 on its top mount" src="../../figures/vehicles/car-a/front-three-quarter.webp"></a></p>
+<p><em>An AutoSDV car carrying a Velodyne VLP-16 on its top mount.</em></p>
 <h2 id="sensor-kit">Sensor Kit<a class="headerlink" href="#sensor-kit" title="Permanent link">#</a></h2>
-<p>Every sensor follows the same path: a driver turns the device's packets into a ROS 2
-message, the message names the frame it was measured in, and the sensor kit's TF tree
-says where that frame sits on the car. A topic is only useful when all three are right.</p>
+<p>A driver turns each device's packets into a ROS 2 message, the message names the frame it
+was measured in, and the sensor kit's TF tree says where that frame sits on the car. A
+topic is only useful when all three are right.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/sensor-kit.webp" data-desc-position="bottom"><img alt="The sensor kit: LiDAR, ZED X Mini and hall sensor, each through its driver and processing step to the topic the stack reads, and sensor_kit_calibration.yaml becoming /tf_static" src="../../figures/diagrams/sensor-kit.webp"></a></p>
 <p><em>The LiDAR raw topic is <code>/sensing/lidar/iv_points</code> for the Robin-W and
 <code>/sensing/lidar/velodyne_points</code> for the VLP-16. Topic names in full are in Step 4.</em></p>
 <h2 id="step-1-power-on-with-the-powertrain-off">Step 1: Power-on with the Powertrain Off<a class="headerlink" href="#step-1-power-on-with-the-powertrain-off" title="Permanent link">#</a></h2>
-<p>The car has two batteries: the upper one powers the computer and the sensors, the lower
-one powers the motor and steering (see
-<a href="../../getting-started/hardware-assembly/">Hardware Assembly</a>).</p>
+<p>The upper battery powers the computer and sensors, the lower one the motor and steering
+(see <a href="../../getting-started/hardware-assembly/">Hardware Assembly</a>).</p>
 <ol>
 <li>Put the car on a stand or a box so all four wheels are off the floor.</li>
 <li>Install the upper battery with its switch <strong>off</strong>, connect it, then switch it on.</li>
-<li>Leave the lower (powertrain) battery switch <strong>off</strong> for this whole chapter. With it
-   off the motor cannot turn, whatever the software does.</li>
-<li>Wait for the computer to boot. A spinning LiDAR is audible; the Robin-W has no
-   moving parts you can hear.</li>
+<li>Leave the lower (powertrain) battery switch <strong>off</strong> for this whole chapter; then the
+   motor cannot turn, whatever the software does.</li>
+<li>Wait for the computer to boot.</li>
 </ol>
-<p>The car runs a Wi-Fi hotspot. Join it from your laptop and log in, normally at
-<code>10.42.0.1</code>:</p>
+<p>Join the car's Wi-Fi hotspot from your laptop and log in, normally at <code>10.42.0.1</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssh<span class="w"> </span>&lt;user&gt;@10.42.0.1
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
 </span></code></pre></div>
-<p>You also need the car's desktop for RViz: connect to the same address with RDP
-(Remote Desktop Connection, Remmina), or over VNC as described in
-<a href="#troubleshooting">Troubleshooting</a>. The car's middleware is pinned to its own
-loopback interface, so RViz on your laptop will not see the car's topics; run it on the
-car's desktop.</p>
+<p>Run RViz on the car's desktop, over RDP (Remote Desktop Connection, Remmina) to the same
+address or over VNC (see <a href="#troubleshooting">Troubleshooting</a>): the car's middleware is
+pinned to its loopback interface, so RViz on your laptop sees no topics.</p>
 <h2 id="step-2-per-car-sensor-configuration">Step 2: Per-Car Sensor Configuration<a class="headerlink" href="#step-2-per-car-sensor-configuration" title="Permanent link">#</a></h2>
-<p><code>vehicle_id</code> selects a folder of per-car files in
-<code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>. Its
-<code>autosdv.preset.yaml</code> chooses the sensor suite, and the suite chooses each sensor:</p>
+<p>Every launch on the car takes a <code>vehicle_id</code>, which names the car's <strong>instance</strong>: a
+folder of its own values in
+<code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code> (the
+<code>individual_params</code> package). It is required and has no default, because cars differ in
+their stop PWM and the wrong value drives the car instead of stopping it.</p>
+<p>Create yours by copying <code>sim</code>, the simulated nominal car, to a new name, then rebuild the
+package so the launch files and tools find it:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV/src/param/autoware_individual_params/individual_params/config
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cp<span class="w"> </span>-r<span class="w"> </span>sim<span class="w"> </span>my_car
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--symlink-install<span class="w"> </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>--packages-select<span class="w"> </span>individual_params
+</span></code></pre></div>
+<p><code>just build</code> works too. Tools that take <code>--vehicle-id</code> list the installed folders, so
+<code>my_car</code> appears among their choices after the build. The files in it:</p>
+<ul>
+<li><code>autosdv.preset.yaml</code>: the sensor suite (below) and <code>use_gnss</code></li>
+<li><code>autosdv_vehicle/actuator.param.yaml</code>: the stop PWM and the other values
+  <a href="../09-drive-the-vehicle/">chapter 9</a> measures; <code>sim</code>'s are nominal placeholders</li>
+<li><code>autosdv_sensor_kit/sensors_calibration.yaml</code>: <code>base_link</code> to <code>sensor_kit_base_link</code></li>
+<li><code>autosdv_sensor_kit/sensor_kit_calibration.yaml</code>: <code>sensor_kit_base_link</code> to each
+  sensor frame (<code>vlp16</code>, <code>robin_w</code>, <code>zedxm_camera_link</code>, ...)</li>
+</ul>
+<p>Replace the header comments copied from <code>sim</code> as you edit: each file's header should say
+which entries were measured on your car and which are still the kit default. The suite
+chooses each sensor:</p>
 <table>
 <thead>
 <tr>
-<th><code>vehicle_id</code></th>
 <th><code>sensor_suite</code></th>
 <th>LiDAR</th>
 <th>camera</th>
@@ -3953,7 +3934,6 @@ car's desktop.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>car_a</code></td>
 <td><code>vlp16_zed</code></td>
 <td><code>vlp16</code></td>
 <td><code>zedxm</code></td>
@@ -3961,15 +3941,6 @@ car's desktop.</p>
 <td>off</td>
 </tr>
 <tr>
-<td><code>car_b</code></td>
-<td><code>robin_zed</code></td>
-<td><code>robin-w</code></td>
-<td><code>zedxm</code></td>
-<td>the ZED's</td>
-<td>off</td>
-</tr>
-<tr>
-<td><code>car_c</code></td>
 <td><code>robin_zed</code></td>
 <td><code>robin-w</code></td>
 <td><code>zedxm</code></td>
@@ -3978,52 +3949,41 @@ car's desktop.</p>
 </tr>
 </tbody>
 </table>
-<p>Two more files in that folder matter for this chapter:</p>
-<ul>
-<li><code>autosdv_sensor_kit/sensors_calibration.yaml</code>: <code>base_link</code> to <code>sensor_kit_base_link</code></li>
-<li><code>autosdv_sensor_kit/sensor_kit_calibration.yaml</code>: <code>sensor_kit_base_link</code> to each
-  sensor frame (<code>vlp16</code>, <code>robin_w</code>, <code>zedxm_camera_link</code>, ...)</li>
-</ul>
-<p>Open the second file for your car now and read its header comment. It tells you which
-entries were measured on that car and which were copied from the kit default.</p>
+<p><code>sim</code> starts with <code>robin_zed</code>; set <code>vlp16_zed</code> for a VLP-16 car.
+<a href="../../running/on-the-vehicle/">On the Vehicle</a> covers instances in full.</p>
 <h2 id="step-3-sensors-only-launch">Step 3: Sensors-Only Launch<a class="headerlink" href="#step-3-sensors-only-launch" title="Permanent link">#</a></h2>
-<p>Bring up sensing and the vehicle description (which publishes <code>/tf_static</code>), and turn
+<p>Bring up sensing and the vehicle description (which publishes <code>/tf_static</code>), with
 everything else off:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b launch_system:=false launch_map:=false \</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="s2">  launch_localization:=false launch_perception:=false launch_planning:=false \</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="s2">  launch_control:=false launch_system_monitor:=false"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car launch_system:=false launch_map:=false \</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s2">  launch_localization:=false launch_perception:=false launch_planning:=false \</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">  launch_control:=false launch_system_monitor:=false"</span>
 </span></code></pre></div>
-<p>Replace <code>car_b</code> with your car. <code>vehicle_id</code> is required; there is no default, because the
-cars differ in their stop PWM. Everything goes inside <strong>one quoted string</strong>.</p>
-<p>What this starts, and why each part stays on:</p>
+<p><code>my_car</code> is the instance from Step 2. Everything goes inside <strong>one quoted string</strong>. This
+starts:</p>
 <ul>
-<li><strong>sensing</strong>: the LiDAR driver, the ZED, <code>imu_corrector</code>, and the passthrough that
-  moves the LiDAR cloud into <code>base_link</code>.</li>
+<li><strong>sensing</strong>: the LiDAR driver, the ZED, <code>imu_corrector</code>, and the passthrough that moves
+  the LiDAR cloud into <code>base_link</code>.</li>
 <li><strong>the vehicle</strong> (<code>launch_vehicle</code>, left on): the robot description that publishes
   <code>/tf_static</code>, and the vehicle interface, whose <code>velocity_report</code> node reads the wheel
-  speed sensor. Turning <code>launch_vehicle</code> off also removes <code>/tf_static</code>.</li>
+  speed sensor.</li>
 </ul>
-<p>With planning and control off nothing sends a drive command, and with the powertrain
-switched off nothing could act on one.</p>
-<p><code>just launch</code> opens RViz itself when it is run from a terminal on the car's desktop. Over
-SSH it has no display, so it passes <code>rviz:=false</code> and you open RViz in Step 6. Either
-way, the play_launch web UI at <code>http://10.42.0.1:8081</code> lists every node and its log.</p>
+<p>With planning and control off nothing sends a drive command. From a terminal on the
+car's desktop <code>just launch</code> opens RViz; over SSH it passes <code>rviz:=false</code> and you open
+RViz in Step 6. The play_launch web UI at <code>http://10.42.0.1:8081</code> lists every node and
+its log.</p>
 <p>Override a single sensor when the car's hardware differs from its preset, for example
 <code>camera_model:=none</code> or <code>lidar_model:=vlp16</code>. See
 <a href="../../running/on-the-vehicle/#sensor-selection">Choosing sensors</a>.</p>
 <details class="note">
 <summary>The ZED's object detection is on for <code>robin_zed</code></summary>
-<p>The <code>robin_zed</code> suite (cars B and C) turns on the ZED's own object detection, which
-loads a model and publishes the image at 15 Hz. <code>vlp16_zed</code> (car A) leaves it off,
-and the image follows the camera's 30 Hz grab rate. Add
-<code>enable_zed_object_detection:=false</code> for a lighter sensors-only run.</p>
+<p>The <code>robin_zed</code> suite turns on the ZED's object detection, which loads a model and
+publishes the image at 15 Hz. With <code>vlp16_zed</code> the image follows the camera's 30 Hz. Add <code>enable_zed_object_detection:=false</code> for a lighter run.</p>
 </details>
 <h2 id="step-4-topic-rate-and-frame-checks">Step 4: Topic, Rate and Frame Checks<a class="headerlink" href="#step-4-topic-rate-and-frame-checks" title="Permanent link">#</a></h2>
-<p>Open a second terminal on the car (<code>ssh</code> again, <code>cd ~/AutoSDV</code>, the same environment as
-the first) and list what sensing publishes:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span>-t<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^/(sensing|vehicle/status)'</span>
+<p>In a second terminal on the car (<code>ssh</code> again, <code>cd ~/AutoSDV</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span>-t<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^/(sensing|vehicle/status)'</span>
 </span></code></pre></div>
-<p>These are the topics this chapter checks:</p>
+<p>The topics this chapter checks:</p>
 <table>
 <thead>
 <tr>
@@ -4093,112 +4053,101 @@ the first) and list what sensing publishes:</p>
 </tr>
 </tbody>
 </table>
-<p>For each one that applies to your car, check three things:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/iv_points<span class="w">                        </span><span class="c1"># the rate, and its spread</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/sensing/lidar/iv_points<span class="w"> </span>--once<span class="w"> </span>--field<span class="w"> </span>header.frame_id
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span>delay<span class="w"> </span>/sensing/lidar/iv_points<span class="w">                     </span><span class="c1"># stamp age</span>
+<p>For each one on your car, check three things:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/iv_points<span class="w">                        </span><span class="c1"># the rate, and its spread</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/sensing/lidar/iv_points<span class="w"> </span>--once<span class="w"> </span>--field<span class="w"> </span>header.frame_id
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span>delay<span class="w"> </span>/sensing/lidar/iv_points<span class="w">                     </span><span class="c1"># stamp age</span>
 </span></code></pre></div>
 <ul>
 <li><strong>Rate.</strong> Let <code>ros2 topic hz</code> run for ten seconds. A correct average with a large
   standard deviation is a different problem from a low average; see
   <a href="../../concepts/inspecting/">Runtime Inspection</a>.</li>
-<li><strong>Frame.</strong> Write down the frame of each row marked <em>measure</em>: Step 5 needs them.</li>
-<li><strong>Stamp age.</strong> <code>ros2 topic delay</code> should report a small, steady delay (roughly one
-  frame plus transport for a LiDAR). A delay of years or a negative one means the sensor
-  stamps its data with its own clock, not the computer's.</li>
+<li><strong>Frame.</strong> Write down the frame of each row marked <em>measure</em> for Step 5.</li>
+<li><strong>Stamp age.</strong> Expect a small, steady delay (about one frame plus transport for a
+  LiDAR). Years, or a negative delay, means the sensor stamps with its own clock.</li>
 </ul>
-<p>The ZED publishes an image only while something subscribes, so a topic that is listed
-but silent until you run <code>ros2 topic hz</code> on it is normal.</p>
+<p>The ZED publishes an image only while something subscribes, so a listed topic that is
+silent until you run <code>ros2 topic hz</code> on it is normal.</p>
 <h2 id="step-5-sensor-kit-tf">Step 5: Sensor Kit TF<a class="headerlink" href="#step-5-sensor-kit-tf" title="Permanent link">#</a></h2>
-<p>The robot description loads <code>sensor_kit_calibration.yaml</code> for your car and publishes one
-static transform per sensor. Check the transform to each frame you found in Step 4:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>robin_w<span class="w">             </span><span class="c1"># car B or C</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>vlp16<span class="w">               </span><span class="c1"># car A</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>zedxm_camera_link
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>zedxm_imu_link
+<p>The robot description publishes one static transform per sensor from your car's
+<code>sensor_kit_calibration.yaml</code>. Check each frame from Step 4:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>robin_w<span class="w">             </span><span class="c1"># Robin-W car</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>vlp16<span class="w">               </span><span class="c1"># VLP-16 car</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>zedxm_camera_link
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>zedxm_imu_link
 </span></code></pre></div>
-<p>Each should print a translation and rotation within a second. Compare them with the YAML:
-<code>base_link</code> to <code>sensor_kit_base_link</code> from <code>sensors_calibration.yaml</code>, then the sensor's
-entry under <code>sensor_kit_base_link</code> in <code>sensor_kit_calibration.yaml</code>.</p>
-<p>To see the whole tree at once:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV/tmp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_tools<span class="w"> </span>view_frames<span class="w">      </span><span class="c1"># writes frames_&lt;date&gt;.pdf</span>
+<p>Each should print a translation and rotation within a second. Compare them with
+<code>sensors_calibration.yaml</code> (<code>base_link</code> to <code>sensor_kit_base_link</code>) plus the sensor's entry
+in <code>sensor_kit_calibration.yaml</code>. To see the whole tree:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV/tmp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_tools<span class="w"> </span>view_frames<span class="w">      </span><span class="c1"># writes frames_&lt;date&gt;.pdf</span>
 </span></code></pre></div>
-<p>Three things are worth knowing when you read it:</p>
 <ul>
-<li><strong>The Robin-W is mounted with its own axes</strong>: x up, y right, z forward. Its entry
-  carries <code>roll: 3.14159</code> and <code>pitch: -1.5708</code> to turn that into ROS's x forward, y left,
-  z up. If the cloud ever looks rotated by 90 degrees, this rotation is the first thing
-  to check.</li>
-<li><strong>The ZED's IMU frame comes from the ZED driver</strong>, not from the YAML. The mount
-  (<code>sensor_kit_base_link</code> to <code>zedxm_camera_link</code>) is in the YAML and the lens geometry in
-  the vendor URDF, but the hop from the left camera frame to <code>zedxm_imu_link</code> is
-  published by the driver on <code>/tf</code>. Without it, <code>imu_corrector</code> drops every IMU message.</li>
-<li><strong>Some poses are placeholders.</strong> On cars B and C the LiDAR sits at
-  <code>sensor_kit_base_link</code>'s origin with only its rotation right. Chapter 10 measures the
-  camera relative to the LiDAR; until then, treat any entry the header comment calls
-  unmeasured as approximate.</li>
+<li><strong>The Robin-W is mounted with its own axes</strong> (x up, y right, z forward); its entry's
+  <code>roll: 3.14159</code> and <code>pitch: -1.5708</code> turn them into ROS's. A cloud rotated by 90
+  degrees points here first.</li>
+<li><strong>The ZED's IMU frame comes from the ZED driver</strong> on <code>/tf</code>, not from the YAML. Without
+  it, <code>imu_corrector</code> drops every IMU message.</li>
+<li><strong>Some poses are placeholders.</strong> In the kit default, which <code>sim</code> and so your copy
+  start from, each LiDAR sits at <code>sensor_kit_base_link</code>'s origin with only its rotation
+  right. Treat any entry the header comment calls unmeasured as approximate; chapter 10
+  measures the camera.</li>
 </ul>
 <h2 id="step-6-rviz-visualization">Step 6: RViz Visualization<a class="headerlink" href="#step-6-rviz-visualization" title="Permanent link">#</a></h2>
-<p>On the car's desktop, in a terminal in <code>~/AutoSDV</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>tool<span class="w"> </span>rviz
+<p>On the car's desktop, in <code>~/AutoSDV</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>tool<span class="w"> </span>rviz
 </span></code></pre></div>
-<p>The AutoSDV layout's fixed frame is <code>map</code>, which nothing publishes in a sensors-only run.
-In <em>Global Options</em>, set <strong>Fixed Frame</strong> to <code>base_link</code>. Then:</p>
+<p>Nothing publishes the layout's fixed frame <code>map</code> in a sensors-only run, so in <em>Global
+Options</em> set <strong>Fixed Frame</strong> to <code>base_link</code>. Then:</p>
 <ol>
 <li>The <strong>PointCloud2</strong> display on <code>/sensing/lidar/concatenated/pointcloud</code> should fill
-   in. If it stays empty, set its topic's <strong>Reliability Policy</strong> to <em>Best Effort</em>.</li>
-<li>Add a <strong>TF</strong> display. Each sensor frame should appear on the car, not metres away or
-   at the origin of nothing.</li>
+   in. If it stays empty, set its <strong>Reliability Policy</strong> to <em>Best Effort</em>.</li>
+<li>Add a <strong>TF</strong> display. Each sensor frame should appear on the car.</li>
 <li>Add an <strong>Image</strong> display on <code>/sensing/camera/zedxm/rgb/color/rect/image</code>.</li>
 </ol>
-<p>Then check, by looking, not by reading names:</p>
+<p>Then check by looking:</p>
 <ul>
-<li>The floor in the cloud is <strong>flat and level</strong>, not a tilted or vertical plane.</li>
-<li>Walk in front of the car. You appear along <strong>+x</strong> (the red axis of <code>base_link</code>), and
-  in the image at the same moment.</li>
-<li>Step to the car's left. You move toward <strong>+y</strong> (green).</li>
+<li>The floor in the cloud is <strong>flat and level</strong>.</li>
+<li>Walk in front of the car: you appear along <strong>+x</strong> (red), and in the image at the same
+  moment.</li>
+<li>Step to the car's left: you move toward <strong>+y</strong> (green).</li>
 </ul>
-<p>A raw cloud viewed in the LiDAR's own frame can look right even when its transform is
-wrong. Viewing in <code>base_link</code> is what tests the transform.</p>
+<p>Viewing in <code>base_link</code>, not the LiDAR's own frame, is what tests the transform.</p>
 <h2 id="step-7-wheel-speed-sensor">Step 7: Wheel Speed Sensor<a class="headerlink" href="#step-7-wheel-speed-sensor" title="Permanent link">#</a></h2>
-<p>The hall sensor is powered by the computer, so it works with the powertrain off. In the
-second terminal:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/vehicle/status/velocity_status<span class="w"> </span>--field<span class="w"> </span>longitudinal_velocity
+<p>The hall sensor is powered by the computer, so it works with the powertrain off:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/vehicle/status/velocity_status<span class="w"> </span>--field<span class="w"> </span>longitudinal_velocity
 </span></code></pre></div>
-<p>It reads <code>0.0</code>. Take the car off the stand and push it slowly along the floor: the value
-rises while the car rolls and returns to <code>0.0</code> within about a second after it stops. On
-the stand the suspension drops the wheel away from the sensor, and it reads nothing. The
-sensor counts magnets, not direction, so pushing the car backwards also reads positive.
-The wheel size and magnet count are in the vehicle interface's
+<p>It reads <code>0.0</code>. Take the car off the stand (there the suspension drops the wheel away from
+the sensor) and push it slowly: the value rises while it rolls and returns to <code>0.0</code> within
+about a second after it stops. The sensor counts magnets, not direction, so pushing
+backwards also reads positive. Wheel size and magnet count are in the vehicle interface's
 <code>params/velocity_report.yaml</code> (<code>wheel_diameter</code>, <code>markers_per_rotation</code>).</p>
 <h2 id="step-8-sensor-recording">Step 8: Sensor Recording<a class="headerlink" href="#step-8-sensor-recording" title="Permanent link">#</a></h2>
-<p>Record ten to twenty seconds while you walk around the car. Name the topics so the bag
-holds exactly what you checked (replace the LiDAR topic for car A):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/AutoSDV/rosbags
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/AutoSDV/rosbags/sensors_check<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>/tf<span class="w"> </span>/tf_static<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span>/sensing/lidar/iv_points<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span>/sensing/camera/zedxm/rgb/color/rect/image/compressed<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span>/sensing/camera/zedxm/rgb/color/rect/camera_info<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span>/sensing/camera/zedxm/imu/data<span class="w"> </span>/sensing/imu/imu_data<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span>/vehicle/status/velocity_status
+<p>Record ten to twenty seconds while you walk around the car, naming exactly the topics you
+checked (on a VLP-16 car, replace <code>/sensing/lidar/iv_points</code> with
+<code>/sensing/lidar/velodyne_points</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/AutoSDV/rosbags
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/AutoSDV/rosbags/sensors_check<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>/tf<span class="w"> </span>/tf_static<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span>/sensing/lidar/iv_points<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span>/sensing/camera/zedxm/rgb/color/rect/image/compressed<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span>/sensing/camera/zedxm/rgb/color/rect/camera_info<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span>/sensing/camera/zedxm/imu/data<span class="w"> </span>/sensing/imu/imu_data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">  </span>/vehicle/status/velocity_status
 </span></code></pre></div>
 <p>Stop it with Ctrl-C, then check that every topic has messages and the counts agree with
 the rates from Step 4:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>~/AutoSDV/rosbags/sensors_check
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>~/AutoSDV/rosbags/sensors_check
 </span></code></pre></div>
-<p><code>/tf</code> is in the list because of the ZED's IMU hop (Step 5). The compressed image keeps the
-bag small; the raw image runs to hundreds of megabytes a minute.</p>
+<p><code>/tf</code> carries the ZED's IMU hop. The compressed image keeps the bag small.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>just bag record</code> records a fixed list</p>
-<p><code>just bag record</code> reads its topics from <code>scripts/rosbag/outdoor_topics.txt</code>. Read that
-file before relying on it: if your car's LiDAR topic or <code>/tf_static</code> is not in it,
-the bag will not contain them.</p>
+<p><code>just bag record</code> reads its topics from <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/rosbag/outdoor_topics.txt"><code>scripts/rosbag/outdoor_topics.txt</code></a>. If
+your car's LiDAR topic or <code>/tf_static</code> is not in it, the bag will not contain them.</p>
 </div>
 <h2 id="step-9-shutdown">Step 9: Shutdown<a class="headerlink" href="#step-9-shutdown" title="Permanent link">#</a></h2>
-<p>Press Ctrl-C in the terminal running <code>just launch</code>. play_launch stops the whole process
-group. Then check nothing outlived it:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">          </span><span class="c1"># should print nothing</span>
+<p>Press Ctrl-C in the <code>just launch</code> terminal; play_launch stops the whole process group.
+Check nothing outlived it:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">          </span><span class="c1"># should print nothing</span>
 </span></code></pre></div>
 <p>Switch the upper battery off before removing it.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
@@ -4214,7 +4163,7 @@ group. Then check nothing outlived it:</p>
 <tr>
 <td>the launch fails with an error naming <code>vehicle_id</code></td>
 <td>the argument is required</td>
-<td>add <code>vehicle_id:=car_a</code>, <code>car_b</code> or <code>car_c</code> inside the quoted string</td>
+<td>add <code>vehicle_id:=my_car</code> (your instance, Step 2) inside the quoted string</td>
 </tr>
 <tr>
 <td>the launch runs with defaults, ignoring your arguments</td>
@@ -4244,7 +4193,7 @@ group. Then check nothing outlived it:</p>
 <tr>
 <td>Robin-W <code>ros2 topic delay</code> shows years, or the clock reads December 2022</td>
 <td>the LiDAR has not synchronised its clock to the computer yet</td>
-<td>wait about 2.5 minutes after power-on; if it persists, see <code>docs/guides/robin_w_ptp.md</code> in the AutoSDV repository</td>
+<td>wait about 2.5 minutes after power-on; if it persists, see <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/robin_w_ptp.md"><code>docs/guides/robin_w_ptp.md</code></a> in the AutoSDV repository</td>
 </tr>
 <tr>
 <td>cloud empty in RViz but <code>ros2 topic hz</code> shows 10 Hz</td>
@@ -4269,7 +4218,7 @@ group. Then check nothing outlived it:</p>
 <tr>
 <td><code>/sensing/camera/zedxm/imu/data</code> at 100 Hz, <code>/sensing/imu/imu_data</code> silent</td>
 <td>no TF to <code>zedxm_imu_link</code>, or a QoS mismatch</td>
-<td><code>tf2_echo base_link zedxm_imu_link</code>; <code>ros2 topic info -v /sensing/camera/zedxm/imu/data</code> should show <code>RELIABLE</code>; see <code>docs/guides/zed_camera.md</code></td>
+<td><code>tf2_echo base_link zedxm_imu_link</code>; <code>ros2 topic info -v /sensing/camera/zedxm/imu/data</code> should show <code>RELIABLE</code>; see <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/zed_camera.md"><code>docs/guides/zed_camera.md</code></a></td>
 </tr>
 <tr>
 <td>RViz over VNC shows a black window or crashes</td>
@@ -4289,12 +4238,9 @@ group. Then check nothing outlived it:</p>
 </tbody>
 </table>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">#</a></h2>
-<p>You can bring up the car's sensors without driving it, and you have checked each one end
-to end: the topic exists, its rate matches the sensor, its frame is the one the sensor kit
-describes, and its transform puts the data where the sensor is on the car. You also have a
-short bag of all of it, which you can replay at a desk with <code>ros2 bag play</code>.</p>
-<p><a href="../09-drive-the-vehicle/">Chapter 9</a> switches the powertrain on and drives the car for the
-first time.</p></div>
+<p>The car's sensors run without driving it, each checked end to end, and a short bag of
+them replays at a desk with <code>ros2 bag play</code>. <a href="../09-drive-the-vehicle/">Chapter 9</a> switches
+the powertrain on and drives the car for the first time.</p></div>
 
 
 

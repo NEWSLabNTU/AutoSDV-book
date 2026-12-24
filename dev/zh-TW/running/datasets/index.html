@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2088,6 +2118,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#室內賽道行駛" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        室內賽道行駛
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#leo-drive-bus-odd-資料集" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2409,8 +2450,6 @@
       
         
       
-        
-      
     
     
     
@@ -2614,34 +2653,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3212,8 +3223,6 @@
       
         
       
-        
-      
     
     
     
@@ -3536,34 +3545,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3602,6 +3583,17 @@
     <span class="md-ellipsis">
       
         COSS Park 測試 bag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#室內賽道行駛" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        室內賽道行駛
       
     </span>
   </a>
@@ -3755,7 +3747,7 @@
 
 
 <div><h1 id="資料集與-rosbag">資料集與 Rosbag<a class="headerlink" href="#%E8%B3%87%E6%96%99%E9%9B%86%E8%88%87-rosbag" title="Permanent link">#</a></h1>
-<p>你可以重播的錄製資料、如何取得它們，以及你自己的錄製包含什麼。</p>
+<p>可重播的錄製資料、取得方式，以及你自己的錄製包含什麼。</p>
 <h2 id="coss-park-測試-bag">COSS Park 測試 bag<a class="headerlink" href="#coss-park-%E6%B8%AC%E8%A9%A6-bag" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3779,57 +3771,54 @@
 </tr>
 <tr>
 <td>地圖</td>
-<td><code>data/COSS-map-planning</code>，在儲存庫中</td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>，在儲存庫中</td>
 </tr>
 </tbody>
 </table>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>coss<span class="w"> </span>download-rosbag
 </span></code></pre></div>
-<p>這個 recipe 會驗證錄製資料的 SHA-256。如果錄製資料已經存在，它會檢查後結束。如果缺少 <code>synology-dl</code>，它會用 <code>cargo</code> 安裝，所以必須有 Rust。<code>just demo run</code> 會自行取得這份錄製。</p>
-<h2 id="leo-drive-bus-odd-資料集">Leo Drive Bus-ODD 資料集<a class="headerlink" href="#leo-drive-bus-odd-%E8%B3%87%E6%96%99%E9%9B%86" title="Permanent link">#</a></h2>
-<p>一份 Autoware Foundation 的資料集，含有相機串流。工具在 <code>scripts/leodrive-bus-launch</code> 子模組中。</p>
+<p>這個 recipe 會驗證 SHA-256，既有的錄製只做檢查。缺少的 <code>synology-dl</code> 會用 <code>cargo</code> 安裝，所以必須有 Rust。<code>just demo run</code> 會自行取得錄製。</p>
+<h2 id="室內賽道行駛">室內賽道行駛<a class="headerlink" href="#%E5%AE%A4%E5%85%A7%E8%B3%BD%E9%81%93%E8%A1%8C%E9%A7%9B" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>感測器</th>
-<th>型號</th>
-<th>數量</th>
+<th></th>
+<th></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>LiDAR</td>
-<td>Velodyne VLP16</td>
-<td>1（前）</td>
+<td>路徑</td>
+<td>解壓後為 <code>data/indoor-course-run/{bag,map}</code></td>
 </tr>
 <tr>
-<td>LiDAR</td>
-<td>Velodyne VLP32C</td>
-<td>2（左、右）</td>
+<td>內容</td>
+<td>一台 Robin-W 車在室內的 175 秒：自動駕駛一圈，Robin-W 光達，對點雲地圖做 NDT 定位</td>
 </tr>
 <tr>
-<td>相機</td>
-<td>Lucid Vision Triton 5.4 MP</td>
-<td>3</td>
+<td>大小</td>
+<td><a href="https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0">下載 2.2 GB</a>，解壓後 2.9 GB</td>
 </tr>
 <tr>
-<td>GNSS/INS</td>
-<td>Applanix POS LV 120</td>
-<td>1</td>
+<td>地圖</td>
+<td>在壓縮檔內：點雲與 lanelet2</td>
 </tr>
 </tbody>
 </table>
+<p>校驗碼、模擬器賽道與重播指令：<a href="../../tutorial/15-integration-test/">15. 整合測試：完整賽道</a>。</p>
+<h2 id="leo-drive-bus-odd-資料集">Leo Drive Bus-ODD 資料集<a class="headerlink" href="#leo-drive-bus-odd-%E8%B3%87%E6%96%99%E9%9B%86" title="Permanent link">#</a></h2>
+<p>一份 Autoware Foundation 的資料集，錄自一台配備三具 Velodyne LiDAR、三台相機與一套 GNSS/INS 的巴士；工具在 <a href="https://github.com/jerry73204/leodrive-bus-launch/tree/02f76abfbf6f1ae698ebe4c47c06f6d0a63aa671"><code>scripts/leodrive-bus-launch</code></a> 子模組中。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>scripts/leodrive-bus-launch
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>just<span class="w"> </span>setup<span class="w">          </span><span class="c1"># Python 工具、訊息套件、下載（約 10.9 GB）、轉換</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>just<span class="w"> </span>play<span class="w"> </span>data/all-sensors-bag1_migrated
 </span></code></pre></div>
-<p>這項轉換會把 bag 從 <code>autoware_auto_*</code> 訊息型別改寫為 Autoware 1.5.0 的 <code>autoware_*</code> 型別。請播放 <code>_migrated</code> 的 bag。</p>
+<p>轉換會把 <code>autoware_auto_*</code> 訊息改寫為 Autoware 1.5.0 的 <code>autoware_*</code> 型別；請播放 <code>_migrated</code> 的 bag。</p>
 <h2 id="你的錄製">你的錄製<a class="headerlink" href="#%E4%BD%A0%E7%9A%84%E9%8C%84%E8%A3%BD" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>bag<span class="w"> </span>record<span class="w">                 </span><span class="c1"># 存到 rosbags/outdoor_&lt;date&gt;_&lt;time&gt;</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>bag<span class="w"> </span>play<span class="w">                   </span><span class="c1"># 最新的 rosbags/outdoor_*，加上 --clock</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>just<span class="w"> </span>bag<span class="w"> </span>map<span class="w"> </span>car_b<span class="w">              </span><span class="c1"># 由最新的錄製產生 GLIM 點雲地圖</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>just<span class="w"> </span>bag<span class="w"> </span>map<span class="w"> </span>my_car<span class="w">             </span><span class="c1"># 由最新的錄製產生 GLIM 點雲地圖</span>
 </span></code></pre></div>
-<p><code>just bag record</code> 錄製 <code>scripts/rosbag/outdoor_topics.txt</code> 中的主題，另加 <code>/clock</code>：</p>
+<p><code>just bag record</code> 錄製 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/rosbag/outdoor_topics.txt"><code>scripts/rosbag/outdoor_topics.txt</code></a> 中的主題，另加 <code>/clock</code>：</p>
 <table>
 <thead>
 <tr>
@@ -3860,20 +3849,19 @@
 </tr>
 </tbody>
 </table>
-<p>沒有人發佈的主題不會出現在 bag 中。相機影像與 <code>/sensing/lidar/concatenated/pointcloud</code> 不會被錄製：記錄重播模擬會由原始點雲計算出串接後的點雲。</p>
+<p>未發佈的主題不會出現。相機影像與 <code>/sensing/lidar/concatenated/pointcloud</code> 不會被錄製；記錄重播模擬會由原始點雲計算串接點雲。</p>
 <h3 id="在記錄重播模擬中重播">在記錄重播模擬中重播<a class="headerlink" href="#%E5%9C%A8%E8%A8%98%E9%8C%84%E9%87%8D%E6%92%AD%E6%A8%A1%E6%93%AC%E4%B8%AD%E9%87%8D%E6%92%AD" title="Permanent link">#</a></h3>
-<p>一份錄製需要有原始 LiDAR 點雲、IMU、<code>/vehicle/status/velocity_status</code> 與 <code>/tf_static</code>。請指名錄製它的車、該車的感測器組合，以及你的地圖：</p>
+<p>一份錄製需要有原始 LiDAR 點雲、IMU、<code>/vehicle/status/velocity_status</code> 與 <code>/tf_static</code>。請指名錄製它的實例、它的感測器組合與地圖：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>/path/to/your/map<span class="w"> </span>cuda_ndt
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>sensor_suite:<span class="o">=</span>robin_zed<span class="w"> </span>map_path:<span class="o">=</span>/path/to/your/map
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>sensor_suite:<span class="o">=</span>robin_zed<span class="w"> </span>map_path:<span class="o">=</span>/path/to/your/map
 </span></code></pre></div>
 <ul>
-<li>播放時加上 <code>--clock</code>。模擬在模擬時間上執行，沒有時鐘時什麼都不會發生，也不會出現錯誤。</li>
-<li>排除 <code>/tf</code>，使用 <code>ros2 bag play &lt;bag&gt; --clock --topics &lt;topic&gt; ...</code>：它還含有錄製時堆疊自己的 <code>map</code> 到 <code>base_link</code> 轉換。<code>just bag play</code> 不會排除它。</li>
+<li>播放時加上 <code>--clock</code>：在模擬時間上，沒有時鐘時什麼都不會發生，也不會出現錯誤。</li>
+<li>排除 <code>/tf</code>（<code>ros2 bag play &lt;bag&gt; --clock --topics &lt;topic&gt; ...</code>）：它含有錄製時堆疊自己的 <code>map</code> 到 <code>base_link</code> 轉換。<code>just bag play</code> 會保留它。</li>
 <li>重播沒有任何動靜時，檢查 <code>ros2 bag info &lt;bag&gt;</code>。</li>
 </ul>
-<p>對於以 GLIM 製作的室內地圖，<code>just map replay car_b &lt;map_dir&gt; &lt;bag&gt;</code> 會完成以上全部：它以室內預設組態啟動堆疊、排除 <code>/tf</code>、設定初始姿態、錄製定位輸出，並印出報告。參閱<a href="../../guides/maps/#%E9%87%8D%E6%92%AD%E9%8C%84%E8%A3%BD%E8%B3%87%E6%96%99">重播錄製資料</a>。</p>
-<p><a href="../../tutorial/05-map-and-rosbag/">地圖與 Rosbag 資料</a>說明 bag 的一般知識，<a href="../../guides/maps/">地圖</a>則說明如何製作地圖。</p></div>
+<p>對於以 GLIM 製作的室內地圖，<code>just map replay my_car &lt;map_dir&gt; &lt;bag&gt;</code> 完成以上全部：室內預設組態、排除 <code>/tf</code>、初始姿態、錄製定位輸出與報告。參閱<a href="../../guides/maps/#%E9%87%8D%E6%92%AD%E9%8C%84%E8%A3%BD%E8%B3%87%E6%96%99">重播錄製資料</a>。bag 的一般知識：<a href="../../tutorial/05-map-and-rosbag/">地圖與 Rosbag 資料</a>；製作地圖：<a href="../../guides/maps/">地圖</a>。</p></div>
 
 
 

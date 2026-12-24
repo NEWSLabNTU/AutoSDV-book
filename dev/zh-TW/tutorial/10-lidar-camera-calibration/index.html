@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1804,6 +1806,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1825,10 +1855,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1846,8 +1876,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1864,14 +1894,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2501,8 +2531,6 @@
       
         
       
-        
-      
     
     
     
@@ -2703,34 +2731,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3292,8 +3292,6 @@
       
         
       
-        
-      
     
     
     
@@ -3616,34 +3614,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3908,7 +3878,7 @@
 
 
 <div><h1 id="10-lidar-與相機校正">10. LiDAR 與相機校正<a class="headerlink" href="#10-lidar-%E8%88%87%E7%9B%B8%E6%A9%9F%E6%A0%A1%E6%AD%A3" title="Permanent link">#</a></h1>
-<p>找出相機相對於 LiDAR 的位置（也就是 <em>外參</em> 校正）：讓兩個感測器都看到一塊校正板，用 <a href="https://github.com/NEWSLabNTU/LCTK">LCTK</a> 求解，再把結果寫入車輛的感測器套件，讓整個堆疊都使用它。然後量測答案有多大程度取決於你給了它多少個校正板位置。</p>
+<p>找出相機相對於 LiDAR 的位置（也就是 <em>外參</em> 校正）：讓兩個感測器都看到一塊校正板，用 <a href="https://github.com/NEWSLabNTU/LCTK">LCTK</a> 求解，再把結果寫入車輛的感測器套件。然後量測答案有多大程度取決於校正板位置的數量。</p>
 <table>
 <thead>
 <tr>
@@ -3917,10 +3887,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>你將會</strong></td>
-<td>在車上錄製一組校正資料、對 bag 執行 LCTK 的輔助校正、把相機的姿態匯出到 AutoSDV 的感測器套件 YAML、在 TF 中驗證它，並比較以較少擺放位置得到的校正結果</td>
-</tr>
 <tr>
 <td><strong>你需要</strong></td>
 <td>一台配備 ZED X Mini 與 LiDAR（Robin-W 或 VLP-16）的 AutoSDV 車輛；一塊 600 mm 的實心校正板與其 ArUco 圖紙；一個負責拿校正板的人；一台裝有 Ubuntu 22.04 與 ROS 2 Humble、供 LCTK 使用的筆電</td>
@@ -3936,10 +3902,10 @@
 </tbody>
 </table>
 <h2 id="校正目標與座標系">校正目標與座標系<a class="headerlink" href="#%E6%A0%A1%E6%AD%A3%E7%9B%AE%E6%A8%99%E8%88%87%E5%BA%A7%E6%A8%99%E7%B3%BB" title="Permanent link">#</a></h2>
-<p>AutoSDV 中的每個感測器都有一個相對於 <code>sensor_kit_base_link</code> 的姿態，存放在該車的 <code>sensor_kit_calibration.yaml</code> 中，並發佈在 <code>/tf_static</code> 上。LiDAR 的姿態是已知的；相機的姿態則是本章要量測的。LCTK 求解的轉換會把 <strong>LiDAR 座標</strong> 中的點轉到 <strong>相機的光學座標系</strong>。把它與 LiDAR 的姿態，以及 ZED 從安裝座標系到光學座標系的固定偏移組合起來，就得到 camera link 的姿態，也就是 YAML 所需要的數值。</p>
+<p>每個感測器相對於 <code>sensor_kit_base_link</code> 的姿態存放在該車的 <code>sensor_kit_calibration.yaml</code> 中，並發佈在 <code>/tf_static</code> 上。LiDAR 的姿態是已知的；相機的姿態在這裡量測。LCTK 求解的是從 <strong>LiDAR 座標</strong> 到 <strong>相機光學座標系</strong> 的轉換；把它與 LiDAR 的姿態以及 ZED 從安裝座標系到光學座標系的固定偏移組合起來，就得到 YAML 所需的 camera link 姿態。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/calib-frames.webp" data-desc-position="bottom"><img alt="座標系樹：sensor_kit_base_link 連到 LiDAR 座標系（姿態已知）與 zedxm_camera_link（計算得出），再經由固定的 ZED 偏移連到光學座標系，以及 LCTK 求得的 LiDAR 到相機光學座標系的結果；三軸圖示顯示 camera link 為 x 向前、z 向上，光學座標系為 z 向前、x 向右、y 向下" src="../../../figures/diagrams/calib-frames.webp"></a></p>
 <p><em>實線邊是 TF 的父子關係；虛線邊是校正的約束，不是 TF 的父座標系。</em></p>
-<p><strong>camera link</strong> 與它的 <strong>光學座標系</strong> 不能互換：link 遵循 ROS 的 x 向前、z 向上慣例；光學座標系則是 z 沿著光軸、x 向右、y 向下。混淆兩者會產生一個差了 90° 旋轉的錯誤校正，而它在單張影像中看起來幾乎是對的。</p>
+<p><strong>camera link</strong> 遵循 ROS 的 x 向前、z 向上慣例；<strong>光學座標系</strong> 則是 z 沿著光軸、x 向右、y 向下。混淆兩者會產生一個差了 90° 旋轉、在單張影像中看起來幾乎正確的校正。</p>
 <h2 id="步驟-0lctk-安裝">步驟 0：LCTK 安裝<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-0lctk-%E5%AE%89%E8%A3%9D" title="Permanent link">#</a></h2>
 <p>在你自己的電腦上，依照 LCTK 的<a href="https://github.com/NEWSLabNTU/LCTK/blob/main/book/src/user-guide/installation.md">安裝指南</a>：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/NEWSLabNTU/LCTK.git<span class="w"> </span>~/LCTK
@@ -3950,13 +3916,14 @@
 </span></code></pre></div>
 <p>demo 的狀態頁面在 <a href="http://localhost:8000">http://localhost:8000</a>，輔助擷取的檢視頁面在 <a href="http://localhost:8080">http://localhost:8080</a>。在每個新的 LCTK 終端機中執行：<code>cd ~/LCTK &amp;&amp; source install/setup.bash</code>。</p>
 <h2 id="步驟-1僅啟動感測器">步驟 1：僅啟動感測器<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-1%E5%83%85%E5%95%9F%E5%8B%95%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h2>
-<p>在車上啟動感測器與車輛描述（它會發佈 <code>/tf_static</code>），除此之外什麼都不啟動，做法與<a href="../08-bring-up-sensors/#%E6%AD%A5%E9%A9%9F-3%E5%83%85%E5%95%9F%E5%8B%95%E6%84%9F%E6%B8%AC%E5%99%A8">教學 8 的步驟 3</a>完全相同：</p>
+<p>在車上只啟動感測器與車輛描述，做法與<a href="../08-bring-up-sensors/#%E6%AD%A5%E9%A9%9F-3%E5%83%85%E5%95%9F%E5%8B%95%E6%84%9F%E6%B8%AC%E5%99%A8">教學 8 的步驟 3</a>相同：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b launch_system:=false launch_map:=false \</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car launch_system:=false launch_map:=false \</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="s2">  launch_localization:=false launch_perception:=false launch_planning:=false \</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="s2">  launch_control:=false launch_system_monitor:=false"</span>
 </span></code></pre></div>
-<p>保持 <code>launch_vehicle</code> 開啟：關閉它也會停止車輛的 <code>/tf_static</code>。</p>
+<p><code>my_car</code> 是你這台車的實例資料夾；請見<a href="../08-bring-up-sensors/">感測器啟動</a>或<a href="../../running/on-the-vehicle/">在車上執行</a>。</p>
+<p>保持 <code>launch_vehicle</code> 開啟；它負責發佈 <code>/tf_static</code>。</p>
 <h3 id="主題與座標系">主題與座標系<a class="headerlink" href="#%E4%B8%BB%E9%A1%8C%E8%88%87%E5%BA%A7%E6%A8%99%E7%B3%BB" title="Permanent link">#</a></h3>
 <p>在第二個終端機中，找出輸入並讀取它們的座標系：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span>-t<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'sensing/(lidar|camera)'</span>
@@ -3994,28 +3961,27 @@
 </tr>
 </tbody>
 </table>
-<p>請選擇標頭指明 LiDAR 本身的點雲：經過前處理的 <code>/sensing/lidar/concatenated/pointcloud</code> 已經轉換到 <code>base_link</code>，對它做校正解的是另一條轉換鏈。影像要與相同串流、相同解析度的 CameraInfo 配對。</p>
-<p>在 RViz 中檢查點雲會更新、影像可以辨識，而且你能依照軸向（而不只是名稱）指出 LiDAR 座標系與相機光學座標系。</p>
+<p>不要使用 <code>/sensing/lidar/concatenated/pointcloud</code>：它已經在 <code>base_link</code> 中，對它做校正解的是另一條轉換鏈。在 RViz 中檢查點雲會更新、影像可以辨識，而且你能依軸向認出 LiDAR 座標系與相機光學座標系。</p>
 <h2 id="步驟-2校正板資料錄製">步驟 2：校正板資料錄製<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-2%E6%A0%A1%E6%AD%A3%E6%9D%BF%E8%B3%87%E6%96%99%E9%8C%84%E8%A3%BD" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab1/board-near.webp" data-desc-position="bottom"><img alt="相機看到的校正板，近距離" src="../../../figures/labs/lab1/board-near.webp"></a></p>
 <p><em>車上相機看到的近距離校正板。遠距離的位置在影像中佔的面積較小，但對旋轉的約束較好；一組好的資料兩者都有，並涵蓋整個共同視野。</em></p>
-<p><strong>擺放位置（Board Placement）</strong> 是校正板一個獨特的位置與平面朝向。移動它，或繞垂直軸轉動它，就會形成新的擺放位置；為了更多幀而保持不動，或在它自己的平面內旋轉，則不會。</p>
+<p><strong>擺放位置（Board Placement）</strong> 是校正板一個獨特的位置與平面朝向。移動它，或繞垂直軸轉動它，就會形成新的擺放位置；保持不動更久，或在它自己的平面內旋轉，則不會。</p>
 <ol>
 <li><strong>規劃九個位置</strong>，排成 3 × 3（近、中、遠三種距離各有左、中、右），全部都在兩個感測器共同的視野內。</li>
-<li><strong>在每個位置</strong>，先讓校正板正對相機，再嘗試繞垂直軸的 <strong>另外兩個偏航角</strong>。不同的偏航角就是不同的擺放位置，而你錄下的可用位置越多，之後的選擇就越多。</li>
-<li><strong>保持不動</strong>，每個朝向最多 10 秒。手不要碰到 ArUco 圖紙，也不要遮住 LiDAR 偵測器所需的板面；避免動態模糊、反光與遮擋。</li>
-<li><strong>錄製一次背景暖機</strong>：校正板位於 LiDAR 視野之外且場景靜止，至少 2 秒，<em>而且</em> 至少達到偵測器的暖機幀數（solid-600 預設組態為 20 幀，低於 10 Hz 時會超過 2 秒）。偵測器會從中學習空場景。</li>
+<li><strong>在每個位置</strong>，讓校正板正對相機，再嘗試繞垂直軸的 <strong>另外兩個偏航角</strong>。</li>
+<li><strong>保持不動</strong>，每個朝向最多 10 秒。手不要碰到 ArUco 圖紙與板面；避免動態模糊、反光與遮擋。</li>
+<li><strong>錄製一次背景暖機</strong>：校正板位於 LiDAR 視野之外且場景靜止，至少 2 秒，<em>而且</em> 至少達到偵測器的暖機幀數（solid-600 預設組態為 20 幀）。偵測器會從中學習空場景。</li>
 </ol>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/calib/bag01<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>&lt;lidar-cloud-topic&gt;<span class="w"> </span>&lt;image-topic&gt;<span class="w"> </span>&lt;camera-info-topic&gt;<span class="w"> </span>/tf<span class="w"> </span>/tf_static
 </span></code></pre></div>
-<p>即使影像是壓縮的，也要錄製 CameraInfo。以 Ctrl-C 停止，讓 bag 正確收尾。不同 bag 之間不要改變感測器的安裝或相機的設定，也絕對不要混用不同車輛的 bag。</p>
+<p>即使影像是壓縮的，也要錄製 CameraInfo。以 Ctrl-C 停止，讓 bag 正確收尾。不同 bag 之間不要改變感測器的安裝或相機設定，也絕對不要混用不同車輛的 bag。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab1/board-far.webp" data-desc-position="bottom"><img alt="相機看到的校正板，遠距離" src="../../../figures/labs/lab1/board-far.webp"></a></p>
 <p><em>同一塊校正板位於遠距離位置。</em></p>
 <h2 id="步驟-3錄製檔驗證">步驟 3：錄製檔驗證<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-3%E9%8C%84%E8%A3%BD%E6%AA%94%E9%A9%97%E8%AD%89" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>~/calib/bag01
 </span></code></pre></div>
-<p>檢查每個主題都有訊息，而不只是有名稱。然後 <strong>停止即時的感測器啟動</strong>（否則即時與錄製的訊息會混在相同的主題上），並重播到 RViz：每個位置與偏航角都應該出現，並帶有 CameraInfo 與 TF。</p>
+<p>檢查每個主題都有訊息。然後 <strong>停止即時的感測器啟動</strong>（即時與錄製的訊息會混在一起），並重播到 RViz：每個位置與偏航角都應該出現，並帶有 CameraInfo 與 TF。</p>
 <h2 id="步驟-4lctk-工作階段設定">步驟 4：LCTK 工作階段設定<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-4lctk-%E5%B7%A5%E4%BD%9C%E9%9A%8E%E6%AE%B5%E8%A8%AD%E5%AE%9A" title="Permanent link">#</a></h2>
 <p>儲存 <code>~/calib/session/session.yaml</code>，並填入你的 bag 的主題：</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">autosdv-calib</span>
@@ -4047,12 +4013,12 @@
 </span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="nt">assisted</span><span class="p">:</span>
 </span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">  </span><span class="nt">review_archive_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$(session-dir)/out/detections.json</span>
 </span></code></pre></div>
-<p>LCTK 會把影像主題的最後一段換成 <code>camera_info</code>，藉此推導出 CameraInfo 主題：<code>…/left/color/rect/image</code> 對應讀取 <code>…/left/color/rect/camera_info</code>，而這正是 ZED wrapper 所發佈的。請使用 <strong>左側</strong> 串流：步驟 7 中的 ZED 偏移是左相機的。如果你的錄製檔不符合這個規則，請橋接或重新對應它。對於壓縮的錄製檔，<code>image_topic</code> 是下一步中橋接的 <strong>原始輸出</strong>。感測器的 <code>qos</code> 保持不設定：預設的 BEST_EFFORT 訂閱可以接收任一種可靠性的發佈者。</p>
+<p>LCTK 會把影像主題的最後一段換成 <code>camera_info</code> 來推導 CameraInfo 主題（<code>…/left/color/rect/camera_info</code>，即 ZED wrapper 所發佈的）；如果你的錄製檔不同，請橋接或重新對應它。請使用 <strong>左側</strong> 串流，因為步驟 7 中的 ZED 偏移是左相機的。對於壓縮的錄製檔，<code>image_topic</code> 是下一步中橋接的 <strong>原始輸出</strong>。感測器的 <code>qos</code> 保持不設定：預設的 BEST_EFFORT 訂閱可以接收任一種可靠性的發佈者。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>check<span class="w"> </span>~/calib/session
 </span></code></pre></div>
 <p><code>just check</code> 驗證的是工作階段設定，不是 bag：請自行把它的主題與 <code>ros2 bag info</code> 比對。</p>
 <h2 id="步驟-5輔助校正">步驟 5：輔助校正<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-5%E8%BC%94%E5%8A%A9%E6%A0%A1%E6%AD%A3" title="Permanent link">#</a></h2>
-<p><strong>偵測配對（Detection Pair）</strong> 是相機與 LiDAR 對校正板的一組同步偵測；<strong>擷取（Capture）</strong> 則是 LCTK 所保留的偵測配對。當校正板靜止得夠久，而且是新的擺放位置時，輔助模式就會保留一筆擷取。使用三個終端機，依下列順序：</p>
+<p><strong>偵測配對（Detection Pair）</strong> 是相機與 LiDAR 對校正板的一組同步偵測；<strong>擷取（Capture）</strong> 則是 LCTK 保留下來的偵測配對，條件是校正板靜止得夠久而且是新的擺放位置。使用三個終端機，依下列順序：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># 1：校正的 ROS 圖</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>just<span class="w"> </span><span class="nv">solver_mode</span><span class="o">=</span>assisted<span class="w"> </span><span class="nv">enable_judge</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="nv">enable_overlay</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>run<span class="w"> </span>~/calib/session
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
@@ -4063,22 +4029,22 @@
 </span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1"># 3：bag，先播背景暖機</span>
 </span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>~/calib/bag01
 </span></code></pre></div>
-<p>只要 ROS 圖持續執行，擷取就會跨 bag 與重播累積；一次只播放一個 bag。<strong>每次重新啟動 ROS 圖時，都要先重播暖機片段。</strong></p>
-<p>開啟 <a href="http://localhost:8080">http://localhost:8080</a>。留意偵測、同步與靜止狀態的問題；檢視每筆擷取，並移除模糊、被遮擋或處於移動過渡中的擷取。LCTK 的 RViz 中的點雲疊圖會顯示投影到影像上的 LiDAR 點；隨著不同的擺放位置累積，校正板的邊緣應該會對得越來越準。</p>
+<p>ROS 圖執行期間，擷取會跨 bag 累積；一次只播放一個 bag。<strong>每次重新啟動 ROS 圖時，都要先重播暖機片段。</strong></p>
+<p>開啟 <a href="http://localhost:8080">http://localhost:8080</a>。檢視每筆擷取，並移除模糊、被遮擋或處於移動過渡中的擷取。在 LCTK 的 RViz 中，疊圖會把 LiDAR 點投影到影像上；隨著擺放位置累積，校正板的邊緣應該對得越來越準。</p>
 <div class="admonition warning">
 <p class="admonition-title">檢視頁面沒有身分驗證</p>
 <p>它預設監聽 <code>127.0.0.1</code>。不要把它暴露在不受信任的網路上：任何連得到它的人都可以檢視擷取、載入封存檔並觸發匯出。</p>
 </div>
 <h2 id="步驟-6結果儲存">步驟 6：結果儲存<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-6%E7%B5%90%E6%9E%9C%E5%84%B2%E5%AD%98" title="Permanent link">#</a></h2>
-<p>停止播放，等到擷取數不再改變，然後選擇 <strong>Export archive…</strong>。偵測封存檔（<code>out/detections.json</code>）包含保留下來的擷取，以及 <code>transform.rvec</code>／<code>transform.tvec</code> 中求得的轉換，單位為弧度與公尺，它把 LiDAR 座標對應到相機光學座標系。請把它與 bag 連同你所使用的 LCTK commit 一起保存。不要手動編輯封存檔，也不要手動反轉其中的轉換。</p>
+<p>停止播放，等到擷取數不再改變，然後選擇 <strong>Export archive…</strong>。偵測封存檔（<code>out/detections.json</code>）包含擷取，以及 <code>transform.rvec</code>／<code>transform.tvec</code> 中求得的轉換（弧度與公尺，從 LiDAR 座標到相機光學座標系）。請把它與 bag 連同你所使用的 LCTK commit 一起保存。不要手動編輯或反轉封存檔。</p>
 <h2 id="步驟-7相機姿態匯出至-autosdv">步驟 7：相機姿態匯出至 AutoSDV<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-7%E7%9B%B8%E6%A9%9F%E5%A7%BF%E6%85%8B%E5%8C%AF%E5%87%BA%E8%87%B3-autosdv" title="Permanent link">#</a></h2>
 <p>每台車的感測器姿態都存放在它自己的檔案中：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>src/param/autoware_individual_params/individual_params/config/&lt;car&gt;/autosdv_sensor_kit/sensor_kit_calibration.yaml
 </span></code></pre></div>
-<p>LiDAR 的項目（<code>robin_w</code>、<code>vlp16</code>……）必須已經正確；相機的項目是 <code>zedxm_camera_link</code>。LCTK 的匯出工具會完成組合（LiDAR 姿態、封存檔的轉換、ZED 光學偏移），並且只更新該項目。先預覽：</p>
+<p>LiDAR 的項目（<code>robin_w</code>、<code>vlp16</code>……）必須已經正確；相機的項目是 <code>zedxm_camera_link</code>。LCTK 的匯出工具會組合 LiDAR 姿態、封存檔的轉換與 ZED 光學偏移，並且只更新該項目。先預覽：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>lctk_autoware_export<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span>--detections<span class="w"> </span>~/calib/session/out/detections.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>--target<span class="w"> </span>~/AutoSDV/src/param/autoware_individual_params/individual_params/config/car_b/autosdv_sensor_kit/sensor_kit_calibration.yaml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>--target<span class="w"> </span>~/AutoSDV/src/param/autoware_individual_params/individual_params/config/my_car/autosdv_sensor_kit/sensor_kit_calibration.yaml<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span>--camera-frame<span class="w"> </span>zedxm_camera_link<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span>--lidar-frame<span class="w"> </span>robin_w<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span>--dry-run
@@ -4086,36 +4052,34 @@
 <p>然後不加 <code>--dry-run</code> 再執行一次；第一次寫入時，它會保留 YAML 的 <code>.bak</code>。<code>individual_params</code> 是一個子模組：請先在其中提交並推送，再更新釘選的版本（<a href="../../guides/customizing/#%E5%AD%90%E6%A8%A1%E7%B5%84%E6%8E%A8%E9%80%81%E9%A0%86%E5%BA%8F">子模組同步順序</a>）。</p>
 <details class="note">
 <summary>自己計算組合</summary>
-<p>這個練習值得做一次。以封存檔中的 <span class="arithmatex">\(T_{\text{opt}\leftarrow\text{lidar}}\)</span>（Rodrigues <code>rvec</code>、<code>tvec</code>）、YAML 中的 <span class="arithmatex">\(T_{\text{base}\leftarrow\text{lidar}}\)</span>，以及 ZED 固定的 <span class="arithmatex">\(T_{\text{link}\leftarrow\text{opt}}\)</span>：</p>
+<p>以封存檔中的 <span class="arithmatex">\(T_{\text{opt}\leftarrow\text{lidar}}\)</span>（Rodrigues <code>rvec</code>、<code>tvec</code>）、YAML 中的 <span class="arithmatex">\(T_{\text{base}\leftarrow\text{lidar}}\)</span>，以及 ZED 固定的 <span class="arithmatex">\(T_{\text{link}\leftarrow\text{opt}}\)</span>：</p>
 <div class="arithmatex">\[
 T_{\text{base}\leftarrow\text{link}} =
 T_{\text{base}\leftarrow\text{lidar}}\;
 T_{\text{opt}\leftarrow\text{lidar}}^{-1}\;
 T_{\text{link}\leftarrow\text{opt}}^{-1}
 \]</div>
-<p>對於 ZED X Mini 的左側串流，<code>zedxm_left_camera_frame_optical</code> 相對於 <code>zedxm_camera_link</code> 為 x −0.010、y 0.025、z 0.016 m，roll −π/2、pitch 0、yaw −π/2：也就是 ZED wrapper 的 <code>zed_macro.urdf.xacro</code> 中 camera link 到中心的偏移、左相機的偏移與光學旋轉。如果點雲的座標系不是 YAML 中的 LiDAR link，請從錄製的 TF 納入兩者之間的轉換。x、y、z 以公尺填寫，roll、pitch、yaw 以弧度填寫，並與匯出工具的預覽比較。</p>
+<p>對於 ZED X Mini 的左側串流，<code>zedxm_left_camera_frame_optical</code> 相對於 <code>zedxm_camera_link</code> 為 x −0.010、y 0.025、z 0.016 m，roll −π/2、pitch 0、yaw −π/2（取自 ZED wrapper 的 <code>zed_macro.urdf.xacro</code>）。如果點雲的座標系不是 YAML 中的 LiDAR link，請從錄製的 TF 納入兩者之間的轉換。x、y、z 以公尺填寫，roll、pitch、yaw 以弧度填寫，並與匯出工具的預覽比較。</p>
 </details>
 <h2 id="步驟-8tf-驗證">步驟 8：TF 驗證<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-8tf-%E9%A9%97%E8%AD%89" title="Permanent link">#</a></h2>
-<p>重新建置，讓已安裝的 YAML 就是編輯過的那一份，然後依照步驟 1 啟動堆疊（在車上，或在你的電腦上關閉感測），並查詢 TF：</p>
+<p>重新建置，讓已安裝的 YAML 就是編輯過的那一份，依照步驟 1 啟動堆疊（在車上，或在你的電腦上關閉感測），並查詢 TF：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>just<span class="w"> </span>build
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>sensor_kit_base_link<span class="w"> </span>zedxm_camera_link
 </span></code></pre></div>
-<p>平移與旋轉應該與 YAML 相符（等價的朝向可能印出不同的歐拉角）。在 RViz 中把固定座標系設為 <code>sensor_kit_base_link</code>，加入帶有名稱與軸向的 TF 顯示項，並檢查相機的軸向指向相機所朝的方向。座標系有發佈，驗證的是設定，而不是準確度；後者是下一步的工作。</p>
+<p>結果應該與 YAML 相符（等價的朝向可能印出不同的歐拉角）。在 RViz 中以 <code>sensor_kit_base_link</code> 為固定座標系，加入帶有名稱與軸向的 TF 顯示項，相機的軸向應該指向相機所朝的方向。這驗證的是設定，而不是準確度；步驟 9 會量測後者。</p>
 <h2 id="步驟-9實驗擺放位置的數量">步驟 9：實驗：擺放位置的數量<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-9%E5%AF%A6%E9%A9%97%E6%93%BA%E6%94%BE%E4%BD%8D%E7%BD%AE%E7%9A%84%E6%95%B8%E9%87%8F" title="Permanent link">#</a></h2>
-<p>由單一擺放位置得到的轉換並不會錯得很明顯；它是約束不足。請量測這個影響：</p>
+<p>由少數擺放位置得到的轉換是約束不足，而不是錯得很明顯。請量測這個影響：</p>
 <ol>
-<li>從完整的資料（先存成 <code>detections_all.json</code>）開始，在檢視頁面中刪減到 <strong>六個</strong> 分布良好的擺放位置並匯出；接著移除擺放位置（連同各自的所有擷取），依序保留 <strong>四個</strong>、<strong>兩個</strong> 與 <strong>一個</strong>，每次都匯出。每個較小的集合都是前一個的子集；每次匯出前都要等估計值重新計算完成。如果你改變主意，<strong>Load archive…</strong> 可以還原完整的資料。</li>
-<li>用同一套裝置錄製一組 <strong>獨立的保留資料</strong>：使用不同的擺放位置，並且從不用於求解。</li>
-<li>對每個候選結果，用它的轉換把保留資料中校正板的角點從 LiDAR 座標投影到影像，並與相機偵測到的位置比較（見下文）。將誤差彙整為以像素計的 RMS，並 <strong>給每個擺放位置相同的權重</strong>，以免長時間靜止的位置主導結果。</li>
+<li>把完整的資料存成 <code>detections_all.json</code>，然後在檢視頁面中以整個擺放位置（連同其所有擷取）為單位，依序刪減到 <strong>六個</strong>、<strong>四個</strong>、<strong>兩個</strong> 與 <strong>一個</strong> 分布良好的擺放位置，每次在估計值重新計算完成後匯出。<strong>Load archive…</strong> 可以還原完整的資料。</li>
+<li>用同一套裝置與不同的擺放位置錄製一組 <strong>保留資料</strong>，從不用於求解。</li>
+<li>對每個候選結果，用它的轉換把保留資料中校正板的每個角點 <span class="arithmatex">\(\mathbf{p}_l\)</span>（LiDAR 座標）投影到影像，並與相機的偵測比較，計算以像素計的 RMS，<strong>每個擺放位置權重相同</strong>：</li>
 </ol>
-<p>對於 LiDAR 座標中的角點 <span class="arithmatex">\(\mathbf{p}_l\)</span>、候選結果的旋轉 <span class="arithmatex">\(R\)</span> 與平移 <span class="arithmatex">\(\mathbf{t}\)</span>、相機矩陣 <span class="arithmatex">\(K\)</span>，以及偵測到的角點 <span class="arithmatex">\((u^{*}, v^{*})\)</span>：</p>
 <div class="arithmatex">\[
 \mathbf{p}_c = R\,\mathbf{p}_l + \mathbf{t},\qquad
 \begin{bmatrix}u\\v\\1\end{bmatrix} \propto K\,\mathbf{p}_c,\qquad
 e = \left\lVert (u,v) - (u^{*},v^{*}) \right\rVert
 \]</div>
-<p>LCTK 在它的<a href="https://github.com/NEWSLabNTU/LCTK/blob/main/book/src/user-guide/extrinsic-validation.md">外參驗證指南</a>中記載了這個評估程式的命令列規格；自己寫一個是很好的練習。請在查看誤差之前就選定並凍結每個候選結果。較低的重投影誤差只能在該組資料上比較候選結果；它不能證明某個校正是正確的。</p>
-<p>其他值得以相同方式比較的因素（擺放位置的數量保持不變）：相同位置上偏航角的多樣性、只有近距離與遠近兼具的涵蓋範圍，以及只有中央與整個視野的涵蓋範圍。</p>
+<p>其中 <span class="arithmatex">\(R\)</span>、<span class="arithmatex">\(\mathbf{t}\)</span> 是候選結果的旋轉與平移，<span class="arithmatex">\(K\)</span> 是相機矩陣，<span class="arithmatex">\((u^{*}, v^{*})\)</span> 是偵測到的角點。LCTK 的<a href="https://github.com/NEWSLabNTU/LCTK/blob/main/book/src/user-guide/extrinsic-validation.md">外參驗證指南</a>規定了這樣的評估程式。請在查看誤差之前凍結每個候選結果；較低的誤差只能在該組資料上為候選結果排序，不能證明某個校正是正確的。偏航角的多樣性、遠近涵蓋與視野涵蓋也可以用相同方式比較。</p>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
 <table>
 <thead>

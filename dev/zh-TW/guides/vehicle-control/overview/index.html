@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3106,17 +3106,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3261,8 +3250,6 @@
   
     
     
-      
-        
       
         
       
@@ -3596,34 +3583,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3756,17 +3715,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3875,7 +3823,7 @@
 
 
 <div><h1 id="車輛控制總覽">車輛控制總覽<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E6%8E%A7%E5%88%B6%E7%B8%BD%E8%A6%BD" title="Permanent link">#</a></h1>
-<p>車輛介面把 Autoware 的控制命令轉換成馬達與轉向的 PWM，並把車輛的速度、轉向、檔位與模式回報給 Autoware。它位於 <code>src/vehicle/autosdv_vehicle_launch</code>，分成三個套件：</p>
+<p>車輛介面把 Autoware 的控制命令轉換成馬達與轉向的 PWM，並回報速度、轉向、檔位與模式。它位於 <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a"><code>src/vehicle/autosdv_vehicle_launch</code></a>，分成三個套件：</p>
 <table>
 <thead>
 <tr>
@@ -3898,16 +3846,10 @@
 </tr>
 </tbody>
 </table>
-<p>若要逐步校正、駕駛並調校一台車，請依照<a href="../../../tutorial/09-drive-the-vehicle/">車輛致動與速度控制</a>進行。</p>
+<p>逐步的校正、駕駛與調校：<a href="../../../tutorial/09-drive-the-vehicle/">車輛致動與速度控制</a>。</p>
 <h2 id="命令路徑">命令路徑<a class="headerlink" href="#%E5%91%BD%E4%BB%A4%E8%B7%AF%E5%BE%91" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/diagrams/command-path.webp" data-desc-position="bottom"><img alt="命令如何到達車輪：control_cmd 到 actuator_node，經由 I2C 到 PCA9685，通道 0 接 ESC 與馬達，通道 1 接轉向伺服；KY-003 霍爾感測器供應 velocity_report_node，其速度送往致動器與 Autoware；steering_status_node 則回傳命令值" src="../../../../figures/diagrams/command-path.webp"></a></p>
-<ol>
-<li>規劃模組發佈一條軌跡。</li>
-<li>Autoware 的軌跡追隨器把它轉換成目標速度與輪胎角度。</li>
-<li><code>vehicle_cmd_gate</code> 選擇命令來源、套用自己的限制，並發佈 <code>/control/command/control_cmd</code>。</li>
-<li><code>actuator_node</code> 每秒 100 次把命令轉換成兩個 PWM 計數，並寫入 PCA9685。</li>
-</ol>
-<p>致動器只使用命令中的速度與輪胎角度，會忽略加速度欄位。</p>
+<p>Autoware 的軌跡追隨器把規劃的軌跡轉換成目標速度與輪胎角度，由 <code>vehicle_cmd_gate</code> 發佈在 <code>/control/command/control_cmd</code> 上。<code>actuator_node</code> 每秒 100 次把它們（忽略命令的加速度）轉換成兩個 PWM 計數，並寫入 PCA9685。</p>
 <h2 id="節點">節點<a class="headerlink" href="#%E7%AF%80%E9%BB%9E" title="Permanent link">#</a></h2>
 <p>所有節點都在 <code>/autosdv</code> 命名空間中執行。</p>
 <table>
@@ -4030,16 +3972,13 @@
 </tr>
 </tbody>
 </table>
-<p>致動器的除錯主題列在<a href="../control-details/#%E9%99%A4%E9%8C%AF%E4%B8%BB%E9%A1%8C">控制細節</a>。</p>
+<p>致動器除錯主題：<a href="../control-details/#%E9%99%A4%E9%8C%AF%E4%B8%BB%E9%A1%8C">控制細節</a>。</p>
 <h2 id="啟動">啟動<a class="headerlink" href="#%E5%95%9F%E5%8B%95" title="Permanent link">#</a></h2>
-<p>車輛介面會隨完整堆疊啟動。<code>launch_vehicle:=false</code> 會略過它：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>launch_vehicle:<span class="o">=</span><span class="nb">false</span>
+<p>車輛介面會隨完整堆疊啟動（<code>launch_vehicle:=false</code> 會略過它）。單獨啟動它：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_vehicle_launch<span class="w"> </span>vehicle_interface.launch.xml<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car
 </span></code></pre></div>
-<p>單獨啟動它：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_vehicle_launch<span class="w"> </span>vehicle_interface.launch.xml<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b
-</span></code></pre></div>
-<p>以下是 <code>vehicle_interface.launch.xml</code> 的參數。<code>just launch</code> 只轉送 <code>vehicle_id</code>，所以其餘參數適用於直接啟動，或會把它們往下傳的啟動檔。</p>
+<p>以下是 <code>vehicle_interface.launch.xml</code> 的參數。<code>just launch</code> 只轉送 <code>vehicle_id</code>；其餘參數適用於直接啟動，或會往下傳的啟動檔。</p>
 <table>
 <thead>
 <tr>
@@ -4052,7 +3991,7 @@
 <tr>
 <td><code>vehicle_id</code></td>
 <td>無，必填</td>
-<td>實體車：<code>car_a</code>、<code>car_b</code>、<code>car_c</code></td>
+<td>該車的實例資料夾；參閱<a href="#%E5%90%84%E8%BB%8A%E6%AA%94%E6%A1%88">各車檔案</a></td>
 </tr>
 <tr>
 <td><code>hardware</code></td>
@@ -4097,7 +4036,7 @@
 </tbody>
 </table>
 <h2 id="各車檔案">各車檔案<a class="headerlink" href="#%E5%90%84%E8%BB%8A%E6%AA%94%E6%A1%88" title="Permanent link">#</a></h2>
-<p>各實體車之間的差異存放在 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>：</p>
+<p>各實體車之間的差異在 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>：</p>
 <table>
 <thead>
 <tr>
@@ -4124,8 +4063,8 @@
 </tr>
 </tbody>
 </table>
-<p>致動器依序載入 <code>actuator.yaml</code>、<code>vehicle_info.param.yaml</code>、<code>actuator_param_overrides</code>、該車的 <code>actuator.param.yaml</code>，最後是它的 <code>speed_controller.param.yaml</code>。以最後載入的檔案為準。</p>
-<p><code>car_a</code>、<code>car_b</code> 與 <code>car_c</code> 是實體車，<code>sim</code> 與 <code>twin</code> 是模擬車。沒有 <code>vehicle_id</code> 時致動器會拒絕啟動，因為各車停止的 PWM 計數不同，用錯值會讓車子開動而不是停下。</p>
+<p>致動器依序載入（後者為準）<code>actuator.yaml</code>、<code>vehicle_info.param.yaml</code>、<code>actuator_param_overrides</code>、該車的 <code>actuator.param.yaml</code>，最後是它的 <code>speed_controller.param.yaml</code>。</p>
+<p><code>sim</code>（標稱車）與 <code>twin</code>（數位分身）是模擬的實例；其他實例對應實體車。要加入你的車，參閱<a href="../../../running/on-the-vehicle/#%E8%BB%8A%E8%BC%9B%E5%AF%A6%E4%BE%8B">車輛實例</a>。沒有 <code>vehicle_id</code> 時致動器會拒絕啟動：各車停止的 PWM 計數不同，用錯值會讓車子開動而不是停下。</p>
 <h2 id="控制模式">控制模式<a class="headerlink" href="#%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%BC%8F" title="Permanent link">#</a></h2>
 <p><code>control_mode_manager_node</code> 會推斷它在 <code>/vehicle/status/control_mode</code> 上回報的模式：</p>
 <table>
@@ -4160,12 +4099,12 @@
 </tbody>
 </table>
 <p>服務接受 <code>AUTONOMOUS</code>（1）或 <code>MANUAL</code>（4）：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/control/control_mode_request<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>autoware_vehicle_msgs/srv/ControlModeCommand<span class="w"> </span><span class="s2">"{mode: 4}"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/control/control_mode_request<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>autoware_vehicle_msgs/srv/ControlModeCommand<span class="w"> </span><span class="s2">"{mode: 4}"</span>
 </span></code></pre></div>
-<p>這個模式是提供給 Autoware 的狀態。<strong>致動器不會讀取它</strong>，所以要求 <code>MANUAL</code> 並不會讓馬達停下。這個模式也不會跟著把車輪交給遙控器的<a href="../../../reference/hardware/wiring-diagrams/#%E8%A8%8A%E8%99%9F%E8%88%87%E8%B3%87%E6%96%99">切換開關</a>改變。</p>
+<p>這個模式是提供給 Autoware 的狀態。<strong>致動器不會讀取它</strong>，所以要求 <code>MANUAL</code> 並不會讓馬達停下，模式也不會跟著把車輪交給遙控器的<a href="../../../reference/hardware/wiring-diagrams/#%E8%A8%8A%E8%99%9F%E8%88%87%E8%B3%87%E6%96%99">切換開關</a>改變。</p>
 <h2 id="安全停車">安全停車<a class="headerlink" href="#%E5%AE%89%E5%85%A8%E5%81%9C%E8%BB%8A" title="Permanent link">#</a></h2>
-<p>安全停車永遠優先於速度控制器。只要車速高於 <code>brake_threshold</code>（0.2 m/s），它就套用 <code>brake_pwm</code>，最多 1.5 s（<code>override_brake_duration</code>），之後保持空檔。</p>
+<p>安全停車永遠優先於速度控制器：車速高於 <code>brake_threshold</code>（0.2 m/s）時套用 <code>brake_pwm</code>，最多 1.5 s（<code>override_brake_duration</code>），之後保持空檔。</p>
 <table>
 <thead>
 <tr>
@@ -4208,34 +4147,23 @@
 </tbody>
 </table>
 <ul>
-<li>每種停車都會在原因消失時解除，但有兩個例外。車輪沒有轉動的停車會保持到命令已連續 1 s 為停止為止。控制器在三次錯誤之後會一直停用，直到節點重新啟動。</li>
-<li>車輪轉動檢查需要該車的 <code>forward_start_pwm</code>。Car B 允許 3 s。</li>
+<li>每種停車都隨原因消失而解除，但有兩個例外：車輪沒有轉動的停車會保持到命令已連續 1 s 為停止，而三次錯誤之後控制器會一直停用到節點重新啟動。</li>
+<li>車輪轉動檢查需要該車的 <code>forward_start_pwm</code>。起步較慢的車可以在其 <code>actuator.param.yaml</code> 中以 <code>wheel_speed_check_time</code> 延長檢查時間（我們有一台設為 3 s）。</li>
 <li>正常結束時，致動器會寫入空檔並讓轉向置中。<strong>在 <code>kill -9</code> 或電腦當機之後，它無法這麼做</strong>：PCA9685 會繼續送出最後的脈衝。請把遙控器放在伸手可及之處，並參閱<a href="../../../reference/hardware/wiring-diagrams/#%E8%A8%8A%E8%99%9F%E8%88%87%E8%B3%87%E6%96%99">切換開關</a>。</li>
 </ul>
 <p>Autoware 自己的停車機制在<a href="../../mrm/">最小風險操作</a>。</p>
 <h2 id="速度限制">速度限制<a class="headerlink" href="#%E9%80%9F%E5%BA%A6%E9%99%90%E5%88%B6" title="Permanent link">#</a></h2>
-<p><code>autosdv_speed_limit</code> 限制規劃器所要求的速度：隨附設定為 3 km/h，最高 10 km/h（<code>src/planning/autosdv_speed_limit/config/</code> 中的 <code>max_speed_kmh</code>）。它作用於規劃，所以直接發佈 <code>/control/command/control_cmd</code> 的工具會繞過它。<code>vehicle_cmd_gate</code> 以 Autoware 的限制（25 m/s）執行，對這種尺寸的車沒有約束作用；這些限制位於 <code>src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml</code>。致動器會把輪胎角度限制在 <code>max_steer_angle</code>，即 0.349 rad。</p>
+<p><code>autosdv_speed_limit</code> 限制規劃器所要求的速度：隨附設定為 3 km/h，最高 10 km/h（<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_speed_limit/config"><code>src/planning/autosdv_speed_limit/config/</code></a> 中的 <code>max_speed_kmh</code>）。直接發佈 <code>/control/command/control_cmd</code> 的工具會繞過它。<code>vehicle_cmd_gate</code> 保留 Autoware 的限制（25 m/s），對這種尺寸的車沒有約束，位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml"><code>src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml</code></a>。致動器會把輪胎角度限制在 <code>max_steer_angle</code>，即 0.349 rad。</p>
 <h2 id="轉向回饋">轉向回饋<a class="headerlink" href="#%E8%BD%89%E5%90%91%E5%9B%9E%E9%A5%8B" title="Permanent link">#</a></h2>
 <div class="admonition warning">
 <p class="admonition-title"><code>steering_status</code> 是命令，不是量測值</p>
 <p><strong>車上沒有轉向角感測器。</strong> <code>steering_status_node</code> 取得命令的輪胎角度，把它限制在 <code>max_steer_angle</code>，套用 0.1 s 的一階延遲（<code>steering_response_time</code>），然後發佈結果。沒有任何東西在觀察車輪。</p>
 </div>
-<p>後果：</p>
 <ul>
-<li><strong>橫向控制器沒有回饋。</strong> Autoware 的 MPC 把這個主題當作目前的轉向讀取，所以它看不見伺服延遲、死區、飽和與連桿間隙。在控制器自己的狀態中看似穩定的增益，在車上不一定穩定。</li>
-<li><strong>在未接合自動駕駛時錄製的任何 bag 中，它的讀數都是 0</strong>，因為沒有命令可以回傳。手動駕駛的錄製檔無法驗證轉向幾何。</li>
+<li><strong>橫向控制器沒有回饋。</strong> Autoware 的 MPC 把這個主題當作目前的轉向，看不見伺服延遲、死區與飽和；對著這個回傳狀態穩定的增益，在車上不一定穩定。</li>
+<li><strong>在未接合自動駕駛時錄製的任何 bag 中，它的讀數都是 0</strong>，所以手動駕駛的錄製檔無法驗證轉向幾何。</li>
 </ul>
-<p>比較這兩者：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--field<span class="w"> </span>lateral.steering_tire_angle
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/vehicle/status/steering_status<span class="w"> </span>--field<span class="w"> </span>steering_tire_angle
-</span></code></pre></div>
-<p>輪胎角度可以由橫擺角速度與速度估計，但目前沒有接上這項功能。量測結果與限制在 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/reports/steering-status-has-no-feedback.md"><code>steering-status-has-no-feedback.md</code></a>。</p>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../hardware/">硬體細節</a>：PWM 板、ESC、伺服與速度感測器</li>
-<li><a href="../control-details/">控制細節</a>：演算法與參數</li>
-<li><a href="../tuning-and-testing/">調校與測試</a>：測試工具與疑難排解</li>
-</ul></div>
+<p>量測結果與限制：<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/reports/steering-status-has-no-feedback.md"><code>steering-status-has-no-feedback.md</code></a>。</p></div>
 
 
 

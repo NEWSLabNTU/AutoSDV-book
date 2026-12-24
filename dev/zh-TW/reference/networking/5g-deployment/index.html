@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2381,8 +2411,6 @@
       
         
       
-        
-      
     
     
     
@@ -2586,34 +2614,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3184,8 +3184,6 @@
       
         
       
-        
-      
     
     
     
@@ -3508,34 +3506,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3699,7 +3669,7 @@
 
 
 <div><h1 id="5glte-部署">5G/LTE 部署<a class="headerlink" href="#5glte-%E9%83%A8%E7%BD%B2" title="Permanent link">#</a></h1>
-<p>如何在戶外為車輛提供私有 5G 連線，以 Ataya Harmony 系統為例。零件列在<a href="../../hardware/core-components/#5glte-%E9%80%9A%E8%A8%8A">核心組件</a>，路由器的配線在<a href="../../hardware/wiring-diagrams/#5g-%E8%B7%AF%E7%94%B1%E5%99%A8%E9%80%A3%E6%8E%A5">配線圖</a>。</p>
+<p>為車輛提供戶外私有 5G 連線，以 Ataya Harmony 系統為例。零件：<a href="../../hardware/core-components/#5glte-%E9%80%9A%E8%A8%8A">核心組件</a>；路由器配線：<a href="../../hardware/wiring-diagrams/#5g-%E8%B7%AF%E7%94%B1%E5%99%A8%E9%80%A3%E6%8E%A5">配線圖</a>。</p>
 <h2 id="戶外設定範例">戶外設定範例<a class="headerlink" href="#%E6%88%B6%E5%A4%96%E8%A8%AD%E5%AE%9A%E7%AF%84%E4%BE%8B" title="Permanent link">#</a></h2>
 <figure style="width: 80%; text-align: center; margin: auto;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/5G_setup_example.webp" data-desc-position="bottom"><img src="../../../../figures/5G_setup_example.webp" alt="5G 核心網路與天線設定範例"></a>
@@ -3711,11 +3681,11 @@
     <figcaption>圖 2. 車輛頂部的 5G 閘道器。</figcaption>
 </figure>
 
-<p>訊號最遠可達 600 公尺。在該範圍內，延遲與頻寬比 Wi-Fi 更穩定。</p>
+<p>訊號最遠可達 600 公尺，延遲與頻寬比 Wi-Fi 更穩定。</p>
 <ul>
-<li><strong>把閘道器裝在車體外部。</strong> 車體內部的收訊不良。</li>
-<li><strong>讓行駛區域保持在天線的覆蓋範圍內。</strong> 基地台天線通常具有方向性。</li>
-<li><strong>檢查基地台附近的建築物。</strong> 它們會影響範圍。</li>
+<li><strong>把閘道器裝在車體外部</strong>；車體內部收訊不良。</li>
+<li><strong>讓行駛區域保持在天線的覆蓋範圍內</strong>；基地台天線通常具有方向性。</li>
+<li><strong>檢查基地台附近的建築物</strong>；它們會影響範圍。</li>
 </ul>
 <h2 id="網路架構">網路架構<a class="headerlink" href="#%E7%B6%B2%E8%B7%AF%E6%9E%B6%E6%A7%8B" title="Permanent link">#</a></h2>
 <figure style="width: 100%; text-align: center; margin: auto;">

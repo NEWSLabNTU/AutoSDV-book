@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2464,8 +2494,6 @@
       
         
       
-        
-      
     
     
     
@@ -2669,34 +2697,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3267,8 +3267,6 @@
       
         
       
-        
-      
     
     
     
@@ -3591,34 +3589,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3865,7 +3835,7 @@
 
 
 <div><h1 id="桌面容器">桌面容器<a class="headerlink" href="#%E6%A1%8C%E9%9D%A2%E5%AE%B9%E5%99%A8" title="Permanent link">#</a></h1>
-<p>一個 Docker 映像檔，內含 ROS 2、Autoware 與 AutoSDV 的必要相依項，以及一個能在瀏覽器中開啟、附有 RViz 的桌面。它可在 Windows、Linux 與 macOS（Intel 與 Apple Silicon）上執行。它不是那個已停止維護的 <a href="../../getting-started/installation/docker/"><code>docker/</code> 映像檔</a>。</p>
+<p>一個 Docker 映像檔，內含 ROS 2、Autoware、AutoSDV 的必要相依項，以及附 RViz 的瀏覽器桌面，適用於 Windows、Linux 與 macOS（Intel 與 Apple Silicon）。它不是那個已停止維護的 <a href="../../getting-started/installation/docker/"><code>docker/</code> 映像檔</a>。</p>
 <h2 id="映像檔">映像檔<a class="headerlink" href="#%E6%98%A0%E5%83%8F%E6%AA%94" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3877,15 +3847,15 @@
 <tbody>
 <tr>
 <td><code>jerry73204/autosdv:desktop</code> <em>（啟動腳本的預設值）</em></td>
-<td>所有必要相依項，<strong>不含 AutoSDV 的建置結果</strong>。你的 checkout 會掛載在 <code>/workspace</code>，由你在那裡建置</td>
+<td>所有必要相依項，<strong>不含 AutoSDV 的建置結果</strong>；你自行建置掛載在 <code>/workspace</code> 的 checkout</td>
 </tr>
 <tr>
 <td><code>jerry73204/autosdv:sim</code></td>
-<td>與上者相同，另外在 <code>/opt/AutoSDV</code> 有一個已建置好的工作空間：不必建置就能執行模擬。內容凍結於 2026 年 9 月</td>
+<td>與上者相同，另有 <code>/opt/AutoSDV</code> 的已建置工作空間，模擬不必建置。內容凍結於 2026 年 9 月</td>
 </tr>
 </tbody>
 </table>
-<p><code>:desktop</code> 是多架構的 tag：Docker 在 Windows、Linux 與 Intel Mac 上會拉取 amd64 映像檔，在 Apple Silicon 上則拉取 arm64 映像檔。</p>
+<p><code>:desktop</code> 是多架構的：Windows、Linux 與 Intel Mac 上為 amd64，Apple Silicon 上為 arm64。</p>
 <h2 id="需求">需求<a class="headerlink" href="#%E9%9C%80%E6%B1%82" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3913,9 +3883,9 @@
 </tr>
 </tbody>
 </table>
-<p>不需要 GPU。在 macOS 上則不可能有 GPU：hypervisor 不會把 GPU 提供給容器。</p>
+<p>不需要 GPU；macOS 上也不可能有，因為 hypervisor 不會把 GPU 提供給容器。</p>
 <h2 id="容器啟動">容器啟動<a class="headerlink" href="#%E5%AE%B9%E5%99%A8%E5%95%9F%E5%8B%95" title="Permanent link">#</a></h2>
-<p>地圖在儲存庫中，不在映像檔中，所以先 clone 儲存庫，再執行啟動腳本：</p>
+<p>地圖在儲存庫而非映像檔中，所以先 clone 儲存庫，再執行啟動腳本：</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3931,16 +3901,16 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">.\</span><span class="n">docker</span><span class="p">\</span><span class="n">desktop</span><span class="p">\</span><span class="n">autosdv</span><span class="p">.</span><span class="n">ps1</span>                                      <span class="c"># :desktop</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">.\</span><span class="n">docker</span><span class="p">\</span><span class="n">desktop</span><span class="p">\</span><span class="n">autosdv</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Image</span> <span class="n">jerry73204</span><span class="p">/</span><span class="n">autosdv</span><span class="p">:</span><span class="n">sim</span>        <span class="c"># 或 :sim</span>
 </span></code></pre></div>
-<p>如果 PowerShell 回應 <em>"running scripts is disabled"</em>，請為你的帳號允許本機腳本，只需一次：</p>
+<p>如果 PowerShell 回應 <em>"running scripts is disabled"</em>，請允許本機腳本一次：</p>
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">Set-ExecutionPolicy</span> <span class="n">-Scope</span> <span class="n">CurrentUser</span> <span class="n">RemoteSigned</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
-<p>第一次執行會拉取映像檔、啟動容器，並在其中開啟一個已載入 ROS 2 與 Autoware 環境的 shell。桌面位於：</p>
+<p>第一次執行會拉取映像檔、啟動容器，並開啟已載入 ROS 2 與 Autoware 的 shell。桌面位於：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>http://localhost:6080/vnc.html?autoconnect=1&amp;resize=remote
 </span></code></pre></div>
-<p>再次執行啟動腳本，就會得到 <strong>同一個容器中的第二個 shell</strong>；記錄重播模擬需要兩個。shell 關閉後，容器仍會繼續執行。</p>
+<p>再次執行啟動腳本可得到 <strong>同一個容器中的第二個 shell</strong>（記錄重播模擬需要兩個）。關閉 shell 不會停止容器。</p>
 <h3 id="掛載">掛載<a class="headerlink" href="#%E6%8E%9B%E8%BC%89" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -3954,7 +3924,7 @@
 <tr>
 <td><code>/workspace</code></td>
 <td>儲存庫，或 <code>--workspace DIR</code></td>
-<td>你的工作。這是唯一在移除容器後內容仍會保留的地方</td>
+<td>你的工作；移除容器後唯一會保留的內容</td>
 </tr>
 <tr>
 <td><code>/opt/AutoSDV/data</code></td>
@@ -3963,7 +3933,7 @@
 </tr>
 </tbody>
 </table>
-<p>掛載、映像檔與 GPU 存取在容器建立時就固定了。若要更改其中任何一項，請停止容器再重新啟動。</p>
+<p>掛載、映像檔與 GPU 存取在建立時固定；若要更改，請停止容器再重新啟動。</p>
 <h3 id="啟動腳本選項">啟動腳本選項<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E8%85%B3%E6%9C%AC%E9%81%B8%E9%A0%85" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4019,74 +3989,33 @@
 </tr>
 </tbody>
 </table>
-<p><code>--gpu</code> 在 Linux 上需要 NVIDIA Container Toolkit，以及至少 570.124.06 版的 NVIDIA 驅動程式。在 Windows 上，它透過 Docker Desktop 的 WSL2 GPU 支援運作。</p>
+<p><code>--gpu</code> 在 Linux 上需要 NVIDIA Container Toolkit 與 570.124.06 以上的 NVIDIA 驅動程式；在 Windows 上使用 Docker Desktop 的 WSL2 GPU 支援。</p>
 <h2 id="模擬">模擬<a class="headerlink" href="#%E6%A8%A1%E6%93%AC" title="Permanent link">#</a></h2>
-<p>在 <code>:desktop</code> 中，先在 <code>/workspace</code> 建置你的 checkout 一次：</p>
+<p>在 <code>:desktop</code> 中，先在 <code>/workspace</code> 建置 checkout 一次：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>build
 </span></code></pre></div>
 <p>接著，在任一個映像檔中，執行<a href="../../tutorial/01-first-run/">第一次執行</a>中的模擬。載入地圖時，RViz 會有大約 90 秒是黑的。</p>
-<p>當你自己呼叫 <code>play_launch</code> 時，請加上 <code>--container-mode observable</code>。預設值（<code>isolated</code>）會為每個可組合節點啟動一個行程，可能耗盡 Docker 的記憶體。以記錄重播模擬量測：</p>
-<table>
-<thead>
-<tr>
-<th><code>--container-mode</code></th>
-<th>行程數</th>
-<th>記憶體</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>isolated</code>（預設）</td>
-<td>126</td>
-<td>4.56 GiB</td>
-</tr>
-<tr>
-<td><code>observable</code></td>
-<td>49</td>
-<td>2.05 GiB</td>
-</tr>
-</tbody>
-</table>
-<p>這些模式的說明在 <a href="../../tutorial/06-play-launch/#%E5%AE%B9%E5%99%A8%E6%A8%A1%E5%BC%8F">play_launch</a> 中。</p>
+<p>自己呼叫 <code>play_launch</code> 時，請加上 <code>--container-mode observable</code>：預設值（<code>isolated</code>）會為每個可組合節點啟動一個行程，需要兩倍以上的記憶體（在記錄重播模擬上是 4.56 GiB 對 2.05 GiB）。模式說明：<a href="../../tutorial/06-play-launch/#%E5%AE%B9%E5%99%A8%E6%A8%A1%E5%BC%8F">play_launch</a>。</p>
 <h2 id="docker-記憶體">Docker 記憶體<a class="headerlink" href="#docker-%E8%A8%98%E6%86%B6%E9%AB%94" title="Permanent link">#</a></h2>
-<p>在 <strong>Docker Desktop 的 Settings、Resources、Memory</strong> 中設定：機器有餘裕時設為 12 GB，至少 8 GB。Linux 上的 Docker Engine 沒有這種限制。</p>
-<p>記憶體太少時，互不相干的節點會在啟動時當掉，而且沒有任何訊息提到記憶體：</p>
+<p>在 <strong>Docker Desktop 的 Settings、Resources、Memory</strong> 中設定：盡量 12 GB，至少 8 GB（Linux 上的 Docker Engine 沒有這種限制）。記憶體太少時，互不相干的節點會在啟動時當掉，而且沒有任何訊息提到記憶體：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Composable node '/map/lanelet2_map_visualization' crashed: killed by signal 6 (Aborted)
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Composable node '/adapi/node/vehicle_metrics' crashed: killed by signal 6 (Aborted)
 </span></code></pre></div>
 <p>在尋找錯誤之前，請先提高記憶體並使用 <code>--container-mode observable</code>。</p>
 <h2 id="離線散佈">離線散佈<a class="headerlink" href="#%E9%9B%A2%E7%B7%9A%E6%95%A3%E4%BD%88" title="Permanent link">#</a></h2>
-<p>若要安裝在許多機器上，請匯出映像檔一次，再於區域網路上提供：</p>
+<p>安裝在許多機器上時，請匯出映像檔一次，再於區域網路上提供：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nv">OUT_DIR</span><span class="o">=</span>/srv/autosdv<span class="w"> </span>./docker/desktop/export-images.sh<span class="w">          </span><span class="c1"># 兩種架構</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>./docker/desktop/serve-images.sh<span class="w"> </span>/srv/autosdv<span class="w">                   </span><span class="c1"># 印出位址</span>
 </span></code></pre></div>
-<p><code>AUTOSDV_IMAGE</code> 或 <code>AUTOSDV_VARIANT</code> 可選擇另一個映像檔。匯出內容還包含 COSS Park 的錄製（<code>ROSBAG=0</code> 會略過它）與一份 <code>READ-ME-FIRST.txt</code>。每位使用者下載適合自己機器的檔案並載入；之後啟動腳本就不會拉取任何東西：</p>
-<table>
-<thead>
-<tr>
-<th>機器</th>
-<th>檔案</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Windows、Linux、Intel Mac</td>
-<td><code>AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz</code></td>
-</tr>
-<tr>
-<td>Apple Silicon Mac</td>
-<td><code>AutoSDV-for-Apple-Silicon-Mac.tar.gz</code></td>
-</tr>
-</tbody>
-</table>
+<p>匯出內容還包含 COSS Park 的錄製（<code>ROSBAG=0</code> 會略過）。每位使用者載入適合自己機器的檔案（<code>AutoSDV-for-Apple-Silicon-Mac.tar.gz</code> 或 <code>AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz</code>），之後啟動腳本就不會拉取任何東西：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>load<span class="w"> </span>-i<span class="w"> </span>AutoSDV-for-Apple-Silicon-Mac.tar.gz
 </span></code></pre></div>
 <h2 id="限制">限制<a class="headerlink" href="#%E9%99%90%E5%88%B6" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>車輛。</strong> 在車上執行 AutoSDV 時，請使用<a href="../../getting-started/installation/overview/">原生安裝</a>。</li>
-<li><strong><code>pose_source:=cuda_ndt</code></strong> 需要 NVIDIA GPU。沒有的話，請使用 <code>pose_source:=ndt</code>。</li>
-<li><strong>感知</strong> 需要 GPU 與 TensorRT 引擎，而映像檔不含這些引擎。請使用 <code>launch_perception:=false</code>。</li>
-<li><strong>缺少地圖會讓地圖載入器當掉。</strong> 當 <code>map_path</code> 中沒有地圖時，<code>lanelet2_map_loader</code> 會以 <code>killed by signal 11</code> 結束；在 <code>:sim</code> 中，請檢查 <code>data</code> 掛載。</li>
+<li><strong>車輛</strong> 需要<a href="../../getting-started/installation/overview/">原生安裝</a>。</li>
+<li><strong><code>pose_source:=cuda_ndt</code></strong> 需要 NVIDIA GPU；否則請用 <code>pose_source:=ndt</code>。</li>
+<li><strong>感知</strong> 需要 GPU 與 TensorRT 引擎，而映像檔沒有；請使用 <code>launch_perception:=false</code>。</li>
+<li><strong>缺少地圖會讓地圖載入器當掉</strong>：<code>lanelet2_map_loader</code> 會以 <code>killed by signal 11</code> 結束。在 <code>:sim</code> 中，請檢查 <code>data</code> 掛載。</li>
 </ul></div>
 
 

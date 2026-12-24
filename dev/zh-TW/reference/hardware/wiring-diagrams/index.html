@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2424,17 +2454,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2488,8 +2507,6 @@
   
     
     
-      
-        
       
         
       
@@ -2708,34 +2725,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3306,8 +3295,6 @@
       
         
       
-        
-      
     
     
     
@@ -3630,34 +3617,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3824,17 +3783,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3943,7 +3891,7 @@
 
 
 <div><h1 id="配線圖">配線圖<a class="headerlink" href="#%E9%85%8D%E7%B7%9A%E5%9C%96" title="Permanent link">#</a></h1>
-<p>車上的每一條電氣連接：訊號、電源，以及 Jetson 的 40 針腳排針。零件列在<a href="../core-components/">核心組件</a>。這些圖由本書儲存庫中的原始檔產生（<code>just diagrams</code>）。</p>
+<p>車上的每一條電氣連接：訊號、電源與 Jetson 的 40 針腳排針。零件：<a href="../core-components/">核心組件</a>。這些圖在本書儲存庫中產生（<code>just diagrams</code>）。</p>
 <div class="admonition warning">
 <p class="admonition-title">更動任何配線之前，先斷開兩顆電池</p>
 </div>
@@ -3964,7 +3912,7 @@
 <td>GMSL2</td>
 <td>ZED X Mini</td>
 <td>ZED Link 擷取卡</td>
-<td>立體影像、相機的 IMU 資料，以及相機的電源</td>
+<td>立體影像、相機的 IMU 資料與電源</td>
 </tr>
 <tr>
 <td>Samtec CSI</td>
@@ -3988,7 +3936,7 @@
 <td>USB</td>
 <td>GNSS 接收器（選配）</td>
 <td>Jetson</td>
-<td>定位結果，以及接收器的電源；它的 PPS 輸出沒有接線</td>
+<td>定位結果與接收器的電源；PPS 未接線</td>
 </tr>
 <tr>
 <td>GPIO</td>
@@ -4018,7 +3966,7 @@
 <td>PWM</td>
 <td>切換開關</td>
 <td>馬達 ESC、轉向伺服</td>
-<td>開關所選擇的來源</td>
+<td>所選的來源</td>
 </tr>
 <tr>
 <td>三相</td>
@@ -4028,11 +3976,11 @@
 </tr>
 </tbody>
 </table>
-<p>切換開關決定由誰駕駛：經由 PCA9685 的 Orin，或經由接收器的遙控器。Orin 不會得知是哪一個。</p>
+<p>切換開關決定由誰駕駛：Orin（經由 PCA9685）或遙控器（經由接收器）；Orin 不會得知是哪一個。</p>
 <h2 id="電源">電源<a class="headerlink" href="#%E9%9B%BB%E6%BA%90" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/wiring/power-drive.svg" data-desc-position="bottom"><img alt="電源：動力電池" src="../../../../figures/wiring/power-drive.svg"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/wiring/power-computer.svg" data-desc-position="bottom"><img alt="電源：電腦與感測器電池" src="../../../../figures/wiring/power-computer.svg"></a></p>
-<p>兩顆電池分別供電給兩個獨立的部分。兩者只有訊號地相連，而且任一電池都不會替另一顆充電或供電。</p>
+<p>兩顆電池分別供電給兩個獨立的部分，只以訊號地相連；任一顆都不會替另一顆充電或供電。</p>
 <table>
 <thead>
 <tr>
@@ -4069,188 +4017,15 @@
 </tr>
 </tbody>
 </table>
-<p>每顆電池都有一個 XT60 電源插頭與一個 JST-XH 平衡插頭。平衡插頭上的電池電壓監視器會在電壓過低時發出警報聲。</p>
+<p>每顆電池都有一個 XT60 電源插頭與一個 JST-XH 平衡插頭，平衡插頭上的電壓監視器會發出低電壓警報。</p>
 <h2 id="jetson-agx-orin-40-針腳排針">Jetson AGX Orin 40 針腳排針<a class="headerlink" href="#jetson-agx-orin-40-%E9%87%9D%E8%85%B3%E6%8E%92%E9%87%9D" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/wiring/orin-header.svg" data-desc-position="bottom"><img alt="40 針腳排針" src="../../../../figures/wiring/orin-header.svg"></a></p>
-<p>腳位編號採用 BOARD 編號，也就是 <code>velocity_report.yaml</code> 與 Jetson.GPIO 所使用的編號。面對排針時，腳位 1 在右上角，在載板上以白色三角形標示。奇數腳位沿著上排排列。腳位名稱採用 NVIDIA 載板規格書中的名稱。</p>
-<table>
-<thead>
-<tr>
-<th>裝置</th>
-<th>標示</th>
-<th>腳位</th>
-<th>腳位</th>
-<th>標示</th>
-<th>裝置</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td>3.3V</td>
-<td>1</td>
-<td>2</td>
-<td>5.0V</td>
-<td>KY-003</td>
-</tr>
-<tr>
-<td>PCA9685</td>
-<td>I2C5_DAT（I2C 匯流排 7）</td>
-<td>3</td>
-<td>4</td>
-<td>5.0V</td>
-<td>PCA9685</td>
-</tr>
-<tr>
-<td>PCA9685</td>
-<td>I2C5_CLK（I2C 匯流排 7）</td>
-<td>5</td>
-<td>6</td>
-<td>GND</td>
-<td>PCA9685</td>
-</tr>
-<tr>
-<td></td>
-<td>MCLK05</td>
-<td>7</td>
-<td>8</td>
-<td>UART1_TX</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>GND</td>
-<td>9</td>
-<td>10</td>
-<td>UART1_RX</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>UART1_RTS</td>
-<td>11</td>
-<td>12</td>
-<td>I2S2_CLK</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>GPIO32</td>
-<td>13</td>
-<td>14</td>
-<td>GND</td>
-<td>KY-003</td>
-</tr>
-<tr>
-<td></td>
-<td>GPIO27 (PWM)</td>
-<td>15</td>
-<td>16</td>
-<td>GPIO08</td>
-<td>KY-003</td>
-</tr>
-<tr>
-<td></td>
-<td>3.3V</td>
-<td>17</td>
-<td>18</td>
-<td>GPIO35 (PWM)</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>SPI1_MOSI</td>
-<td>19</td>
-<td>20</td>
-<td>GND</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>SPI1_MISO</td>
-<td>21</td>
-<td>22</td>
-<td>GPIO17</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>SPI1_SCK</td>
-<td>23</td>
-<td>24</td>
-<td>SPI1_CS0_N</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>GND</td>
-<td>25</td>
-<td>26</td>
-<td>SPI1_CS1_N</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>I2C2_DAT（I2C 匯流排 1）</td>
-<td>27</td>
-<td>28</td>
-<td>I2C2_CLK（I2C 匯流排 1）</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>CAN0_DIN</td>
-<td>29</td>
-<td>30</td>
-<td>GND</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>CAN0_DOUT</td>
-<td>31</td>
-<td>32</td>
-<td>GPIO09</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>CAN1_DOUT</td>
-<td>33</td>
-<td>34</td>
-<td>GND</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>I2S_FS</td>
-<td>35</td>
-<td>36</td>
-<td>UART1_CTS</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>CAN1_DIN</td>
-<td>37</td>
-<td>38</td>
-<td>I2S_SDIN</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>GND</td>
-<td>39</td>
-<td>40</td>
-<td>I2S_SDOUT</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>完整的腳位配置在 NVIDIA 的<a href="https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/hardware_layout.html">硬體配置頁面</a>。</p>
+<p>腳位編號採用 BOARD 編號，與 <code>velocity_report.yaml</code> 及 Jetson.GPIO 相同。面對排針時，腳位 1 在右上角，載板上以白色三角形標示；奇數腳位沿上排排列。腳位名稱取自 NVIDIA 載板規格書。</p>
+<p>只用到七個腳位：PCA9685 接在腳位 3 到 6，KY-003 接在腳位 2、14 與 16；參閱<a href="#%E9%9C%8D%E7%88%BE%E6%84%9F%E6%B8%AC%E5%99%A8">霍爾感測器</a>與 <a href="#pca9685-pwm-%E9%A9%85%E5%8B%95%E5%99%A8">PCA9685 PWM 驅動器</a>。</p>
+<p>完整腳位配置：NVIDIA 的<a href="https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/hardware_layout.html">硬體配置頁面</a>。</p>
 <h2 id="感測器連接">感測器連接<a class="headerlink" href="#%E6%84%9F%E6%B8%AC%E5%99%A8%E9%80%A3%E6%8E%A5" title="Permanent link">#</a></h2>
 <h3 id="lidar">LiDAR<a class="headerlink" href="#lidar" title="Permanent link">#</a></h3>
-<p>一次只裝一個 LiDAR，接在 Jetson 的 Ethernet 埠上，由 12 V 電源軌供電。位址在<a href="../sensor-capability-matrix/#lidar-%E7%A1%AC%E9%AB%94">感測器能力對照表</a>。隨附設定所預期的 UDP 埠：</p>
+<p>一次只裝一個 LiDAR，接在 Jetson 的 Ethernet 埠上，由 12 V 電源軌供電。位址：<a href="../sensor-capability-matrix/#lidar-%E7%A1%AC%E9%AB%94">感測器能力對照表</a>。隨附設定的 UDP 埠：</p>
 <table>
 <thead>
 <tr>
@@ -4295,7 +4070,7 @@
 </tr>
 </tbody>
 </table>
-<p>使用 5 V 時，模組的上拉電阻會讓訊號腳位承受 5 V，而該腳位是 3.3 V 輸入。請加上 10 kΩ / 20 kΩ 分壓器，或把上拉改接到 3.3 V。</p>
+<p>使用 5 V 時，模組的上拉電阻會讓 3.3 V 輸入腳位承受 5 V。請加上 10 kΩ / 20 kΩ 分壓器，或把上拉改接到 3.3 V。</p>
 <h2 id="馬達與轉向連接">馬達與轉向連接<a class="headerlink" href="#%E9%A6%AC%E9%81%94%E8%88%87%E8%BD%89%E5%90%91%E9%80%A3%E6%8E%A5" title="Permanent link">#</a></h2>
 <h3 id="pca9685-pwm-驅動器">PCA9685 PWM 驅動器<a class="headerlink" href="#pca9685-pwm-%E9%A9%85%E5%8B%95%E5%99%A8" title="Permanent link">#</a></h3>
 <table>
@@ -4340,7 +4115,7 @@
 </tr>
 </tbody>
 </table>
-<p>這塊板子、ESC 與伺服的電氣特性在<a href="../../../guides/vehicle-control/hardware/">硬體細節</a>。</p>
+<p>板子、ESC 與伺服的電氣特性：<a href="../../../guides/vehicle-control/hardware/">硬體細節</a>。</p>
 <h3 id="esc-與伺服">ESC 與伺服<a class="headerlink" href="#esc-%E8%88%87%E4%BC%BA%E6%9C%8D" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4381,20 +4156,15 @@
 </tbody>
 </table>
 <h2 id="5g-路由器連接">5G 路由器連接<a class="headerlink" href="#5g-%E8%B7%AF%E7%94%B1%E5%99%A8%E9%80%A3%E6%8E%A5" title="Permanent link">#</a></h2>
-<p>選配的 5G 路由器由 DC-DC 轉換器供應 12 V，最大 2 A。它的 Ethernet 埠經由 USB 轉 Ethernet 轉接器連到 Jetson。參閱 <a href="../../networking/5g-deployment/">5G/LTE 部署</a>。</p>
+<p>選配的 5G 路由器由 DC-DC 轉換器供應 12 V（最大 2 A），經由 USB 轉 Ethernet 轉接器連到 Jetson。參閱 <a href="../../networking/5g-deployment/">5G/LTE 部署</a>。</p>
 <h2 id="配線實務">配線實務<a class="headerlink" href="#%E9%85%8D%E7%B7%9A%E5%AF%A6%E5%8B%99" title="Permanent link">#</a></h2>
 <ul>
 <li>動力電池最後連接，最先斷開。</li>
 <li>開啟電源之前先檢查極性。</li>
-<li>兩顆電池的導線與馬達相線，都要使用額定電流足夠的電線。動力側的電流約為 10 A 到 30 A，伺服最高 1.5 A。</li>
-<li>在電池導線上安裝保險絲，額定值約比預期的最大電流高 10%。</li>
-<li>讓霍爾感測器的線與其他訊號線遠離馬達與 ESC 的導線。超過 30 cm 的訊號線請使用屏蔽線。</li>
+<li>電池導線與馬達相線要符合電流額定：動力側約 10 A 到 30 A，伺服最高 1.5 A。</li>
+<li>電池導線的保險絲約比預期最大電流高 10%。</li>
+<li>讓訊號線（含霍爾感測器的線）遠離馬達與 ESC 的導線；超過 30 cm 的請使用屏蔽線。</li>
 <li>使用合適的連接器，並以熱縮套管絕緣每個接點。</li>
-</ul>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../../../getting-started/hardware-assembly/">車輛組裝</a>：機械組裝</li>
-<li><a href="../core-components/">核心組件</a>：零件清單</li>
 </ul></div>
 
 

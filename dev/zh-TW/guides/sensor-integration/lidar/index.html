@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2495,17 +2523,6 @@
     <span class="md-ellipsis">
       
         時鐘同步
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#垂直視野" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        垂直視野
       
     </span>
   </a>
@@ -2730,34 +2747,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3328,8 +3317,6 @@
       
         
       
-        
-      
     
     
     
@@ -3652,34 +3639,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3752,17 +3711,6 @@
     <span class="md-ellipsis">
       
         時鐘同步
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#垂直視野" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        垂直視野
       
     </span>
   </a>
@@ -3987,9 +3935,7 @@
 
 
 <div><h1 id="lidar-感測器">LiDAR 感測器<a class="headerlink" href="#lidar-%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h1>
-<p>每款 LiDAR 的網路、座標系、驅動程式與參數。各型號能供應堆疊的哪個部分，參閱<a href="../../../reference/hardware/sensor-capability-matrix/">感測器能力對照表</a>。</p>
-<p>同一時間只執行一顆 LiDAR。它由車輛的感測器組合選擇，而 <code>lidar_model</code> 會覆寫感測器組合：<code>robin-w</code>、<code>vlp16</code>、<code>vlp32c</code> 或 <code>cube1</code>。</p>
-<p>除非路徑另有說明，這裡提到的檔案都在 <code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/</code> 中。</p>
+<p>每款 LiDAR 的網路、座標系、驅動程式與參數；各型號能供應堆疊的哪些部分，見<a href="../../../reference/hardware/sensor-capability-matrix/">感測器能力對照表</a>。同一時間只執行一顆 LiDAR，由感測器組合或 <code>lidar_model</code>（<code>robin-w</code>、<code>vlp16</code>、<code>vlp32c</code>、<code>cube1</code>）選擇。除非路徑另有說明，檔案都在 <a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch"><code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/</code></a> 中。</p>
 <h2 id="robin-w">Robin-W<a class="headerlink" href="#robin-w" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4012,32 +3958,31 @@
 <td><code>/sensing/lidar/iv_points</code>、<code>robin_w</code></td>
 </tr>
 <tr>
+<td>水平視野</td>
+<td>120°：驅動程式會丟棄 ±60° 以外的點</td>
+</tr>
+<tr>
 <td>設定</td>
 <td><code>launch/seyond_robin_w.launch.xml</code></td>
 </tr>
 </tbody>
 </table>
 <h3 id="座標轉換">座標轉換<a class="headerlink" href="#%E5%BA%A7%E6%A8%99%E8%BD%89%E6%8F%9B" title="Permanent link">#</a></h3>
-<p>Robin-W 自己的軸向是 x 向上、y 向右、z 向前。它的校正項目必須帶有轉到 ROS 軸向（x 向前、y 向左、z 向上）的旋轉：</p>
+<p>Robin-W 的軸向是 x 向上、y 向右、z 向前；它的校正項目必須把它們旋轉到 ROS 軸向（x 向前、y 向左、z 向上）：</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">sensor_kit_base_link</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">robin_w</span><span class="p">:</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">roll</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.14159</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">pitch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1.5708</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">yaw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </span></code></pre></div>
-<p><a href="../integration-walkthrough/">整合範例</a>說明了這個旋轉。</p>
 <h3 id="robin-w-驅動程式">Robin-W 驅動程式<a class="headerlink" href="#robin-w-%E9%A9%85%E5%8B%95%E7%A8%8B%E5%BC%8F" title="Permanent link">#</a></h3>
-<p>驅動程式是套件 <code>seyond</code>，位於子模組 <code>src/sensor_component/external/seyond_ros_driver/</code> 中。它發佈 <code>PointXYZIRCAEDT</code>，其中帶有去畸變所需的每點時間。這個配置由 CMake 選項 <code>POINT_TYPE</code> 決定：以 <code>PointXYZIRC</code> 建置的驅動程式，其點雲無法去畸變，而且使用 <code>pointcloud_backend:=cuda</code> 時，前處理器會在執行期拒絕它的點雲。</p>
+<p>子模組 <a href="https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed"><code>src/sensor_component/external/seyond_ros_driver/</code></a> 中的套件 <code>seyond</code> 發佈 <code>PointXYZIRCAEDT</code>，帶有去畸變所需的每點時間。CMake 選項 <code>POINT_TYPE</code> 決定配置：以 <code>PointXYZIRC</code> 建置的點雲無法去畸變，<code>pointcloud_backend:=cuda</code> 會在執行期拒絕它。</p>
 <h3 id="時鐘同步">時鐘同步<a class="headerlink" href="#%E6%99%82%E9%90%98%E5%90%8C%E6%AD%A5" title="Permanent link">#</a></h3>
-<p>Robin-W 用它自己的時鐘為點標記時間戳。Jetson 在 <code>eno1</code> 上透過 PTP 提供時間：</p>
+<p>Robin-W 以自己的時鐘為點標記時間戳；Jetson 在 <code>eno1</code> 上提供 PTP 時間：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./setup.sh<span class="w"> </span>--run<span class="w"> </span>--only<span class="w"> </span>robin-w-ptp<span class="w"> </span>--yes
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ptp4l<span class="w"> </span>phc2sys<span class="w">          </span><span class="c1"># 兩者都應為：active</span>
 </span></code></pre></div>
-<p>開機後，LiDAR 需要約 2.5 分鐘才能同步。LiDAR 自己的 PTP 設定，以及它一直無法同步時該怎麼做，在 AutoSDV 儲存庫的 <code>docs/guides/robin_w_ptp.md</code> 中。</p>
-<h3 id="垂直視野">垂直視野<a class="headerlink" href="#%E5%9E%82%E7%9B%B4%E8%A6%96%E9%87%8E" title="Permanent link">#</a></h3>
-<p>水平視野是 120°：驅動程式會丟棄 ±60° 以外的點。垂直視野則 <strong>未經查證</strong>：25° 與 70° 都曾被公布過，而驅動程式沒有設定限制。一份錄製就能確定它，因為驅動程式會發佈每個點的仰角：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>scripts/sensor/inspect_rings.py<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>--topic<span class="w"> </span>/sensing/lidar/iv_points
-</span></code></pre></div>
+<p>LiDAR 開機約 2.5 分鐘後同步。它自己的 PTP 設定，以及一直無法同步時的處理：<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/robin_w_ptp.md"><code>docs/guides/robin_w_ptp.md</code></a>。</p>
 <h2 id="velodyne-vlp-16">Velodyne VLP-16<a class="headerlink" href="#velodyne-vlp-16" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4065,8 +4010,8 @@
 </tr>
 </tbody>
 </table>
-<p>驅動程式不會設定感測器（<code>setup_sensor: false</code>），所以感測器本身必須設定為把資料送到這台電腦。</p>
-<p><code>calibration_file</code> 是 <code>VLP16_hires.yaml</code>，因為 car A 上的是 <strong>Hi-Res</strong> 型號，它的 16 道雷射涵蓋 ±10°。標準的 VLP-16 涵蓋 ±15°，需要 <code>VLP16.yaml</code>；用錯檔案時，每個點的仰角會偏差三分之一以上。</p>
+<p>驅動程式不會設定感測器（<code>setup_sensor: false</code>）：請自行把感測器設定為送資料到這台電腦。</p>
+<p><code>calibration_file</code> 是 <code>VLP16_hires.yaml</code>，對應 <strong>Hi-Res</strong> 型號：16 道雷射涵蓋 ±10°。標準 VLP-16 涵蓋 ±15°，需要 <code>VLP16.yaml</code>；用錯檔案會讓每個仰角偏差三分之一以上。</p>
 <h2 id="velodyne-vlp-32c">Velodyne VLP-32C<a class="headerlink" href="#velodyne-vlp-32c" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4094,10 +4039,10 @@
 </tr>
 </tbody>
 </table>
-<p>如果你的感測器在另一個位址，請更改感測器的位址或 <code>sensor_ip</code>。</p>
-<p>隨附的 <code>vlp32c</code> 校正項目的 yaw 為 -0.2210 rad（-12.66°），是由重播推導而來，而不是量測的；推導過程在 AutoSDV 儲存庫的 <code>docs/reports/cuda-ndt-coss-replay.md</code> 中。它的位置沒有量測過。</p>
+<p>感測器在另一個位址時，請更改感測器的位址或 <code>sensor_ip</code>。</p>
+<p>隨附的 <code>vlp32c</code> 校正（yaw -0.2210 rad）由重播推導而非量測；請量測你自己的感測器。</p>
 <h3 id="velodyne-驅動程式">Velodyne 驅動程式<a class="headerlink" href="#velodyne-%E9%A9%85%E5%8B%95%E7%A8%8B%E5%BC%8F" title="Permanent link">#</a></h3>
-<p>兩款 Velodyne 都使用 Nebula（<code>nebula_ros</code>），它是 Autoware 的一部分：不需要安裝或建置任何東西。它發佈 <code>PointXYZIRCAEDT</code>。</p>
+<p>兩款都使用 Autoware 內建的 Nebula（<code>nebula_ros</code>），不需要安裝或建置任何東西。它發佈 <code>PointXYZIRCAEDT</code>。</p>
 <h2 id="blickfeld-cube1">Blickfeld Cube1<a class="headerlink" href="#blickfeld-cube1" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4125,7 +4070,7 @@
 </tr>
 <tr>
 <td>驅動程式</td>
-<td><code>blickfeld_driver</code>，位於 <code>src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/</code></td>
+<td><code>blickfeld_driver</code>，位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5"><code>src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/</code></a></td>
 </tr>
 <tr>
 <td>函式庫</td>
@@ -4133,33 +4078,58 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>目前的車輛都沒有搭載 Cube1，因此它的啟動檔未經實機測試。</p>
-</div>
 <h2 id="主機網路">主機網路<a class="headerlink" href="#%E4%B8%BB%E6%A9%9F%E7%B6%B2%E8%B7%AF" title="Permanent link">#</a></h2>
-<p>在 LiDAR 的網路介面上為電腦設定位址，然後檢查連線：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">172</span>.168.1.100/24<span class="w"> </span>dev<span class="w"> </span>eno1<span class="w">     </span><span class="c1"># 你的 LiDAR 所對應的位址</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eno1<span class="w"> </span>up
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ping<span class="w"> </span><span class="m">172</span>.168.1.10
+<p>在 LiDAR 的網路介面上為電腦設定位址並檢查連線：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">172</span>.168.1.100/24<span class="w"> </span>dev<span class="w"> </span>eno1<span class="w">     </span><span class="c1"># 你的 LiDAR 所對應的位址</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eno1<span class="w"> </span>up
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ping<span class="w"> </span><span class="m">172</span>.168.1.10
 </span></code></pre></div>
-<p>這項設定在重新開機後會消失。</p>
+<p>重新開機後會消失。</p>
 <h2 id="僅啟動驅動程式">僅啟動驅動程式<a class="headerlink" href="#%E5%83%85%E5%95%9F%E5%8B%95%E9%A9%85%E5%8B%95%E7%A8%8B%E5%BC%8F" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Robin-W，發佈 /iv_points</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ros2<span class="w"> </span>launch<span class="w"> </span>autosdv_sensor_kit_launch<span class="w"> </span>seyond_robin_w.launch.xml
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># Velodyne，發佈 /velodyne_points（VLP-32C 請用 VLP32 與 VLP32.param.yaml）</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>ros2<span class="w"> </span>launch<span class="w"> </span>nebula_ros<span class="w"> </span>velodyne_launch_all_hw.xml<span class="w"> </span>sensor_model:<span class="o">=</span>VLP16<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span>config_file:<span class="o">=</span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>--share<span class="w"> </span>autosdv_sensor_kit_launch<span class="k">)</span>/config/VLP16.param.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Robin-W，發佈 /iv_points</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ros2<span class="w"> </span>launch<span class="w"> </span>autosdv_sensor_kit_launch<span class="w"> </span>seyond_robin_w.launch.xml
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Velodyne，發佈 /velodyne_points（VLP-32C 請用 VLP32 與 VLP32.param.yaml）</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>ros2<span class="w"> </span>launch<span class="w"> </span>nebula_ros<span class="w"> </span>velodyne_launch_all_hw.xml<span class="w"> </span>sensor_model:<span class="o">=</span>VLP16<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span>config_file:<span class="o">=</span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>--share<span class="w"> </span>autosdv_sensor_kit_launch<span class="k">)</span>/config/VLP16.param.yaml
 </span></code></pre></div>
 <p>少了感測器套件的命名空間，這些主題就沒有 <code>/sensing/lidar</code> 前綴。</p>
 <h2 id="前處理鏈">前處理鏈<a class="headerlink" href="#%E5%89%8D%E8%99%95%E7%90%86%E9%8F%88" title="Permanent link">#</a></h2>
-<p><code>launch/pointcloud_preprocessor.launch.py</code> 把原始主題轉成位於 <code>base_link</code> 的 <code>/sensing/lidar/concatenated/pointcloud</code>。使用 <code>pointcloud_backend:=cpu</code> 時，它只轉換點雲。使用 <code>cuda</code> 時，它還會裁掉車輛自身、去畸變並濾除離群點；參閱 <a href="../../cuda-pipeline/">CUDA 點雲管線</a>。</p>
-<p><strong>只支援一顆 LiDAR。</strong> 這條鏈接受一個原始主題，並以直通節點結尾，而不是 Autoware 的串接器，因為後者會拒絕單一輸入。<code>sensor_kit_calibration.yaml</code> 可以存放第二顆 LiDAR 的姿態，但它的點雲不會被合併。</p>
+<p><code>launch/pointcloud_preprocessor.launch.py</code> 把原始主題轉成位於 <code>base_link</code> 的 <code>/sensing/lidar/concatenated/pointcloud</code>。兩個參數可把前處理移到 GPU 上：</p>
+<table>
+<thead>
+<tr>
+<th>參數</th>
+<th>預設值</th>
+<th>階段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pointcloud_backend</code></td>
+<td><code>cpu</code></td>
+<td>感測：<code>cpu</code> 只轉換點雲；<code>cuda</code> 還會裁掉車輛自身、去畸變並濾除環狀離群點</td>
+</tr>
+<tr>
+<td><code>localization_pointcloud_backend</code></td>
+<td><code>cpu</code></td>
+<td>NDT 輸入鏈：裁切盒、體素網格、隨機降採樣</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"</span>
+</span></code></pre></div>
+<ul>
+<li>去畸變需要每點時間，所以 <code>pointcloud_backend:=cuda</code> 可搭配 <code>robin-w</code>（參閱 <a href="#robin-w-%E9%A9%85%E5%8B%95%E7%A8%8B%E5%BC%8F">Robin-W 驅動程式</a>）、<code>vlp16</code> 與 <code>vlp32c</code>；使用 <code>cube1</code> 時，啟動會以錯誤中止。</li>
+<li>每個 CUDA 階段都必須載入同一個容器 <code>pointcloud_container</code>：各階段以只在單一行程內有效的 id 傳遞 GPU 記憶體。因此每個參數涵蓋一整個階段。</li>
+<li><code>localization_pointcloud_backend:=cuda</code> 的姿態品質與 CPU 鏈相同。</li>
+<li>Autoware 1.5.0 沒有獨立的 CUDA 裁切盒與隨機降採樣；AutoSDV 在 <a href="https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7"><code>src/sensing/cuda_pointcloud_filters</code></a> 中加入兩者，並已提交到上游 <a href="https://github.com/autowarefoundation/autoware_universe/pull/13301">autoware_universe#13301</a>。資料流：<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/design/cuda-pipeline-data-flow.md"><code>docs/design/cuda-pipeline-data-flow.md</code></a>。</li>
+</ul>
+<p><strong>只支援一顆 LiDAR。</strong> 這條鏈接受一個原始主題並以直通節點結尾，因為 Autoware 的串接器會拒絕單一輸入。<code>sensor_kit_calibration.yaml</code> 可以存放第二顆 LiDAR 的姿態，但它的點雲不會被合併。</p>
 <h2 id="2d-掃描輸出">2D 掃描輸出<a class="headerlink" href="#2d-%E6%8E%83%E6%8F%8F%E8%BC%B8%E5%87%BA" title="Permanent link">#</a></h2>
-<p><code>publish_scan:=true</code> 會從點雲的一個環抽取 <code>LaserScan</code>，供 <code>pose_source:=mcl</code> 使用：</p>
+<p><code>publish_scan:=true</code> 從一個環抽取 <code>LaserScan</code>，供 <code>pose_source:=mcl</code> 使用：</p>
 <table>
 <thead>
 <tr>
@@ -4177,7 +4147,7 @@
 <tr>
 <td><code>scan_ring</code></td>
 <td>無</td>
-<td>要抽取的環。請用 <code>scripts/sensor/inspect_rings.py</code> 量測</td>
+<td>要抽取的環；請用 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/sensor/inspect_rings.py"><code>scripts/sensor/inspect_rings.py</code></a> 量測</td>
 </tr>
 <tr>
 <td><code>scan_input_topic</code></td>
@@ -4191,9 +4161,9 @@
 </tr>
 </tbody>
 </table>
-<p>它只在 Velodyne 型號上有意義，因為它們的環是固定仰角。Robin-W 的 <code>channel</code> 欄位是在掃描樣式中的位置，不是仰角，而且沒有任何機制會阻止你在它上面啟用這項功能。參閱<a href="../../localization-methods/#%E7%94%B1-3d-lidar-%E7%94%A2%E7%94%9F%E6%8E%83%E6%8F%8F%E8%B3%87%E6%96%99">定位方法</a>。</p>
+<p>它只在 Velodyne 型號上有意義，因為其環是固定仰角。Robin-W 的 <code>channel</code> 是掃描樣式中的位置而非仰角，但沒有機制阻止你在它上面啟用。參閱<a href="../../localization-methods/#%E7%94%B1-3d-lidar-%E7%94%A2%E7%94%9F%E6%8E%83%E6%8F%8F%E8%B3%87%E6%96%99">定位方法</a>。</p>
 <h2 id="受限的視野">受限的視野<a class="headerlink" href="#%E5%8F%97%E9%99%90%E7%9A%84%E8%A6%96%E9%87%8E" title="Permanent link">#</a></h2>
-<p>NDT 把每一幀掃描與點雲地圖匹配，而掃描只有在含有結構的地方才能約束姿態。Robin-W 與 Cube1 只看得到前方的錐形範圍。在走廊或建築物旁，這已經足夠；穿越空曠地面時，估計會倚賴 IMU 與輪速，在轉彎時最為明顯。建立地圖也比較困難，因為迴路閉合需要重疊的視野。參閱 <a href="../../ndt-tuning/">NDT 調校</a>與<a href="../../localization-diagnostics/">定位診斷</a>。</p></div>
+<p>Robin-W 與 Cube1 只看得到前方的錐形範圍。NDT 在走廊或建築物旁可以運作；穿越空曠地面時，姿態會倚賴 IMU 與輪速，在轉彎時最明顯，建圖時的迴路閉合也較困難。</p></div>
 
 
 

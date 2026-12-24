@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1732,6 +1734,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1753,10 +1783,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1774,8 +1804,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1792,14 +1822,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2429,8 +2459,6 @@
       
         
       
-        
-      
     
     
     
@@ -2631,34 +2659,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3220,8 +3220,6 @@
       
         
       
-        
-      
     
     
     
@@ -3544,34 +3542,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3764,10 +3734,7 @@
 
 
 <div><h1 id="1-第一次執行">1. 第一次執行<a class="headerlink" href="#1-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9F%B7%E8%A1%8C" title="Permanent link">#</a></h1>
-<p>一條指令。它會取得資料、把整個堆疊帶起來、用真實錄製的 LiDAR 對著真實地圖定位、
-重播一段行駛，並印出它做得多好。</p>
-<p>先執行它，再理解它。親眼看到成品運作，比讀關於它的說明更有價值，而本頁之後的一切
-都在拆解它。</p>
+<p>一條指令就會取得資料、把整個堆疊帶起來、用錄製的 LiDAR 對著真實地圖定位、重播一段行駛，並印出它做得多好。先執行它，再理解它；本頁之後的一切都在拆解它。</p>
 <h2 id="前置條件">前置條件<a class="headerlink" href="#%E5%89%8D%E7%BD%AE%E6%A2%9D%E4%BB%B6" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>demo<span class="w"> </span>check
@@ -3780,21 +3747,17 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  ok   cuda_ndt_matcher is a release build (15 MB)
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  ok   play_launch
 </span></code></pre></div>
-<p>出現 <code>warn no DISPLAY; RViz disabled (headless is fine)</code> 不是問題：它表示你在一台
-沒有圖形工作階段的機器上，執行會在沒有視覺化的情況下繼續。</p>
-<p>如果 rosbag 不存在，下一個指令會下載它（約 2.8 GB）。如果工作空間尚未建置，請回到
-<a href="../../getting-started/installation/overview/">安裝</a>。</p>
+<p>出現 <code>warn no DISPLAY; RViz disabled (headless is fine)</code> 只表示執行會在沒有視覺化的情況下繼續。若 rosbag 不存在，下一個指令會下載它（約 2.8 GB）。如果工作空間尚未建置，請回到<a href="../../getting-started/installation/overview/">安裝</a>。</p>
 <h2 id="執行示範">執行示範<a class="headerlink" href="#%E5%9F%B7%E8%A1%8C%E7%A4%BA%E7%AF%84" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>demo<span class="w"> </span>run
 </span></code></pre></div>
-<p>這需要幾分鐘，其中大部分是 157 秒的重播。它依序做以下事情：</p>
+<p>這需要幾分鐘，其中大部分是 157 秒的重播。它依序：</p>
 <ol>
 <li>若 rosbag 不存在則取得它</li>
-<li>停掉上一次執行殘留的堆疊，因為兩個堆疊會爭搶同樣的主題</li>
+<li>停掉上一次執行殘留的堆疊（兩個堆疊會爭搶主題）</li>
 <li>以 <code>pose_source:=cuda_ndt</code> 與 <code>use_gnss:=false</code> 啟動記錄重播模擬</li>
 <li>等待 <code>ndt_scan_matcher</code> 出現，再給那張 490 萬點的地圖 25 秒載入</li>
-<li>啟動輪速縮放器</li>
-<li>錄製所有定位診斷</li>
+<li>啟動輪速縮放器，並錄製所有定位診斷</li>
 <li>重播 bag，並在第 8 秒植入一個已知的起始姿態</li>
 <li>印出量測數據，並<strong>讓堆疊繼續執行</strong>，以便你檢視</li>
 </ol>
@@ -3808,10 +3771,9 @@
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">前兩分鐘什麼都不會動，而那是正確的</p>
-<p>錄製長 157 秒，而車輛<strong>直到第 116 秒才開始移動</strong>。它在感測器運作時停著。兩分鐘
-的靜止車輛是這段錄製本身，不是失敗。</p>
+<p>錄製中的車輛<strong>直到第 116 秒才開始移動</strong>；它在感測器運作時停著。</p>
 </div>
-<p>接著是報告。以下數字來自一台桌機上的真實執行，所以你的會不同，但形狀不該不同：</p>
+<p>接著是報告，這裡來自一台桌機。你的數字會不同，但形狀不該不同：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>bag sim-time span: 1766734277.2 .. 1766734433.9
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>first motion (&gt;0.2 m/s) at t=1766734393.5 (+116.3s)
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
@@ -3826,7 +3788,7 @@
 </span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>published ndt poses: 1395   ekf: 5222
 </span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>ndt publish gaps [s]: n=1394 mean=0.100 p50=0.100 p95=0.101 max=0.200
 </span></code></pre></div>
-<p>有三個數字值得讀，因為它們告訴你它成功了：</p>
+<p>三個數字告訴你它成功了：</p>
 <table>
 <thead>
 <tr>
@@ -3837,56 +3799,44 @@
 <tbody>
 <tr>
 <td><strong><code>nvtl</code> 平均 4.6</strong></td>
-<td>每個掃描與地圖匹配得多好。越高越好；持續偏低表示車輛不知道自己在哪</td>
+<td>每個掃描與地圖匹配得多好；越高越好，持續偏低表示車輛不知道自己在哪</td>
 </tr>
 <tr>
 <td><strong><code>exe_ms</code> p95</strong></td>
-<td>一次掃描匹配花多久。預算是 100 毫秒，因為 LiDAR 是 10 Hz。持續超過就表示定位跟不上車輛</td>
+<td>每次掃描匹配的時間；預算是 100 毫秒，因為 LiDAR 是 10 Hz</td>
 </tr>
 <tr>
 <td><strong><code>ndt publish gaps</code> 平均 0.100</strong></td>
-<td>姿態以 10 Hz 輸出，與感測器相符。這是最關鍵的結果：定位跟上了</td>
+<td>姿態以 10 Hz 輸出，與感測器相符：定位跟上了</td>
 </tr>
 </tbody>
 </table>
-<p>注意 <code>init</code> 與 <code>track</code> 的差別。車輛停著時匹配容易也快（平均 7.8 毫秒）。一旦開始
-移動，同樣的工作要花兩倍時間（16.7 毫秒），因為掃描不再像上一個。這個分割是整份
-報告中最有資訊量的東西。</p>
+<p>比較 <code>init</code> 與 <code>track</code>：車輛停著時匹配花 7.8 毫秒，開始移動後要兩倍時間，因為每個掃描不再像上一個。</p>
 <h2 id="停止">停止<a class="headerlink" href="#%E5%81%9C%E6%AD%A2" title="Permanent link">#</a></h2>
-<p>堆疊還在執行，好讓你檢視。完成後：</p>
+<p>堆疊還在執行。完成後：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>just<span class="w"> </span>demo<span class="w"> </span>stop
 </span></code></pre></div>
-<p>請用這個，而不是 <code>Ctrl-C</code> 或 <code>kill</code>。它會殺掉整個<strong>行程群組</strong>：啟動器、容器，以及
-裡面的可組合節點。只殺啟動器會留下仍佔著記憶體與 GPU 的孤兒行程。之後可以確認：</p>
+<p>請用這個，而不是 <code>Ctrl-C</code> 或 <code>kill</code>：它會殺掉整個<strong>行程群組</strong>，包括啟動器、容器與裡面的節點。只殺啟動器會留下仍佔著記憶體與 GPU 的孤兒行程。之後確認：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">    </span><span class="c1"># 應為空</span>
 </span></code></pre></div>
 <h2 id="執行紀錄">執行紀錄<a class="headerlink" href="#%E5%9F%B7%E8%A1%8C%E7%B4%80%E9%8C%84" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>demo<span class="w"> </span>report<span class="w">        </span><span class="c1"># 再次顯示最近一次的量測數據</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>just<span class="w"> </span>demo<span class="w"> </span>list-runs
 </span></code></pre></div>
-<p>每次執行都寫到 <code>tmp/demo-runs/&lt;label&gt;_&lt;timestamp&gt;/</code>，內含錄製的診斷 bag、匹配器
-量測 CSV、啟動紀錄與節點清單。每次都有數 GB；<code>just demo clean</code> 會刪除它們。</p>
+<p>每次執行都會把診斷 bag、匹配器量測 CSV、啟動紀錄與節點清單寫到 <code>tmp/demo-runs/&lt;label&gt;_&lt;timestamp&gt;/</code>。每次都有數 GB；<code>just demo clean</code> 會刪除它們。</p>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
-<p><strong>完全沒有東西啟動。</strong> 核心 socket 緩衝區：這會擋住每一個 ROS 2 節點，不只這個
-示範：</p>
+<p><strong>完全沒有東西啟動。</strong> 核心 socket 緩衝區，這會擋住每一個 ROS 2 節點：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>./setup.sh<span class="w"> </span>--rerun<span class="w"> </span>cyclonedds-sysctl
 </span></code></pre></div>
-<p><strong><code>command not found</code>。</strong> 你的終端機沒有環境。參閱
-<a href="../../concepts/environment/">環境設定</a>。</p>
-<p><strong>感知模組花了好幾分鐘啟動。</strong> TensorRT 正在節點建構子內編譯引擎。它會被快取，所以
-只會發生一次，除非模型目錄不可寫入，那樣它會在每一次啟動時發生：</p>
+<p><strong><code>command not found</code>。</strong> 你的終端機沒有環境。參閱<a href="../../concepts/environment/">環境設定</a>。</p>
+<p><strong>感知模組花了好幾分鐘啟動。</strong> TensorRT 正在編譯引擎。它會快取引擎，除非模型目錄不可寫入，那樣每次啟動都會重新編譯：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>just<span class="w"> </span>setup-autoware-data
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>just<span class="w"> </span>build-engines
 </span></code></pre></div>
-<p><strong>它跑起來了，但 NVTL 很低而且姿態亂飄。</strong> 植入的姿態沒有收斂。
-<code>just demo run-manual-init</code> 讓你自己在 RViz 中設定。</p>
+<p><strong>它跑起來了，但 NVTL 很低而且姿態亂飄。</strong> 植入的姿態沒有收斂。<code>just demo run-manual-init</code> 讓你自己在 RViz 中設定。</p>
 <h2 id="摘要">摘要<a class="headerlink" href="#%E6%91%98%E8%A6%81" title="Permanent link">#</a></h2>
-<p>你執行的是<strong>記錄重播模擬</strong>：真實的 Autoware 堆疊，以錄製的感測器資料取代即時硬體，
-全程自行估計位置。</p>
-<p><code>just demo run</code> 是一層包裝。它藏起了啟動指令、參數、播放 rosbag 的第二個終端機，
-以及姿態植入。這份教學接下來會把它們一一揭開，從比較簡單的那種模擬開始。</p>
-<p><strong>接下來：</strong> <a href="../02-planning-simulation/">2. 路徑規劃模擬</a>，同樣的堆疊，但拿掉
-感測與定位，讓你單獨看規劃器。</p></div>
+<p>你執行的是<strong>記錄重播模擬</strong>：真實的 Autoware 堆疊，以錄製的感測器資料餵入，自行估計位置。<code>just demo run</code> 藏起了啟動指令、參數、rosbag 播放與姿態植入；教學接下來會把它們一一揭開。</p>
+<p><strong>接下來：</strong> <a href="../02-planning-simulation/">2. 路徑規劃模擬</a>，同樣的堆疊，但拿掉感測與定位，讓你單獨看規劃器。</p></div>
 
 
 

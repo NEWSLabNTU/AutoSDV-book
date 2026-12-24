@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3272,8 +3272,6 @@
       
         
       
-        
-      
     
     
     
@@ -3596,34 +3594,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3875,9 +3845,9 @@
 
 
 <div><h1 id="最小風險操作">最小風險操作<a class="headerlink" href="#%E6%9C%80%E5%B0%8F%E9%A2%A8%E9%9A%AA%E6%93%8D%E4%BD%9C" title="Permanent link">#</a></h1>
-<p><strong>最小風險操作</strong>（minimum risk manoeuvre，MRM）是 Autoware 在無法再安全行駛時自行執行的停車。它在每一次 AutoSDV 啟動時都是啟用的。</p>
+<p><strong>最小風險操作</strong>（minimum risk manoeuvre，MRM）是 Autoware 在無法再安全行駛時自行執行的停車，在每一次 AutoSDV 啟動時都啟用。</p>
 <h2 id="車輛停車機制">車輛停車機制<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E5%81%9C%E8%BB%8A%E6%A9%9F%E5%88%B6" title="Permanent link">#</a></h2>
-<p>有好幾種機制能讓車子停下。遇到原因不明的停車時，先把它們分辨清楚。</p>
+<p>有好幾種機制能讓車子停下；遇到原因不明的停車時，先把它們分辨清楚。</p>
 <table>
 <thead>
 <tr>
@@ -3911,21 +3881,8 @@
 </table>
 <p>本頁說明第一種。</p>
 <h2 id="觸發鏈">觸發鏈<a class="headerlink" href="#%E8%A7%B8%E7%99%BC%E9%8F%88" title="Permanent link">#</a></h2>
-<p>當 <em>自動駕駛模式不再可用</em> 時，MRM 就會開始。這是由一棵診斷樹計算出的是非值：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>every module's diagnostics
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    -&gt; diagnostic_graph_aggregator
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>         evaluates /autoware/modes/autonomous
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>         = map AND localization AND planning AND perception
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>           AND control AND vehicle AND system
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    -&gt; converter_node
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    -&gt; /system/operation_mode/availability
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    -&gt; mrm_handler
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>         autonomous mode unavailable, or no availability message
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>         for timeout_operation_mode_availability (0.5 s)
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    -&gt; an MRM operator
-</span></code></pre></div>
-<p><strong>任何一個分支都能讓車輛停下。</strong> 停止發佈的感知節點和定位失效一樣會觸發 MRM。請閱讀整張圖，而不是只看你懷疑的那個分支。</p>
-<p>接著，停車會以兩種方式到達車輛：</p>
+<p>當 <em>自動駕駛模式不再可用</em> 時，MRM 就會開始。<code>diagnostic_graph_aggregator</code> 把每個模組的診斷合併成 <code>/autoware/modes/autonomous</code>（map AND localization AND planning AND perception AND control AND vehicle AND system），<code>mrm_handler</code> 在它為否時，或在 0.5 秒（<code>timeout_operation_mode_availability</code>）內沒有收到可用性訊息時啟動 MRM；由一個 MRM operator 執行停車。</p>
+<p><strong>任何一個分支都能讓車輛停下</strong>：停止發佈的感知節點和定位失效一樣會觸發 MRM。請閱讀整張圖，而不是只看懷疑的分支。停車以兩種方式到達車輛：</p>
 <table>
 <thead>
 <tr>
@@ -3940,11 +3897,11 @@
 </tr>
 <tr>
 <td>緊急停車</td>
-<td>operator 發佈 <code>/system/emergency/control_cmd</code>，由 <code>vehicle_cmd_gate</code> 轉送。致動器也會讀取 <code>/system/fail_safe/mrm_state</code>，並直接據此煞車</td>
+<td>operator 發佈 <code>/system/emergency/control_cmd</code>，由 <code>vehicle_cmd_gate</code> 轉送；致動器也直接依 <code>/system/fail_safe/mrm_state</code> 煞車</td>
 </tr>
 </tbody>
 </table>
-<p>診斷圖是一組 YAML 檔案，位於 <code>src/launcher/autosdv_launch/config/system/diagnostics/</code>：</p>
+<p>診斷圖是 YAML 檔案，位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/system/diagnostics"><code>src/launcher/autosdv_launch/config/system/diagnostics/</code></a>：</p>
 <table>
 <thead>
 <tr>
@@ -3963,9 +3920,9 @@
 </tr>
 </tbody>
 </table>
-<p>原廠的診斷圖需要點雲地圖與 NDT 匹配器，而 <code>mcl</code> 兩者都沒有。啟動檔會自行選擇診斷圖。</p>
+<p>原廠的診斷圖需要點雲地圖與 NDT 匹配器，<code>mcl</code> 兩者都沒有；啟動檔會自行選擇診斷圖。</p>
 <h2 id="mrm-監看">MRM 監看<a class="headerlink" href="#mrm-%E7%9B%A3%E7%9C%8B" title="Permanent link">#</a></h2>
-<p><code>just tool preflight</code> 會讀取 MRM 狀態，並指出阻擋自動駕駛模式的診斷圖單元。請從它開始。RViz 與 <code>just tool tui</code> 不會顯示 MRM 狀態。</p>
+<p>從 <code>just tool preflight</code> 開始：它讀取 MRM 狀態並指出阻擋自動駕駛模式的診斷圖單元；RViz 與 <code>just tool tui</code> 不會顯示 MRM 狀態。</p>
 <table>
 <thead>
 <tr>
@@ -3989,7 +3946,7 @@
 </tbody>
 </table>
 <h2 id="mrm-狀態">MRM 狀態<a class="headerlink" href="#mrm-%E7%8B%80%E6%85%8B" title="Permanent link">#</a></h2>
-<p><code>/system/fail_safe/mrm_state</code> 的型別是 <code>autoware_adapi_v1_msgs/msg/MrmState</code>。<code>ros2 topic echo</code> 印出的是數字：</p>
+<p><code>/system/fail_safe/mrm_state</code> 的型別是 <code>autoware_adapi_v1_msgs/msg/MrmState</code>；<code>ros2 topic echo</code> 印出的是數字：</p>
 <table>
 <thead>
 <tr>
@@ -4042,7 +3999,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>在 <code>NORMAL</code> 與 <code>MRM_OPERATING</code> 之間快速切換是一種症狀。</strong> 某項診斷正反覆進出 ERROR，通常是因為某個主題偶爾延遲。請找出那個主題；不要去調 MRM 的參數。</p>
+<p><strong>在 <code>NORMAL</code> 與 <code>MRM_OPERATING</code> 之間快速切換是一種症狀</strong>，表示某項診斷反覆進出 ERROR，通常是某個主題偶爾延遲。請找出它；不要去調 MRM 的參數。</p>
 <h2 id="車輛行為">車輛行為<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E8%A1%8C%E7%82%BA" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4071,22 +4028,21 @@
 </tbody>
 </table>
 <ul>
-<li><strong>預期會是緊急停車，而不是舒適停車。</strong> 診斷圖對舒適停車所要求的分支與自動駕駛模式相同，所以任一分支失效會讓兩者都不可用。</li>
-<li><strong>車子的煞車會比參數所寫的更重或更輕。</strong> 緊急停車時，致動器會套用該車的 <code>brake_pwm</code>，最多 1.5 s，然後回到空檔。它不會依照加速度執行。</li>
+<li><strong>預期會是緊急停車，而不是舒適停車。</strong> 舒適停車需要的分支與自動駕駛模式相同，所以任一分支失效會讓兩者都不可用。</li>
+<li><strong>車子的煞車會比參數所寫的更重或更輕</strong>：緊急停車時，致動器套用該車的 <code>brake_pwm</code> 最多 1.5 s，然後回到空檔，不依照加速度。</li>
 <li><strong>舒適停車不會觸發致動器的煞車</strong>，除非車輛介面以 <code>emergency_stop_on_any_mrm:=true</code> 執行。</li>
-<li>緊急狀態時，Autoware 會設定危險警示燈狀態（<code>turning_hazard_on.emergency: true</code>）。車上沒有燈。</li>
 <li>原因消失後，緊急狀態不會被鎖住（<code>use_emergency_holding: false</code>）。</li>
 </ul>
 <h2 id="參數位置">參數位置<a class="headerlink" href="#%E5%8F%83%E6%95%B8%E4%BD%8D%E7%BD%AE" title="Permanent link">#</a></h2>
-<p>實際生效的 MRM 參數採用 Autoware 的值，位於 <code>src/launcher/autosdv_launch/config/system/</code>：</p>
+<p>實際生效的 MRM 參數是 Autoware 的值，位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/system"><code>src/launcher/autosdv_launch/config/system/</code></a>：</p>
 <ul>
 <li><code>mrm_handler/mrm_handler.param.yaml</code></li>
 <li><code>mrm_emergency_stop_operator/mrm_emergency_stop_operator.param.yaml</code></li>
 <li><code>mrm_comfortable_stop_operator/mrm_comfortable_stop_operator.param.yaml</code></li>
 </ul>
-<p>它們沒有對應的啟動參數。要更改某個值，請直接編輯該處的檔案，然後重新啟動堆疊（見<a href="../customizing/settings/#%E5%8F%83%E6%95%B8%E6%AA%94%E7%B7%A8%E8%BC%AF">參數檔編輯</a>）。系統不會讀取 <code>/opt/autoware</code> 之下的檔案。</p>
+<p>沒有啟動參數設定它們：請編輯該處的檔案並重新啟動堆疊（見<a href="../customizing/settings/#%E5%8F%83%E6%95%B8%E6%AA%94%E7%B7%A8%E8%BC%AF">參數檔編輯</a>）。<code>/opt/autoware</code> 之下的檔案不會被讀取。</p>
 <h2 id="定位準確度檢查">定位準確度檢查<a class="headerlink" href="#%E5%AE%9A%E4%BD%8D%E6%BA%96%E7%A2%BA%E5%BA%A6%E6%AA%A2%E6%9F%A5" title="Permanent link">#</a></h2>
-<p>不確定的姿態也會觸發 MRM。當姿態的誤差橢圓太大時，<code>localization_error_monitor</code> 會回報錯誤：</p>
+<p>不確定的姿態也會觸發 MRM：當姿態的誤差橢圓太大時，<code>localization_error_monitor</code> 會回報錯誤：</p>
 <table>
 <thead>
 <tr>
@@ -4113,15 +4069,15 @@
 </tr>
 </tbody>
 </table>
-<p>這項檢查對每一種 <code>pose_source</code> 都有效。這些值位於 <code>src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml</code>。</p>
+<p>這項檢查對每一種 <code>pose_source</code> 都有效；數值位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml"><code>src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml</code></a>。</p>
 <div class="admonition note">
 <p class="admonition-title"><code>mcl</code> 沒有對估計器本身的檢查</p>
 <p>粒子濾波器不發佈任何診斷，所以無聲發散的濾波器不會引發任何診斷。頻率、準確度與 EKF 的檢查仍然適用。</p>
 </div>
 <h2 id="停車診斷">停車診斷<a class="headerlink" href="#%E5%81%9C%E8%BB%8A%E8%A8%BA%E6%96%B7" title="Permanent link">#</a></h2>
-<p><code>play_launch</code> 會為每個節點寫一份日誌。先看處理器，再尋找逾時的主題：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>grep<span class="w"> </span><span class="s2">"MRM State"</span><span class="w"> </span>play_log/latest/node/mrm_handler/err
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"timeout|ERROR"</span><span class="w"> </span>play_log/latest/node/topic_state_monitor_*/err<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail
+<p><code>play_launch</code> 為每個節點寫一份日誌。先看處理器，再找逾時的主題：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>grep<span class="w"> </span><span class="s2">"MRM State"</span><span class="w"> </span>play_log/latest/node/mrm_handler/err
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"timeout|ERROR"</span><span class="w"> </span>play_log/latest/node/topic_state_monitor_*/err<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail
 </span></code></pre></div>
 <table>
 <thead>
@@ -4149,16 +4105,14 @@
 </tr>
 </tbody>
 </table>
-<p>延遲的姿態也會在其他日誌中造成追蹤誤差與被拒絕的軌跡。那些是結果。儲存庫中的 <code>docs/guides/mrm_troubleshooting.md</code> 列出每種失效的訊息。</p>
+<p><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/mrm_troubleshooting.md"><code>docs/guides/mrm_troubleshooting.md</code></a> 列出每種失效的訊息。</p>
 <h2 id="停用系統組件與-mrm">停用系統組件與 MRM<a class="headerlink" href="#%E5%81%9C%E7%94%A8%E7%B3%BB%E7%B5%B1%E7%B5%84%E4%BB%B6%E8%88%87-mrm" title="Permanent link">#</a></h2>
-<p>沒有只針對 MRM 的開關。<code>launch_system:=false</code> 會移除整個系統組件，包括診斷圖與各項監控：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>launch_system:<span class="o">=</span><span class="nb">false</span>
+<p>沒有只關閉 MRM 的開關；<code>launch_system:=false</code> 會移除整個系統組件，包括診斷圖與各項監控：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>launch_system:<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
-<p>只在工作台上使用它，用來單獨執行感測或感知。<strong>不要用它行駛。</strong></p>
+<p>只在工作台上用它單獨執行感測或感知。<strong>不要用它行駛。</strong></p>
 <h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../vehicle-control/overview/">車輛控制總覽</a>：致動器自己的安全停車</li>
-<li><a href="../localization-methods/">定位方法</a>：<code>pose_source</code> 的各個值</li>
 <li>Autoware 的<a href="https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture/fail-safe/">失效安全設計</a></li>
 </ul></div>
 

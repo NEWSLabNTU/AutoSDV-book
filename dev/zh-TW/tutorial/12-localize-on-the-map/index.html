@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1721,6 +1723,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1742,10 +1772,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1763,8 +1793,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1781,14 +1811,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2418,8 +2448,6 @@
       
         
       
-        
-      
     
     
     
@@ -2620,34 +2648,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3209,8 +3209,6 @@
       
         
       
-        
-      
     
     
     
@@ -3533,34 +3531,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3742,7 +3712,7 @@
 
 
 <div><h1 id="12-ndt-定位">12. NDT 定位<a class="headerlink" href="#12-ndt-%E5%AE%9A%E4%BD%8D" title="Permanent link">#</a></h1>
-<p>車子能在<a href="../11-build-the-map/">第 11 章</a>的地圖上定位嗎？不必開車就能知道：透過堆疊重播建圖用的 bag，讓 NDT 把每一次掃描與由它建立的地圖匹配，然後閱讀一份說明定位維持得多好的報告。</p>
+<p>車子能在<a href="../11-build-the-map/">第 11 章</a>的地圖上定位嗎？不必開車就能知道：透過堆疊重播建圖 bag，讓 NDT 把每一次掃描與由它建立的地圖匹配，然後閱讀一份說明定位維持得多好的報告。</p>
 <table>
 <thead>
 <tr>
@@ -3751,10 +3721,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>你將會</strong></td>
-<td>透過 Autoware 的定位重播建圖 bag、看著掃描貼合牆壁移動，並閱讀定位報告</td>
-</tr>
 <tr>
 <td><strong>你需要</strong></td>
 <td>第 11 章的地圖資料夾與建圖 bag；任何一台有 NVIDIA GPU 的 AutoSDV 機器（不需要車）</td>
@@ -3771,13 +3737,13 @@
 </table>
 <p>請從 AutoSDV 複本的根目錄、在 <code>direnv</code> 已載入的終端機中執行指令，如第 11 章的<a href="../11-build-the-map/#%E6%8C%87%E4%BB%A4%E8%88%87%E8%B3%87%E6%96%99%E5%A4%BE">指令與資料夾</a>所述。</p>
 <h2 id="步驟-1bag-重播">步驟 1：Bag 重播<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-1bag-%E9%87%8D%E6%92%AD" title="Permanent link">#</a></h2>
-<p>這就是用你自己的資料進行的<a href="../03-logging-simulation/">記錄重播模擬</a>：堆疊依照 bag 的時鐘執行，沒有感測器驅動程式，也沒有車輛介面。一道指令就完成整次執行：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>rosbags/map_20261120_101500
+<p>這就是用你自己的資料進行的<a href="../03-logging-simulation/">記錄重播模擬</a>：堆疊依照 bag 的時鐘執行，沒有感測器驅動程式，也沒有車輛介面。一道指令就完成整次執行；請寫出錄製這份 bag 的實例（第 11 章中的 <code>my_car</code>）：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>rosbags/map_20261120_101500
 </span></code></pre></div>
-<p>請寫出錄製這份 bag 的那台車。接著這個 recipe 會：</p>
+<p>這個 recipe 會：</p>
 <ol>
 <li>以室內定位設定在你的地圖上啟動堆疊；終端機有顯示器時也會啟動 RViz；</li>
-<li>等待地圖載入，大約需要半分鐘；</li>
+<li>等待約半分鐘讓地圖載入；</li>
 <li>把定位輸出錄製在 bag 旁邊；</li>
 <li>播放 bag 中原始的 LiDAR、IMU 與輪速，並在 bag 中的車子仍停在起始標記上時設定初始姿態；</li>
 <li>在 bag 結束時停止一切，並印出報告。</li>
@@ -3788,11 +3754,11 @@
 <p><code>DRY_RUN=1 just map replay ...</code> 會印出啟動、錄製、播放與報告的指令，而不執行它們。</p>
 </div>
 <h2 id="步驟-2初始姿態">步驟 2：初始姿態<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-2%E5%88%9D%E5%A7%8B%E5%A7%BF%E6%85%8B" title="Permanent link">#</a></h2>
-<p>NDT 需要一個車子位置的初步猜測。這個 recipe 給它的是地圖原點，朝向 +x。對你的建圖 bag 來說位置是正確的，因為 GLIM 地圖的原點就是錄製開始的地方。<strong>請檢查朝向</strong>：第 11 章<a href="../11-build-the-map/#%E8%BF%B4%E8%B7%AF%E6%AA%A2%E6%9F%A5">迴路檢查</a>的 <em>起始方向</em> hint 會說明車子當時朝向哪一邊。如果不是 +x，或 bag 是從別處開始的，請自行給出姿態：在地圖座標系中，以公尺為單位的 x 與 y，以及以弧度為單位的朝向。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">SEED_POSE</span><span class="o">=</span><span class="s2">"0 0 3.14"</span><span class="w"> </span>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>BAG<span class="w">       </span><span class="c1"># 朝向 -x</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">SEED_POSE</span><span class="o">=</span><span class="s2">"1.0 -0.5 0"</span><span class="w"> </span>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>BAG<span class="w">     </span><span class="c1"># 從別處開始</span>
+<p>這個 recipe 以地圖原點、朝向 +x 作為 NDT 的初始值；位置是正確的，因為 GLIM 地圖的原點就是錄製開始的地方。<strong>請檢查朝向</strong>是否與第 11 章<a href="../11-build-the-map/#%E8%BF%B4%E8%B7%AF%E6%AA%A2%E6%9F%A5">迴路檢查</a>的 <em>起始方向</em> hint 相符。如果不是 +x，或 bag 是從別處開始的，請自行給出姿態：在地圖座標系中，以公尺為單位的 x 與 y，以及以弧度為單位的朝向。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">SEED_POSE</span><span class="o">=</span><span class="s2">"0 0 3.14"</span><span class="w"> </span>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>BAG<span class="w">       </span><span class="c1"># 朝向 -x</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">SEED_POSE</span><span class="o">=</span><span class="s2">"1.0 -0.5 0"</span><span class="w"> </span>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>BAG<span class="w">     </span><span class="c1"># 從別處開始</span>
 </span></code></pre></div>
-<p>使用 <code>SEED_POSE=none</code> 時，這個 recipe 會把姿態留給你設定。請在 bag 中的車子靜止時，於 RViz 中使用 <em>2D Pose Estimate</em>：在輪速維持為零達 3 s 之前，Autoware 會拒絕初始姿態。<code>RATE=0.5</code> 會以半速播放 bag，讓你的時間加倍。</p>
+<p>使用 <code>SEED_POSE=none</code> 時，請在 bag 中的車子靜止時，於 RViz 中用 <em>2D Pose Estimate</em> 設定姿態：在輪速維持為零達 3 s 之前，Autoware 會拒絕初始姿態。<code>RATE=0.5</code> 會以半速播放，讓你的時間加倍。</p>
 <h2 id="步驟-3ndt-分數">步驟 3：NDT 分數<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-3ndt-%E5%88%86%E6%95%B8" title="Permanent link">#</a></h2>
 <p>看著掃描貼合到地圖的牆上，並跟著行駛移動。NDT 的分數 NVTL 會隨著掃描更加吻合而上升。在第二個終端機中執行：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/localization/pose_estimator/nearest_voxel_transformation_likelihood
@@ -3830,14 +3796,13 @@
 </tr>
 </tbody>
 </table>
-<p>比例偏低或距離偏大，問題可能在地圖（牆壁重影或模糊拖曳、體素太粗）、初始姿態，或某段可供匹配的特徵很少的走廊：一面又長又沒有特徵的牆，在沿著牆的方向上約束很弱。</p>
-<p><code>just map replay</code> 這個流程已經用一份室內繞圈 bag 測試過，從啟動到報告都無人操作。</p>
+<p>比例偏低或距離偏大，問題可能在地圖（牆壁重影或模糊拖曳、體素太粗）、初始姿態，或某段可供匹配的特徵很少的區段：一面又長又沒有特徵的牆，在沿著牆的方向上約束很弱。</p>
 <div class="admonition tip">
 <p class="admonition-title">兩組設定的比較</p>
-<p>bag 後面的參數會傳給啟動檔，並優先於 recipe 自己的參數，所以一份 bag 就能評比兩種設定。<code>just map replay car_b $HOME/maps/corridor BAG pose_source:=cuda_ndt</code> 會改用 CUDA 匹配器。每次執行都會寫出自己的報告。</p>
+<p>bag 後面的參數會傳給啟動檔，並覆寫 recipe 的參數，所以一份 bag 就能評比兩種設定：<code>just map replay my_car $HOME/maps/corridor BAG pose_source:=cuda_ndt</code> 會改用 CUDA 匹配器。每次執行都會寫出自己的報告。</p>
 </div>
 <h2 id="成果">成果<a class="headerlink" href="#%E6%88%90%E6%9E%9C" title="Permanent link">#</a></h2>
-<p>重播錄製資料中有一份 <code>localization.yaml</code>，說明車子在你的地圖上定位得多好；你也親眼看過堆疊在繞行迴路時維持住姿態。接下來，<a href="../13-ndt-lap/">第 13 章</a>會在車道迴路上規劃路線並行駛。</p>
+<p>一份說明車子在你的地圖上定位得多好的 <code>localization.yaml</code>。接下來，<a href="../13-ndt-lap/">第 13 章</a>會在車道迴路上規劃路線並行駛。</p>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
 <table>
 <thead>

@@ -1276,6 +1276,8 @@
       
         
       
+        
+      
     
     
     
@@ -1747,6 +1749,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1765,10 +1795,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1786,8 +1816,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1804,14 +1834,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2441,8 +2471,6 @@
       
         
       
-        
-      
     
     
     
@@ -2643,34 +2671,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3232,8 +3232,6 @@
       
         
       
-        
-      
     
     
     
@@ -3556,34 +3554,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3788,15 +3758,11 @@
 
 
 <div><h1 id="機器需求">機器需求<a class="headerlink" href="#%E6%A9%9F%E5%99%A8%E9%9C%80%E6%B1%82" title="Permanent link">#</a></h1>
-<p><strong>如果你要裝在自己的筆電或桌機上，請先讀這一頁。</strong> 它是
-<a href="../installation/recommended/">推薦安裝方式</a>的前置條件，而答案大概是「你現在用的
-那台就可以」：兩種模擬在四核心、8 GB、完全沒有 GPU 的機器上都跑得動。</p>
-<p><strong>這不是車上那台電腦。</strong> 車上跑的是接了 LiDAR、相機、GNSS 與車輛介面的
-Jetson AGX Orin，它的數字由模擬永遠不會產生的感測器流量主導。那台機器記載於
-<a href="../../platform-models/">車輛</a> →
-<a href="../hardware-assembly/">車輛組裝</a>；這一頁的內容不構成對它的限制。</p>
-<p>以下全部是實測值，在一台桌機上量的，方法寫在每張表下面。把它當成採購時的下限，
+<p>在自己的筆電或桌機上安裝前請先讀這一頁。兩種模擬在四核心、8 GB、沒有 GPU 的機器
+上都跑得動，所以你現在用的那台大概就夠了。數字是在一台桌機上實測的：請當成下限，
 而不是保證。</p>
+<p>這一頁談的不是車上的電腦，那台 Jetson AGX Orin 的負載由感測器流量主導；見
+<a href="../hardware-assembly/">車輛組裝</a>。</p>
 <h2 id="摘要">摘要<a class="headerlink" href="#%E6%91%98%E8%A6%81" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3834,24 +3800,22 @@ Jetson AGX Orin，它的數字由模擬永遠不會產生的感測器流量主�
 </tr>
 </tbody>
 </table>
-<p>最低規格的機器能跑完兩種模擬、也能建置工作空間。「從容」那一欄讓你感覺不到它在
-工作，並且留下跑 GPU 路徑與感知的餘裕。</p>
+<p>最低規格能跑兩種模擬並建置工作空間；「從容」還留下跑 GPU 路徑與感知的餘裕。</p>
 <h3 id="ubuntu-2204-需求">Ubuntu 22.04 需求<a class="headerlink" href="#ubuntu-2204-%E9%9C%80%E6%B1%82" title="Permanent link">#</a></h3>
-<p>AutoSDV 建立在 ROS 2 Humble 上，而 Humble 的目標是 Ubuntu 22.04，沒有 24.04 的
-套件。這是唯一沒有彈性的一列：不是更新的 Ubuntu、不是 Debian，也不建議一開始就用
-WSL。虛擬機在核心數與記憶體夠的情況下可以跑模擬，但拿不到 GPU。</p>
+<p>AutoSDV 建立在 ROS 2 Humble 上，而 Humble 沒有 24.04 的套件：不是更新的 Ubuntu、
+不是 Debian，也不建議一開始就用 WSL。核心數與記憶體足夠的虛擬機可以跑模擬，但沒有
+GPU。</p>
 <h2 id="磁碟">磁碟<a class="headerlink" href="#%E7%A3%81%E7%A2%9F" title="Permanent link">#</a></h2>
 <p>全部加起來約 <strong>11 GB</strong>：Autoware 4.8 GB、儲存庫約 1 GB、建置好的工作空間約 1 GB，
 再加上只有記錄重播模擬才需要的 2.8 GB rosbag。</p>
-<p>請保留 <strong>20 GB</strong> 可用空間：rosbag 的下載檔與解開後的副本會並存一段時間，而
-<code>play_log/</code> 下的執行紀錄也會累積。如果你打算自己錄製 rosbag，請準備 40 GB。</p>
-<p>地圖不需要下載：<code>data/COSS-map-planning</code> 就在儲存庫裡。唯一要下載的大檔是 rosbag，
-見<a href="../../running/datasets/">資料集與 Rosbag</a>。</p>
+<p>請保留 <strong>20 GB</strong> 可用空間，因為 rosbag 的下載檔與解開後的副本會並存一段時間，
+<code>play_log/</code> 下的紀錄也會累積；自己錄 rosbag 則準備 40 GB。地圖
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a> 就在儲存庫裡；唯一要下載的大檔是 rosbag
+（<a href="../../running/datasets/">資料集與 Rosbag</a>）。</p>
 <h2 id="gpu">GPU<a class="headerlink" href="#gpu" title="Permanent link">#</a></h2>
-<p><strong>兩種模擬都不需要 GPU。</strong> 這是最常被誤解的一點。路徑規劃模擬沒有感測器，完全
-不會碰到 GPU；記錄重播模擬加上 <code>pose_source:=ndt launch_perception:=false</code> 就只用
-CPU 執行，而且仍然跟得上錄製的速度。</p>
-<p>有 GPU 可以換到兩件事：</p>
+<p><strong>兩種模擬都不需要 GPU。</strong> 路徑規劃模擬完全不碰 GPU；記錄重播模擬加上
+<code>pose_source:=ndt launch_perception:=false</code> 只用 CPU 也跟得上錄製速度。GPU 可以換到
+兩件事：</p>
 <table>
 <thead>
 <tr>
@@ -3873,30 +3837,26 @@ CPU 執行，而且仍然跟得上錄製的速度。</p>
 </tr>
 </tbody>
 </table>
-<p>引擎建置每台機器、每個 Autoware 版本只需一次，而 <code>just build-engines</code> 讓你刻意
-先做掉它，而不是讓它發生在你第一次啟動時。在那之前，<code>launch_perception:=false</code>
-才是筆電上誠實的跑法。</p>
+<p>引擎建置每台機器、每個 Autoware 版本只需一次；<code>just build-engines</code> 讓它在第一次
+啟動前完成。在那之前，請用 <code>launch_perception:=false</code>。</p>
 <h3 id="很新的-gpu">很新的 GPU<a class="headerlink" href="#%E5%BE%88%E6%96%B0%E7%9A%84-gpu" title="Permanent link">#</a></h3>
-<p><code>cuda_ndt</code> 在執行期才編譯 kernel，所以 CUDA 工具鏈必須認得你顯示卡的架構。比
-工具鏈新的顯示卡，失敗方式跟沒有 GPU 一模一樣，只是更吵也更晚：啟動器回報每個
-節點都就緒，然後什麼都不發佈。Blackwell（RTX 50 系列，sm_120）需要 <strong>CUDA
-12.8</strong> 或更新。</p>
+<p><code>cuda_ndt</code> 在執行期才編譯 kernel，所以 CUDA 工具鏈必須認得你顯示卡的架構。顯示卡
+比工具鏈新時，啟動器回報每個節點都就緒，然後什麼都不發佈。Blackwell（RTX 50 系列，
+sm_120）需要 <strong>CUDA 12.8</strong> 或更新。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>scripts/check-cuda-arch.sh<span class="w">     </span><span class="c1"># 也包含在 `just demo check` 裡</span>
 </span></code></pre></div>
-<p>它會比對你的 GPU 與選定的工具鏈，不合時會列出機器上已安裝且可用的工具鏈。建置前
-把 <code>CUDA_HOME</code> 設為要使用的工具鏈資料夾即可選用。</p>
+<p>GPU 與選定的工具鏈不合時，它會列出已安裝且可用的工具鏈；建置前把 <code>CUDA_HOME</code> 設為
+其中之一。</p>
 <h3 id="rviz-所需的-opengl">RViz 所需的 OpenGL<a class="headerlink" href="#rviz-%E6%89%80%E9%9C%80%E7%9A%84-opengl" title="Permanent link">#</a></h3>
-<p>RViz 是唯一需要真正圖形堆疊的部分。在只有軟體算繪的 VNC 上，它大約每秒一張
-畫面：足以確認畫面上有東西，但完全不適合看車輛行駛。請用本機顯示器，或啟用
-GPU 加速的 VNC。</p>
+<p>RViz 需要真正的圖形堆疊：在只有軟體算繪的 VNC 上，它大約每秒一張畫面。請用本機
+顯示器，或啟用 GPU 加速的 VNC。</p>
 <h2 id="機器檢查">機器檢查<a class="headerlink" href="#%E6%A9%9F%E5%99%A8%E6%AA%A2%E6%9F%A5" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check
 </span></code></pre></div>
 <p>它會回報 rosbag、地圖、建置結果、<code>play_launch</code>、CUDA 工具鏈與你的 GPU 是否相容，
-以及有沒有可用的顯示器。它報缺的每一項，都能在它指向的頁面找到解法。</p>
-<hr>
-<p>這一頁背後的實測數字（各工作負載的記憶體與 CPU、建置尖峰與如何限制它、磁碟的
-逐項明細）放在儲存庫裡的 <code>docs/reports/host-resource-measurements.md</code>。</p></div>
+以及有沒有可用的顯示器，每個缺項都附上能解決它的頁面。這一頁背後的實測數字，包括
+建置的記憶體尖峰與如何限制它，放在
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/reports/host-resource-measurements.md"><code>docs/reports/host-resource-measurements.md</code></a>。</p></div>
 
 
 

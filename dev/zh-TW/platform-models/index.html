@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2251,17 +2281,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2399,8 +2418,6 @@
   
     
     
-      
-        
       
         
       
@@ -2619,34 +2636,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3217,8 +3206,6 @@
       
         
       
-        
-      
     
     
     
@@ -3541,34 +3528,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3640,17 +3599,6 @@
     <span class="md-ellipsis">
       
         聯網型
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
       
     </span>
   </a>
@@ -3765,7 +3713,7 @@
 
 
 <div><h1 id="車輛組裝變體">車輛組裝變體<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E7%B5%84%E8%A3%9D%E8%AE%8A%E9%AB%94" title="Permanent link">#</a></h1>
-<p>四種組裝共用相同的底盤、電腦、相機與動力系統。它們的差別在於 LiDAR 與 5G 路由器。</p>
+<p>四種組裝共用底盤、電腦、相機與動力系統，差別在於 LiDAR 與 5G 路由器。</p>
 <table>
 <thead>
 <tr>
@@ -3819,13 +3767,6 @@
 <td>是，但視野較窄</td>
 <td>是，但視野較窄</td>
 </tr>
-<tr>
-<td><strong>電池續航力</strong></td>
-<td>40 分鐘</td>
-<td>40 分鐘</td>
-<td>40 分鐘</td>
-<td>40 分鐘</td>
-</tr>
 </tbody>
 </table>
 <table align="center" border="0" style="margin: 2em 0;">
@@ -3859,38 +3800,33 @@
   </tr>
 </tbody></table>
 
-<p>零件列在<a href="../reference/hardware/core-components/">核心組件</a>。視野、範圍與驅動程式支援在<a href="../reference/hardware/sensor-capability-matrix/">感測器能力對照表</a>。</p>
+<p>每種組裝充一次電約可行駛 40 分鐘。零件：<a href="../reference/hardware/core-components/">核心組件</a>；組裝：<a href="../getting-started/hardware-assembly/">車輛組裝</a>。視野、範圍與驅動程式支援：<a href="../reference/hardware/sensor-capability-matrix/">感測器能力對照表</a>。</p>
 <h2 id="基礎型">基礎型<a class="headerlink" href="#%E5%9F%BA%E7%A4%8E%E5%9E%8B" title="Permanent link">#</a></h2>
 <figure style="width: 50%; text-align: center; margin: auto;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicle_side_1.png" data-desc-position="bottom"><img src="../../figures/vehicle_side_1.png" alt="基礎型"></a>
     <figcaption>不含 LiDAR 的基礎車輛</figcaption>
 </figure>
 
-<p>具備電腦、相機與動力系統的車輛，可直接加上你自己的感測器。隨附的<a href="../guides/localization-methods/">定位方法</a>全都需要 LiDAR，所以在你加上 LiDAR 之前，這種組裝無法定位。要連接你自己的感測器，參閱<a href="../guides/sensor-integration/adding-sensor/">新增感測器</a>。</p>
+<p>電腦、相機與動力系統，可加上你自己的感測器。每一種隨附的<a href="../guides/localization-methods/">定位方法</a>都需要 LiDAR，所以加上之前這種組裝無法定位；參閱<a href="../guides/sensor-integration/adding-sensor/">新增感測器</a>。</p>
 <h2 id="360-lidar-型">360° LiDAR 型<a class="headerlink" href="#360-lidar-%E5%9E%8B" title="Permanent link">#</a></h2>
-<p>頂部安裝座上裝有旋轉式 Velodyne。它能看見車子四周，適合建圖與 NDT 定位。</p>
+<p>頂部安裝座上的旋轉式 Velodyne 能看見車子四周，適合建圖與 NDT 定位。</p>
 <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/side.webp" data-desc-position="bottom"><img alt="car A，側面" src="../../figures/vehicles/car-a/side.webp"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/front-three-quarter.webp" data-desc-position="bottom"><img alt="car A，前方斜側" src="../../figures/vehicles/car-a/front-three-quarter.webp"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/rear-three-quarter.webp" data-desc-position="bottom"><img alt="car A，後方斜側" src="../../figures/vehicles/car-a/rear-three-quarter.webp"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/front.webp" data-desc-position="bottom"><img alt="car A，正面" src="../../figures/vehicles/car-a/front.webp"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/rear.webp" data-desc-position="bottom"><img alt="car A，背面" src="../../figures/vehicles/car-a/rear.webp"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/top.webp" data-desc-position="bottom"><img alt="car A，俯視" src="../../figures/vehicles/car-a/top.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/side.webp" data-desc-position="bottom"><img alt="360° LiDAR 型，側面" src="../../figures/vehicles/car-a/side.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/front-three-quarter.webp" data-desc-position="bottom"><img alt="360° LiDAR 型，前方斜側" src="../../figures/vehicles/car-a/front-three-quarter.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/rear-three-quarter.webp" data-desc-position="bottom"><img alt="360° LiDAR 型，後方斜側" src="../../figures/vehicles/car-a/rear-three-quarter.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/front.webp" data-desc-position="bottom"><img alt="360° LiDAR 型，正面" src="../../figures/vehicles/car-a/front.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/rear.webp" data-desc-position="bottom"><img alt="360° LiDAR 型，背面" src="../../figures/vehicles/car-a/rear.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/vehicles/car-a/top.webp" data-desc-position="bottom"><img alt="360° LiDAR 型，俯視" src="../../figures/vehicles/car-a/top.webp"></a></p>
 </div>
-<p><em>頂部安裝架上裝有 Velodyne VLP-16 的車，前方是 ZED X Mini，LiDAR 下方是 Jetson AGX Orin（實例 <code>car_a</code>）。點選照片可放大。</em></p>
+<p><em>一台 VLP-16 車：頂部安裝架上的 Velodyne VLP-16（Hi-Res）、前方的 ZED X Mini、LiDAR 下方的 Jetson AGX Orin。</em></p>
 <h2 id="固態型">固態型<a class="headerlink" href="#%E5%9B%BA%E6%85%8B%E5%9E%8B" title="Permanent link">#</a></h2>
-<p>前方安裝座上裝有 Seyond Robin-W（實例 <code>car_b</code> 與 <code>car_c</code>）。它沒有活動零件，點密度高，但只能看見前方 120°。NDT 定位可以運作，而在室內需要比預設更密的輸入；參閱<a href="../tutorial/13-ndt-lap/">路線規劃與自動駕駛</a>。</p>
+<p>前方安裝座上的 Seyond Robin-W：沒有活動零件、點密度高，但只能看見前方 120°。NDT 定位可以運作；在室內需要比預設更密的輸入，參閱<a href="../tutorial/13-ndt-lap/">路線規劃與自動駕駛</a>。</p>
 <h2 id="聯網型">聯網型<a class="headerlink" href="#%E8%81%AF%E7%B6%B2%E5%9E%8B" title="Permanent link">#</a></h2>
-<p>固態型組裝，並在頂部安裝座加上 5G 路由器，用於遠端連線到車輛。路由器佔用了頂部 LiDAR 的位置。</p>
+<p>固態型組裝在頂部安裝座加上 5G 路由器（取代頂部 LiDAR），用於遠端連線到車輛。</p>
 <ul>
-<li>這種組裝重 11.3 kg，比沒有 5G 套件時重 33%。</li>
-<li>它需要 5G/LTE 數據方案或私有 5G 網路。參閱 <a href="../reference/networking/5g-deployment/">5G/LTE 部署</a>。</li>
+<li>重 11.3 kg，比沒有 5G 套件時重 33%。</li>
+<li>需要 5G/LTE 數據方案或私有 5G 網路；參閱 <a href="../reference/networking/5g-deployment/">5G/LTE 部署</a>。</li>
 <li>頁面上方的照片顯示它搭載 Blickfeld Cube1，該型號已停產。</li>
-</ul>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../getting-started/hardware-assembly/">車輛組裝</a>：組裝說明</li>
-<li><a href="../getting-started/installation/overview/">軟體安裝</a>：軟體設定</li>
 </ul></div>
 
 

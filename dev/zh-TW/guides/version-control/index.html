@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3500,34 +3498,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3676,35 +3646,29 @@
 
 
 <div><h1 id="版本控制">版本控制<a class="headerlink" href="#%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6" title="Permanent link">#</a></h1>
-<p>本專案採用<strong>超專案</strong>方法來管理大量的 Git 儲存庫。AutoSDV 儲存庫本身，也就是所謂的超專案，將子專案儲存為 <em>Git 子模組</em>，但不儲存其實際資料。您可以從<a href="https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects">此處</a>的教學了解超專案的概念。</p>
-<p>Git 子模組的運作方式如同母儲存庫中的超連結。母儲存庫將子模組的資訊儲存在 <code>.gitmodules</code> 檔案中。您可以列出它們：</p>
+<p>AutoSDV 儲存庫是一個<strong>超專案</strong>：它把子專案儲存為 <em>Git 子模組</em>，在 <code>.gitmodules</code> 中記錄各自的 URL 與一個提交雜湊值，但不儲存其檔案（<a href="https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects">教學</a>）。官方 Autoware 採用不同的策略，請勿混淆。</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>status
 </span></code></pre></div>
-<blockquote>
-<p><strong>注意</strong></p>
-<p>官方 Autoware 採用與我們不同的版本控制策略。請勿混淆。</p>
-</blockquote>
 <h2 id="含子模組的複製">含子模組的複製<a class="headerlink" href="#%E5%90%AB%E5%AD%90%E6%A8%A1%E7%B5%84%E7%9A%84%E8%A4%87%E8%A3%BD" title="Permanent link">#</a></h2>
-<p>下載包含子模組的儲存庫時，務必加上 <code>--recursive</code> 選項。</p>
+<p>以 <code>--recursive</code> 複製：</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/NEWSLabNTU/AutoSDV.git
 </span></code></pre></div>
-<p>如果您忘記加上此選項，子模組目錄將會是空的。您可以在之後取得子模組內容。</p>
+<p>少了它，子模組目錄會是空的；之後可以這樣補上：</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>AutoSDV/
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
 </span></code></pre></div>
 <h2 id="子模組檢視">子模組檢視<a class="headerlink" href="#%E5%AD%90%E6%A8%A1%E7%B5%84%E6%AA%A2%E8%A6%96" title="Permanent link">#</a></h2>
-<p>讓我們以 <code>src/sensor_kit/autosdv_sensor_kit_launch</code> 子模組為例進行檢查。開啟 <code>.gitmodules</code>，您可以看到下方的區段。它告訴我們子模組的目錄位置以及上游 URL。</p>
+<p>每個子模組在 <code>.gitmodules</code> 中都有一個區段，記載其路徑與上游 URL，例如 <a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764"><code>src/sensor_kit/autosdv_sensor_kit_launch</code></a>：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[submodule "src/sensor_kit/autosdv_sensor_kit_launch"]
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>        path = src/sensor_kit/autosdv_sensor_kit_launch
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        url = https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch.git
 </span></code></pre></div>
-<p>從母儲存庫的角度來看，路徑 <code>src/sensor_kit/autosdv_sensor_kit_launch</code> 被視為一個連結檔案。它儲存被追蹤的 Git 儲存庫的提交雜湊值。您可以使用以下指令顯示提交雜湊值。如果提交雜湊值改變，我們會經歷一般的 git add 與 commit 流程來儲存它。</p>
+<p>對超專案而言，該路徑是一個儲存提交雜湊值的連結。雜湊值改變時，以一般的 <code>git add</code> 與 <code>git commit</code> 儲存它。</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>git<span class="w"> </span>submodule<span class="w"> </span>status<span class="w"> </span>src/sensor_kit/autosdv_sensor_kit_launch
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w"> </span>a1b2c3d4e5f6...<span class="w"> </span>src/sensor_kit/autosdv_sensor_kit_launch<span class="w"> </span><span class="o">(</span>heads/main<span class="o">)</span>
 </span></code></pre></div>
 <h2 id="子模組提交">子模組提交<a class="headerlink" href="#%E5%AD%90%E6%A8%A1%E7%B5%84%E6%8F%90%E4%BA%A4" title="Permanent link">#</a></h2>
-<p>要儲存子模組內的變更，您必須以兩步驟的方式在子模組儲存庫和母儲存庫中提交變更。</p>
-<p>讓我們以 <code>src/sensor_kit/autosdv_sensor_kit_launch</code> 子模組為例。</p>
+<p>子模組內的變更要提交兩次，並依此順序推送：</p>
 <table>
 <thead>
 <tr>
@@ -3723,7 +3687,7 @@
 </tr>
 </tbody>
 </table>
-<p>完整流程如下。</p>
+<p>先推送子模組：只存在於你本機檢出中的 pin 雜湊值，別人無法解析，他們的 <code>git submodule update</code> 會失敗，CI 也會跟著失敗。</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 進入子模組，並切換到要工作的分支。</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">cd</span><span class="w"> </span>src/sensor_kit/autosdv_sensor_kit_launch
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>git<span class="w"> </span>checkout<span class="w"> </span>main

@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2381,8 +2411,6 @@
       
         
       
-        
-      
     
     
     
@@ -2586,34 +2614,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3184,8 +3184,6 @@
       
         
       
-        
-      
     
     
     
@@ -3508,34 +3506,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3699,10 +3669,9 @@
 
 
 <div><h1 id="5glte-deployment">5G/LTE Deployment<a class="headerlink" href="#5glte-deployment" title="Permanent link">#</a></h1>
-<p>How to give the vehicle a private 5G connection outdoors, with the Ataya Harmony system as
-the example. The parts are listed in
-<a href="../../hardware/core-components/#5glte-communication">Core Components</a>, and the router's
-wiring is in <a href="../../hardware/wiring-diagrams/#5g-router-connections">Wiring Diagrams</a>.</p>
+<p>A private outdoor 5G connection for the vehicle, with the Ataya Harmony system as the
+example. Parts: <a href="../../hardware/core-components/#5glte-communication">Core Components</a>;
+router wiring: <a href="../../hardware/wiring-diagrams/#5g-router-connections">Wiring Diagrams</a>.</p>
 <h2 id="outdoor-setup-example">Outdoor Setup Example<a class="headerlink" href="#outdoor-setup-example" title="Permanent link">#</a></h2>
 <figure style="width: 80%; text-align: center; margin: auto;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/5G_setup_example.webp" data-desc-position="bottom"><img src="../../../figures/5G_setup_example.webp" alt="5G core network and antenna setup example"></a>
@@ -3714,13 +3683,12 @@ wiring is in <a href="../../hardware/wiring-diagrams/#5g-router-connections">Wir
     <figcaption>Figure 2. The 5G gateway on top of the vehicle.</figcaption>
 </figure>
 
-<p>The signal reaches up to 600 meters. Within that area, latency and bandwidth stay more stable
-than with Wi-Fi.</p>
+<p>The signal reaches up to 600 meters, with steadier latency and bandwidth than Wi-Fi.</p>
 <ul>
-<li><strong>Mount the gateway outside the vehicle body.</strong> Reception inside is poor.</li>
-<li><strong>Keep the driving area inside the antenna's coverage.</strong> Base station antennas are usually
+<li><strong>Mount the gateway outside the vehicle body</strong>; reception inside is poor.</li>
+<li><strong>Keep the driving area inside the antenna's coverage</strong>; base station antennas are usually
   directional.</li>
-<li><strong>Check for buildings near the base station.</strong> They affect the range.</li>
+<li><strong>Check for buildings near the base station</strong>; they affect the range.</li>
 </ul>
 <h2 id="network-architecture">Network Architecture<a class="headerlink" href="#network-architecture" title="Permanent link">#</a></h2>
 <figure style="width: 100%; text-align: center; margin: auto;">

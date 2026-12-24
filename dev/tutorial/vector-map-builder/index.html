@@ -8,7 +8,7 @@
         <link rel="canonical" href="https://NEWSLabNTU.github.io/AutoSDV-book/dev/tutorial/vector-map-builder/">
       
       
-        <link rel="prev" href="../15-aruco-waypoint-pursuit/">
+        <link rel="prev" href="../16-aruco-waypoint-pursuit/">
       
       
         <link rel="next" href="../../running/on-the-vehicle/">
@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1608,6 +1610,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1629,10 +1659,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1650,8 +1680,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1668,14 +1698,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2440,8 +2470,6 @@
       
         
       
-        
-      
     
     
     
@@ -2642,34 +2670,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3231,8 +3231,6 @@
       
         
       
-        
-      
     
     
     
@@ -3555,34 +3553,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3787,10 +3757,9 @@
 
 <div><h1 id="vector-map-builder-reference">Vector Map Builder Reference<a class="headerlink" href="#vector-map-builder-reference" title="Permanent link">#</a></h1>
 <p><a href="https://tools.tier4.jp/vector_map_builder_ll2/">Vector Map Builder</a> is TIER IV's
-browser-based editor for lanelet2 maps. It runs in the browser (no install) and asks
-you to sign in with a free TIER IV account. This page shows the operations
-<a href="../11-build-the-map/">Tutorial 11</a> needs to draw a closed loop on a point-cloud map, on the example
-corridor map.</p>
+browser-based lanelet2 editor; it needs no install, only a free TIER IV account. This
+page shows the operations <a href="../11-build-the-map/">Tutorial 11</a> needs to draw a closed loop
+on a point-cloud map.</p>
 <h2 id="window-layout">Window Layout<a class="headerlink" href="#window-layout" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab3/window_overview.webp" data-desc-position="bottom"><img alt="Vector Map Builder with a point cloud loaded" src="../../figures/labs/lab3/window_overview.webp"></a></p>
 <table>
@@ -3867,8 +3836,8 @@ another projector stores latitude and longitude, and Autoware does not place it
 on your point cloud.</p>
 </div>
 <h2 id="straight-lanelets">Straight Lanelets<a class="headerlink" href="#straight-lanelets" title="Permanent link">#</a></h2>
-<p>A lanelet has a left and a right boundary (two linestrings) and a direction, start to
-end. Draw one straight lanelet along each side of the loop; leave the corners empty.</p>
+<p>A lanelet has a left and a right boundary and a direction. Draw one straight lanelet
+along each side of the loop; leave the corners empty.</p>
 <ol>
 <li>On <strong>Lanelet2Maps</strong>, switch on <strong>Lanelet</strong>.</li>
 <li>Click where the straight starts, then where it ends, on the car's line, in the
@@ -3891,9 +3860,8 @@ along every lanelet. Fix a wrong one with <em>Reverse Direction</em>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab3/direction_after_deck.webp" data-desc-position="bottom"><img alt="After Reverse Direction" src="../../figures/labs/lab3/direction_after_deck.webp"></a></p>
 </div>
 <p><strong>Split at the start mark.</strong> Switch on <strong>SplitLanelet</strong> and click the straight through
-the start mark <strong>0.5 m behind the origin</strong>, measured with <em>Measure distance</em>. The
-second half becomes the first's successor; this is the start boundary that lets one
-goal drive a whole lap.</p>
+the start mark <strong>0.5 m behind the origin</strong> (use <em>Measure distance</em>). This is the start
+boundary that lets one goal drive a whole lap.</p>
 <h2 id="corners-add-joint-lanelet">Corners: Add Joint Lanelet<a class="headerlink" href="#corners-add-joint-lanelet" title="Permanent link">#</a></h2>
 <ol>
 <li>Select the straight leading into the corner, then <strong>Shift + click</strong> the one leaving
@@ -3914,8 +3882,8 @@ corner, delete it (bin icon in <em>Edit</em>), adjust the straights, add it agai
 <li><strong>Speed limit</strong>: for every lanelet, corners included, enter km/h in <em>Edit</em>'s
   <strong>speed limit</strong>, at most 10. A corner may carry less than a straight.
   <code>just map lanelet-speed</code> can change the limits after the export.</li>
-<li><strong>Problem</strong>: the count should be 0 before exporting; each problem names its object.
-  <code>just map check-lanelet</code>, not this tab, has the final word.</li>
+<li><strong>Problem</strong>: the count should be 0 before exporting; <code>just map check-lanelet</code> has the
+  final word.</li>
 <li><strong>File → Export Lanelet2Maps</strong> saves <code>lanelet2_maps.osm</code> to the browser's downloads.
   Save it as <code>lanelet2_map.osm</code> (note: no <code>s</code>) in the map folder. On a shared desktop, a repeat
   download is named <code>lanelet2_maps (1).osm</code>; move the newest:<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mv<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ls<span class="w"> </span>-t<span class="w"> </span>~/Downloads/lanelet2_maps*.osm<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="nv">$HOME</span>/maps/corridor/lanelet2_map.osm
@@ -3928,8 +3896,7 @@ corner, delete it (bin icon in <em>Edit</em>), adjust the straights, add it agai
 <code>lanelet2_map.osm</code> (<em>File → Import Lanelet2 map</em>) instead of drawing again.</p>
 <h2 id="distance-measurement">Distance Measurement<a class="headerlink" href="#distance-measurement" title="Permanent link">#</a></h2>
 <p><em>Measure distance</em> (<em>Action</em>): click the two ends; the result appears by the ruler icon
-in the bottom bar; click the button again to leave. Use it for lane width, a corner's
-gap, clearance from walls, and the distance from the origin to the start boundary.</p>
+in the bottom bar; click the button again to leave.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab3/measure_readout_deck.webp" data-desc-position="bottom"><img alt="A distance readout" src="../../figures/labs/lab3/measure_readout_deck.webp" width="360"></a></p></div>
 
 
@@ -3966,7 +3933,7 @@ gap, clearance from walls, and the distance from the origin to the start boundar
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../15-aruco-waypoint-pursuit/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 15. ArUco Localization and Waypoint Pursuit">
+          <a href="../16-aruco-waypoint-pursuit/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 16. ArUco Localization and Waypoint Pursuit">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -3976,7 +3943,7 @@ gap, clearance from walls, and the distance from the origin to the start boundar
                 Previous
               </span>
               <div class="md-ellipsis">
-                15. ArUco Localization and Waypoint Pursuit
+                16. ArUco Localization and Waypoint Pursuit
               </div>
             </div>
           </a>

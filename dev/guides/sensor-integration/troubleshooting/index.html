@@ -8,7 +8,7 @@
         <link rel="canonical" href="https://NEWSLabNTU.github.io/AutoSDV-book/dev/guides/sensor-integration/troubleshooting/">
       
       
-        <link rel="prev" href="../../cuda-pipeline/">
+        <link rel="prev" href="../../../reference/hardware/sensor-capability-matrix/">
       
       
         <link rel="next" href="../../localization-methods/">
@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2517,34 +2545,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3228,8 +3228,6 @@
       
         
       
-        
-      
     
     
     
@@ -3552,34 +3550,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3787,11 +3757,10 @@
 
 
 <div><h1 id="sensor-troubleshooting">Sensor Troubleshooting<a class="headerlink" href="#sensor-troubleshooting" title="Permanent link">#</a></h1>
-<p>Symptoms, causes and fixes, by sensor. The checks of topic, rate, frame and transform are
-in <a href="../../../tutorial/08-bring-up-sensors/">Sensor Bring-up</a>, and the inspection commands in
-<a href="../../../concepts/inspecting/">Runtime Inspection</a>.</p>
-<p>A node's log is in <code>play_log/latest/node/&lt;node_name&gt;/</code> (<code>out</code> and <code>err</code>), and in the web UI
-on port 8081.</p>
+<p>Symptoms, causes and fixes, by sensor. Topic, rate, frame and transform checks:
+<a href="../../../tutorial/08-bring-up-sensors/">Sensor Bring-up</a>; inspection commands:
+<a href="../../../concepts/inspecting/">Runtime Inspection</a>. Node logs are in
+<code>play_log/latest/node/&lt;node_name&gt;/</code> (<code>out</code>, <code>err</code>) and the web UI on port 8081.</p>
 <h2 id="any-sensor">Any Sensor<a class="headerlink" href="#any-sensor" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3834,7 +3803,7 @@ on port 8081.</p>
 </tr>
 </tbody>
 </table>
-<p>On a Jetson, use <code>tegrastats</code> or <code>scripts/profiling/jetson_gpu_sampler.py</code> for the GPU load;
+<p>On a Jetson, read the GPU load with <code>tegrastats</code> or <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/profiling/jetson_gpu_sampler.py"><code>scripts/profiling/jetson_gpu_sampler.py</code></a>;
 <code>nvidia-smi</code> does not report it.</p>
 <h2 id="lidar">LiDAR<a class="headerlink" href="#lidar" title="Permanent link">#</a></h2>
 <table>
@@ -3883,8 +3852,8 @@ on port 8081.</p>
 </tr>
 </tbody>
 </table>
-<p>The first launch with perception compiles TensorRT models for 10-30 minutes. That repeats
-on every launch if the model directory is not writable; see
+<p>The first launch with perception compiles TensorRT models for 10-30 minutes, and again on
+every launch if the model directory is not writable; see
 <a href="../../../reference/commands/#tensorrt-engines">TensorRT Engines</a>.</p>
 <h2 id="camera">Camera<a class="headerlink" href="#camera" title="Permanent link">#</a></h2>
 <table>
@@ -3933,7 +3902,7 @@ on every launch if the model directory is not writable; see
 </tr>
 </tbody>
 </table>
-<p>The daemon's log is <code>journalctl -u zed_x_daemon</code>.</p>
+<p>Daemon log: <code>journalctl -u zed_x_daemon</code>.</p>
 <h2 id="imu">IMU<a class="headerlink" href="#imu" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4009,9 +3978,9 @@ on every launch if the model directory is not writable; see
 </tbody>
 </table>
 <h2 id="problem-reports">Problem Reports<a class="headerlink" href="#problem-reports" title="Permanent link">#</a></h2>
-<p>Search the <a href="https://github.com/NEWSLabNTU/AutoSDV/issues">AutoSDV issues</a> first. In a new
-one, give the car and its sensors, the full launch command, the output of
-<code>ros2 topic list</code>, and the <code>play_log/latest/</code> logs of the nodes concerned.</p></div>
+<p>Search the <a href="https://github.com/NEWSLabNTU/AutoSDV/issues">AutoSDV issues</a> first. A new one
+gives the car and sensors, the full launch command, <code>ros2 topic list</code> output and the
+concerned nodes' <code>play_log/latest/</code> logs.</p></div>
 
 
 
@@ -4047,7 +4016,7 @@ one, give the car and its sensors, the full launch command, the output of
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../../cuda-pipeline/" class="md-footer__link md-footer__link--prev" aria-label="Previous: CUDA Point Cloud Pipeline">
+          <a href="../../../reference/hardware/sensor-capability-matrix/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Sensor Capability Matrix">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -4057,7 +4026,7 @@ one, give the car and its sensors, the full launch command, the output of
                 Previous
               </span>
               <div class="md-ellipsis">
-                CUDA Point Cloud Pipeline
+                Sensor Capability Matrix
               </div>
             </div>
           </a>

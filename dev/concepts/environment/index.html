@@ -1239,6 +1239,8 @@
       
         
       
+        
+      
     
     
     
@@ -1710,6 +1712,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1728,10 +1758,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1749,8 +1779,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1767,14 +1797,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2404,8 +2434,6 @@
       
         
       
-        
-      
     
     
     
@@ -2606,34 +2634,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3195,8 +3195,6 @@
       
         
       
-        
-      
     
     
     
@@ -3519,34 +3517,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3717,9 +3687,8 @@
 
 
 <div><h1 id="environment-setup">Environment Setup<a class="headerlink" href="#environment-setup" title="Permanent link">#</a></h1>
-<p>A terminal can run AutoSDV only once it knows where three things are installed: ROS 2,
-Autoware, and your AutoSDV workspace. Each comes with a setup file, and each is
-stacked on the one below.</p>
+<p>A terminal runs AutoSDV only once it has sourced three setup files, each stacked on
+the one below.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/env-stack.webp" data-desc-position="bottom"><img alt="The three setup files, and .envrc loading them" src="../../figures/diagrams/env-stack.webp"></a></p>
 <table>
 <thead>
@@ -3738,7 +3707,7 @@ stacked on the one below.</p>
 <tr>
 <td>Autoware 1.5.0</td>
 <td><code>/opt/autoware/1.5.0/setup.bash</code></td>
-<td>Autoware's packages, installed prebuilt as Debian packages (there is no Autoware source to compile)</td>
+<td>Autoware's packages, prebuilt Debian packages</td>
 </tr>
 <tr>
 <td>AutoSDV</td>
@@ -3748,16 +3717,15 @@ stacked on the one below.</p>
 </tbody>
 </table>
 <h2 id="manual-sourcing">Manual Sourcing<a class="headerlink" href="#manual-sourcing" title="Permanent link">#</a></h2>
-<p>The usual ROS 2 habit is to source the setup files yourself, in every new terminal:</p>
+<p>The usual ROS 2 habit, in every new terminal:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">source</span><span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w">    </span><span class="c1"># also sources ROS 2 underneath</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">source</span><span class="w"> </span>~/AutoSDV/install/setup.bash<span class="w">      </span><span class="c1"># after `just build`</span>
 </span></code></pre></div>
-<p>It works, but it is easy to forget in one terminal out of five, and a terminal that
-missed a step does not always fail loudly (see <a href="#middleware-consistency">below</a>).</p>
+<p>It is easy to forget in one terminal out of five, and that terminal does not always
+fail loudly (see <a href="#middleware-consistency">below</a>).</p>
 <h2 id="direnv">direnv<a class="headerlink" href="#direnv" title="Permanent link">#</a></h2>
-<p>AutoSDV ships a <code>.envrc</code> file at the root of the repository.
-<a href="https://direnv.net/">direnv</a> loads it automatically whenever you <code>cd</code> into the
-folder, and unloads it when you leave. Set it up once:</p>
+<p><a href="https://direnv.net/">direnv</a> loads the repository's <code>.envrc</code> whenever you <code>cd</code> into
+the folder, and unloads it when you leave. Set it up once:</p>
 <ol>
 <li>
 <p><strong>Install direnv.</strong></p>
@@ -3781,29 +3749,27 @@ folder, and unloads it when you leave. Set it up once:</p>
 </span></code></pre></div>
 </li>
 </ol>
-<p>From then on, entering <code>~/AutoSDV</code> in any terminal loads the three layers, and also:</p>
+<p>From then on, entering <code>~/AutoSDV</code> loads the three layers, and also:</p>
 <ul>
 <li><strong>the middleware</strong>: <code>RMW_IMPLEMENTATION</code> is set to CycloneDDS, with the
-  repository's <code>cyclonedds.xml</code>, which keeps ROS 2 traffic on this computer;</li>
+  repository's <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/cyclonedds.xml"><code>cyclonedds.xml</code></a>, which keeps ROS 2 traffic on this computer;</li>
 <li><strong>the CUDA toolkit</strong> on <code>PATH</code>, for the GPU packages.</li>
 </ul>
-<p>After the first <code>just build</code>, direnv notices the new <code>install/setup.bash</code> and
-reloads by itself. <code>just</code> recipes source the same layers on their own, so they work
-from any terminal in the folder.</p>
+<p>direnv reloads by itself after the first <code>just build</code>. <code>just</code> recipes source the
+same layers on their own.</p>
 <div class="admonition tip">
 <p class="admonition-title">Without direnv</p>
-<p><code>source .envrc</code> in the repository root does the same job by hand; it prints a
-warning about the <code>PATH_add</code> and <code>watch_file</code> lines, which only direnv
-understands. Do it in every terminal.</p>
+<p>Run <code>source .envrc</code> in the repository root, in every terminal; ignore its
+warning about <code>PATH_add</code> and <code>watch_file</code>, which only direnv understands.</p>
 </div>
 <h2 id="middleware-consistency">Middleware Consistency<a class="headerlink" href="#middleware-consistency" title="Permanent link">#</a></h2>
-<p>ROS 2 programs find each other only if they use the <strong>same middleware</strong>. A terminal
-that skipped <code>.envrc</code> may fall back to ROS 2's default middleware and then sees
-nothing of the running stack: <code>ros2 topic list</code> is empty or partial, <code>ros2 bag record</code>
-writes empty bags, and nothing reports an error. When two terminals disagree, check:</p>
+<p>ROS 2 programs find each other only through the <strong>same middleware</strong>. A terminal that
+skipped <code>.envrc</code> may fall back to the default and silently see nothing of the running
+stack: <code>ros2 topic list</code> is empty or partial, <code>ros2 bag record</code> writes empty bags.
+When two terminals disagree, check:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$RMW_IMPLEMENTATION</span><span class="w">      </span><span class="c1"># rmw_cyclonedds_cpp in every terminal</span>
 </span></code></pre></div>
-<p>To choose another middleware, choose it for the folder, so every terminal follows:</p>
+<p>To change middleware, change it for the folder so every terminal follows:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_zenoh_cpp<span class="w"> </span>direnv<span class="w"> </span>reload
 </span></code></pre></div>
 <h2 id="missing-layers">Missing Layers<a class="headerlink" href="#missing-layers" title="Permanent link">#</a></h2>
@@ -3846,11 +3812,10 @@ writes empty bags, and nothing reports an error. When two terminals disagree, ch
 <h2 id="further-reading">Further Reading<a class="headerlink" href="#further-reading" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="../../getting-started/installation/manual-environment/">Manual Environment Setup</a>:
-  installing the layers by hand, other middlewares, overlays.</li>
-<li><a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html">ROS 2: Configuring the environment</a>
-  and <a href="https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html">Using colcon</a>:
-  what a setup file and an overlay are in general.</li>
-<li>Next: <a href="../launch-files/">Launch Files</a>, how one command starts the whole stack.</li>
+  the layers by hand, other middlewares.</li>
+<li>ROS 2: <a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html">Configuring the environment</a>
+  and <a href="https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html">Using colcon</a>.</li>
+<li>Next: <a href="../launch-files/">Launch Files</a>.</li>
 </ul></div>
 
 

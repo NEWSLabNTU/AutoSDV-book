@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3079,17 +3079,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3206,8 +3195,6 @@
   
     
     
-      
-        
       
         
       
@@ -3541,34 +3528,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3640,17 +3599,6 @@
     <span class="md-ellipsis">
       
         輪速感測器
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
       
     </span>
   </a>
@@ -3765,7 +3713,7 @@
 
 
 <div><h1 id="硬體細節">硬體細節<a class="headerlink" href="#%E7%A1%AC%E9%AB%94%E7%B4%B0%E7%AF%80" title="Permanent link">#</a></h1>
-<p>致動器與輪速感測器的電氣與 PWM 特性。零件列在<a href="../../../reference/hardware/core-components/">核心組件</a>，連接方式在<a href="../../../reference/hardware/wiring-diagrams/">配線圖</a>，安裝步驟在<a href="../../../getting-started/hardware-assembly/">車輛組裝</a>。</p>
+<p>致動器與輪速感測器的電氣與 PWM 特性。零件：<a href="../../../reference/hardware/core-components/">核心組件</a>；連接：<a href="../../../reference/hardware/wiring-diagrams/">配線圖</a>；安裝：<a href="../../../getting-started/hardware-assembly/">車輛組裝</a>。</p>
 <h2 id="pca9685-pwm-驅動器">PCA9685 PWM 驅動器<a class="headerlink" href="#pca9685-pwm-%E9%A9%85%E5%8B%95%E5%99%A8" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3808,145 +3756,146 @@
 </tr>
 </tbody>
 </table>
-<p>本手冊中的每個 PWM 值都是 4096 中的計數。一個計數約為 4.07 μs，所以 370 是 1.51 ms 的脈衝。</p>
+<p>本手冊中的每個 PWM 值都是 4096 中的計數；一個計數約為 4.07 μs，所以 370 是 1.51 ms 的脈衝。</p>
 <p><strong>這塊板子會保持最後的脈衝。</strong> 如果軟體沒有寫入空檔就終止，ESC 與伺服會持續收到最後的命令。</p>
-<p>要檢查板子是否有回應，請執行以下指令，預期輸出中有 <code>40</code>：</p>
+<p>以下指令印出 <code>40</code> 時，表示板子有回應：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>i2cdetect<span class="w"> </span>-y<span class="w"> </span><span class="m">7</span>
 </span></code></pre></div>
 <p>執行堆疊的使用者必須在 <code>i2c</code> 群組中：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>i2c<span class="w"> </span><span class="nv">$USER</span><span class="w">    </span><span class="c1"># 然後登出再登入</span>
 </span></code></pre></div>
 <h2 id="馬達-esc">馬達 ESC<a class="headerlink" href="#%E9%A6%AC%E9%81%94-esc" title="Permanent link">#</a></h2>
-<p>ESC 接受的是 PWM 計數，而不是速度，而且它不是線性的：</p>
+<p>ESC 接受的是 PWM 計數而非速度，而且不是線性的：</p>
 <ul>
-<li><strong>前進有遲滯。</strong> 停著的車需要 <code>forward_start_pwm</code> 才會起步。移動中的車會持續受驅動，直到降至 <code>forward_hold_pwm</code>。兩者之間的間隔就是死區。</li>
-<li><strong>空檔是一個區間。</strong> 在 <code>init_pwm</code> 附近，車子不會動。</li>
-<li><strong>低於該區間時 ESC 會煞車。</strong> 它不會倒車。</li>
-<li><strong>倒車必須先備妥。</strong> 拉到 <code>reverse_arm_pwm</code> 或更低，再回到空檔附近，就會備妥倒車。備妥之後，車子會在 <code>reverse_start_pwm</code> 開始後退，並在 <code>reverse_stop_pwm</code> 停止。到達 <code>forward_start_pwm</code> 的命令會解除備妥。</li>
+<li><strong>前進有遲滯。</strong> 停著的車需要 <code>forward_start_pwm</code> 才會起步；移動中的車會持續受驅動直到降至 <code>forward_hold_pwm</code>。兩者的間隔就是死區。</li>
+<li><strong>空檔是一個區間</strong>：在 <code>init_pwm</code> 附近車子不會動。</li>
+<li><strong>低於該區間時 ESC 會煞車</strong>，不會倒車。</li>
+<li><strong>倒車必須先備妥</strong>：拉到 <code>reverse_arm_pwm</code> 或更低，再回到空檔附近。備妥之後，車子在 <code>reverse_start_pwm</code> 開始後退、在 <code>reverse_stop_pwm</code> 停止；到達 <code>forward_start_pwm</code> 的命令會解除備妥。</li>
 </ul>
 <p>因此停車用的煞車必須保持高於 <code>reverse_arm_pwm</code>，否則每次停車都會備妥倒車。</p>
+<p>每個數值都要逐車量測：光是停止點，在我們的三台車上就分別是 380、390 與 385。<code>sim</code> 欄是標稱車；其他欄是量測範例，以車型標示。</p>
 <table>
 <thead>
 <tr>
 <th>參數</th>
-<th><code>car_a</code></th>
-<th><code>car_b</code></th>
-<th><code>car_c</code></th>
-<th><code>sim</code></th>
+<th><code>sim</code>（標稱）</th>
+<th>VLP-16 車</th>
+<th>Robin-W 車</th>
+<th>第二台 Robin-W 車</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>init_pwm</code>（空檔，即停止）</td>
+<td>370</td>
 <td>380</td>
 <td>390</td>
 <td>385</td>
-<td>370</td>
 </tr>
 <tr>
 <td><code>brake_pwm</code></td>
+<td>340</td>
 <td>360</td>
 <td>365</td>
 <td>375</td>
-<td>340</td>
 </tr>
 <tr>
 <td><code>forward_start_pwm</code></td>
+<td>376</td>
 <td>385</td>
 <td>395</td>
 <td>400</td>
-<td>376</td>
 </tr>
 <tr>
 <td><code>forward_hold_pwm</code></td>
+<td>375</td>
 <td>未量測</td>
 <td>未量測</td>
 <td>390</td>
-<td>375</td>
 </tr>
 <tr>
 <td><code>reverse_stop_pwm</code></td>
+<td>365</td>
 <td>375</td>
 <td>385</td>
 <td>380</td>
-<td>365</td>
 </tr>
 <tr>
 <td><code>reverse_start_pwm</code></td>
+<td>355</td>
 <td>365</td>
 <td>380</td>
 <td>375</td>
-<td>355</td>
 </tr>
 <tr>
 <td><code>reverse_arm_pwm</code></td>
+<td>335</td>
 <td>345</td>
 <td>355</td>
 <td>340</td>
-<td>335</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>實體車是以 5 個計數為一步量測的。它們的 <code>brake_pwm</code> 是暫定值：它能煞車而不會備妥倒車這一點，尚未經過測試。</li>
+<li>實體車以 5 個計數為一步量測。它們的 <code>brake_pwm</code> 是暫定值：煞車而不備妥倒車尚未經過測試。</li>
 <li>馬達的限幅範圍 <code>min_pwm</code> 360 到 <code>max_pwm</code> 470，每台車都相同。</li>
-<li>同一速度所需的 PWM 會隨電池電量、負載與地面而改變。沒有固定的 PWM 對速度對照表；致動器是以輪速<a href="../control-details/#%E9%80%9F%E5%BA%A6%E6%8E%A7%E5%88%B6%E5%99%A8">閉合迴路</a>。</li>
+<li>同一速度所需的 PWM 隨電池電量、負載與地面而變，所以沒有 PWM 對速度對照表；致動器以輪速<a href="../control-details/#%E9%80%9F%E5%BA%A6%E6%8E%A7%E5%88%B6%E5%99%A8">閉合迴路</a>。</li>
 </ul>
-<p>這些值來自各車的 <a href="../overview/#%E5%90%84%E8%BB%8A%E6%AA%94%E6%A1%88"><code>actuator.param.yaml</code></a>，並以該檔案為準。狀態機及其量測在 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/design/esc-pwm-model.md"><code>esc-pwm-model.md</code></a>。要量測一台車，請依照 <a href="../../../tutorial/09-drive-the-vehicle/#%E6%AD%A5%E9%A9%9F-2esc-%E7%9A%84-pwm-%E9%BB%9E">ESC 的 PWM 點</a>進行。</p>
+<p>以各車的 <a href="../overview/#%E5%90%84%E8%BB%8A%E6%AA%94%E6%A1%88"><code>actuator.param.yaml</code></a> 為準。狀態機與量測：<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/design/esc-pwm-model.md"><code>esc-pwm-model.md</code></a>。要量測一台車，請依照 <a href="../../../tutorial/09-drive-the-vehicle/#%E6%AD%A5%E9%A9%9F-2esc-%E7%9A%84-pwm-%E9%BB%9E">ESC 的 PWM 點</a>進行。</p>
 <h2 id="轉向伺服">轉向伺服<a class="headerlink" href="#%E8%BD%89%E5%90%91%E4%BC%BA%E6%9C%8D" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
 <th>參數</th>
-<th><code>car_a</code></th>
-<th><code>car_b</code></th>
-<th><code>car_c</code></th>
-<th><code>sim</code></th>
+<th><code>sim</code>（標稱）</th>
+<th>VLP-16 車</th>
+<th>Robin-W 車</th>
+<th>第二台 Robin-W 車</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>init_steer</code>（直行）</td>
 <td>489</td>
-<td>400</td>
-<td>400</td>
 <td>489</td>
+<td>400</td>
+<td>400</td>
 </tr>
 <tr>
 <td><code>min_steer</code> 到 <code>max_steer</code></td>
+<td>439 到 539</td>
 <td>394 到 584</td>
 <td>330 到 470</td>
 <td>320 到 480</td>
-<td>439 到 539</td>
 </tr>
 <tr>
 <td><code>tire_angle_to_steer_ratio</code>（計數/rad）</td>
+<td>-1000，預設值</td>
 <td>-249</td>
 <td>-166</td>
 <td>132，未量測</td>
-<td>-1000，預設值</td>
 </tr>
 <tr>
 <td><code>steer_deadband</code>（計數）</td>
 <td>0</td>
 <td>0</td>
-<td>13</td>
 <td>0</td>
+<td>13</td>
 </tr>
 <tr>
 <td>較高的計數會轉向</td>
+<td></td>
 <td>右</td>
 <td>右</td>
 <td>左</td>
-<td></td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>各車的方向不同。</strong> Autoware 的輪胎角度以左為正，所以較高計數會右轉的車，比例為負。</li>
-<li><strong>不要在車上使用預設比例。</strong> 在 -1000 計數/rad 與 50 個計數的範圍下，每個大於 0.05 rad（約 3°）的命令都會打到底。參閱<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/known-config-defects.md">已知設定缺陷第 8 項</a>。</li>
-<li><strong>在 car C 上，車輪只有在車子滾動時才會跟著伺服轉。</strong> 它的伺服在中心附近還有一段死區，車輪在其中不會動。</li>
-<li>轉向極限（<code>max_steer_angle</code>，0.349 rad）、<code>wheel_base</code>（0.319 m）與 <code>wheel_tread</code>（0.263 m）由所有車輛共用，位於 <code>vehicle_info.param.yaml</code>。規劃器讀取的是同一個檔案。</li>
+<li><strong>不要在車上使用預設比例。</strong> 在 -1000 計數/rad 與 50 計數的範圍下，每個大於 0.05 rad（約 3°）的命令都會打到底。參閱<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/known-config-defects.md">已知設定缺陷第 8 項</a>。</li>
+<li><strong>有些車的車輪只在滾動時才會跟著伺服轉</strong>，而且伺服在中心附近有一段車輪不動的死區；<code>steer_deadband</code> 用來處理它。</li>
+<li>轉向極限（<code>max_steer_angle</code>，0.349 rad）、<code>wheel_base</code>（0.319 m）與 <code>wheel_tread</code>（0.263 m）為所有車輛共用，位於規劃器也會讀取的 <code>vehicle_info.param.yaml</code>。</li>
 </ul>
 <p>要量測一台車，請依照<a href="../../../tutorial/09-drive-the-vehicle/#%E6%AD%A5%E9%A9%9F-3%E8%BD%89%E5%90%91%E6%A0%A1%E6%AD%A3">轉向校正</a>進行。</p>
 <h2 id="輪速感測器">輪速感測器<a class="headerlink" href="#%E8%BC%AA%E9%80%9F%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h2>
@@ -3998,19 +3947,13 @@
 </tbody>
 </table>
 <ul>
-<li><strong>它沒有方向。</strong> 回報的速度永遠不會是負值。</li>
-<li><strong>它看不見緩慢移動。</strong> 低於約 0.055 m/s 時，回報的速度為 0。</li>
-<li><strong>它會抖動。</strong> 每顆磁鐵會讓輸出切換兩次，而每次切換都是一串密集的邊緣。節點對每顆磁鐵只計一串。</li>
-<li><strong>在支架上它什麼都讀不到。</strong> 車子抬起時，懸吊會讓車輪下垂而遠離感測器。請在地面上測試。</li>
-<li>磁鐵經過時，模組的 LED 會亮起。如果 LED 會閃爍，但腳位一直停在 LOW，表示訊號沒有到達 Jetson。</li>
+<li><strong>它沒有方向</strong>：回報的速度永遠不是負值。</li>
+<li><strong>它看不見緩慢移動</strong>：低於約 0.055 m/s 時回報 0。</li>
+<li><strong>它會抖動</strong>：每顆磁鐵讓輸出切換兩次，每次切換都是一串邊緣；節點對每顆磁鐵只計一串。</li>
+<li><strong>在支架上它什麼都讀不到</strong>：抬起時懸吊讓車輪下垂而遠離感測器。請在地面上測試。</li>
+<li>磁鐵經過時 LED 會亮；LED 閃爍但腳位一直停在 LOW，表示訊號沒有到達 Jetson。</li>
 </ul>
-<p>邊緣如何變成速度，參閱<a href="../control-details/#%E9%80%9F%E5%BA%A6%E4%BC%B0%E8%A8%88">速度估計</a>。</p>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../overview/">車輛控制總覽</a>：節點、主題與安全停車</li>
-<li><a href="../control-details/">控制細節</a>：這些值如何使用</li>
-<li><a href="../tuning-and-testing/">調校與測試</a>：測試各部分的工具</li>
-</ul></div>
+<p>從邊緣到速度：<a href="../control-details/#%E9%80%9F%E5%BA%A6%E4%BC%B0%E8%A8%88">速度估計</a>。</p></div>
 
 
 

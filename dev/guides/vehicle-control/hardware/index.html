@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3079,17 +3079,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3206,8 +3195,6 @@
   
     
     
-      
-        
       
         
       
@@ -3541,34 +3528,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3640,17 +3599,6 @@
     <span class="md-ellipsis">
       
         Wheel Speed Sensor
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
       
     </span>
   </a>
@@ -3765,10 +3713,10 @@
 
 
 <div><h1 id="hardware-details">Hardware Details<a class="headerlink" href="#hardware-details" title="Permanent link">#</a></h1>
-<p>Electrical and PWM characteristics of the actuators and the wheel speed sensor. The parts
-are listed in <a href="../../../reference/hardware/core-components/">Core Components</a>, the
-connections in <a href="../../../reference/hardware/wiring-diagrams/">Wiring Diagrams</a>, and the
-mounting steps in <a href="../../../getting-started/hardware-assembly/">Vehicle Assembly</a>.</p>
+<p>Electrical and PWM characteristics of the actuators and wheel speed sensor. Parts:
+<a href="../../../reference/hardware/core-components/">Core Components</a>; connections:
+<a href="../../../reference/hardware/wiring-diagrams/">Wiring Diagrams</a>; mounting:
+<a href="../../../getting-started/hardware-assembly/">Vehicle Assembly</a>.</p>
 <h2 id="pca9685-pwm-driver">PCA9685 PWM Driver<a class="headerlink" href="#pca9685-pwm-driver" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3811,102 +3759,102 @@ mounting steps in <a href="../../../getting-started/hardware-assembly/">Vehicle 
 </tr>
 </tbody>
 </table>
-<p>Every PWM value in this manual is a count out of 4096. One count is about 4.07 μs, so 370
-is a pulse of 1.51 ms.</p>
+<p>Every PWM value in this manual is a count out of 4096; one count is about 4.07 μs, so 370
+is a 1.51 ms pulse.</p>
 <p><strong>The board holds its last pulse.</strong> If the software dies without writing neutral, the ESC
-and the servo keep receiving the last command.</p>
-<p>To check that the board answers, expect <code>40</code> in the output of:</p>
+and servo keep receiving the last command.</p>
+<p>The board answers if this prints <code>40</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>i2cdetect<span class="w"> </span>-y<span class="w"> </span><span class="m">7</span>
 </span></code></pre></div>
-<p>The user that runs the stack must be in the <code>i2c</code> group:</p>
+<p>The user running the stack must be in the <code>i2c</code> group:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>i2c<span class="w"> </span><span class="nv">$USER</span><span class="w">    </span><span class="c1"># then log out and back in</span>
 </span></code></pre></div>
 <h2 id="motor-esc">Motor ESC<a class="headerlink" href="#motor-esc" title="Permanent link">#</a></h2>
-<p>The ESC takes a PWM count, not a speed, and it is not linear:</p>
+<p>The ESC takes a PWM count, not a speed, and is not linear:</p>
 <ul>
-<li><strong>Forward has hysteresis.</strong> A stopped car needs <code>forward_start_pwm</code> to start. A moving car
-  keeps driving down to <code>forward_hold_pwm</code>. The gap between the two is the dead band.</li>
-<li><strong>Neutral is a band.</strong> Around <code>init_pwm</code> the car does not move.</li>
-<li><strong>Below the band the ESC brakes.</strong> It does not reverse.</li>
-<li><strong>Reverse must be armed.</strong> A pull to <code>reverse_arm_pwm</code> or lower, then a return to near
-  neutral, arms it. Armed, the car starts backward at <code>reverse_start_pwm</code> and stops at
-  <code>reverse_stop_pwm</code>. A command at <code>forward_start_pwm</code> disarms it.</li>
+<li><strong>Forward has hysteresis.</strong> A stopped car needs <code>forward_start_pwm</code> to start; a moving one
+  keeps driving down to <code>forward_hold_pwm</code>. The gap is the dead band.</li>
+<li><strong>Neutral is a band</strong> around <code>init_pwm</code> where the car does not move.</li>
+<li><strong>Below the band the ESC brakes</strong>; it does not reverse.</li>
+<li><strong>Reverse must be armed</strong>: a pull to <code>reverse_arm_pwm</code> or lower, then a return near
+  neutral. Armed, the car starts backward at <code>reverse_start_pwm</code> and stops at
+  <code>reverse_stop_pwm</code>; a command at <code>forward_start_pwm</code> disarms it.</li>
 </ul>
-<p>So a stopping brake must stay above <code>reverse_arm_pwm</code>, or every stop arms reverse.</p>
+<p>A stopping brake must therefore stay above <code>reverse_arm_pwm</code>, or every stop arms reverse.</p>
+<p>Every value is measured per car: the stop alone is 380, 390 and 385 on three of ours. The
+<code>sim</code> column is the nominal car; the others are measured examples, labelled by build.</p>
 <table>
 <thead>
 <tr>
 <th>Parameter</th>
-<th><code>car_a</code></th>
-<th><code>car_b</code></th>
-<th><code>car_c</code></th>
-<th><code>sim</code></th>
+<th><code>sim</code> (nominal)</th>
+<th>VLP-16 build</th>
+<th>Robin-W build</th>
+<th>second Robin-W build</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>init_pwm</code> (neutral, the stop)</td>
+<td>370</td>
 <td>380</td>
 <td>390</td>
 <td>385</td>
-<td>370</td>
 </tr>
 <tr>
 <td><code>brake_pwm</code></td>
+<td>340</td>
 <td>360</td>
 <td>365</td>
 <td>375</td>
-<td>340</td>
 </tr>
 <tr>
 <td><code>forward_start_pwm</code></td>
+<td>376</td>
 <td>385</td>
 <td>395</td>
 <td>400</td>
-<td>376</td>
 </tr>
 <tr>
 <td><code>forward_hold_pwm</code></td>
+<td>375</td>
 <td>not measured</td>
 <td>not measured</td>
 <td>390</td>
-<td>375</td>
 </tr>
 <tr>
 <td><code>reverse_stop_pwm</code></td>
+<td>365</td>
 <td>375</td>
 <td>385</td>
 <td>380</td>
-<td>365</td>
 </tr>
 <tr>
 <td><code>reverse_start_pwm</code></td>
+<td>355</td>
 <td>365</td>
 <td>380</td>
 <td>375</td>
-<td>355</td>
 </tr>
 <tr>
 <td><code>reverse_arm_pwm</code></td>
+<td>335</td>
 <td>345</td>
 <td>355</td>
 <td>340</td>
-<td>335</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>The physical cars were measured in steps of 5 counts. Their <code>brake_pwm</code> is provisional:
-  that it brakes without arming reverse is not tested.</li>
+<li>The physical cars were measured in 5-count steps. Their <code>brake_pwm</code> is provisional:
+  braking without arming reverse is untested.</li>
 <li>The motor clamp, <code>min_pwm</code> 360 to <code>max_pwm</code> 470, is the same for every car.</li>
-<li>The PWM for a given speed changes with battery charge, load and floor. There is no fixed
+<li>The PWM for a given speed varies with battery charge, load and floor, so there is no
   PWM-to-speed table; the actuator <a href="../control-details/#speed-controller">closes the loop</a>
   on the wheel speed.</li>
 </ul>
-<p>The values come from each car's
-<a href="../overview/#per-car-files"><code>actuator.param.yaml</code></a>, and that file is the authority. The
-state machine and its measurements are in
-<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/design/esc-pwm-model.md"><code>esc-pwm-model.md</code></a>.
+<p>The authority is each car's <a href="../overview/#per-car-files"><code>actuator.param.yaml</code></a>. State
+machine and measurements: <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/design/esc-pwm-model.md"><code>esc-pwm-model.md</code></a>.
 To measure a car, follow
 <a href="../../../tutorial/09-drive-the-vehicle/#step-2-esc-pwm-points">ESC PWM Points</a>.</p>
 <h2 id="steering-servo">Steering Servo<a class="headerlink" href="#steering-servo" title="Permanent link">#</a></h2>
@@ -3914,61 +3862,61 @@ To measure a car, follow
 <thead>
 <tr>
 <th>Parameter</th>
-<th><code>car_a</code></th>
-<th><code>car_b</code></th>
-<th><code>car_c</code></th>
-<th><code>sim</code></th>
+<th><code>sim</code> (nominal)</th>
+<th>VLP-16 build</th>
+<th>Robin-W build</th>
+<th>second Robin-W build</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>init_steer</code> (straight)</td>
 <td>489</td>
-<td>400</td>
-<td>400</td>
 <td>489</td>
+<td>400</td>
+<td>400</td>
 </tr>
 <tr>
 <td><code>min_steer</code> to <code>max_steer</code></td>
+<td>439 to 539</td>
 <td>394 to 584</td>
 <td>330 to 470</td>
 <td>320 to 480</td>
-<td>439 to 539</td>
 </tr>
 <tr>
 <td><code>tire_angle_to_steer_ratio</code> (counts/rad)</td>
+<td>-1000, the default</td>
 <td>-249</td>
 <td>-166</td>
 <td>132, not measured</td>
-<td>-1000, the default</td>
 </tr>
 <tr>
 <td><code>steer_deadband</code> (counts)</td>
 <td>0</td>
 <td>0</td>
-<td>13</td>
 <td>0</td>
+<td>13</td>
 </tr>
 <tr>
 <td>A higher count turns</td>
+<td></td>
 <td>right</td>
 <td>right</td>
 <td>left</td>
-<td></td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>The direction differs between cars.</strong> Autoware's tire angle is positive to the left, so
   a car whose higher counts turn right has a negative ratio.</li>
-<li><strong>Do not use the default ratio on a car.</strong> At -1000 counts/rad with a window of 50 counts,
+<li><strong>Do not use the default ratio on a car.</strong> At -1000 counts/rad with a 50-count window,
   every command above 0.05 rad (about 3°) is full lock. See
-  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/known-config-defects.md">known configuration defects, item 8</a>.</li>
-<li><strong>On car C the wheels follow the servo only while the car rolls.</strong> Its servo also has a dead
-  band around the centre, where the wheels do not move.</li>
+  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/known-config-defects.md">known configuration defects, item 8</a>.</li>
+<li><strong>On some cars the wheels follow the servo only while rolling</strong>, and the servo has a dead
+  band around the centre where the wheels do not move; <code>steer_deadband</code> covers it.</li>
 <li>The steering limit (<code>max_steer_angle</code>, 0.349 rad), <code>wheel_base</code> (0.319 m) and
-  <code>wheel_tread</code> (0.263 m) are shared by all cars, in <code>vehicle_info.param.yaml</code>. The planner
-  reads the same file.</li>
+  <code>wheel_tread</code> (0.263 m) are common to all cars, in <code>vehicle_info.param.yaml</code>, which the
+  planner also reads.</li>
 </ul>
 <p>To measure a car, follow
 <a href="../../../tutorial/09-drive-the-vehicle/#step-3-steering-calibration">Steering Calibration</a>.</p>
@@ -4021,23 +3969,17 @@ To measure a car, follow
 </tbody>
 </table>
 <ul>
-<li><strong>It has no direction.</strong> The reported speed is never negative.</li>
-<li><strong>It cannot see a creep.</strong> Below about 0.055 m/s the reported speed is 0.</li>
-<li><strong>It chatters.</strong> Each magnet switches the output twice, and each switch is a burst of
-  edges. The node counts one burst per magnet.</li>
-<li><strong>It reads nothing on a stand.</strong> With the car lifted, the suspension drops the wheel away
-  from the sensor. Test it on the floor.</li>
-<li>The module's LED lights as a magnet passes. An LED that flashes while the pin stays LOW
-  means the signal does not reach the Jetson.</li>
+<li><strong>It has no direction</strong>: the reported speed is never negative.</li>
+<li><strong>It cannot see a creep</strong>: below about 0.055 m/s it reports 0.</li>
+<li><strong>It chatters</strong>: each magnet switches the output twice, each switch a burst of edges; the
+  node counts one burst per magnet.</li>
+<li><strong>It reads nothing on a stand</strong>: lifted, the suspension drops the wheel away from the
+  sensor. Test on the floor.</li>
+<li>The LED lights as a magnet passes; an LED flashing while the pin stays LOW means the
+  signal does not reach the Jetson.</li>
 </ul>
-<p>How edges become a speed is in
-<a href="../control-details/#velocity-estimation">Velocity Estimation</a>.</p>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../overview/">Overview</a>: nodes, topics and safety stops</li>
-<li><a href="../control-details/">Control Details</a>: how these values are used</li>
-<li><a href="../tuning-and-testing/">Tuning &amp; Testing</a>: tools to test each part</li>
-</ul></div>
+<p>From edges to speed:
+<a href="../control-details/#velocity-estimation">Velocity Estimation</a>.</p></div>
 
 
 

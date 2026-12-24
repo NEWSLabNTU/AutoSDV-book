@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1494,17 +1496,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#gnss-accuracy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        GNSS Accuracy
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1788,6 +1779,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1809,10 +1828,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1830,8 +1849,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1848,14 +1867,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2485,8 +2504,6 @@
       
         
       
-        
-      
     
     
     
@@ -2687,34 +2704,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3276,8 +3265,6 @@
       
         
       
-        
-      
     
     
     
@@ -3600,34 +3587,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3767,17 +3726,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#gnss-accuracy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        GNSS Accuracy
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -3876,12 +3824,10 @@
 
 
 <div><h1 id="5-map-and-rosbag-data">5. Map and Rosbag Data<a class="headerlink" href="#5-map-and-rosbag-data" title="Permanent link">#</a></h1>
-<p>You have now used the same two data sets three times. This page says what they
-actually are, partly because it is interesting, and partly because one of them
-has a misleading name that will confuse you later if nobody explains it.</p>
-<h2 id="map-directory-datacoss-map-planning">Map Directory: <code>data/COSS-map-planning</code><a class="headerlink" href="#map-directory-datacoss-map-planning" title="Permanent link">#</a></h2>
-<p>The name is a historical accident. The directory holds <strong>the complete map of the
-site</strong>, and three different components each take a different file out of it:</p>
+<p>You have used the same two data sets three times. This page says what they are.</p>
+<h2 id="map-directory-datacoss-map-planning">Map Directory: <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a><a class="headerlink" href="#map-directory-datacoss-map-planning" title="Permanent link">#</a></h2>
+<p>The name is a historical accident: the directory holds <strong>the complete map of the site</strong>,
+and three components each take a different file from it:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>data/COSS-map-planning/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── lanelet2_map.osm              590 KB   the road network      → planning
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── pointcloud_map.pcd             78 MB   the 3-D point cloud   → NDT localization
@@ -3890,22 +3836,19 @@ site</strong>, and three different components each take a different file out of 
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── pointcloud_map_metadata.yaml           how the PCD is tiled
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>└── autosdv_map.yaml                       provenance
 </span></code></pre></div>
-<p>So when you passed <code>map_path:=$PWD/data/COSS-map-planning</code> to the planning
-simulation and then met the same directory in the logging simulation, it was not
-a coincidence and it was not the same file being used. The planning simulator
-read the lanelet2 map and ignored the point cloud entirely. NDT did the reverse.</p>
+<p>The planning simulator read the lanelet2 map and ignored the point cloud; NDT did the
+reverse.</p>
 <h3 id="lanelet2_maposm-road-network"><code>lanelet2_map.osm</code>: Road Network<a class="headerlink" href="#lanelet2_maposm-road-network" title="Permanent link">#</a></h3>
-<p>Lanes, their boundaries, stop lines and traffic rules, in OpenStreetMap's XML
-with lanelet2's extensions. Nodes carry both global coordinates and local ones:</p>
+<p>Lanes, their boundaries, stop lines and traffic rules, in OpenStreetMap XML with
+lanelet2's extensions. Nodes carry both global and local coordinates:</p>
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">&lt;node</span><span class="w"> </span><span class="na">id=</span><span class="s">"10300004601"</span><span class="w"> </span><span class="na">lat=</span><span class="s">"25.0202319785"</span><span class="w"> </span><span class="na">lon=</span><span class="s">"121.54273096174"</span><span class="nt">&gt;</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&lt;tag</span><span class="w"> </span><span class="na">k=</span><span class="s">"local_x"</span><span class="w"> </span><span class="na">v=</span><span class="s">"304774.8603999999"</span><span class="nt">/&gt;</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&lt;tag</span><span class="w"> </span><span class="na">k=</span><span class="s">"local_y"</span><span class="w"> </span><span class="na">v=</span><span class="s">"2768128.0634000003"</span><span class="nt">/&gt;</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&lt;tag</span><span class="w"> </span><span class="na">k=</span><span class="s">"ele"</span><span class="w"> </span><span class="na">v=</span><span class="s">"8.9764"</span><span class="nt">/&gt;</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">&lt;/node&gt;</span>
 </span></code></pre></div>
-<p>This is what routing runs on. When a <code>2D Goal Pose</code> produced no route in the
-planning simulation, it was because the point you clicked was not inside any
-lanelet: the map, not the planner, decided that.</p>
+<p>Routing runs on this file. A <code>2D Goal Pose</code> with no route was outside every lanelet:
+the map decided that, not the planner.</p>
 <h3 id="map_projector_infoyaml-map-projection"><code>map_projector_info.yaml</code>: Map Projection<a class="headerlink" href="#map_projector_infoyaml-map-projection" title="Permanent link">#</a></h3>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">projector_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TransverseMercator</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">vertical_datum</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WGS84</span>
@@ -3914,19 +3857,15 @@ lanelet: the map, not the planner, decided that.</p>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">longitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">121.5423</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">altitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25.0</span>
 </span></code></pre></div>
-<p>This fixes the <code>map</code> frame's origin to a real place, the COSS site at National
-Taiwan University. Every coordinate you have seen, including the pose seeded at
-<code>(-1.839, -8.280)</code>, is metres from that point.</p>
-<p>It is also what lets GNSS be used for initialisation: a latitude and longitude
-can be turned into map-frame metres only because this file exists.</p>
+<p>This fixes the <code>map</code> frame's origin at the COSS site at National Taiwan University.
+Every coordinate you have seen, including the seeded pose <code>(-1.839, -8.280)</code>, is metres
+from that point. It is also what lets a GNSS latitude and longitude be converted into
+map-frame metres.</p>
 <h3 id="pointcloud_mappcd-point-cloud-map"><code>pointcloud_map.pcd</code>: Point-Cloud Map<a class="headerlink" href="#pointcloud_mappcd-point-cloud-map" title="Permanent link">#</a></h3>
-<p>78 MB, about 4.9 million points, tiled 300 m × 300 m from <code>[-150, -150]</code>
-according to <code>pointcloud_map_metadata.yaml</code>.</p>
-<p>This is the file whose loading you waited 25 seconds for. NDT does not match
-against raw points: it divides the map into voxels and fits a Gaussian to the
-points in each, then finds the vehicle pose that makes the live scan most likely
-under that model. That is where the name comes from: Normal Distributions
-Transform.</p>
+<p>78 MB, about 4.9 million points, tiled 300 m × 300 m from <code>[-150, -150]</code> according to
+<code>pointcloud_map_metadata.yaml</code>. NDT (Normal Distributions Transform) divides it into
+voxels, fits a Gaussian to the points in each, and finds the pose that makes the live
+scan most likely under that model.</p>
 <h3 id="occupancy_gridpgm-and-yaml-2-d-grid"><code>occupancy_grid.pgm</code> and <code>.yaml</code>: 2-D Grid<a class="headerlink" href="#occupancy_gridpgm-and-yaml-2-d-grid" title="Permanent link">#</a></h3>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">occupancy_grid.pgm</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">resolution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
@@ -3934,21 +3873,18 @@ Transform.</p>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">occupied_thresh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.65</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">free_thresh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.196</span>
 </span></code></pre></div>
-<p>A greyscale image where each pixel is 5 cm, with the metadata that places it in
-the map frame. Used only by <code>pose_source:=mcl</code>, which matches a single-plane
-<code>LaserScan</code> against it instead of a 3-D cloud against the PCD.</p>
-<p>It was produced by slicing a height band out of the PCD; see
-<a href="../../guides/maps/">Maps</a> if you need one for your own site. The band is the one
-judgement that matters, and getting it wrong produces a grid that looks fine and
-localizes badly.</p>
+<p>A greyscale image with 5 cm pixels, placed in the map frame by the YAML. Only
+<code>pose_source:=mcl</code> uses it, matching a single-plane <code>LaserScan</code> against it. It was
+sliced from a height band of the PCD; choosing that band is the judgement that matters,
+since a wrong band gives a grid that looks fine and localizes badly. See
+<a href="../../guides/maps/">Maps</a> to make one for your site.</p>
 <h3 id="map-validation">Map Validation<a class="headerlink" href="#map-validation" title="Permanent link">#</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>data/COSS-map-planning<span class="w"> </span>cuda_ndt
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>data/COSS-map-planning<span class="w"> </span>mcl
 </span></code></pre></div>
-<p>This verifies the artefacts that method needs are present, and (the reason the
-tool exists) that the occupancy grid is in the <strong>same frame</strong> as the lanelet2
-map. A grid built in the wrong frame gives you a system that starts cleanly,
-localizes confidently, and is wrong by a constant offset.</p>
+<p>This checks that the method's files are present and that the occupancy grid is in the
+<strong>same frame</strong> as the lanelet2 map. A grid in the wrong frame localizes confidently and
+is off by a constant offset.</p>
 <h2 id="coss-park-recording">COSS Park Recording<a class="headerlink" href="#coss-park-recording" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>data/rosbags/outdoor_20251226_153115
 </span></code></pre></div>
@@ -4012,51 +3948,41 @@ localizes confidently, and is wrong by a constant offset.</p>
 </tr>
 </tbody>
 </table>
-<p>The vehicle was the Velodyne VLP-32C configuration with a ZED X Mini, whose IMU
-is the one being recorded. The topic names are
-<a href="../../concepts/autoware-conventions/">Autoware Pipeline and Topic Names</a>: <code>/sensing/</code> for
-inputs, <code>/vehicle/status/</code> for what the vehicle reports back.</p>
+<p>The car carried a Velodyne VLP-32C and a ZED X Mini, whose IMU was recorded. Topic
+names follow <a href="../../concepts/autoware-conventions/">Autoware Pipeline and Topic Names</a>:
+<code>/sensing/</code> for inputs, <code>/vehicle/status/</code> for what the vehicle reports.</p>
 <h3 id="missing-topics">Missing Topics<a class="headerlink" href="#missing-topics" title="Permanent link">#</a></h3>
-<p><strong>There is no <code>/tf</code> or <code>/tf_static</code>.</strong> That surprises people, because a replay
-plainly needs transforms. They come from the stack rather than the recording:
-the sensor kit description publishes the fixed sensor-to-<code>base_link</code> transforms,
-and localization publishes <code>map → odom</code>. Replaying this bag into a differently
-configured vehicle would therefore use <em>that</em> vehicle's geometry, which is a
-feature when the calibration improves, and a trap if you assume the bag is
-self-contained.</p>
-<p>There is also no camera image; only the ZED's IMU and health topics were kept.
-The <code>/sensing/gnss/ntrip/rtcm</code> topic exists with <strong>zero</strong> messages: RTK
-corrections were not available on the day.</p>
+<ul>
+<li><strong>No <code>/tf</code> or <code>/tf_static</code>.</strong> The stack publishes them: the sensor kit description
+  gives the sensor-to-<code>base_link</code> transforms, and localization gives <code>map → odom</code>. A
+  replay into a differently configured vehicle therefore uses <em>that</em> vehicle's
+  geometry; the bag is not self-contained.</li>
+<li><strong>No camera image</strong>; only the ZED's IMU and health topics were kept.</li>
+<li><code>/sensing/gnss/ntrip/rtcm</code> has <strong>zero</strong> messages: no RTK corrections that day. The
+  single-point fix scatters about 20 m, which is normal outdoors without RTK and why
+  every demo passes <code>use_gnss:=false</code>.</li>
+</ul>
 <h3 id="drive-profile">Drive Profile<a class="headerlink" href="#drive-profile" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>0-116 s</strong>: parked, sensors running</li>
 <li><strong>116.3 s</strong>: first motion above 0.2 m/s</li>
 <li><strong>116-157 s</strong>: a 41-second drive, up to 1.58 m/s</li>
 </ul>
-<p>That long stationary prefix is genuinely useful. It gives localization an easy
-period to converge in before anything moves, and it is why the metrics split
-<code>init</code> from <code>track</code>: the two halves are different problems.</p>
-<h3 id="gnss-accuracy">GNSS Accuracy<a class="headerlink" href="#gnss-accuracy" title="Permanent link">#</a></h3>
-<p>Which is why every demo passes <code>use_gnss:=false</code>. The fix is single-point with
-roughly 20 m of scatter and disagrees with the direction of travel, so seeding
-localization from it lands the vehicle somewhere different on every run. A
-recorded pose is used instead, and that is what makes the demo reproducible.</p>
-<p>This is worth seeing once, because it is the normal situation outdoors without
-RTK, not a defect in this dataset.</p>
+<p>The parked start gives localization an easy period to converge, which is why the
+metrics split <code>init</code> from <code>track</code>.</p>
 <h2 id="custom-data">Custom Data<a class="headerlink" href="#custom-data" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>bag<span class="w"> </span>record<span class="w">    </span><span class="c1"># records the outdoor sensor topic set</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>just<span class="w"> </span>bag<span class="w"> </span>map<span class="w"> </span>car_b<span class="w"> </span><span class="c1"># a point cloud map from it, with GLIM</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>bag<span class="w"> </span>record<span class="w">     </span><span class="c1"># records the outdoor sensor topic set</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>just<span class="w"> </span>bag<span class="w"> </span>map<span class="w"> </span>my_car<span class="w"> </span><span class="c1"># a point cloud map from it, with GLIM</span>
 </span></code></pre></div>
-<p><code>car_b</code> is the car that made the recording. Turning the point cloud into a complete map
-directory, with lanes, is <a href="../11-build-the-map/">chapter 11</a>. Then replay against your own
-map:</p>
+<p><code>my_car</code> is the <a href="../08-bring-up-sensors/#step-2-per-car-sensor-configuration">instance</a>
+the recording was made on; its preset tells GLIM which LiDAR to expect. Turning the point cloud into a full map directory with lanes is
+<a href="../11-build-the-map/">chapter 11</a>. Then replay against your own map:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span>map_path:<span class="o">=</span>/path/to/your/map
 </span></code></pre></div>
 <p>Validate the map first with <code>just map check</code>. More in
 <a href="../../running/datasets/">Datasets &amp; Rosbags</a> and <a href="../../guides/maps/">Maps</a>.</p>
-<p><strong>Next:</strong> <a href="../06-play-launch/">6. play_launch</a>, the last layer, and the one
-whose caveats you should know before you need them.</p></div>
+<p><strong>Next:</strong> <a href="../06-play-launch/">6. play_launch</a>, the launch runner this book uses.</p></div>
 
 
 

@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1721,6 +1723,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1742,10 +1772,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1763,8 +1793,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1781,14 +1811,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2418,8 +2448,6 @@
       
         
       
-        
-      
     
     
     
@@ -2620,34 +2648,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3209,8 +3209,6 @@
       
         
       
-        
-      
     
     
     
@@ -3533,34 +3531,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3743,8 +3713,8 @@
 
 <div><h1 id="12-ndt-localization">12. NDT Localization<a class="headerlink" href="#12-ndt-localization" title="Permanent link">#</a></h1>
 <p>Does the car localize on the map from <a href="../11-build-the-map/">Tutorial 11</a>? Find out
-without driving: play the mapping bag back through the stack and let NDT match every
-scan against the map built from it, then read a report of how well it held.</p>
+without driving: replay the mapping bag through the stack, let NDT match every scan
+against the map built from it, and read a report of how well it held.</p>
 <table>
 <thead>
 <tr>
@@ -3753,10 +3723,6 @@ scan against the map built from it, then read a report of how well it held.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>You will</strong></td>
-<td>replay the mapping bag through Autoware's localization, watch the scan follow the walls, and read a localization report</td>
-</tr>
 <tr>
 <td><strong>You need</strong></td>
 <td>the map folder and the mapping bag from Tutorial 11; any AutoSDV machine with an NVIDIA GPU (no car)</td>
@@ -3776,14 +3742,14 @@ Tutorial 11's <a href="../11-build-the-map/#commands-and-folders">Commands and F
 <h2 id="step-1-bag-replay">Step 1: Bag Replay<a class="headerlink" href="#step-1-bag-replay" title="Permanent link">#</a></h2>
 <p>This is the <a href="../03-logging-simulation/">logging simulation</a> on your own data: the stack
 runs on the bag's clock, with no sensor drivers and no vehicle interface. One command
-does the whole run:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>rosbags/map_20261120_101500
+does the run; name the instance that recorded the bag (<code>my_car</code> in Tutorial 11):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>rosbags/map_20261120_101500
 </span></code></pre></div>
-<p>Name the car that recorded the bag. The recipe then:</p>
+<p>The recipe:</p>
 <ol>
-<li>starts the stack on your map with the indoor localization settings and RViz, when
+<li>starts the stack on your map with the indoor localization settings, and RViz when
    the terminal has a display;</li>
-<li>waits for the map to load, which takes about half a minute;</li>
+<li>waits about half a minute for the map to load;</li>
 <li>records the localization output beside the bag;</li>
 <li>plays the bag's raw LiDAR, IMU and wheel speed, and sets the initial pose while the
    car in the bag still stands on the start mark;</li>
@@ -3797,22 +3763,20 @@ Autoware's built-in NDT and the <code>indoor</code> preset.</p>
 without running them.</p>
 </div>
 <h2 id="step-2-initial-pose">Step 2: Initial Pose<a class="headerlink" href="#step-2-initial-pose" title="Permanent link">#</a></h2>
-<p>NDT needs a first guess of where the car is. The recipe gives it the map origin, facing
-+x. The position is right for your mapping bag, because a GLIM map's origin is where the
-recording began. <strong>Check the heading</strong>: the <em>start direction</em> hint of Tutorial 11's
-<a href="../11-build-the-map/#loop-check">loop check</a> says which way the car faced. If it is not
-+x, or if a bag starts somewhere else, give the pose yourself: x and y in metres and the
-heading in radians, in the map's frame.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">SEED_POSE</span><span class="o">=</span><span class="s2">"0 0 3.14"</span><span class="w"> </span>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>BAG<span class="w">       </span><span class="c1"># facing -x</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">SEED_POSE</span><span class="o">=</span><span class="s2">"1.0 -0.5 0"</span><span class="w"> </span>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>BAG<span class="w">     </span><span class="c1"># starts elsewhere</span>
+<p>The recipe seeds NDT with the map origin, facing +x; the position is right because a
+GLIM map's origin is where the recording began. <strong>Check the heading</strong> against the
+<em>start direction</em> hint of Tutorial 11's <a href="../11-build-the-map/#loop-check">loop check</a>.
+If it is not +x, or a bag starts elsewhere, give the pose yourself: x and y in metres
+and the heading in radians, in the map's frame.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">SEED_POSE</span><span class="o">=</span><span class="s2">"0 0 3.14"</span><span class="w"> </span>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>BAG<span class="w">       </span><span class="c1"># facing -x</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">SEED_POSE</span><span class="o">=</span><span class="s2">"1.0 -0.5 0"</span><span class="w"> </span>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>BAG<span class="w">     </span><span class="c1"># starts elsewhere</span>
 </span></code></pre></div>
-<p>With <code>SEED_POSE=none</code> the recipe leaves the pose to you. Use <em>2D Pose Estimate</em> in RViz
-while the car in the bag stands still: Autoware refuses an initial pose until the wheel
-speed has been zero for 3 s. <code>RATE=0.5</code> plays the bag at half speed and doubles the
-time you have.</p>
+<p>With <code>SEED_POSE=none</code> you set the pose with <em>2D Pose Estimate</em> in RViz, while the car in
+the bag stands still: Autoware refuses an initial pose until the wheel speed has been
+zero for 3 s. <code>RATE=0.5</code> plays at half speed, doubling the time you have.</p>
 <h2 id="step-3-ndt-score">Step 3: NDT Score<a class="headerlink" href="#step-3-ndt-score" title="Permanent link">#</a></h2>
-<p>Watch the scan settle onto the walls of the map and follow the drive. NDT's score,
-NVTL, rises as the scan fits better. From a second terminal:</p>
+<p>Watch the scan settle onto the map's walls and follow the drive. NDT's score, NVTL,
+rises as the scan fits better. From a second terminal:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/localization/pose_estimator/nearest_voxel_transformation_likelihood
 </span></code></pre></div>
 <h2 id="step-4-localization-report">Step 4: Localization Report<a class="headerlink" href="#step-4-localization-report" title="Permanent link">#</a></h2>
@@ -3848,20 +3812,17 @@ NVTL, rises as the scan fits better. From a second terminal:</p>
 </tr>
 </tbody>
 </table>
-<p>A low share or a large distance points at the map (doubled or smeared walls, too
-coarse a voxel), at the initial pose, or at a stretch of corridor with little to match:
-a long featureless wall is weak along its own direction.</p>
-<p>The <code>just map replay</code> procedure has been tested on an indoor lap bag, unattended from
-start to report.</p>
+<p>A low share or a large distance points at the map (doubled or smeared walls, too coarse
+a voxel), the initial pose, or a stretch with little to match: a long featureless wall is
+weak along its own direction.</p>
 <div class="admonition tip">
 <p class="admonition-title">Comparison of two settings</p>
-<p>Arguments after the bag go to the launch and win over the recipe's own, so one bag
-can judge two setups. <code>just map replay car_b $HOME/maps/corridor BAG
-pose_source:=cuda_ndt</code> runs the CUDA matcher instead. Each run writes its own report.</p>
+<p>Arguments after the bag go to the launch and override the recipe's, so one bag can
+judge two setups: <code>just map replay my_car $HOME/maps/corridor BAG
+pose_source:=cuda_ndt</code> runs the CUDA matcher. Each run writes its own report.</p>
 </div>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">#</a></h2>
-<p>A <code>localization.yaml</code> in the replay recording saying how well the car localizes on your
-map, and a stack you have watched hold its pose round the loop. Next,
+<p>A <code>localization.yaml</code> saying how well the car localizes on your map. Next,
 <a href="../13-ndt-lap/">Tutorial 13</a> plans a route on the lane loop and drives it.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>

@@ -1228,6 +1228,8 @@
       
         
       
+        
+      
     
     
     
@@ -1699,6 +1701,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1717,10 +1747,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1738,8 +1768,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1756,14 +1786,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2393,8 +2423,6 @@
       
         
       
-        
-      
     
     
     
@@ -2595,34 +2623,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3184,8 +3184,6 @@
       
         
       
-        
-      
     
     
     
@@ -3508,34 +3506,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3695,48 +3665,21 @@
 
 
 <div><h1 id="autosdv-架構">AutoSDV 架構<a class="headerlink" href="#autosdv-%E6%9E%B6%E6%A7%8B" title="Permanent link">#</a></h1>
-<p>AutoSDV 就是把開源自動駕駛堆疊 Autoware 裝到一台 1:10 的車上。三個概念幾乎就能解釋本書其餘的所有內容：軟體分成數個 <strong>層次</strong>；駕駛系統是 Autoware 由多個組件構成的 <strong>管線</strong>；而一個 <strong>啟動檔</strong> 為某一台特定的車把這條管線組裝起來。</p>
+<p>AutoSDV 就是把開源自動駕駛堆疊 Autoware 裝到一台 1:10 的車上。三個概念能解釋本書大部分的內容：軟體分成數個 <strong>層次</strong>；駕駛系統是 Autoware 由組件構成的 <strong>管線</strong>；而一個 <strong>啟動檔</strong> 為某台車把這條管線組裝起來。</p>
 <h2 id="軟體層次">軟體層次<a class="headerlink" href="#%E8%BB%9F%E9%AB%94%E5%B1%A4%E6%AC%A1" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/layers.webp" data-desc-position="bottom"><img alt="AutoSDV 機器上的四個軟體層次" src="../../../figures/diagrams/layers.webp"></a></p>
-<p>只有最上層是在你的機器上建置的。Autoware 以預先建置好的 Debian 套件形式安裝在 <code>/opt/autoware/1.5.0</code>，所以沒有 Autoware 原始碼樹需要編譯；AutoSDV 自己的套件（啟動檔、感測器套件、車輛介面、各車設定）則是一個 colcon 工作空間，由你用 <code>just build</code> 建置。終端機必須先知道這四個層次，才能執行任何東西：<a href="../environment/">環境設定</a>說明做法，以及缺少每一層時會看到什麼。</p>
+<p>只有最上層是在你的機器上建置的：Autoware 以預先建置的 Debian 套件安裝在 <code>/opt/autoware/1.5.0</code>，而 AutoSDV 自己的套件（啟動檔、感測器套件、車輛介面、各車設定）是一個以 <code>just build</code> 建置的 colcon 工作空間。<a href="../environment/">環境設定</a>說明終端機如何找到這四個層次。</p>
 <h2 id="autoware-管線">Autoware 管線<a class="headerlink" href="#autoware-%E7%AE%A1%E7%B7%9A" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/pipeline.webp" data-desc-position="bottom"><img alt="AutoSDV 所執行的 Autoware 管線" src="../../../figures/diagrams/pipeline.webp"></a></p>
-<p>每個方塊都是一個 Autoware <strong>組件</strong>，也就是位於同一個主題命名空間（<code>/sensing</code>、<code>/localization</code>、<code>/perception</code>、<code>/planning</code>、<code>/control</code>、<code>/vehicle</code>）底下的一群節點。資料由左往右流動：車輛感測環境、算出自己在哪裡、看見周圍有什麼、規劃一條軌跡，再把它轉換成馬達與轉向命令。有兩個迴路讓它閉合：<strong>地圖</strong> 供應定位、感知與規劃，而 <strong>車輛介面</strong> 把量測到的速度與轉向回報回來。</p>
-<p>屬於 AutoSDV 自己的部分位於兩端。感測是 AutoSDV 的感測器套件（各款 LiDAR 與 ZED 相機的驅動程式，以及它們的安裝位置）；車輛介面是 AutoSDV 用於 ESC 與轉向伺服的 PWM 驅動程式。兩者之間執行的是 Autoware 自己的組件，並採用適合小型車的設定。<a href="../autoware-conventions/">Autoware 管線與主題名稱</a>會從這張圖讀出主題名稱、座標系與訊息型別。</p>
+<p>每個方塊都是一個 Autoware <strong>組件</strong>，也就是位於同一個主題命名空間（<code>/sensing</code>、<code>/localization</code>、<code>/perception</code>、<code>/planning</code>、<code>/control</code>、<code>/vehicle</code>）底下的一群節點。資料由左往右流動，從感測器一路到馬達與轉向命令。<strong>地圖</strong> 供應定位、感知與規劃，而 <strong>車輛介面</strong> 把量測到的速度與轉向回報回來。</p>
+<p>AutoSDV 自己的程式碼位於兩端：感測器套件（各款 LiDAR 與 ZED 相機的驅動程式及其安裝位置）與車輛介面（ESC 與轉向伺服的 PWM 驅動程式）。兩者之間執行的是 Autoware 的組件，採用適合小型車的設定。<a href="../autoware-conventions/">Autoware 管線與主題名稱</a>會從這張圖讀出主題名稱、座標系與訊息型別。</p>
 <h2 id="啟動進入點">啟動進入點<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E9%80%B2%E5%85%A5%E9%BB%9E" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/launch-tree.webp" data-desc-position="bottom"><img alt="just launch 啟動的內容：autosdv.launch.yaml 的 include 樹" src="../../../figures/diagrams/launch-tree.webp"></a></p>
-<p><code>just launch vehicle_id:=car_b</code> 會以 <code>play_launch</code> 執行 <code>autosdv.launch.yaml</code>。它先從 <code>individual_params</code> 載入該車自己的預設組態，因此同一道指令在每台車上都會選到正確的感測器；接著載入感知與定位的預設組態；然後每個組件各有一個 include。沿途的每個預設值都可以在命令列上覆寫（<code>pose_source:=ndt</code>、<code>localization_preset:=indoor</code>、<code>launch_perception:=false</code>）。<a href="../launch-files/">啟動檔</a>會追蹤一個參數如何穿過這棵樹，而<a href="../../guides/customizing/settings/">設定的解析順序</a>說明一項設定可能來自哪些地方。</p>
+<p><code>just launch vehicle_id:=my_car</code> 執行 <code>autosdv.launch.yaml</code>，它載入該車的預設組態（因此每台車都選到自己的感測器），接著是感知與定位的預設組態，然後每個組件一個 include；命令列可以覆寫任何預設值。<a href="../launch-files/">啟動檔</a>逐步走過這棵樹，而<a href="../../guides/customizing/settings/">設定的解析順序</a>說明一項設定可能來自哪些地方。</p>
 <h2 id="延伸閱讀">延伸閱讀<a class="headerlink" href="#%E5%BB%B6%E4%BC%B8%E9%96%B1%E8%AE%80" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>你想要</th>
-<th>閱讀</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>一步一步學習這個系統，先在模擬中，再到車上</td>
-<td><a href="../../tutorial/00-what-you-will-build/">教學</a></td>
-</tr>
-<tr>
-<td>查詢啟動參數、感測器、定位方法或節點參數</td>
-<td><a href="../../running/on-the-vehicle/">使用手冊</a></td>
-</tr>
-<tr>
-<td>查看什麼正在執行，以及某個東西為什麼沒有動靜</td>
-<td><a href="../inspecting/">執行時檢視</a></td>
-</tr>
-<tr>
-<td>為你自己的專案修改 AutoSDV</td>
-<td><a href="../../guides/customizing/">開發者指南</a></td>
-</tr>
-<tr>
-<td>學習 ROS 2 本身：節點、主題、QoS、啟動檔語法</td>
-<td>官方的 <a href="https://docs.ros.org/en/humble/Tutorials.html">ROS 2 Humble 教學</a>，接著是<a href="../../tutorial/07-ros2-instrumenting-a-drive/">教學 7</a></td>
-</tr>
-</tbody>
-</table></div>
+<p>初次接觸 ROS 2？先從 <a href="https://docs.ros.org/en/humble/Tutorials.html">ROS 2 Humble 教學</a>
+開始，接著是<a href="../../tutorial/07-ros2-instrumenting-a-drive/">教學 7</a>。要一步一步學習
+AutoSDV，請跟著<a href="../../tutorial/00-what-you-will-build/">教學</a>。</p></div>
 
 
 

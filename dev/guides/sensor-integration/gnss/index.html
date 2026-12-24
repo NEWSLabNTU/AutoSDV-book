@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2625,34 +2653,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3223,8 +3223,6 @@
       
         
       
-        
-      
     
     
     
@@ -3547,34 +3545,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3777,8 +3747,8 @@
 
 
 <div><h1 id="gnss-sensors">GNSS Sensors<a class="headerlink" href="#gnss-sensors" title="Permanent link">#</a></h1>
-<p>Configuration of the GNSS receivers. GNSS is off on every car by default; turn it on with
-<code>use_gnss:=true</code>. Without it you give the initial pose in RViz.</p>
+<p>GNSS is off on every car by default (<code>use_gnss:=true</code> turns it on); without it you give
+the initial pose in RViz.</p>
 <table>
 <thead>
 <tr>
@@ -3809,10 +3779,9 @@
 </tr>
 </tbody>
 </table>
-<p><code>autoware_gnss_poser</code> turns the fix into a pose in the map frame, on
-<code>/sensing/gnss/pose</code> and <code>/sensing/gnss/pose_with_covariance</code>.</p>
-<p>The launch files are <code>gnss.launch.xml</code> and <code>ntrip.launch.xml</code> in
-<code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/</code>.</p>
+<p><code>autoware_gnss_poser</code> turns the fix into a map-frame pose on <code>/sensing/gnss/pose</code> and
+<code>/sensing/gnss/pose_with_covariance</code>. Launch files: <code>gnss.launch.xml</code> and <code>ntrip.launch.xml</code> in
+<a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch/launch"><code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/</code></a>.</p>
 <h2 id="u-blox-zed-f9r">u-blox ZED-F9R<a class="headerlink" href="#u-blox-zed-f9r" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3828,7 +3797,7 @@
 </tr>
 <tr>
 <td>Device rule</td>
-<td><code>./setup.sh --run --only ublox-udev</code>; log out and in again afterwards</td>
+<td><code>./setup.sh --run --only ublox-udev</code>, then log out and in</td>
 </tr>
 <tr>
 <td>Driver</td>
@@ -3845,8 +3814,8 @@
 </tbody>
 </table>
 <h3 id="rtk-corrections">RTK Corrections<a class="headerlink" href="#rtk-corrections" title="Permanent link">#</a></h3>
-<p>The NTRIP client receives RTCM corrections over the internet and passes them to the
-receiver. It starts with <code>gnss_receiver:=ublox</code> and GNSS on, unless <code>use_ntrip:=false</code>.</p>
+<p>The NTRIP client passes RTCM corrections from the internet to the receiver. It starts with
+<code>gnss_receiver:=ublox</code> and GNSS on, unless <code>use_ntrip:=false</code>.</p>
 <table>
 <thead>
 <tr>
@@ -3865,7 +3834,7 @@ receiver. It starts with <code>gnss_receiver:=ublox</code> and GNSS on, unless <
 </tr>
 <tr>
 <td><code>username</code>, <code>password</code></td>
-<td><code>FIXME</code>: set your own account here, and do not commit it</td>
+<td><code>FIXME</code>: set your own account, and do not commit it</td>
 </tr>
 </tbody>
 </table>
@@ -3942,10 +3911,9 @@ receiver. It starts with <code>gnss_receiver:=ublox</code> and GNSS on, unless <
 </tr>
 </tbody>
 </table>
-<p><code>gpsd</code> is not used. If it runs on the machine, stop it: only one program can read the port.</p>
+<p><code>gpsd</code> is not used; stop it if running, since only one program can read the port.</p>
 <h2 id="septentrio">Septentrio<a class="headerlink" href="#septentrio" title="Permanent link">#</a></h2>
-<p>The driver is <code>septentrio_gnss_driver</code>, started with its own
-<code>mosaic_x5_rover.launch.xml</code> and settings.</p></div>
+<p><code>septentrio_gnss_driver</code>, started with its own <code>mosaic_x5_rover.launch.xml</code> and settings.</p></div>
 
 
 

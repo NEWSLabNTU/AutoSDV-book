@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2472,17 +2500,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2619,34 +2636,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3217,8 +3206,6 @@
       
         
       
-        
-      
     
     
     
@@ -3541,34 +3528,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3640,17 +3599,6 @@
     <span class="md-ellipsis">
       
         Topics
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
       
     </span>
   </a>
@@ -3765,40 +3713,40 @@
 
 
 <div><h1 id="using-sensors">Using Sensors<a class="headerlink" href="#using-sensors" title="Permanent link">#</a></h1>
-<p>The sensor suites, what each car selects, and what the sensors publish. To start the
-sensors on a car and check them one by one, follow
-<a href="../../../tutorial/08-bring-up-sensors/">Sensor Bring-up</a>.</p>
+<p>Sensor suites, what each car selects, and what the sensors publish. To start and check
+them one by one on a car, follow <a href="../../../tutorial/08-bring-up-sensors/">Sensor Bring-up</a>.</p>
 <h2 id="per-car-defaults">Per-Car Defaults<a class="headerlink" href="#per-car-defaults" title="Permanent link">#</a></h2>
 <p><code>vehicle_id</code> selects
 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>, whose
-<code>autosdv.preset.yaml</code> sets the suite:</p>
+<code>autosdv.preset.yaml</code> sets the suite (see
+<a href="../../../running/on-the-vehicle/#vehicle-instances">Vehicle Instances</a>). The shipped instances:</p>
 <table>
 <thead>
 <tr>
-<th><code>vehicle_id</code></th>
+<th>Instance</th>
 <th><code>sensor_suite</code></th>
 <th><code>use_gnss</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>car_a</code></td>
-<td><code>vlp16_zed</code></td>
-<td><code>false</code></td>
-</tr>
-<tr>
-<td><code>car_b</code></td>
+<td><code>sim</code>, the nominal car</td>
 <td><code>robin_zed</code></td>
 <td><code>false</code></td>
 </tr>
 <tr>
-<td><code>car_c</code></td>
+<td>a VLP-16 build</td>
+<td><code>vlp16_zed</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>a Robin-W build</td>
 <td><code>robin_zed</code></td>
 <td><code>false</code></td>
 </tr>
 </tbody>
 </table>
-<p>The same folder holds the car's calibration in <code>autosdv_sensor_kit/</code>:</p>
+<p>Its <code>autosdv_sensor_kit/</code> holds the car's calibration:</p>
 <table>
 <thead>
 <tr>
@@ -3894,18 +3842,17 @@ sensors on a car and check them one by one, follow
 </tr>
 </tbody>
 </table>
-<p>A car's preset overrides the suite's <code>use_gnss</code>, so GNSS is off on all three cars unless
-you pass <code>use_gnss:=true</code>. <code>mpu9250</code> is an external IMU that the current cars do not
-carry: with <code>cube1_usb</code> or <code>custom</code>, pass <code>imu_source:=zed</code>. The <code>robin_zed_mpu</code> and
-<code>vlp32c_zed_mpu</code> suites differ from <code>robin_zed</code> and <code>vlp32c_zed</code> only in that IMU.</p>
+<p>A car's preset overrides the suite's <code>use_gnss</code>, so GNSS is off in every shipped instance
+unless you pass <code>use_gnss:=true</code>. No shipped instance uses the external <code>mpu9250</code> IMU: with
+<code>cube1_usb</code> or <code>custom</code>, pass <code>imu_source:=zed</code>. <code>robin_zed_mpu</code> and <code>vlp32c_zed_mpu</code>
+differ from <code>robin_zed</code> and <code>vlp32c_zed</code> only in that IMU.</p>
 <h2 id="sensor-overrides">Sensor Overrides<a class="headerlink" href="#sensor-overrides" title="Permanent link">#</a></h2>
-<p>An individual argument overrides the suite:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b use_gnss:=true"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b camera_model:=none"</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_a enable_zed_object_detection:=true"</span>
+<p>Individual arguments override the suite:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car use_gnss:=true"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car camera_model:=none"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car enable_zed_object_detection:=true"</span>
 </span></code></pre></div>
-<p>The arguments and their values are in
-<a href="../../../running/on-the-vehicle/#sensor-selection">Sensor Selection</a>.</p>
+<p>Arguments and values: <a href="../../../running/on-the-vehicle/#sensor-selection">Sensor Selection</a>.</p>
 <h2 id="topics">Topics<a class="headerlink" href="#topics" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3985,16 +3932,9 @@ carry: with <code>cube1_usb</code> or <code>custom</code>, pass <code>imu_source
 </tr>
 </tbody>
 </table>
-<p>The ZED publishes an image only while something subscribes to it.</p>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
-<ul>
-<li>Per sensor: <a href="../lidar/">LiDAR</a>, <a href="../camera/">Camera</a>, <a href="../imu/">IMU</a>,
-  <a href="../gnss/">GNSS</a></li>
-<li><a href="../../../reference/hardware/sensor-capability-matrix/">Sensor Capability Matrix</a>: the
-  LiDAR models side by side</li>
-<li><a href="../troubleshooting/">Sensor Troubleshooting</a></li>
-<li><a href="../adding-sensor/">Adding a Sensor</a></li>
-</ul></div>
+<p>The ZED publishes an image only while subscribed.</p>
+<p>Per sensor: <a href="../lidar/">LiDAR</a>, <a href="../camera/">Camera</a>, <a href="../imu/">IMU</a>, <a href="../gnss/">GNSS</a>;
+faults: <a href="../troubleshooting/">Sensor Troubleshooting</a>.</p></div>
 
 
 

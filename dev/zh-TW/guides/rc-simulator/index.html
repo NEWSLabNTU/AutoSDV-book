@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2149,17 +2179,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#資源用量" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        資源用量
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#疑難排解" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2425,8 +2444,6 @@
       
         
       
-        
-      
     
     
     
@@ -2630,34 +2647,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3228,8 +3217,6 @@
       
         
       
-        
-      
     
     
     
@@ -3552,34 +3539,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3651,17 +3610,6 @@
     <span class="md-ellipsis">
       
         與實車的差異
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#資源用量" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        資源用量
       
     </span>
   </a>
@@ -3787,7 +3735,7 @@
 
 
 <div><h1 id="rc-模擬器">RC 模擬器<a class="headerlink" href="#rc-%E6%A8%A1%E6%93%AC%E5%99%A8" title="Permanent link">#</a></h1>
-<p><code>just sim rc</code> 以車輛自己的車輛介面駕駛一台模擬車。Autoware 的規劃與控制和在車上時一樣，真實的致動器節點把它的命令轉換成 PWM 計數，而車輛的模型（ESC、馬達、電池、輪胎、霍爾感測器）則以輪速感測器的邊緣訊號與姿態回應。不需要車、感測器或 GPU。</p>
+<p><code>just sim rc</code> 透過車輛自己的車輛介面駕駛一台模擬車：Autoware 的規劃與控制和在車上一樣，真實的致動器節點產生 PWM 計數，而車輛模型（ESC、馬達、電池、輪胎、霍爾感測器）以輪速感測器的邊緣訊號與姿態回應。不需要車、感測器或 GPU。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/rc-sim.webp" data-desc-position="bottom"><img alt="just sim rc 執行的內容" src="../../../figures/diagrams/rc-sim.webp"></a></p>
 <h2 id="模擬器比較">模擬器比較<a class="headerlink" href="#%E6%A8%A1%E6%93%AC%E5%99%A8%E6%AF%94%E8%BC%83" title="Permanent link">#</a></h2>
 <table>
@@ -3820,13 +3768,13 @@
 </tr>
 </tbody>
 </table>
-<p>凡是介於 Autoware 的命令與車輪之間的事，都使用 RC 模擬器：速度控制器、ESC 的死區、煞車、在停止線上停車、致動器的安全行為。</p>
+<p>它涵蓋 Autoware 的命令與車輪之間的一切：速度控制器、ESC 的死區、煞車、在停止線上停車、致動器的安全行為。</p>
 <h2 id="用法">用法<a class="headerlink" href="#%E7%94%A8%E6%B3%95" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>sim<span class="w"> </span>rc
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>rviz:<span class="o">=</span><span class="nb">false</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>map:<span class="o">=</span>data/my_site<span class="w">      </span><span class="c1"># 你自己的地圖目錄</span>
 </span></code></pre></div>
-<p>在 RViz 中，於賽道終點設定 <strong>2D Goal Pose</strong>，然後啟用自動駕駛。初始姿態已為你設定好：是賽道的起點；在你自己的地圖上則是原點，朝向 +x。在封閉的迴圈上，於起點後方約 1 m 設定一個目標，就能行駛完整的一圈。<code>play_launch</code> 的網頁介面位於連接埠 8081；當電腦上的另一個堆疊已經使用它時，請設定 <code>RC_SIM_WEB_ADDR</code>（例如 <code>127.0.0.1:8092</code>）。</p>
+<p>在 RViz 中，於賽道終點設定 <strong>2D Goal Pose</strong>，然後啟用自動駕駛。初始姿態已設定好：賽道的起點，或在你自己的地圖上為原點，朝向 +x。在封閉迴圈上，於起點後方約 1 m 設定目標即可行駛一整圈。<code>play_launch</code> 的網頁介面位於連接埠 8081；若另一個堆疊已使用它，請設定 <code>RC_SIM_WEB_ADDR</code>（例如 <code>127.0.0.1:8092</code>）。</p>
 <h2 id="啟動參數">啟動參數<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3840,7 +3788,7 @@
 <tr>
 <td><code>map:=DIR</code> 或 <code>track:=DIR</code></td>
 <td>一段 131 m 的直線</td>
-<td>要在其上行駛的地圖目錄；兩個名稱是同一個參數</td>
+<td>地圖目錄（兩個名稱，同一個參數）</td>
 </tr>
 <tr>
 <td><code>speed_controller_params:=</code></td>
@@ -3860,7 +3808,7 @@
 <tr>
 <td><code>lockstep:=</code></td>
 <td><code>true</code></td>
-<td>讓時鐘等待速度迴路，於是負載高的電腦會讓模擬變慢，而不是跳過控制步驟</td>
+<td>時鐘等待速度迴路，於是負載會讓模擬變慢，而不是跳過控制步驟</td>
 </tr>
 <tr>
 <td><code>rviz:=</code></td>
@@ -3869,16 +3817,14 @@
 </tr>
 </tbody>
 </table>
-<p>模擬車是 <code>individual_params</code> 的 <code>sim</code> 實例（<code>vehicle_id:=sim</code>），絕不是實體車。它無法從命令列更改。</p>
+<p>模擬車是 <code>individual_params</code> 的 <code>sim</code> 實例（<code>vehicle_id:=sim</code>），絕不是實體車，且無法從命令列更改。</p>
 <h2 id="與實車的差異">與實車的差異<a class="headerlink" href="#%E8%88%87%E5%AF%A6%E8%BB%8A%E7%9A%84%E5%B7%AE%E7%95%B0" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>速限提高了。</strong> 這種執行方式的規劃最高到 11.5 m/s 與 2.5 m/s²（車上的堆疊：4.17 m/s 與 1.0 m/s²），以便在速度控制器的整個範圍內測試它。</li>
-<li><strong>馬達強得多。</strong> 模型的極速約為 12 m/s。它的馬達數值是典型值，不是 AutoSDV 車輛的量測值。</li>
-<li><strong>調校結果無法沿用。</strong> 模擬器把迴路週期交給速度控制器作為時間步長；車上的預設啟動則使用距離上一次速度回報的時間，這使得同一個 <code>ki_speed</code> 的作用強了約三倍。請在車上調校車輛：<a href="../../tutorial/09-drive-the-vehicle/">車輛致動與速度控制</a>。</li>
-<li><strong>姿態是精確的。</strong> 沒有會出錯的定位。</li>
+<li><strong>速限提高</strong> 到 11.5 m/s 與 2.5 m/s²（車上的堆疊：4.17 m/s 與 1.0 m/s²），以在整個範圍內測試速度控制器。</li>
+<li><strong>馬達強得多</strong>，極速約 12 m/s；其數值是典型值，不是 AutoSDV 車輛的量測值。</li>
+<li><strong>調校結果無法沿用。</strong> 模擬器的控制器時間步長是迴路週期；車上的預設啟動則使用距離上一次速度回報的時間，使同一個 <code>ki_speed</code> 強了約三倍。請在車上調校車輛：<a href="../../tutorial/09-drive-the-vehicle/">車輛致動與速度控制</a>。</li>
+<li><strong>姿態是精確的</strong>：沒有會出錯的定位。</li>
 </ul>
-<h2 id="資源用量">資源用量<a class="headerlink" href="#%E8%B3%87%E6%BA%90%E7%94%A8%E9%87%8F" title="Permanent link">#</a></h2>
-<p>在四個 CPU 核心上、不開 RViz 量測：約 2.6 GiB 記憶體與 1.6 個核心。</p>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3895,14 +3841,6 @@
 <tr>
 <td>電腦休眠過或某個節點暫停過之後，時序不正確</td>
 <td>超過 2 s 的暫停會讓時鐘交握在這次執行的剩餘期間終止；請重新啟動模擬器</td>
-</tr>
-<tr>
-<td>虛擬物件被忽略</td>
-<td>加上 <code>enable_object_recognition:=true</code></td>
-</tr>
-<tr>
-<td>網頁介面打不開</td>
-<td>連接埠 8081 已被佔用；請設定 <code>RC_SIM_WEB_ADDR</code></td>
 </tr>
 </tbody>
 </table></div>

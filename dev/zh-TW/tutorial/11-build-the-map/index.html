@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1799,6 +1801,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1820,10 +1850,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1841,8 +1871,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1859,14 +1889,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2496,8 +2526,6 @@
       
         
       
-        
-      
     
     
     
@@ -2698,34 +2726,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3287,8 +3287,6 @@
       
         
       
-        
-      
     
     
     
@@ -3611,34 +3609,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3898,8 +3868,7 @@
 
 
 <div><h1 id="11-點雲與-lanelet-地圖">11. 點雲與 Lanelet 地圖<a class="headerlink" href="#11-%E9%BB%9E%E9%9B%B2%E8%88%87-lanelet-%E5%9C%B0%E5%9C%96" title="Permanent link">#</a></h1>
-<p>建立車子之後行駛所用的地圖：錄製一趟行駛，用 GLIM 把它變成點雲，再在點雲上畫出一圈車道。點雲是車子定位的依據；車道迴路則是它規劃的依據。</p>
-<p>這是 Autoware 的標準工作順序，縮小到一條走廊的規模：<strong>先有地圖，再於地圖上定位，然後才是規劃與駕駛。</strong><a href="../12-localize-on-the-map/">第 12 章</a>會量測在這張地圖上的定位，<a href="../13-ndt-lap/">第 13 章</a>則會行駛你在這裡畫出的迴路。</p>
+<p>建立車子要行駛的地圖：錄製一趟行駛，用 GLIM 把它變成點雲，再在上面畫出一圈車道。車子對著點雲定位，沿著迴路規劃。這是 Autoware 在走廊規模下的工作順序：<strong>先有地圖，再於地圖上定位（<a href="../12-localize-on-the-map/">第 12 章</a>），然後才是規劃與駕駛（<a href="../13-ndt-lap/">第 13 章</a>）。</strong></p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay="" loop="" muted="" playsinline="" controls="" poster="../../../figures/labs/lab3/mapping-drive.poster.webp" style="width: 100%; border-radius: 8px;">
     <source src="../../../figures/labs/lab3/mapping-drive.webm" type="video/webm">
@@ -3915,10 +3884,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>你將會</strong></td>
-<td>錄製一份建圖 bag、建立點雲地圖、畫出並檢查一圈順時針的 lanelet 迴路</td>
-</tr>
 <tr>
 <td><strong>你需要</strong></td>
 <td>一台裝有 3D LiDAR 與 ZED X Mini 相機（會用到它的 IMU）的 AutoSDV 車輛；一支遙控器；一條能繞圈行駛的走廊或一個房間；一個可執行 <a href="../vector-map-builder/">Vector Map Builder</a> 的瀏覽器</td>
@@ -3938,7 +3903,7 @@
 </tbody>
 </table>
 <h2 id="指令與資料夾">指令與資料夾<a class="headerlink" href="#%E6%8C%87%E4%BB%A4%E8%88%87%E8%B3%87%E6%96%99%E5%A4%BE" title="Permanent link">#</a></h2>
-<p>每個步驟都是一個 <code>just map</code> recipe。<code>just --list map</code> 會列出全部，而每一個都會印出或包裝 <code>autosdv_map_tools</code> 套件中的一個工具。請 <strong>從 AutoSDV 複本的根目錄</strong> 執行它們，並使用 <code>direnv</code> 已載入該複本 <code>.envrc</code> 的終端機：</p>
+<p>每個步驟都是一個 <code>just map</code> recipe，包裝 <code>autosdv_map_tools</code> 中的一個工具。請 <strong>從 AutoSDV 複本的根目錄</strong> 執行它們，並使用 <code>direnv</code> 已載入 <code>.envrc</code> 的終端機：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV<span class="w">          </span><span class="c1"># 你的複本所在位置；進入時 direnv 會載入 .envrc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>--list<span class="w"> </span>map
 </span></code></pre></div>
@@ -3946,7 +3911,6 @@
 <p class="admonition-title">使用 direnv，而不是 setup 檔</p>
 <p><code>.envrc</code> 也會選擇 ROS 2 的中介軟體。如果某個終端機改用手動方式 source <code>install/setup.bash</code>，它就看不到從其他終端機啟動的節點。</p>
 </div>
-<p>有兩個資料夾很重要：</p>
 <table>
 <thead>
 <tr>
@@ -3965,10 +3929,10 @@
 </tr>
 </tbody>
 </table>
-<p><strong>哪一台車。</strong> 以下指令寫的是 <code>car_b</code>。請換成你自己的實例（<code>car_a</code>、<code>car_c</code>，或你在 <code>individual_params</code> 底下建立的實例）：它會選擇該車的感測器與校正。</p>
+<p>指令中寫的是 <code>my_car</code>：請換成你這台車的實例資料夾（它會選擇該車的感測器與校正）；請見<a href="../08-bring-up-sensors/">感測器啟動</a>或<a href="../../running/on-the-vehicle/">在車上執行</a>。</p>
 <h2 id="步驟-0迴路與起始標記">步驟 0：迴路與起始標記<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-0%E8%BF%B4%E8%B7%AF%E8%88%87%E8%B5%B7%E5%A7%8B%E6%A8%99%E8%A8%98" title="Permanent link">#</a></h2>
-<p>選一圈車子能行駛的封閉迴路：環繞中庭的走廊，或把家具移開的房間。然後在地板上用膠帶貼出 <strong>起始標記</strong>：一個 T 字，它的直桿沿著迴路指向行駛方向，從上方看為順時針。</p>
-<p>起始標記之所以重要，是因為 <strong>GLIM 會把地圖的座標系固定在錄製開始的地方</strong>：原點 (0, 0, 0) 是最初幾次 LiDAR 掃描時 IMU 的位置，z 向上，而水平軸則是 LiDAR 當時的軸向。從標記處開始錄製，地圖原點就是這個標記，而它也是第 13 章每一圈的起點。</p>
+<p>選一圈車子能行駛的封閉迴路：環繞中庭的走廊，或把家具移開的房間。在地板上用膠帶貼出 <strong>起始標記</strong>：一個 T 字，它的直桿沿著迴路指向行駛方向，從上方看為順時針。</p>
+<p><strong>GLIM 會把地圖的座標系固定在錄製開始的地方</strong>：原點是最初幾次掃描時 IMU 的位置，z 向上，水平軸則是 LiDAR 當時的軸向。從標記處開始錄製，地圖原點就是這個標記，也是第 13 章每一圈的起點。</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab3/example_map_lanelets.webp" data-desc-position="bottom"><img alt="從上方看的範例地圖" src="../../../figures/labs/lab3/example_map_lanelets.webp" width="560"></a>
   </p>
@@ -3978,14 +3942,14 @@
 <ol>
 <li><strong>檢查兩顆電池。</strong> 把車放在起始標記上：後軸位於 T 字的交叉處上方，車頭沿著直桿的方向。</li>
 <li>
-<p><strong>終端機 1：感測器。</strong> LiDAR、ZED 的 IMU、輪速，以及車子的座標轉換。沒有東西會驅動馬達；你用遙控器操控。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>map<span class="w"> </span>stack<span class="w"> </span>car_b
+<p><strong>終端機 1：感測器</strong>（LiDAR、ZED 的 IMU、輪速、座標轉換）。沒有東西會驅動馬達；你用遙控器操控。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>map<span class="w"> </span>stack<span class="w"> </span>my_car
 </span></code></pre></div>
 <p>當 LiDAR 主題讀到約 10 Hz 時，感測器就已就緒：Robin-W 用 <code>ros2 topic hz /sensing/lidar/iv_points</code>，VLP-16 則用 <code>/sensing/lidar/velodyne_points</code>。</p>
 </li>
 <li>
 <p><strong>終端機 2：錄製，車子仍停在標記上。</strong> bag 會寫到 <code>rosbags/map_&lt;date&gt;_&lt;time&gt;</code>。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>car_b
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>my_car
 </span></code></pre></div>
 </li>
 <li>
@@ -3994,10 +3958,10 @@
   2. 以步行速度（<strong>不超過 0.8 m/s</strong>）繞迴路行駛，並 <strong>至少閉合迴路兩次</strong>；
   3. 停下，並讓車子靜止 <strong>10 s</strong>；
   4. 在終端機 2 按 Ctrl-C 停止錄製。</p>
-<p>靜止的時段讓 GLIM 估計重力與 IMU 的偏差；繞行兩圈則為它提供 <em>迴路閉合</em>，用來消除沿途累積的漂移。</p>
+<p>靜止的時段讓 GLIM 估計重力與 IMU 的偏差；第二圈則為它提供 <em>迴路閉合</em>，用來消除累積的漂移。</p>
 </li>
 <li>
-<p><strong>離開之前先讀檢查結果。</strong> 錄製停止時會立刻檢查 bag：</p>
+<p><strong>離開之前先讀檢查結果。</strong> 錄製停止時會檢查 bag：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>PASS  LiDAR topic                         /sensing/lidar/iv_points: 1932 scans
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>PASS  LiDAR intensity and per-point time  fields x y z intensity ...
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>PASS  IMU &gt;= 100 Hz                       /sensing/camera/zedxm/imu/data: 199 Hz
@@ -4008,7 +3972,7 @@
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>rosbags/map_20261120_101500: usable for mapping
 </span></code></pre></div>
-<p>每一行都必須是 <code>PASS</code>；否則請重新行駛。現在重跑只花五分鐘；等 GLIM 執行完才發現 bag 有問題，就得賠上整個時段。之後若要再檢查一次 bag，請使用 <code>just map check-bag rosbags/map_20261120_101500</code>。</p>
+<p>每一行都必須是 <code>PASS</code>；否則趁現在只需五分鐘時重新行駛。之後若要再檢查 bag：<code>just map check-bag rosbags/map_20261120_101500</code>。</p>
 </li>
 <li>
 <p>在終端機 1 按 Ctrl-C。</p>
@@ -4022,7 +3986,7 @@
 <h3 id="21-glim-建圖">2.1 GLIM 建圖<a class="headerlink" href="#21-glim-%E5%BB%BA%E5%9C%96" title="Permanent link">#</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>map<span class="w"> </span>glim<span class="w"> </span>rosbags/map_20261120_101500
 </span></code></pre></div>
-<p>GLIM 會播放 bag、最佳化地圖，然後結束。這個 recipe 從 bag 中讀取它需要的一切：是哪一種 LiDAR，以及 IMU 相對於它的位置。結果會放在 bag 旁邊：</p>
+<p>GLIM 會播放 bag、最佳化地圖，然後結束，並從 bag 讀取 LiDAR 的型號與 IMU 相對於它的姿態。結果會放在 bag 旁邊：</p>
 <table>
 <thead>
 <tr>
@@ -4045,11 +4009,10 @@
 </tr>
 </tbody>
 </table>
-<p>它在桌機的 GPU 上比實際時間稍快，在車上則較慢。若要不使用 CUDA 執行，請在 bag 後面加上 <code>--cpu</code>。</p>
-<p>在它印出的內容中檢查兩件事：</p>
+<p>它在桌機 GPU 上比實際時間稍快，在車上較慢；在 bag 後面加上 <code>--cpu</code> 可不使用 CUDA 執行。在它的輸出中檢查兩件事：</p>
 <ul>
-<li><strong><code>T_lidar_imu</code> 那一行說明其來源是 bag。</strong> 出現 <code>WARNING: T_lidar_imu is identity</code> 表示 bag 中沒有 LiDAR 與 IMU 之間的轉換，這張地圖不可信。</li>
-<li><strong>大小與你行駛的場地相符。</strong> 最後幾行會給出點數與以公尺為單位的範圍。</li>
+<li><strong><code>T_lidar_imu</code> 那一行說明其來源是 bag。</strong> 出現 <code>WARNING: T_lidar_imu is identity</code> 表示 bag 中缺少 LiDAR 與 IMU 之間的轉換，這張地圖不可信。</li>
+<li><strong>大小與你行駛的場地相符</strong>：最後幾行會給出點數與以公尺為單位的範圍。</li>
 </ul>
 <details class="tip">
 <summary>在 GLIM 的檢視器中查看地圖</summary>
@@ -4061,17 +4024,17 @@
 <p><em>File</em>、<em>Save</em>、<em>Export Points</em> 會寫出一個 <code>.ply</code> 檔，下一個步驟也接受這種檔案。如果在 VNC 桌面上視窗一直是黑的，請在指令前面加上 <code>vglrun -d egl</code>。</p>
 </details>
 <h3 id="22-降採樣">2.2 降採樣<a class="headerlink" href="#22-%E9%99%8D%E6%8E%A1%E6%A8%A3" title="Permanent link">#</a></h3>
-<p>GLIM 的地圖點數遠多於 Autoware 所需。每個 0.1 m 體素只保留一個點，並把結果寫到地圖資料夾：</p>
+<p>每個 0.1 m 體素只保留一個點，並把結果寫到地圖資料夾：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>map<span class="w"> </span>downsample<span class="w"> </span>rosbags/map_20261120_101500_glim/raw_map.pcd<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>--voxel<span class="w"> </span><span class="m">0</span>.1
 </span></code></pre></div>
-<p>它會在需要時建立資料夾，並寫出兩個檔案：</p>
+<p>它會建立資料夾並寫出：</p>
 <ul>
-<li><code>pointcloud_map.pcd</code>，採用 Autoware 地圖載入器所讀取的一般二進位格式；</li>
-<li><code>map_projector_info.yaml</code>，內容是 <code>projector_type: Local</code>。它告訴 Autoware，lanelet 的座標就是點雲自己的 x 與 y，完全沒有經緯度，而這正是室內所需要的。</li>
+<li><code>pointcloud_map.pcd</code>，採用 Autoware 地圖載入器所讀取的二進位格式；</li>
+<li><code>map_projector_info.yaml</code>，內容是 <code>projector_type: Local</code>：lanelet 的座標就是點雲自己的 x 與 y，沒有經緯度，正是室內所需要的。</li>
 </ul>
-<p>這個 recipe 也會印出新檔案的大小，超過 50 MB 時會失敗。範例走廊從 GLIM 得到約 160 萬個點，降採樣後不到 1 MB。較大的體素載入較快，但會把 NDT 用來匹配的細節平均掉。</p>
+<p>它會印出檔案大小，超過 50 MB 時會失敗；範例走廊的 160 萬個點降採樣後不到 1 MB。較大的體素載入較快，但會把 NDT 用來匹配的細節平均掉。</p>
 <h2 id="步驟-3lanelet-迴路">步驟 3：Lanelet 迴路<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-3lanelet-%E8%BF%B4%E8%B7%AF" title="Permanent link">#</a></h2>
-<p>這個迴路是一張 <strong>lanelet2 地圖</strong>：由 <em>lanelet</em>（介於左右邊界之間的車道區段）串成的鏈，每一個都是前一個的後繼。Autoware 的規劃器沿著這條鏈安排路線。你會在 TIER IV 以瀏覽器執行的 <strong>Vector Map Builder</strong> 中畫出它；<a href="../vector-map-builder/">Vector Map Builder 頁面</a>以螢幕截圖說明每一項操作。</p>
+<p>這個迴路是一張 <strong>lanelet2 地圖</strong>：由 <em>lanelet</em>（介於左右邊界之間的車道區段）串成的鏈，每一個都是前一個的後繼，Autoware 的規劃器沿著它安排路線。請在 TIER IV 以瀏覽器執行的 <strong>Vector Map Builder</strong> 中畫出它；<a href="../vector-map-builder/">Vector Map Builder 頁面</a>說明每一項操作。</p>
 <ol>
 <li>載入 <code>$HOME/maps/corridor/pointcloud_map.pcd</code>，並以 <strong>Local 投影器</strong> 建立 lanelet 地圖。</li>
 <li><strong>畫出一圈封閉的順時針迴路</strong>：先畫直線，再用 <em>Add Joint Lanelet</em> 畫每個轉角。</li>
@@ -4080,17 +4043,17 @@
 <li><strong>匯出</strong> 地圖，並存成 <code>$HOME/maps/corridor/lanelet2_map.osm</code>。</li>
 </ol>
 <h3 id="迴路設計">迴路設計<a class="headerlink" href="#%E8%BF%B4%E8%B7%AF%E8%A8%AD%E8%A8%88" title="Permanent link">#</a></h3>
-<p>車子會跟隨 lanelet，而 Autoware 會把附近的每一面牆、欄杆與柱子都當作障礙物。有四個性質決定車子能不能行駛你的迴路：</p>
+<p>Autoware 會把 lanelet 附近的每一面牆、欄杆與柱子都當作障礙物。有四個性質決定車子能不能行駛你的迴路：</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab3/loop-design.webp" data-desc-position="bottom"><img alt="畫轉角的四種方式" src="../../../figures/labs/lab3/loop-design.webp"></a></p>
 <ul>
-<li><strong>沿著走廊的中間走。</strong> 中心線靠近牆壁時，牆就會落在規劃器的裕度之內，車子便拒絕移動。</li>
-<li><strong>讓車道寬度符合走廊的可用寬度</strong>，兩側各扣除一點與牆的間距。在寬走廊中畫一條窄車道，會讓車子幾乎沒有餘裕，稍微偏離就被視為離開車道。</li>
+<li><strong>沿著走廊的中間走。</strong> 靠近中心線的牆會落在規劃器的裕度之內，車子便拒絕移動。</li>
+<li><strong>讓車道寬度符合走廊的可用寬度</strong>，兩側各扣除一點與牆的間距。窄車道會讓車子幾乎沒有餘裕，稍微偏離就被視為離開車道。</li>
 <li><strong>把轉角畫得寬鬆圓滑。</strong> 每段直線在轉角前 1.5-2 m 結束，讓連接用的 lanelet 形成寬大的弧線；太急的轉角，車子轉不過去。</li>
 <li><strong>讓迴路避開固定物體</strong>：柱子、門，以及邊緣的家具。</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">為什麼需要起始邊界</p>
-<p>第 13 章用 <strong>一個目標</strong> 就行駛一整圈，目標設在起點 <em>後方</em> 約 1.0 m 處。如果目標位於車子後方、又在車子自己所在的 lanelet 之內，Autoware 無法安排路線到達它（它會規劃往後退的那幾十公分，而且永遠不會出發），所以目標必須落在起點 <em>之前</em> 的那個 lanelet 中。在起點後方 0.4-0.6 m 處的邊界會讓目標落在那裡，而且留有餘裕。</p>
+<p>第 13 章用 <strong>一個目標</strong> 就行駛一整圈，目標在起點 <em>後方</em> 約 1.0 m 處。Autoware 無法安排路線到達位於車子後方、又在車子自己 lanelet 之內的目標（它會規劃往後退的那幾十公分，而且永遠不會出發），所以目標必須落在前一個 lanelet 中。在起點後方 0.4-0.6 m 處的邊界會讓目標落在那裡。</p>
 </div>
 <h3 id="迴路檢查">迴路檢查<a class="headerlink" href="#%E8%BF%B4%E8%B7%AF%E6%AA%A2%E6%9F%A5" title="Permanent link">#</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>map<span class="w"> </span>check-lanelet<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>--direction<span class="w"> </span>cw<span class="w"> </span>--start-boundary
@@ -4133,10 +4096,9 @@
 </tr>
 </tbody>
 </table>
-<p>請讀 <strong>起始方向</strong> 的 hint：它指出迴路是沿著地圖的哪一個軸離開起始標記的。GLIM 會把地圖對齊 LiDAR，所以在某張地圖上車子起始時朝向 +x，在另一張上則朝向 -x；從現在起，每次 <em>2D Pose Estimate</em> 都要朝那個方向拖曳。</p>
-<p>這項檢查只讀取地圖檔。<a href="../13-ndt-lap/#%E6%A8%A1%E6%93%AC%E5%99%A8%E9%A0%90%E6%BC%94">第 13 章</a>會在模擬中行駛這個迴路。</p>
+<p>注意 <strong>起始方向</strong> 的 hint：迴路離開起始標記時所沿的地圖軸。GLIM 會把地圖對齊 LiDAR，所以車子起始時可能朝向 +x 或 -x；從現在起，每次 <em>2D Pose Estimate</em> 都要朝那個方向拖曳。</p>
+<p>這項檢查只讀取地圖檔；<a href="../13-ndt-lap/#%E6%A8%A1%E6%93%AC%E5%99%A8%E9%A0%90%E6%BC%94">第 13 章</a>會在模擬中行駛這個迴路。</p>
 <h3 id="速限變更">速限變更<a class="headerlink" href="#%E9%80%9F%E9%99%90%E8%AE%8A%E6%9B%B4" title="Permanent link">#</a></h3>
-<p>之後不必開啟編輯器就能變更速限：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>just<span class="w"> </span>map<span class="w"> </span>lanelet-speed<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w">                            </span><span class="c1"># 列出速限</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>just<span class="w"> </span>map<span class="w"> </span>lanelet-speed<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>--corners<span class="w"> </span><span class="m">4</span><span class="w"> </span>--straights<span class="w"> </span><span class="m">8</span><span class="w">  </span><span class="c1"># 設定速限，km/h</span>
 </span></code></pre></div>
@@ -4148,8 +4110,7 @@
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    map_projector_info.yaml     projector_type: Local
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    map_tools.yaml              a record of how the map was made
 </span></code></pre></div>
-<p><code>map_tools.yaml</code> 記錄這張地圖是如何產生的。請保留這個資料夾與建圖 bag 的備份；下一章會重播這份 bag。</p>
-<p>接下來，<a href="../12-localize-on-the-map/">第 12 章</a>會量測車子在這張地圖上定位得多好。</p>
+<p>請保留這個資料夾與建圖 bag 的備份，下一章會重播這份 bag 來量測定位：<a href="../12-localize-on-the-map/">第 12 章</a>。</p>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
 <table>
 <thead>

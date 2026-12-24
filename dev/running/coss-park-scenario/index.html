@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2092,17 +2122,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2414,8 +2433,6 @@
       
         
       
-        
-      
     
     
     
@@ -2619,34 +2636,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3217,8 +3206,6 @@
       
         
       
-        
-      
     
     
     
@@ -3541,34 +3528,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3640,17 +3599,6 @@
     <span class="md-ellipsis">
       
         Matcher Benchmarks
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
       
     </span>
   </a>
@@ -3765,35 +3713,26 @@
 
 
 <div><h1 id="coss-park-scenario">COSS Park Scenario<a class="headerlink" href="#coss-park-scenario" title="Permanent link">#</a></h1>
-<p>The localization stack replayed against a recorded drive, from one command, with a metrics
-report at the end. It needs no vehicle. The recording is the
+<p>The localization stack replayed against a recorded drive from one command, with a metrics
+report and no vehicle. The recording is the
 <a href="../datasets/#coss-park-test-bag">COSS Park test bag</a>; the map is
-<code>data/COSS-map-planning</code>, in the repository.</p>
-<p>To run the same replay by hand and learn what it shows, follow
-<a href="../../tutorial/03-logging-simulation/">Logging Simulation</a>.</p>
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>. To run the replay by
+hand, follow <a href="../../tutorial/03-logging-simulation/">Logging Simulation</a>.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check<span class="w">        </span><span class="c1"># are the prerequisites in place?</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>demo<span class="w"> </span>run<span class="w">          </span><span class="c1"># everything</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>demo<span class="w"> </span>stop<span class="w">         </span><span class="c1"># stop the stack it leaves running</span>
 </span></code></pre></div>
-<p><code>just demo run</code> does the following, in order:</p>
-<ol>
-<li>fetches the rosbag if it is missing</li>
-<li>stops any logging simulation left from an earlier run</li>
-<li>launches <code>logging_simulator.launch.yaml</code> with <code>pose_source:=cuda_ndt</code>,
-   <code>use_gnss:=false</code>, and RViz when <code>$DISPLAY</code> is set</li>
-<li>waits until the matcher has loaded the 4.9 M-point map, up to 240 s</li>
-<li>starts the wheel speed scaler (factor 0.5) and remaps the bag's velocity topic
-   through it</li>
-<li>records the localization, vehicle status, diagnostics and TF topics to
-   <code>tmp/demo-runs/&lt;label&gt;_&lt;stamp&gt;/bag</code></li>
-<li>replays the bag, and publishes the initial pose 8 s into it</li>
-<li>prints the metrics and <strong>leaves the stack running</strong> for inspection</li>
-</ol>
+<p><code>just demo run</code> fetches the rosbag if it is missing, launches
+<code>logging_simulator.launch.yaml</code> with <code>pose_source:=cuda_ndt</code> and <code>use_gnss:=false</code>, waits
+for the map to load, scales the recorded wheel speed by 0.5, and replays the bag,
+publishing the initial pose 8 s into it. It records the localization topics to
+<code>tmp/demo-runs/&lt;label&gt;_&lt;stamp&gt;/bag</code>, prints the metrics and <strong>leaves the stack running</strong>
+for inspection.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>just demo run</code> and <code>just demo stop</code> stop more than the demo</p>
-<p>Both kill every <code>component_container</code> and <code>rviz2</code> process on the machine, not only
-those of the demo. Do not run them beside another ROS 2 system.</p>
+<p>Both kill every <code>component_container</code> and <code>rviz2</code> process on the machine. Do not run
+them beside another ROS 2 system.</p>
 </div>
 <h2 id="variants">Variants<a class="headerlink" href="#variants" title="Permanent link">#</a></h2>
 <table>
@@ -3818,8 +3757,7 @@ those of the demo. Do not run them beside another ROS 2 system.</p>
 </tr>
 </tbody>
 </table>
-<p>Each takes an optional label for its run directory. These environment variables change
-<code>just demo run</code>:</p>
+<p>Environment variables of <code>just demo run</code>:</p>
 <table>
 <thead>
 <tr>
@@ -3860,23 +3798,16 @@ those of the demo. Do not run them beside another ROS 2 system.</p>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>just<span class="w"> </span>demo<span class="w"> </span>yaw-bias<span class="w">                    </span><span class="c1"># heading versus direction of travel</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>just<span class="w"> </span>demo<span class="w"> </span>clean<span class="w">                       </span><span class="c1"># delete the runs (several GB each)</span>
 </span></code></pre></div>
-<p>The input is a fixed recording, so <code>compare</code> on a run before and after a change shows the
-effect of the change. What each metric means is in
-<a href="../../tutorial/03-logging-simulation/#results-report">Results Report</a>.</p>
+<p>The input is fixed, so <code>compare</code> on runs before and after a change shows its effect.
+Metrics: <a href="../../tutorial/03-logging-simulation/#results-report">Results Report</a>.
+Interpreting them: <a href="../../guides/localization-diagnostics/">Localization Diagnostics</a>.</p>
 <h2 id="matcher-benchmarks">Matcher Benchmarks<a class="headerlink" href="#matcher-benchmarks" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>demo<span class="w"> </span>bench<span class="w">                 </span><span class="c1"># cuda_ndt on GPU, the same code on CPU, and Autoware's</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-offline<span class="w">         </span><span class="c1"># GPU versus CPU on identical recorded input</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-nvtl-probe<span class="w">      </span><span class="c1"># NVTL scoring parity between the two, at identical poses</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-report<span class="w"> </span>&lt;tsv&gt;<span class="w">    </span><span class="c1"># rebuild a report from runs already recorded</span>
 </span></code></pre></div>
-<p>Use <code>bench-offline</code> to compare speeds: both sides get identical input, while live runs see
-different scans.</p>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../datasets/">Datasets and Rosbags</a></li>
-<li><a href="../../guides/localization-diagnostics/">Localization Diagnostics</a></li>
-<li><a href="../../reference/commands/#demo-end-to-end-scenarios">Command Reference</a></li>
-</ul></div>
+<p>Compare speeds with <code>bench-offline</code>: live runs see different scans.</p></div>
 
 
 

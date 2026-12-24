@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3513,34 +3511,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3718,9 +3688,9 @@
 
 
 <div><h1 id="啟動與行駛除錯">啟動與行駛除錯<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E8%88%87%E8%A1%8C%E9%A7%9B%E9%99%A4%E9%8C%AF" title="Permanent link">#</a></h1>
-<p>用車的時間很寶貴，而在車上執行是得知任何事情最慢的方法。本頁說明工作的順序、每個階段的工具，以及用來找出車輛為什麼無法進入自動駕駛，或進入了卻不移動的檢查。一般的 ROS 2 檢視工具見<a href="../../../concepts/inspecting/">執行時檢視</a>。</p>
+<p>車輛為什麼無法進入自動駕駛，或進入了卻不移動，以及該依什麼順序檢查。一般的 ROS 2 檢視工具見<a href="../../../concepts/inspecting/">執行時檢視</a>。</p>
 <h2 id="除錯循環">除錯循環<a class="headerlink" href="#%E9%99%A4%E9%8C%AF%E5%BE%AA%E7%92%B0" title="Permanent link">#</a></h2>
-<p>讓修改依序經過這些階段，只有在前一階段可行時才往下一階段推進。</p>
+<p>修改只有在前一階段可行時才往下一階段推進；在車上是得知任何事情最慢的方法。</p>
 <table>
 <thead>
 <tr>
@@ -3734,32 +3704,32 @@
 <tr>
 <td>路徑規劃模擬器</td>
 <td><code>just sim planning map_path:=MAP_DIR</code></td>
-<td>在你的地圖上的路線規劃、行為與動作規劃、控制；沒有感測器，不需要 GPU</td>
-<td>定位、感知、真實的車輛動力學</td>
+<td>在你的地圖上的規劃與控制；沒有感測器，不需要 GPU</td>
+<td>定位、感知、車輛動力學</td>
 </tr>
 <tr>
 <td><a href="../../rc-simulator/">RC 模擬器</a></td>
 <td><code>just sim rc map:=MAP_DIR</code></td>
-<td>上述各項，加上真實的車輛介面與車輛的模型</td>
+<td>上述各項，加上真實的車輛介面與車輛模型</td>
 <td>感測器</td>
 </tr>
 <tr>
 <td>bag 重播</td>
-<td><code>just map replay car_b MAP_DIR BAG</code></td>
-<td>以錄製的感測器資料、依 bag 的時鐘執行定位與感知；結束時給出定位報告</td>
+<td><code>just map replay my_car MAP_DIR BAG</code></td>
+<td>以錄製的資料執行定位與感知；結束時給出定位報告</td>
 <td>閉迴路駕駛</td>
 </tr>
 <tr>
 <td>車輛</td>
-<td><code>just launch "vehicle_id:=car_b map_path:=MAP_DIR ..."</code>，並在第二個終端機執行 <code>just map record --vehicle-id car_b --kind run --map MAP_DIR</code></td>
+<td><code>just launch "vehicle_id:=my_car map_path:=MAP_DIR ..."</code>，並在第二個終端機執行 <code>just map record --vehicle-id my_car --kind run --map MAP_DIR</code></td>
 <td>全部</td>
-<td>沒有隱藏任何東西，但反覆嘗試很慢</td>
+<td>沒有，但反覆嘗試很慢</td>
 </tr>
 </tbody>
 </table>
 <p>兩種模擬器都會載入車輛自己的規劃檔，所以規劃的修改會先在那裡顯現。兩者都不會啟動<a href="../planning-recipes/#%E9%80%9F%E5%BA%A6%E5%B1%A4%E7%B4%9A">整體速限</a>。</p>
-<p><code>just map replay</code> 使用 <code>localization_preset:=indoor pose_source:=ndt use_gnss:=false</code>。如果車輛當時以其他設定執行，請把它們加在 bag 之後（<code>pose_source:=cuda_ndt</code>），否則重播所量測的就不是當時駕駛的那個堆疊。錄製必須從地圖的原點開始；否則請傳入起始姿態，例如 <code>SEED_POSE="1.0 -0.5 3.14" just map replay ...</code>。</p>
-<p><strong>每次在車上執行都要錄製</strong>：有了 bag，你就能在桌前重現失效。同一時間只能有一個 <code>ros2 bag record</code> 在執行（見下方的症狀）。</p>
+<p><code>just map replay</code> 使用 <code>localization_preset:=indoor pose_source:=ndt use_gnss:=false</code>；如果車輛當時以其他設定執行，請把它們加在 bag 之後（<code>pose_source:=cuda_ndt</code>）。不是從地圖原點開始的錄製需要傳入起始姿態：<code>SEED_POSE="1.0 -0.5 3.14" just map replay ...</code>。</p>
+<p><strong>每次在車上執行都要錄製</strong>，以便在桌前重現失效；同一時間只能有一個 <code>ros2 bag record</code>（見下方的症狀）。</p>
 <h2 id="工具">工具<a class="headerlink" href="#%E5%B7%A5%E5%85%B7" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3771,7 +3741,7 @@
 <tbody>
 <tr>
 <td>play_launch 網頁介面，<code>http://&lt;car&gt;:8081</code></td>
-<td>每個節點的狀態、日誌與資源用量；節點從未宣告的參數之類的問題；重新啟動你終止的節點</td>
+<td>每個節點的狀態、日誌與資源用量；節點從未宣告的參數；重新啟動你終止的節點</td>
 </tr>
 <tr>
 <td><code>play_log/latest/node/&lt;name&gt;/{out,err,cmdline}</code></td>
@@ -3779,37 +3749,37 @@
 </tr>
 <tr>
 <td><code>just tool preflight</code></td>
-<td>讀取執行中的堆疊並逐步走過下方的階梯，每一步顯示 PASS / WARN / FAIL 與提示；只要有任何 FAIL 就以 1 結束。它只讀取：不呼叫服務，也不發佈任何東西。<code>--window 5</code> 會取樣頻率 5 s，而不是 3 s</td>
+<td>在執行中的堆疊上逐步走過下方的階梯，每一步顯示 PASS / WARN / FAIL 與提示；有任何 FAIL 就以 1 結束；唯讀。<code>--window 5</code> 會取樣頻率 5 s，而不是 3 s</td>
 </tr>
 <tr>
 <td><code>just tool rviz</code></td>
-<td>在第二個終端機以 AutoSDV 的版面開啟 RViz</td>
+<td>以 AutoSDV 的版面開啟 RViz</td>
 </tr>
 <tr>
 <td><code>just tool tui</code></td>
-<td>終端機監控器：定位、路線、操作模式、姿態、速度、NDT 統計；能使用 <code>scripts/testing/drive/poses.json</code> 中的姿態來初始化、設定路線與啟用自動駕駛</td>
+<td>監控定位、路線、模式、姿態、速度與 NDT 的終端機工具；能使用 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/drive/poses.json"><code>scripts/testing/drive/poses.json</code></a> 中的姿態來初始化、設定路線與啟用自動駕駛</td>
 </tr>
 <tr>
 <td><code>just tool plotjuggler</code></td>
 <td>把主題對時間作圖</td>
 </tr>
 <tr>
-<td><code>scripts/testing/localization/</code></td>
-<td>NDT 診斷，即時與離線；它的 <code>README.md</code> 說明每個數字的意義</td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/localization"><code>scripts/testing/localization/</code></a></td>
+<td>NDT 診斷，即時與離線；它的 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/README.md"><code>README.md</code></a> 說明每個數字的意義</td>
 </tr>
 <tr>
-<td>AutoSDV 的 <code>docs/guides/mrm_troubleshooting.md</code></td>
+<td>AutoSDV 的 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/mrm_troubleshooting.md"><code>docs/guides/mrm_troubleshooting.md</code></a></td>
 <td>緊急停車（MRM）：原因，以及閱讀日誌的流程</td>
 </tr>
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/guides/customizing/play-launch-webui.webp" data-desc-position="bottom"><img alt="play_launch 網頁介面" src="../../../../figures/guides/customizing/play-launch-webui.webp"></a></p>
-<p><em>play_launch 網頁介面的 Health 分頁：節點與容器數量、CPU 與記憶體、某個節點突然湧出的錯誤，以及啟動檔設定了但節點從未宣告的每個參數，後者通常表示鍵名拼錯了。</em></p>
+<p><em>play_launch 網頁介面的 Health 分頁，包括啟動檔設定了但節點從未宣告的參數，這通常表示鍵名拼錯了。</em></p>
 <h2 id="無法進入自動駕駛的檢查階梯">無法進入自動駕駛的檢查階梯<a class="headerlink" href="#%E7%84%A1%E6%B3%95%E9%80%B2%E5%85%A5%E8%87%AA%E5%8B%95%E9%A7%95%E9%A7%9B%E7%9A%84%E6%AA%A2%E6%9F%A5%E9%9A%8E%E6%A2%AF" title="Permanent link">#</a></h2>
-<p>當 AUTO 按鈕維持灰色，或車輛處於 AUTONOMOUS 卻不移動時，請在第二個終端機執行 <code>just tool preflight</code>。它適用於車上、<code>just sim rc</code>、路徑規劃模擬器或重播。</p>
+<p>當 AUTO 維持灰色，或車輛處於 AUTONOMOUS 卻不移動時，請在第二個終端機執行 <code>just tool preflight</code>，車上、模擬器或重播都可以。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/guides/customizing/preflight.webp" data-desc-position="bottom"><img alt="just tool preflight 的輸出" src="../../../../figures/guides/customizing/preflight.webp"></a></p>
-<p><em>在一台已進入自動駕駛但不移動的車上執行 <code>just tool preflight</code>：MRM 那一步失敗並指出原因。這裡是規劃驗證器拒絕了一條航向跳動太快的軌跡，也就是<a href="../planning-recipes/#%E8%B7%AF%E7%B7%9A%E8%BF%B4%E8%BD%89%E8%88%87-ad-api-%E8%85%B3%E6%9C%AC">迴轉弦線問題</a>。</em></p>
-<p><strong>第一個 FAIL 就是要修正的那一步</strong>；它下方的通常只是它的後果。若要手動檢查某一步，每一步都是一道指令，在於你的複製中開啟的終端機執行：</p>
+<p><em>已進入自動駕駛卻不移動的車：MRM 那一步指出規劃驗證器拒絕了軌跡，即<a href="../planning-recipes/#%E8%B7%AF%E7%B7%9A%E8%BF%B4%E8%BD%89%E8%88%87-ad-api-%E8%85%B3%E6%9C%AC">迴轉弦線問題</a>。</em></p>
+<p><strong>修正第一個 FAIL</strong>；它下方的通常只是它的後果。手動檢查時，在於你的複製中開啟的終端機執行：</p>
 <table>
 <thead>
 <tr>
@@ -3882,7 +3852,7 @@
 </tr>
 </tbody>
 </table>
-<p>第 3 步失敗時，<code>ros2 topic echo --once /system/operation_mode/availability</code> 會顯示哪個模式不可用，而網頁介面會顯示哪些節點沒有在執行。目標與起點位於同一個 lanelet 的路線永遠不會變為可用：請把目標放在起點的<em>前一個</em> lanelet（見 <a href="../settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a>的 <code>README.md</code> 中的「one goal per lap」）。</p>
+<p>第 3 步失敗時，<code>ros2 topic echo --once /system/operation_mode/availability</code> 會顯示哪個模式不可用，而網頁介面會顯示哪些節點沒有在執行。位於起點 lanelet 的目標永遠不會變為可用：請把它放在起點的<em>前一個</em> lanelet（見 <a href="../settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a>的 <code>README.md</code> 中的「one goal per lap」）。</p>
 <h2 id="症狀原因與檢查">症狀、原因與檢查<a class="headerlink" href="#%E7%97%87%E7%8B%80%E5%8E%9F%E5%9B%A0%E8%88%87%E6%AA%A2%E6%9F%A5" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3900,12 +3870,12 @@
 </tr>
 <tr>
 <td>編輯過的規劃檔沒有效果</td>
-<td>在 <code>autosdv_launch</code> 中編輯了車輛描述會覆寫的七個檔案之一</td>
+<td>編輯的是 RC 規劃檔在 <code>autosdv_launch</code> 中的那一份</td>
 <td><a href="../settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a></td>
 </tr>
 <tr>
 <td>MRM 反覆開關，或啟動後不久就進入 EMERGENCY</td>
-<td>EKF 的姿態輸入逾時：NDT 沒有發佈，或太慢</td>
+<td>EKF 的姿態輸入逾時：NDT 沒有發佈或太慢</td>
 <td><code>ros2 topic hz /localization/pose_twist_fusion_filter/pose</code></td>
 </tr>
 <tr>
@@ -3915,7 +3885,7 @@
 </tr>
 <tr>
 <td>已定位且已設定路線，AUTO 仍不可用</td>
-<td>有兩個 <code>ros2 bag record</code> 在執行：兩者都是節點 <code>/rosbag2_recorder</code>，因此節點重複檢查會回報錯誤</td>
+<td>兩個 <code>ros2 bag record</code> 都叫 <code>/rosbag2_recorder</code>，觸發節點重複檢查</td>
 <td><code>ros2 node list \| grep rosbag2_recorder</code></td>
 </tr>
 <tr>
@@ -3925,7 +3895,7 @@
 </tr>
 <tr>
 <td>車輛在牆或人前方好幾公尺就停下</td>
-<td>某個障礙物模組的餘裕，是依全尺寸車輛設定的</td>
+<td>依全尺寸車輛設定的障礙物餘裕</td>
 <td><code>ros2 topic echo /api/planning/velocity_factors</code>；<a href="../planning-recipes/">規劃秘訣</a></td>
 </tr>
 <tr>
@@ -3935,28 +3905,18 @@
 </tr>
 <tr>
 <td>第二個終端機看不到主題</td>
-<td>兩個終端機使用不同的中介軟體</td>
+<td>中介軟體不同</td>
 <td>在兩邊執行 <code>echo $RMW_IMPLEMENTATION</code>；進入複製目錄，讓 direnv 設定它</td>
 </tr>
 <tr>
-<td>在有迴轉的路線上，車輛進入自動駕駛後不久就停住不再走；診斷指出 <code>trajectory_validation_relative_angle</code></td>
-<td>速度平滑器稀疏的重新取樣把迴轉變成弦線（已在 RC 規劃檔中修正；換用另一個 <code>vehicle_model</code> 時會回到 Autoware 的數值）</td>
+<td>在有迴轉的路線上，進入自動駕駛後不久就停住不再走；診斷指出 <code>trajectory_validation_relative_angle</code></td>
+<td>速度平滑器稀疏的重新取樣把迴轉變成弦線（已在 RC 規劃檔中修正，換用另一個 <code>vehicle_model</code> 時則沒有）</td>
 <td><a href="../planning-recipes/#%E8%B7%AF%E7%B7%9A%E8%BF%B4%E8%BD%89%E8%88%87-ad-api-%E8%85%B3%E6%9C%AC">迴轉</a></td>
 </tr>
 <tr>
-<td>轉向看起來無力，轉彎比規劃的更寬</td>
-<td>預設的 <code>tire_angle_to_steer_ratio</code> 在 0.05 rad 就讓伺服飽和；每台車都需要在自己的 <code>actuator.param.yaml</code> 中有量測得到的數值</td>
-<td>AutoSDV 的 <code>docs/known-config-defects.md</code> §8</td>
-</tr>
-<tr>
-<td>ZED 節點停在 <code>CAMERA OPENING</code></td>
-<td><code>DISPLAY</code> 是空的或已失效</td>
-<td>AutoSDV 的 <code>docs/guides/zed_camera.md</code></td>
-</tr>
-<tr>
-<td>第一次啟動要花好幾分鐘，或感知引擎每次啟動都重新建置</td>
-<td>缺少 TensorRT 引擎，或模型目錄不可寫入</td>
-<td><code>just setup-autoware-data</code>，然後 <code>just build-engines</code></td>
+<td>轉向無力，轉彎比規劃的更寬</td>
+<td>預設的 <code>tire_angle_to_steer_ratio</code> 在 0.05 rad 就讓伺服飽和；每台車都需要在 <code>actuator.param.yaml</code> 中有量測得到的數值</td>
+<td>AutoSDV 的 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/known-config-defects.md"><code>docs/known-config-defects.md</code></a> §8</td>
 </tr>
 <tr>
 <td>對執行中的堆疊編輯參數沒有效果</td>
@@ -3964,7 +3924,8 @@
 <td>重新啟動堆疊（速限檔是唯一的例外）</td>
 </tr>
 </tbody>
-</table></div>
+</table>
+<p>感測器與安裝方面的症狀，例如 ZED 停住、或引擎每次啟動都重新建置，見<a href="../../sensor-integration/troubleshooting/">感測器疑難排解</a>與安裝頁面的<a href="../../../getting-started/installation/recommended/#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3">疑難排解</a>。</p></div>
 
 
 

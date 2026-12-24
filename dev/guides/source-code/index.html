@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3511,34 +3509,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3698,9 +3668,7 @@
 
 
 <div><h1 id="source-code-walkthrough">Source Code Walkthrough<a class="headerlink" href="#source-code-walkthrough" title="Permanent link">#</a></h1>
-<p>The AutoSDV follows the <a href="https://en.wikibooks.org/wiki/Git/Submodules_and_Superprojects">superproject</a> convention. It sorts its packages by function into directories, and keeps the drivers and the packages shared with other projects as Git submodules. It is built atop Autoware plus additional packages specific to the project and constitutes a large ROS workspace.</p>
-<p>Here you can visit the GitHub repository:</p>
-<p><a href="https://github.com/NEWSLabNTU/AutoSDV">https://github.com/NEWSLabNTU/AutoSDV</a>.</p>
+<p><a href="https://github.com/NEWSLabNTU/AutoSDV">AutoSDV</a> is a large ROS workspace built on Autoware. Its packages are sorted by function into directories; drivers and packages shared with other projects are Git submodules (see <a href="../version-control/">Version Control</a>).</p>
 <table>
 <thead>
 <tr>
@@ -3806,7 +3774,7 @@
 </tr>
 <tr>
 <td><code>├── simulation/</code></td>
-<td>RC simulator, vehicle bench, car A's digital twin.</td>
+<td>RC simulator, vehicle bench, digital twin.</td>
 </tr>
 <tr>
 <td><code>├── system/</code></td>
@@ -3847,8 +3815,9 @@
 </tbody>
 </table>
 <h2 id="per-car-parameter-package">Per-Car Parameter Package<a class="headerlink" href="#per-car-parameter-package" title="Permanent link">#</a></h2>
-<p><code>src/param/autoware_individual_params</code> holds the values that differ from car to car, one
-folder for each <code>vehicle_id</code>:</p>
+<p><a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d"><code>src/param/autoware_individual_params</code></a> holds the values that differ from car to car, one
+folder for each <code>vehicle_id</code> (see
+<a href="../../running/on-the-vehicle/#vehicle-instances">Vehicle Instances</a>):</p>
 <p><code>AutoSDV/src/param/autoware_individual_params/individual_params/config/</code></p>
 <table>
 <thead>
@@ -3859,8 +3828,8 @@ folder for each <code>vehicle_id</code>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>├── car_a/</code>, <code>car_b/</code>, <code>car_c/</code></td>
-<td>The physical cars.</td>
+<td><code>├── &lt;vehicle_id&gt;/</code></td>
+<td>One physical car; the repository ships its own as examples.</td>
 </tr>
 <tr>
 <td><code>│   ├── autosdv.preset.yaml</code></td>
@@ -3876,11 +3845,11 @@ folder for each <code>vehicle_id</code>:</p>
 </tr>
 <tr>
 <td><code>├── sim/</code></td>
-<td>The simulated car.</td>
+<td>The simulated nominal car; copy it to add yours.</td>
 </tr>
 <tr>
 <td><code>├── twin/</code></td>
-<td>Car A's digital twin.</td>
+<td>The digital twin: the VLP-16 build's files, in Isaac Sim.</td>
 </tr>
 <tr>
 <td><code>└── default/</code></td>

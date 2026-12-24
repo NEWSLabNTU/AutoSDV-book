@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1787,6 +1789,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1808,10 +1838,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1829,8 +1859,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1847,14 +1877,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2484,8 +2514,6 @@
       
         
       
-        
-      
     
     
     
@@ -2686,34 +2714,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3275,8 +3275,6 @@
       
         
       
-        
-      
     
     
     
@@ -3599,34 +3597,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3874,7 +3844,7 @@
 
 
 <div><h1 id="8-感測器啟動">8. 感測器啟動<a class="headerlink" href="#8-%E6%84%9F%E6%B8%AC%E5%99%A8%E5%95%9F%E5%8B%95" title="Permanent link">#</a></h1>
-<p>這是第一個在實體車上進行的章節。你會開啟車輛電源、只啟動它的感測器，並依照後續每一章所仰賴的條件逐一檢查：主題存在、以應有的頻率發佈、訊息標示了正確的座標系，而且該座標系位於感測器真正的位置。這裡從頭到尾都不會對馬達下命令；動力系統全程保持關閉。</p>
+<p>第一個在實體車上進行的章節。你只啟動車輛的感測器，並逐一檢查：主題存在、以正確的頻率發佈、標示了正確的座標系，而且該座標系位於感測器真正的位置。動力系統全程保持關閉。</p>
 <table>
 <thead>
 <tr>
@@ -3884,12 +3854,8 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>你將會</strong></td>
-<td>開啟車上電腦的電源、以 <code>vehicle_id:=&lt;car&gt;</code> 啟動感測器、檢查每個感測器的主題、頻率與座標系、讀懂感測器套件的 TF 樹、在 RViz 中檢視資料、用手轉動車輪讀取輪速感測器、錄製一份短 bag，並乾淨地停止系統</td>
-</tr>
-<tr>
 <td><strong>你需要</strong></td>
-<td>一台電腦電池已充電的 AutoSDV 車輛（car A：VLP-16 與 ZED X Mini；car B 或 C：Robin-W 與 ZED X Mini）、一個能讓車輪離地的支架或箱子、一台能連上車輛 Wi-Fi 的筆電</td>
+<td>一台電腦電池已充電的 AutoSDV 車輛（一顆 VLP-16 或 Robin-W LiDAR，以及一台 ZED X Mini）、一個能讓車輪離地的支架或箱子、一台能連上車輛 Wi-Fi 的筆電</td>
 </tr>
 <tr>
 <td><strong>時間</strong></td>
@@ -3901,31 +3867,45 @@
 </tr>
 </tbody>
 </table>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/vehicles/car-a/front-three-quarter.webp" data-desc-position="bottom"><img alt="Car A，頂部支架上裝有 Velodyne VLP-16" src="../../../figures/vehicles/car-a/front-three-quarter.webp"></a></p>
-<p><em>Car A，頂部支架上裝有一顆 Velodyne VLP-16。</em></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/vehicles/car-a/front-three-quarter.webp" data-desc-position="bottom"><img alt="頂部支架上裝有 Velodyne VLP-16 的 AutoSDV 車輛" src="../../../figures/vehicles/car-a/front-three-quarter.webp"></a></p>
+<p><em>一台在頂部支架上裝有 Velodyne VLP-16 的 AutoSDV 車輛。</em></p>
 <h2 id="感測器套件">感測器套件<a class="headerlink" href="#%E6%84%9F%E6%B8%AC%E5%99%A8%E5%A5%97%E4%BB%B6" title="Permanent link">#</a></h2>
-<p>每個感測器都走同一條路徑：驅動程式把裝置的封包轉換成 ROS 2 訊息，訊息標示它是在哪個座標系中量測的，而感測器套件的 TF 樹說明該座標系位於車上的哪裡。三者全都正確，主題才有用處。</p>
+<p>驅動程式把每個裝置的封包轉換成 ROS 2 訊息，訊息標示它是在哪個座標系中量測的，而感測器套件的 TF 樹說明該座標系位於車上的哪裡。三者全都正確，主題才有用處。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/sensor-kit.webp" data-desc-position="bottom"><img alt="感測器套件：LiDAR、ZED X Mini 與霍爾感測器，各自經過驅動程式與處理步驟，到達堆疊所讀取的主題；sensor_kit_calibration.yaml 則成為 /tf_static" src="../../../figures/diagrams/sensor-kit.webp"></a></p>
 <p><em>LiDAR 的原始主題，Robin-W 是 <code>/sensing/lidar/iv_points</code>，VLP-16 是 <code>/sensing/lidar/velodyne_points</code>。完整的主題名稱見步驟 4。</em></p>
 <h2 id="步驟-1動力系統關閉下的開機">步驟 1：動力系統關閉下的開機<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-1%E5%8B%95%E5%8A%9B%E7%B3%BB%E7%B5%B1%E9%97%9C%E9%96%89%E4%B8%8B%E7%9A%84%E9%96%8B%E6%A9%9F" title="Permanent link">#</a></h2>
-<p>車上有兩顆電池：上層的供電給電腦與感測器，下層的供電給馬達與轉向（參閱<a href="../../getting-started/hardware-assembly/">車輛組裝</a>）。</p>
+<p>上層電池供電給電腦與感測器，下層的供電給馬達與轉向（參閱<a href="../../getting-started/hardware-assembly/">車輛組裝</a>）。</p>
 <ol>
 <li>把車放在支架或箱子上，讓四個車輪全部離地。</li>
 <li>在開關 <strong>關閉</strong> 的狀態下裝入上層電池，接好線，再打開開關。</li>
-<li>整章期間，下層（動力）電池的開關都保持 <strong>關閉</strong>。它關閉時，不論軟體做什麼，馬達都不可能轉動。</li>
-<li>等待電腦開機。旋轉式 LiDAR 聽得到聲音；Robin-W 沒有聽得見的活動零件。</li>
+<li>整章期間，下層（動力）電池的開關都保持 <strong>關閉</strong>；如此不論軟體做什麼，馬達都不可能轉動。</li>
+<li>等待電腦開機。</li>
 </ol>
-<p>車輛會執行一個 Wi-Fi 熱點。用你的筆電連上它並登入，位址通常是 <code>10.42.0.1</code>：</p>
+<p>用你的筆電連上車輛的 Wi-Fi 熱點並登入，位址通常是 <code>10.42.0.1</code>：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssh<span class="w"> </span>&lt;user&gt;@10.42.0.1
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
 </span></code></pre></div>
-<p>你還需要車上的桌面來執行 RViz：用 RDP（遠端桌面連線、Remmina）連到同一個位址，或依照<a href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3">疑難排解</a>中的說明使用 VNC。車上的中介軟體綁定在它自己的 loopback 介面，所以你筆電上的 RViz 看不到車輛的主題；請在車上的桌面執行它。</p>
+<p>在車上的桌面執行 RViz，用 RDP（遠端桌面連線、Remmina）連到同一個位址，或使用 VNC（見<a href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3">疑難排解</a>）：車上的中介軟體綁定在它的 loopback 介面，所以你筆電上的 RViz 看不到任何主題。</p>
 <h2 id="步驟-2各車的感測器設定">步驟 2：各車的感測器設定<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-2%E5%90%84%E8%BB%8A%E7%9A%84%E6%84%9F%E6%B8%AC%E5%99%A8%E8%A8%AD%E5%AE%9A" title="Permanent link">#</a></h2>
-<p><code>vehicle_id</code> 會選擇 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code> 中的一個各車檔案資料夾。其中的 <code>autosdv.preset.yaml</code> 選擇感測器組合，而感測器組合再選擇各個感測器：</p>
+<p>在車上執行的每個啟動都要帶 <code>vehicle_id</code>，它指名這台車的 <strong>實例</strong>：<code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code> 中存放該車專屬數值的資料夾（屬於 <code>individual_params</code> 套件）。這個參數是必填的，沒有預設值，因為各車的停止 PWM 不同，用錯數值會讓車子開動而不是停下。</p>
+<p>把 <code>sim</code>（模擬的標稱車）複製成新名稱，建立你自己的實例，然後重新建置這個套件，讓啟動檔與工具找得到它：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV/src/param/autoware_individual_params/individual_params/config
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cp<span class="w"> </span>-r<span class="w"> </span>sim<span class="w"> </span>my_car
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--symlink-install<span class="w"> </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>--packages-select<span class="w"> </span>individual_params
+</span></code></pre></div>
+<p>用 <code>just build</code> 也可以。接受 <code>--vehicle-id</code> 的工具會列出已安裝的資料夾，所以建置之後 <code>my_car</code> 就會出現在它們的選項中。資料夾裡的檔案：</p>
+<ul>
+<li><code>autosdv.preset.yaml</code>：感測器組合（見下表）與 <code>use_gnss</code></li>
+<li><code>autosdv_vehicle/actuator.param.yaml</code>：停止 PWM，以及<a href="../09-drive-the-vehicle/">第 9 章</a>量測的其他數值；<code>sim</code> 的數值只是標稱的佔位值</li>
+<li><code>autosdv_sensor_kit/sensors_calibration.yaml</code>：<code>base_link</code> 到 <code>sensor_kit_base_link</code></li>
+<li><code>autosdv_sensor_kit/sensor_kit_calibration.yaml</code>：<code>sensor_kit_base_link</code> 到每個感測器座標系（<code>vlp16</code>、<code>robin_w</code>、<code>zedxm_camera_link</code>……）</li>
+</ul>
+<p>編輯時順便替換從 <code>sim</code> 複製來的開頭註解：每個檔案的開頭應該說明哪些項目是在你的車上量測的，哪些仍是套件預設值。感測器組合再選擇各個感測器：</p>
 <table>
 <thead>
 <tr>
-<th><code>vehicle_id</code></th>
 <th><code>sensor_suite</code></th>
 <th>LiDAR</th>
 <th>相機</th>
@@ -3935,7 +3915,6 @@
 </thead>
 <tbody>
 <tr>
-<td><code>car_a</code></td>
 <td><code>vlp16_zed</code></td>
 <td><code>vlp16</code></td>
 <td><code>zedxm</code></td>
@@ -3943,15 +3922,6 @@
 <td>關閉</td>
 </tr>
 <tr>
-<td><code>car_b</code></td>
-<td><code>robin_zed</code></td>
-<td><code>robin-w</code></td>
-<td><code>zedxm</code></td>
-<td>ZED 內建</td>
-<td>關閉</td>
-</tr>
-<tr>
-<td><code>car_c</code></td>
 <td><code>robin_zed</code></td>
 <td><code>robin-w</code></td>
 <td><code>zedxm</code></td>
@@ -3960,36 +3930,29 @@
 </tr>
 </tbody>
 </table>
-<p>該資料夾中還有兩個檔案與本章有關：</p>
-<ul>
-<li><code>autosdv_sensor_kit/sensors_calibration.yaml</code>：<code>base_link</code> 到 <code>sensor_kit_base_link</code></li>
-<li><code>autosdv_sensor_kit/sensor_kit_calibration.yaml</code>：<code>sensor_kit_base_link</code> 到每個感測器座標系（<code>vlp16</code>、<code>robin_w</code>、<code>zedxm_camera_link</code>……）</li>
-</ul>
-<p>現在就打開你那台車的第二個檔案，閱讀開頭的註解。它會告訴你哪些項目是在那台車上量測的，哪些是從套件預設值複製來的。</p>
+<p><code>sim</code> 一開始是 <code>robin_zed</code>；VLP-16 車請設為 <code>vlp16_zed</code>。<a href="../../running/on-the-vehicle/">在車上執行</a>有實例的完整說明。</p>
 <h2 id="步驟-3僅啟動感測器">步驟 3：僅啟動感測器<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-3%E5%83%85%E5%95%9F%E5%8B%95%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h2>
-<p>啟動感測與車輛描述（它會發佈 <code>/tf_static</code>），並關閉其他所有部分：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b launch_system:=false launch_map:=false \</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="s2">  launch_localization:=false launch_perception:=false launch_planning:=false \</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="s2">  launch_control:=false launch_system_monitor:=false"</span>
+<p>啟動感測與車輛描述（它會發佈 <code>/tf_static</code>），其他全部關閉：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car launch_system:=false launch_map:=false \</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s2">  launch_localization:=false launch_perception:=false launch_planning:=false \</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">  launch_control:=false launch_system_monitor:=false"</span>
 </span></code></pre></div>
-<p>把 <code>car_b</code> 換成你的車。<code>vehicle_id</code> 是必填的；它沒有預設值，因為各車的停止 PWM 不同。所有參數都要放進 <strong>單一個加引號的字串</strong> 裡。</p>
-<p>這會啟動什麼，以及每個部分為什麼要保持開啟：</p>
+<p><code>my_car</code> 是步驟 2 建立的實例。所有參數都要放進 <strong>單一個加引號的字串</strong> 裡。這會啟動：</p>
 <ul>
 <li><strong>感測</strong>：LiDAR 驅動程式、ZED、<code>imu_corrector</code>，以及把 LiDAR 點雲轉到 <code>base_link</code> 的直通節點。</li>
-<li><strong>車輛</strong>（<code>launch_vehicle</code>，保持開啟）：發佈 <code>/tf_static</code> 的機器人描述，以及車輛介面，其中的 <code>velocity_report</code> 節點負責讀取輪速感測器。關閉 <code>launch_vehicle</code> 也會讓 <code>/tf_static</code> 消失。</li>
+<li><strong>車輛</strong>（<code>launch_vehicle</code>，保持開啟）：發佈 <code>/tf_static</code> 的機器人描述，以及車輛介面，其中的 <code>velocity_report</code> 節點負責讀取輪速感測器。</li>
 </ul>
-<p>規劃與控制都關閉時，沒有東西會送出行駛命令；而動力系統的開關關閉時，也沒有東西能執行這種命令。</p>
-<p>從車上桌面的終端機執行時，<code>just launch</code> 會自行開啟 RViz。透過 SSH 時沒有顯示器，所以它會傳入 <code>rviz:=false</code>，而你在步驟 6 再開啟 RViz。不論哪一種方式，位於 <code>http://10.42.0.1:8081</code> 的 play_launch 網頁介面都會列出每個節點與它的紀錄。</p>
+<p>規劃與控制都關閉時，沒有東西會送出行駛命令。從車上桌面的終端機執行時，<code>just launch</code> 會開啟 RViz；透過 SSH 時它會傳入 <code>rviz:=false</code>，而你在步驟 6 再開啟 RViz。位於 <code>http://10.42.0.1:8081</code> 的 play_launch 網頁介面會列出每個節點與它的紀錄。</p>
 <p>當車上的硬體與預設組態不同時，可以覆寫單一感測器，例如 <code>camera_model:=none</code> 或 <code>lidar_model:=vlp16</code>。參閱<a href="../../running/on-the-vehicle/#%E9%81%B8%E6%93%87%E6%84%9F%E6%B8%AC%E5%99%A8">選擇感測器</a>。</p>
 <details class="note">
 <summary><code>robin_zed</code> 會開啟 ZED 的物件偵測</summary>
-<p><code>robin_zed</code> 組合（car B 與 C）會開啟 ZED 自己的物件偵測，它會載入一個模型，並以 15 Hz 發佈影像。<code>vlp16_zed</code>（car A）則不開啟，影像頻率跟隨相機 30 Hz 的擷取頻率。若要以較輕的負載僅執行感測器，請加上 <code>enable_zed_object_detection:=false</code>。</p>
+<p><code>robin_zed</code> 組合會開啟 ZED 的物件偵測，它會載入一個模型，並以 15 Hz 發佈影像。使用 <code>vlp16_zed</code> 時，影像頻率跟隨相機的 30 Hz。若要較輕的負載，請加上 <code>enable_zed_object_detection:=false</code>。</p>
 </details>
 <h2 id="步驟-4主題頻率與座標系檢查">步驟 4：主題、頻率與座標系檢查<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-4%E4%B8%BB%E9%A1%8C%E9%A0%BB%E7%8E%87%E8%88%87%E5%BA%A7%E6%A8%99%E7%B3%BB%E6%AA%A2%E6%9F%A5" title="Permanent link">#</a></h2>
-<p>在車上開啟第二個終端機（再次 <code>ssh</code>、<code>cd ~/AutoSDV</code>，環境與第一個相同），列出感測所發佈的內容：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span>-t<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^/(sensing|vehicle/status)'</span>
+<p>在車上的第二個終端機（再次 <code>ssh</code>、<code>cd ~/AutoSDV</code>）：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span>-t<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^/(sensing|vehicle/status)'</span>
 </span></code></pre></div>
-<p>以下是本章要檢查的主題：</p>
+<p>本章要檢查的主題：</p>
 <table>
 <thead>
 <tr>
@@ -4059,78 +4022,76 @@
 </tr>
 </tbody>
 </table>
-<p>對適用於你那台車的每一項，檢查三件事：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/iv_points<span class="w">                        </span><span class="c1"># 頻率及其離散程度</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/sensing/lidar/iv_points<span class="w"> </span>--once<span class="w"> </span>--field<span class="w"> </span>header.frame_id
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span>delay<span class="w"> </span>/sensing/lidar/iv_points<span class="w">                     </span><span class="c1"># 時間戳的延遲</span>
+<p>對你那台車上的每一項，檢查三件事：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/iv_points<span class="w">                        </span><span class="c1"># 頻率及其離散程度</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/sensing/lidar/iv_points<span class="w"> </span>--once<span class="w"> </span>--field<span class="w"> </span>header.frame_id
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span>delay<span class="w"> </span>/sensing/lidar/iv_points<span class="w">                     </span><span class="c1"># 時間戳的延遲</span>
 </span></code></pre></div>
 <ul>
 <li><strong>頻率。</strong> 讓 <code>ros2 topic hz</code> 執行十秒。平均值正確但標準差很大，和平均值偏低是不同的問題；參閱<a href="../../concepts/inspecting/">執行時檢視</a>。</li>
-<li><strong>座標系。</strong> 記下每個標示為 <em>實測</em> 的列的座標系：步驟 5 會用到。</li>
-<li><strong>時間戳的延遲。</strong> <code>ros2 topic delay</code> 應該回報一個小而穩定的延遲（對 LiDAR 而言大約是一幀加上傳輸時間）。延遲達數年或為負值，表示感測器是用它自己的時鐘標記資料，而不是電腦的時鐘。</li>
+<li><strong>座標系。</strong> 記下每個標示為 <em>實測</em> 的列的座標系，供步驟 5 使用。</li>
+<li><strong>時間戳的延遲。</strong> 預期是一個小而穩定的延遲（對 LiDAR 約是一幀加上傳輸時間）。數年或負值的延遲，表示感測器用它自己的時鐘標記資料。</li>
 </ul>
 <p>ZED 只在有人訂閱時才發佈影像，所以一個列得出來、但在你對它執行 <code>ros2 topic hz</code> 之前沒有動靜的主題是正常的。</p>
 <h2 id="步驟-5感測器套件的-tf">步驟 5：感測器套件的 TF<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-5%E6%84%9F%E6%B8%AC%E5%99%A8%E5%A5%97%E4%BB%B6%E7%9A%84-tf" title="Permanent link">#</a></h2>
-<p>機器人描述會載入你那台車的 <code>sensor_kit_calibration.yaml</code>，並為每個感測器發佈一個靜態轉換。檢查到步驟 4 中每個座標系的轉換：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>robin_w<span class="w">             </span><span class="c1"># car B 或 C</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>vlp16<span class="w">               </span><span class="c1"># car A</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>zedxm_camera_link
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>zedxm_imu_link
+<p>機器人描述會依你那台車的 <code>sensor_kit_calibration.yaml</code> 為每個感測器發佈一個靜態轉換。檢查步驟 4 中的每個座標系：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>robin_w<span class="w">             </span><span class="c1"># Robin-W 車</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>vlp16<span class="w">               </span><span class="c1"># VLP-16 車</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>zedxm_camera_link
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>zedxm_imu_link
 </span></code></pre></div>
-<p>每一道都應該在一秒內印出平移與旋轉。把它們和 YAML 比較：先是 <code>sensors_calibration.yaml</code> 中的 <code>base_link</code> 到 <code>sensor_kit_base_link</code>，再來是 <code>sensor_kit_calibration.yaml</code> 中 <code>sensor_kit_base_link</code> 底下該感測器的項目。</p>
-<p>若要一次看到整棵樹：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV/tmp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_tools<span class="w"> </span>view_frames<span class="w">      </span><span class="c1"># 寫出 frames_&lt;date&gt;.pdf</span>
+<p>每一道都應該在一秒內印出平移與旋轉。把它們和 <code>sensors_calibration.yaml</code>（<code>base_link</code> 到 <code>sensor_kit_base_link</code>）加上 <code>sensor_kit_calibration.yaml</code> 中該感測器的項目比較。若要看整棵樹：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV/tmp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_tools<span class="w"> </span>view_frames<span class="w">      </span><span class="c1"># 寫出 frames_&lt;date&gt;.pdf</span>
 </span></code></pre></div>
-<p>閱讀它時，有三件事值得知道：</p>
 <ul>
-<li><strong>Robin-W 是以它自己的軸向安裝的</strong>：x 向上、y 向右、z 向前。它的項目帶有 <code>roll: 3.14159</code> 與 <code>pitch: -1.5708</code>，用來把這組軸向轉成 ROS 的 x 向前、y 向左、z 向上。如果點雲看起來旋轉了 90 度，這個旋轉就是第一個要檢查的地方。</li>
-<li><strong>ZED 的 IMU 座標系來自 ZED 驅動程式</strong>，而不是 YAML。安裝位置（<code>sensor_kit_base_link</code> 到 <code>zedxm_camera_link</code>）在 YAML 中，鏡頭的幾何在原廠的 URDF 中，但從左相機座標系到 <code>zedxm_imu_link</code> 的那一段是由驅動程式發佈在 <code>/tf</code> 上的。沒有它，<code>imu_corrector</code> 會丟棄每一則 IMU 訊息。</li>
-<li><strong>有些姿態只是佔位值。</strong> 在 car B 與 C 上，LiDAR 位於 <code>sensor_kit_base_link</code> 的原點，只有旋轉是正確的。第 10 章會量測相機相對於 LiDAR 的位置；在那之前，請把開頭註解中稱為未量測的任何項目都視為近似值。</li>
+<li><strong>Robin-W 是以它自己的軸向安裝的</strong>（x 向上、y 向右、z 向前）；它項目中的 <code>roll: 3.14159</code> 與 <code>pitch: -1.5708</code> 把它們轉成 ROS 的軸向。點雲旋轉了 90 度時，先檢查這裡。</li>
+<li><strong>ZED 的 IMU 座標系來自 ZED 驅動程式</strong>，發佈在 <code>/tf</code> 上，而不是 YAML。沒有它，<code>imu_corrector</code> 會丟棄每一則 IMU 訊息。</li>
+<li><strong>有些姿態只是佔位值。</strong> 在套件預設值中（<code>sim</code> 以及你複製出來的實例都由此開始），每顆 LiDAR 都位於 <code>sensor_kit_base_link</code> 的原點，只有旋轉是正確的。請把開頭註解稱為未量測的項目視為近似值；第 10 章會量測相機。</li>
 </ul>
 <h2 id="步驟-6rviz-視覺化">步驟 6：RViz 視覺化<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-6rviz-%E8%A6%96%E8%A6%BA%E5%8C%96" title="Permanent link">#</a></h2>
-<p>在車上的桌面，於 <code>~/AutoSDV</code> 的終端機中執行：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>tool<span class="w"> </span>rviz
+<p>在車上的桌面，於 <code>~/AutoSDV</code> 中執行：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>tool<span class="w"> </span>rviz
 </span></code></pre></div>
-<p>AutoSDV 版面配置的固定座標系是 <code>map</code>，而僅啟動感測器時沒有任何東西發佈它。請在 <em>Global Options</em> 中把 <strong>Fixed Frame</strong> 設為 <code>base_link</code>。接著：</p>
+<p>僅啟動感測器時，沒有東西發佈版面配置的固定座標系 <code>map</code>，所以請在 <em>Global Options</em> 中把 <strong>Fixed Frame</strong> 設為 <code>base_link</code>。接著：</p>
 <ol>
-<li><code>/sensing/lidar/concatenated/pointcloud</code> 的 <strong>PointCloud2</strong> 顯示項應該會填入資料。如果它一直是空的，請把其主題的 <strong>Reliability Policy</strong> 設為 <em>Best Effort</em>。</li>
-<li>加入 <strong>TF</strong> 顯示項。每個感測器座標系都應該出現在車上，而不是在幾公尺外，或落在不相干的原點上。</li>
+<li><code>/sensing/lidar/concatenated/pointcloud</code> 的 <strong>PointCloud2</strong> 顯示項應該會填入資料。如果它一直是空的，請把它的 <strong>Reliability Policy</strong> 設為 <em>Best Effort</em>。</li>
+<li>加入 <strong>TF</strong> 顯示項。每個感測器座標系都應該出現在車上。</li>
 <li>加入 <code>/sensing/camera/zedxm/rgb/color/rect/image</code> 的 <strong>Image</strong> 顯示項。</li>
 </ol>
-<p>然後用眼睛看，而不是靠讀名稱來檢查：</p>
+<p>然後用眼睛檢查：</p>
 <ul>
-<li>點雲中的地板是 <strong>平坦且水平的</strong>，而不是傾斜或垂直的平面。</li>
-<li>走到車子前方。你會沿著 <strong>+x</strong>（<code>base_link</code> 的紅色軸）出現，同時也出現在影像中。</li>
-<li>走到車子的左側。你會朝 <strong>+y</strong>（綠色）移動。</li>
+<li>點雲中的地板是 <strong>平坦且水平的</strong>。</li>
+<li>走到車子前方：你會沿著 <strong>+x</strong>（紅色）出現，同時也出現在影像中。</li>
+<li>走到車子的左側：你會朝 <strong>+y</strong>（綠色）移動。</li>
 </ul>
-<p>在 LiDAR 自己的座標系中檢視原始點雲時，即使轉換是錯的，看起來也可能是對的。在 <code>base_link</code> 中檢視，才能驗證轉換。</p>
+<p>在 <code>base_link</code> 而不是 LiDAR 自己的座標系中檢視，才能驗證轉換。</p>
 <h2 id="步驟-7輪速感測器">步驟 7：輪速感測器<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-7%E8%BC%AA%E9%80%9F%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h2>
-<p>霍爾感測器由電腦供電，所以在動力系統關閉時也能運作。在第二個終端機中執行：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/vehicle/status/velocity_status<span class="w"> </span>--field<span class="w"> </span>longitudinal_velocity
+<p>霍爾感測器由電腦供電，所以在動力系統關閉時也能運作：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/vehicle/status/velocity_status<span class="w"> </span>--field<span class="w"> </span>longitudinal_velocity
 </span></code></pre></div>
-<p>它的讀數是 <code>0.0</code>。把車從支架上放下來，在地面上慢慢推動：車子滾動時數值會上升，停止後約一秒內回到 <code>0.0</code>。在支架上，懸吊會讓車輪下垂而遠離感測器，於是它什麼都讀不到。感測器計算的是磁鐵數，而不是方向，所以把車往後推時讀數同樣是正的。車輪尺寸與磁鐵數量在車輛介面的 <code>params/velocity_report.yaml</code> 中（<code>wheel_diameter</code>、<code>markers_per_rotation</code>）。</p>
+<p>它的讀數是 <code>0.0</code>。把車從支架上放下來（在支架上懸吊會讓車輪下垂而遠離感測器），慢慢推動：車子滾動時數值會上升，停止後約一秒內回到 <code>0.0</code>。感測器計算的是磁鐵數而不是方向，所以往後推時讀數同樣是正的。車輪尺寸與磁鐵數量在車輛介面的 <code>params/velocity_report.yaml</code> 中（<code>wheel_diameter</code>、<code>markers_per_rotation</code>）。</p>
 <h2 id="步驟-8感測器錄製">步驟 8：感測器錄製<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-8%E6%84%9F%E6%B8%AC%E5%99%A8%E9%8C%84%E8%A3%BD" title="Permanent link">#</a></h2>
-<p>在你繞著車子走動時錄製十到二十秒。逐一指名主題，讓 bag 恰好包含你檢查過的內容（car A 請替換 LiDAR 主題）：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/AutoSDV/rosbags
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/AutoSDV/rosbags/sensors_check<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>/tf<span class="w"> </span>/tf_static<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span>/sensing/lidar/iv_points<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span>/sensing/camera/zedxm/rgb/color/rect/image/compressed<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span>/sensing/camera/zedxm/rgb/color/rect/camera_info<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span>/sensing/camera/zedxm/imu/data<span class="w"> </span>/sensing/imu/imu_data<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span>/vehicle/status/velocity_status
+<p>在你繞著車子走動時錄製十到二十秒，恰好指名你檢查過的主題（VLP-16 車請把 <code>/sensing/lidar/iv_points</code> 換成 <code>/sensing/lidar/velodyne_points</code>）：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/AutoSDV/rosbags
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/AutoSDV/rosbags/sensors_check<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>/tf<span class="w"> </span>/tf_static<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span>/sensing/lidar/iv_points<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span>/sensing/camera/zedxm/rgb/color/rect/image/compressed<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span>/sensing/camera/zedxm/rgb/color/rect/camera_info<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span>/sensing/camera/zedxm/imu/data<span class="w"> </span>/sensing/imu/imu_data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">  </span>/vehicle/status/velocity_status
 </span></code></pre></div>
 <p>以 Ctrl-C 停止，然後檢查每個主題都有訊息，且數量與步驟 4 的頻率相符：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>~/AutoSDV/rosbags/sensors_check
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>~/AutoSDV/rosbags/sensors_check
 </span></code></pre></div>
-<p>清單中有 <code>/tf</code>，是因為 ZED 的 IMU 那一段轉換（步驟 5）。壓縮影像讓 bag 保持較小；原始影像每分鐘會達到數百 MB。</p>
+<p><code>/tf</code> 帶有 ZED 的 IMU 那一段轉換。壓縮影像讓 bag 保持較小。</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>just bag record</code> 錄製的是固定清單</p>
-<p><code>just bag record</code> 從 <code>scripts/rosbag/outdoor_topics.txt</code> 讀取它的主題。依賴它之前請先閱讀該檔案：如果你那台車的 LiDAR 主題或 <code>/tf_static</code> 不在其中，bag 就不會包含它們。</p>
+<p><code>just bag record</code> 從 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/rosbag/outdoor_topics.txt"><code>scripts/rosbag/outdoor_topics.txt</code></a> 讀取它的主題。如果你那台車的 LiDAR 主題或 <code>/tf_static</code> 不在其中，bag 就不會包含它們。</p>
 </div>
 <h2 id="步驟-9關機">步驟 9：關機<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-9%E9%97%9C%E6%A9%9F" title="Permanent link">#</a></h2>
-<p>在執行 <code>just launch</code> 的終端機按 Ctrl-C。play_launch 會停止整個行程群組。然後確認沒有東西殘留：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">          </span><span class="c1"># 應該什麼都不印出</span>
+<p>在 <code>just launch</code> 的終端機按 Ctrl-C；play_launch 會停止整個行程群組。確認沒有東西殘留：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">          </span><span class="c1"># 應該什麼都不印出</span>
 </span></code></pre></div>
 <p>取下上層電池之前，先關閉它的開關。</p>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
@@ -4146,7 +4107,7 @@
 <tr>
 <td>啟動失敗，錯誤訊息提到 <code>vehicle_id</code></td>
 <td>這個參數是必填的</td>
-<td>在加引號的字串中加入 <code>vehicle_id:=car_a</code>、<code>car_b</code> 或 <code>car_c</code></td>
+<td>在加引號的字串中加入 <code>vehicle_id:=my_car</code>（你的實例，見步驟 2）</td>
 </tr>
 <tr>
 <td>啟動時採用預設值，忽略了你的參數</td>
@@ -4176,7 +4137,7 @@
 <tr>
 <td>Robin-W 的 <code>ros2 topic delay</code> 顯示數年，或時鐘顯示為 2022 年 12 月</td>
 <td>LiDAR 的時鐘尚未與電腦同步</td>
-<td>開機後等待約 2.5 分鐘；如果持續發生，請參閱 AutoSDV 儲存庫中的 <code>docs/guides/robin_w_ptp.md</code></td>
+<td>開機後等待約 2.5 分鐘；如果持續發生，請參閱 AutoSDV 儲存庫中的 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/robin_w_ptp.md"><code>docs/guides/robin_w_ptp.md</code></a></td>
 </tr>
 <tr>
 <td>RViz 中的點雲是空的，但 <code>ros2 topic hz</code> 顯示 10 Hz</td>
@@ -4201,7 +4162,7 @@
 <tr>
 <td><code>/sensing/camera/zedxm/imu/data</code> 為 100 Hz，<code>/sensing/imu/imu_data</code> 沒有動靜</td>
 <td>沒有到 <code>zedxm_imu_link</code> 的 TF，或 QoS 不相符</td>
-<td><code>tf2_echo base_link zedxm_imu_link</code>；<code>ros2 topic info -v /sensing/camera/zedxm/imu/data</code> 應該顯示 <code>RELIABLE</code>；參閱 <code>docs/guides/zed_camera.md</code></td>
+<td><code>tf2_echo base_link zedxm_imu_link</code>；<code>ros2 topic info -v /sensing/camera/zedxm/imu/data</code> 應該顯示 <code>RELIABLE</code>；參閱 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/zed_camera.md"><code>docs/guides/zed_camera.md</code></a></td>
 </tr>
 <tr>
 <td>透過 VNC 的 RViz 顯示黑色視窗或當掉</td>
@@ -4221,8 +4182,7 @@
 </tbody>
 </table>
 <h2 id="成果">成果<a class="headerlink" href="#%E6%88%90%E6%9E%9C" title="Permanent link">#</a></h2>
-<p>你能在不駕駛車輛的情況下啟動它的感測器，並且已經從頭到尾檢查過每一個：主題存在、頻率與感測器相符、座標系是感測器套件所描述的那一個，而它的轉換把資料放在感測器於車上的位置。你還有一份包含這一切的短 bag，可以在桌前用 <code>ros2 bag play</code> 重播。</p>
-<p><a href="../09-drive-the-vehicle/">第 9 章</a>會打開動力系統，並第一次駕駛這台車。</p></div>
+<p>車輛的感測器能在不駕駛的情況下運作，每一個都已從頭到尾檢查過，而它們的一份短 bag 可以在桌前用 <code>ros2 bag play</code> 重播。<a href="../09-drive-the-vehicle/">第 9 章</a>會打開動力系統，並第一次駕駛這台車。</p></div>
 
 
 

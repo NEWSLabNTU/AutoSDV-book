@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1799,6 +1801,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1820,10 +1850,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1841,8 +1871,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1859,14 +1889,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2496,8 +2526,6 @@
       
         
       
-        
-      
     
     
     
@@ -2698,34 +2726,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3287,8 +3287,6 @@
       
         
       
-        
-      
     
     
     
@@ -3611,34 +3609,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3898,11 +3868,7 @@
 
 
 <div><h1 id="2-路徑規劃模擬">2. 路徑規劃模擬<a class="headerlink" href="#2-%E8%B7%AF%E5%BE%91%E8%A6%8F%E5%8A%83%E6%A8%A1%E6%93%AC" title="Permanent link">#</a></h1>
-<p>單獨看規劃組件。</p>
-<p>這裡沒有感測器、沒有定位、也沒有感知。你告訴車輛它在哪、要去哪；它算出一條路線、
-把它變成軌跡，然後跟著走。因為姿態是<em>給定</em>的，位置不可能出錯，所以任何出錯的東西
-都是一個規劃決策，而這正是這裡適合學規劃的原因。</p>
-<p>它不需要 GPU、不需要 rosbag、也不需要感測器。</p>
+<p>單獨看規劃組件。這裡沒有感測器、沒有定位、也沒有感知：你告訴車輛它在哪、要去哪，它就規劃一條路線、把它變成軌跡，然後跟著走。因為姿態是<em>給定</em>的，任何出錯的東西都是規劃決策。它不需要 GPU、rosbag 或感測器。</p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay="" loop="" muted="" playsinline="" controls="" style="width: 100%; border-radius: 8px;">
     <source src="../../../figures/planning_sim_video/planning-sim.webm" type="video/webm">
@@ -3919,36 +3885,20 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>vehicle_model:<span class="o">=</span>autosdv_vehicle<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span>sensor_model:<span class="o">=</span>autosdv_sensor_kit
 </span></code></pre></div>
-<p>把那道指令分成四個部分來讀，因為本書裡每一道啟動指令都是同樣的形狀：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>play_launch launch   &lt;package&gt;         &lt;launch file&gt;                  &lt;arg&gt;:=&lt;value&gt; ...
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>             ^                          ^                              ^
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>             the verb                   a file inside that package     launch arguments
-</span></code></pre></div>
-<p>這四個部分依序是：動詞、套件名稱、該套件裡的啟動檔，以及啟動參數。</p>
-<p><code>play_launch launch</code> 接一個套件名稱與該套件裡的啟動檔，後面接任意數量的
-<code>name:=value</code> 參數，文法和 <code>ros2 launch</code> 相同，你也可以直接換成它（<a href="../06-play-launch/">為什麼本書
-用 <code>play_launch</code></a>）。</p>
-<p>那三個參數就是全部的設定：用哪張地圖、哪個車輛描述、哪個感測器套件描述。</p>
-<p>這裡的套件是 <code>autosdv_launch</code>，也就是 AutoSDV 自己的一份 Autoware <code>autoware_launch</code>。
-讓它成為 <em>AutoSDV 車輛</em>模擬的是 <code>vehicle_model:=autosdv_vehicle</code>，它提供真實車輛的尺寸、
-軸距、轉向極限與規劃設定，所以你看到的軌跡是這台車真的能跟隨的。</p>
+<p>本書每一道啟動指令都是這個形狀：<code>play_launch launch</code>、一個 ROS 2 套件、該套件裡的啟動檔，再接 <code>name:=value</code> 參數。文法和 <code>ros2 launch</code> 相同，你也可以換成它（<a href="../06-play-launch/">為什麼本書用 <code>play_launch</code></a>）。</p>
+<p>那三個參數就是全部的設定：地圖、車輛描述與感測器套件描述。套件 <code>autosdv_launch</code> 是 AutoSDV 自己的一份 Autoware <code>autoware_launch</code>。<code>vehicle_model:=autosdv_vehicle</code> 提供真車的尺寸、轉向極限與規劃設定，所以軌跡是這台車能跟隨的。</p>
 <details class="note">
 <summary><code>just</code> 捷徑</summary>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>coss<span class="w"> </span>planning-sim
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>coss<span class="w"> </span>planning-sim
 </span></code></pre></div>
 <p>同樣的指令，另外加上 <code>--web-addr 0.0.0.0:8081</code>。等你走完這份教學，就用它。</p>
 </details>
-<p>在一台桌機上，啟動器會在一兩秒內回報所有節點就緒（34 個節點、15 個容器、70 個
-可組合節點），而 RViz 視窗大約一分鐘內可用。</p>
+<p>在一台桌機上，啟動器會在一兩秒內回報所有節點就緒，而 RViz 大約一分鐘內可用。</p>
 <h2 id="rviz-版面">RViz 版面<a class="headerlink" href="#rviz-%E7%89%88%E9%9D%A2" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/simulation/planning-01-startup.png" data-desc-position="bottom"><img alt="RViz 啟動時，載入了 COSS Park 地圖，尚未放置車輛" src="../../../figures/simulation/planning-01-startup.png"></a></p>
-<p>有四個區域重要。</p>
-<p><strong>工具列</strong>，在最上方。<code>Interact</code>、<code>Move Camera</code>、<code>Select</code>、<code>Focus Camera</code>、
-<code>Measure</code>，接著是你會用到的那些：<strong><code>2D Pose Estimate</code></strong>、<strong><code>2D Goal Pose</code></strong>、
-<code>2D Rough Goal Pose</code>、<code>2D Dummy Pedestrian</code>、<strong><code>2D Dummy Car</code></strong>、<code>2D Dummy Bus</code>、
-<code>2D Checkpoint Pose</code>。</p>
-<p><strong>AutowareStatePanel</strong>，在左側。這是要盯著看的東西，啟動時它顯示：</p>
-<table>
+<ul>
+<li><strong>工具列</strong>，在最上方。你會用到 <strong><code>2D Pose Estimate</code></strong>、<strong><code>2D Goal Pose</code></strong> 與 <strong><code>2D Dummy Car</code></strong>。</li>
+<li><strong>AutowareStatePanel</strong>，在左側：要盯著看的東西。啟動時它顯示：<table>
 <thead>
 <tr>
 <th>欄位</th>
@@ -3982,15 +3932,14 @@
 </tr>
 </tbody>
 </table>
-<p><strong>3D 檢視</strong>，在中間，從上方顯示 COSS Park 的 lanelet 地圖。白線是車道邊界。目前還
-沒有車輛，因為定位尚未初始化。</p>
-<p><strong>Displays 面板</strong>，在右側，每個管線組件一個群組：System、Map、Sensing、
-Localization、Perception、Planning、Control。那些正是
-<a href="../../concepts/autoware-conventions/">主題所使用的組件名稱</a>。</p>
+</li>
+</ul>
+<ul>
+<li><strong>3D 檢視</strong>，在中間：COSS Park 的 lanelet 地圖，白線是車道邊界。定位初始化之前沒有車輛。</li>
+<li><strong>Displays 面板</strong>，在右側：每個管線組件一個群組，命名方式與<a href="../../concepts/autoware-conventions/">主題</a>相同。</li>
+</ul>
 <h2 id="步驟-1初始姿態">步驟 1：初始姿態<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-1%E5%88%9D%E5%A7%8B%E5%A7%BF%E6%85%8B" title="Permanent link">#</a></h2>
-<p>點選工具列的 <strong><code>2D Pose Estimate</code></strong>，然後在地圖上<strong>按住並拖曳</strong>：按下的位置決定
-位置，拖曳的方向決定朝向。放開。</p>
-<p>面板隨之改變：</p>
+<p>點選 <strong><code>2D Pose Estimate</code></strong>，然後在地圖上<strong>按住並拖曳</strong>：按下的位置決定位置，拖曳方向決定朝向。放開。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/simulation/planning-02-pose-set.png" data-desc-position="bottom"><img alt="設定初始姿態後：Localization Initialized，檔位 D" src="../../../figures/simulation/planning-02-pose-set.png"></a></p>
 <table>
 <thead>
@@ -4023,39 +3972,28 @@ Localization、Perception、Planning、Control。那些正是
 </tr>
 </tbody>
 </table>
-<p>車輛現在存在了、靜止、掛在前進檔，而且無處可去。</p>
-<p>盯著那個面板，而不是地圖。這份教學的每個步驟都會先在那裡顯示出來，而當某件事不成功
-時，幾乎都是因為某個你預期會改變的欄位沒有改變。</p>
+<p>盯著面板，而不是地圖：每個步驟都會先在那裡顯示，而失敗時幾乎都是某個欄位沒有改變。</p>
 <div class="admonition note">
 <p class="admonition-title">還有一個 <code>Initialize with GNSS</code> 按鈕</p>
-<p>就在 Localization 那一列旁邊。它是給戶外、有定位訊號的真實車輛用的。在模擬中
-沒有 GNSS，所以請手動放置姿態。</p>
+<p>它是給戶外、有定位訊號的真實車輛用的。模擬中沒有 GNSS，所以請手動放置姿態。</p>
 </div>
 <h2 id="步驟-2目標姿態">步驟 2：目標姿態<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-2%E7%9B%AE%E6%A8%99%E5%A7%BF%E6%85%8B" title="Permanent link">#</a></h2>
-<p>點選 <strong><code>2D Goal Pose</code></strong>，然後在道路上別處按住並拖曳。同樣地，拖曳決定車輛抵達時
-要面向哪邊。</p>
-<p>會出現兩樣東西，而它們之間的差別正是規劃的核心：</p>
+<p>點選 <strong><code>2D Goal Pose</code></strong>，然後在道路上別處按住並拖曳；拖曳決定抵達時的朝向。會出現兩樣東西：</p>
 <ul>
-<li><strong>路線（route）</strong>：從這裡到那裡的車道序列，依 lanelet 地圖計算一次。除非你更改
-  目標，否則它不會變。</li>
-<li><strong>軌跡（trajectory）</strong>：帶有沿途速度的實際路徑，持續重新計算。這才是控制器跟隨
-  的東西。</li>
+<li><strong>路線（route）</strong>：到目標的車道序列，依 lanelet 地圖計算一次。</li>
+<li><strong>軌跡（trajectory）</strong>：帶有沿途速度的路徑，持續重新計算。控制器跟隨的是它。</li>
 </ul>
-<p>面板中的 <code>Routing</code> 會變成 <strong>Set</strong>。</p>
+<p><code>Routing</code> 會變成 <strong>Set</strong>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/simulation/planning-03-goal-set.webp" data-desc-position="bottom"><img alt="已設定目標：路線沿車道畫出，Routing 為 Set" src="../../../figures/simulation/planning-03-goal-set.webp"></a></p>
 <h3 id="路線未出現">路線未出現<a class="headerlink" href="#%E8%B7%AF%E7%B7%9A%E6%9C%AA%E5%87%BA%E7%8F%BE" title="Permanent link">#</a></h3>
-<p>被拒絕的目標什麼都不會說：沒有訊息、沒有標記，<code>Routing</code> 就只是停在 <code>Unset</code>。原因
-有兩個，而它們需要不同的處理。</p>
-<p><strong>目標不在 lanelet 裡面。</strong> 「看起來像路」並不夠：目標必須落在地圖定義的車道範圍
-內，而在這張地圖上那個範圍比看起來窄。朝向反而寬鬆（大約車道方向 ±45° 都會被接
-受），所以失敗幾乎都是位置。請點在車道中間，而不是界線上。</p>
-<p><strong>堆疊還沒準備好。</strong> mission planner 在啟動後大約需要一分鐘才會接受任何東西，在
-那之前送出的目標會被拒絕，表現得和目標離開道路一模一樣。等一下再點一次；剛才失敗
-的同一個目標就會生效。</p>
+<p>被拒絕的目標什麼都不會說：<code>Routing</code> 就只是停在 <code>Unset</code>。兩個原因：</p>
+<ul>
+<li><strong>目標不在 lanelet 裡面。</strong> 它必須落在地圖定義的車道內，這個範圍比看起來窄。朝向反而寬鬆（約 ±45°），所以請點在車道中間，而不是界線上。</li>
+<li><strong>堆疊還沒準備好。</strong> mission planner 在啟動後約一分鐘內會拒絕目標。等一下再點一次。</li>
+</ul>
 <div class="admonition tip">
 <p class="admonition-title">一組已知可行的目標</p>
-<p>如果你想先把教學看完、之後再找可行的位置，就用這一組。寫這一頁時實際跑過：
-28.4 公尺、最高 3.12 m/s，抵達誤差 0.1 公尺以內。</p>
+<p>這一組會行駛 28.4 公尺、最高 3.12 m/s，抵達誤差 0.1 公尺以內。</p>
 <table>
 <thead>
 <tr>
@@ -4080,52 +4018,36 @@ Localization、Perception、Planning、Control。那些正是
 </tr>
 </tbody>
 </table>
-<p>座標是 <code>map</code> 座標系中的公尺，原點由 <code>map_projector_info.yaml</code>
-固定；見<a href="../05-map-and-rosbag/">地圖與 Rosbag 資料</a>。你是在 RViz 裡用眼睛放的，
-誤差一公尺左右就夠了。</p>
+<p>座標是 <code>map</code> 座標系中的公尺（見<a href="../05-map-and-rosbag/">地圖與 Rosbag 資料</a>）。用眼睛放到一公尺以內就夠了。</p>
 </div>
 <h2 id="步驟-3自動駕駛">步驟 3：自動駕駛<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-3%E8%87%AA%E5%8B%95%E9%A7%95%E9%A7%9B" title="Permanent link">#</a></h2>
-<p>點選 AutowareStatePanel 中的 <strong><code>Auto</code></strong>。</p>
-<p>車輛開始跟隨軌跡。注意檢視上方的速度表，以及會變成 <code>Moving</code> 的 <code>Motion</code> 欄位。</p>
+<p>點選 AutowareStatePanel 中的 <strong><code>Auto</code></strong>。車輛跟隨軌跡，速度表上升，<code>Motion</code> 變成 <code>Moving</code>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/simulation/planning-04-driving.webp" data-desc-position="bottom"><img alt="Auto 行駛中：Motion 為 Moving，速度表顯示 13 km/h" src="../../../figures/simulation/planning-04-driving.webp"></a></p>
-<p><strong>如果第一次點下去沒反應，就再點一次。</strong> 當操作模式還在切換中時，engage 會被拒絕
-（路線設定完之後的一兩秒正是切換中），而且這個拒絕是無聲的。過一會兒再點一次就
-會生效。</p>
-<p>如果還是不動，答案就在面板上。<code>Routing | Unset</code> 表示沒有目標生效。
-<code>Localization | Uninitialized</code> 表示步驟 1 沒有生效。這兩者都比真正的規劃失敗常見。</p>
+<p><strong>如果第一次點下去沒反應，就再點一次。</strong> 路線設定完後的一兩秒內，操作模式還在切換，engage 會被無聲地拒絕。如果還是不動，就讀面板：<code>Routing | Unset</code> 表示沒有目標生效，<code>Localization | Uninitialized</code> 表示步驟 1 沒有生效。</p>
 <h2 id="實驗">實驗<a class="headerlink" href="#%E5%AF%A6%E9%A9%97" title="Permanent link">#</a></h2>
-<p>這是最值得花時間的部分。唯一在跑的是規劃器，所以你看到的一切都是規劃器。</p>
 <h3 id="虛擬障礙物">虛擬障礙物<a class="headerlink" href="#%E8%99%9B%E6%93%AC%E9%9A%9C%E7%A4%99%E7%89%A9" title="Permanent link">#</a></h3>
-<p>選擇 <strong><code>2D Dummy Car</code></strong> 並點在車輛前方的道路上。</p>
-<p>看看發生什麼：<strong>路線不會變</strong>（車道還是那些車道），但<strong>軌跡</strong>會變。依可用空間多寡，
-車輛會減速、停下，或繞過去。那就是步驟 2 中那個區別的具體呈現。</p>
-<p><code>2D Dummy Pedestrian</code> 與 <code>2D Dummy Bus</code> 做同樣的事，但佔用面積與行為規則不同。</p>
+<p>選擇 <strong><code>2D Dummy Car</code></strong> 並點在車輛前方的道路上。<strong>路線不會變</strong>，但<strong>軌跡</strong>會變：車輛會減速、停下或繞過去。<code>2D Dummy Pedestrian</code> 與 <code>2D Dummy Bus</code> 的用法相同，只是佔用面積與規則不同。</p>
 <h3 id="行駛中變更目標">行駛中變更目標<a class="headerlink" href="#%E8%A1%8C%E9%A7%9B%E4%B8%AD%E8%AE%8A%E6%9B%B4%E7%9B%AE%E6%A8%99" title="Permanent link">#</a></h3>
 <p>在車輛移動時設定一個新的 <code>2D Goal Pose</code>。路線會從目前位置重新規劃。</p>
 <h3 id="管線主題">管線主題<a class="headerlink" href="#%E7%AE%A1%E7%B7%9A%E4%B8%BB%E9%A1%8C" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">source</span><span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/planning/scenario_planning/trajectory<span class="w"> </span>--once
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--once
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/control/command/control_cmd
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/planning/scenario_planning/trajectory<span class="w"> </span>--once
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--once
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/control/command/control_cmd
 </span></code></pre></div>
-<p>軌跡是規劃器的輸出；控制命令是控制器由它推導出的。在真實車輛上，那個命令會送到
-致動器。</p>
-<p>這也是命名慣例回報你的時刻：<code>/planning/…</code> 與 <code>/control/…</code> 在你對其他事一無所知時，
-就告訴你是哪個組件產出了什麼。參閱
-<a href="../../concepts/autoware-conventions/">Autoware 管線與主題名稱</a>。</p>
+<p>軌跡是規劃器的輸出；控制命令是控制器由它推導出的，在真車上會送到致動器。主題前綴說明了是哪個組件產出的；參閱 <a href="../../concepts/autoware-conventions/">Autoware 管線與主題名稱</a>。</p>
 <h2 id="停止">停止<a class="headerlink" href="#%E5%81%9C%E6%AD%A2" title="Permanent link">#</a></h2>
 <p>在 <code>play_launch</code> 的終端機按 <code>Ctrl-C</code>，然後確認沒有殘留：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">    </span><span class="c1"># 應為空</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">    </span><span class="c1"># 應為空</span>
 </span></code></pre></div>
 <h2 id="路徑規劃模擬的限制">路徑規劃模擬的限制<a class="headerlink" href="#%E8%B7%AF%E5%BE%91%E8%A6%8F%E5%8A%83%E6%A8%A1%E6%93%AC%E7%9A%84%E9%99%90%E5%88%B6" title="Permanent link">#</a></h2>
-<p>所有跟真實世界有關的東西：</p>
 <ul>
 <li><strong>定位</strong>：姿態是你斷言的；沒有任何感測器需要找出它</li>
 <li><strong>感知</strong>：障礙物是因為你點了才出現，完全已知</li>
 <li><strong>感測</strong>：沒有驅動程式執行，沒有點雲存在</li>
 </ul>
-<p>而那正是下一頁的重點：同樣的堆疊，把這三者放回去，並用一段真實行駛的錄製來餵它們。</p>
+<p>下一頁會把這三者放回去，並以一段真實行駛的錄製來餵它們。</p>
 <p><strong>接下來：</strong> <a href="../03-logging-simulation/">3. 記錄重播模擬</a></p></div>
 
 

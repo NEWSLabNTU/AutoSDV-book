@@ -876,28 +876,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#original-purpose" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Original Purpose
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#alternatives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Alternatives
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#revival-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1189,6 +1167,8 @@
   
     
     
+      
+        
       
         
       
@@ -1695,6 +1675,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1713,10 +1721,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1734,8 +1742,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1752,14 +1760,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2389,8 +2397,6 @@
       
         
       
-        
-      
     
     
     
@@ -2591,34 +2597,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3180,8 +3158,6 @@
       
         
       
-        
-      
     
     
     
@@ -3504,34 +3480,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3564,28 +3512,6 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#original-purpose" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Original Purpose
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#alternatives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Alternatives
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#revival-steps" class="md-nav__link">
@@ -3718,85 +3644,33 @@
 <div><h1 id="docker-setup-unmaintained">Docker Setup (unmaintained)<a class="headerlink" href="#docker-setup-unmaintained" title="Permanent link">#</a></h1>
 <div class="admonition danger">
 <p class="admonition-title">This image does not build. Do not start here.</p>
-<p>The Dockerfile in <code>docker/jetson/</code> cannot be built against the current
-repository.</p>
-<p><strong>If you want a container, you want
-<a href="../../../running/container/">Desktop Container</a></strong>, the desktop image, which is
-built, published for both architectures, and runs the simulations on any
-laptop. It is a different image and it works. To install on the host
-instead, see <a href="../overview/">the standard installation</a>.</p>
-<p>Two independent reasons:</p>
+<p><strong>If you want a container, use the
+<a href="../../../running/container/">Desktop Container</a></strong>, a different image that is
+published for both architectures and runs the simulations on any laptop. To
+install on the host, see <a href="../overview/">Software Installation</a>.</p>
+<p>The Jetson Dockerfile in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docker/jetson"><code>docker/jetson/</code></a> fails for two reasons:</p>
 <ol>
-<li><strong>Its build step no longer exists.</strong> The Dockerfile's final step runs
-   <code>./scripts/setup-dev-env/setup-dev-env.sh -y</code>. That script was removed
-   when the setup program was rewritten around a step registry; there is no
-   <code>scripts/setup-dev-env/</code> directory in the repository any more, so the
-   build fails at that line.</li>
-<li><strong>Its base image is the wrong platform generation.</strong> It builds
-   <code>FROM nvcr.io/nvidia/l4t-tensorrt:r8.6.2-devel</code>, a JetPack 5 era image.
-   Autoware 1.5.0 for arm64 targets the JetPack 6.2 series (6.2.2 or newer
-   here, which is L4T 36.5) and the TensorRT that comes with it.</li>
+<li>Its final step runs <code>./scripts/setup-dev-env/setup-dev-env.sh -y</code>, a
+   script that no longer exists.</li>
+<li>Its base image, <code>nvcr.io/nvidia/l4t-tensorrt:r8.6.2-devel</code>, is from
+   JetPack 5; Autoware 1.5.0 for arm64 targets JetPack 6.2.2 or newer
+   (L4T 36.5).</li>
 </ol>
-<p>Fixing it is a real piece of work: a new base image, and a Dockerfile that
-drives <code>./setup.sh --run --profile dev --yes</code> rather than a deleted script.
-Until someone does that, this page stays as a record of what was here.</p>
 </div>
-<h2 id="original-purpose">Original Purpose<a class="headerlink" href="#original-purpose" title="Permanent link">#</a></h2>
-<p>The image built an NVIDIA L4T environment, cloned AutoSDV at the exact commit of
-your local checkout, and ran the setup script inside it, so a container matched
-the code state on your machine rather than a branch tip.</p>
-<p>The files are still in the repository under <code>docker/</code>:</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Dockerfile</code></td>
-<td>the image definition described above</td>
-</tr>
-<tr>
-<td><code>Makefile</code></td>
-<td><code>build</code>, <code>run</code>, <code>run-rocker</code>, <code>save</code> targets; passes the local commit hash as a build arg</td>
-</tr>
-<tr>
-<td><code>nvidia-l4t-apt-source.list</code></td>
-<td>the L4T apt source used inside the image</td>
-</tr>
-<tr>
-<td><code>README.md</code></td>
-<td>the original instructions</td>
-</tr>
-</tbody>
-</table>
-<h2 id="alternatives">Alternatives<a class="headerlink" href="#alternatives" title="Permanent link">#</a></h2>
-<p>Install on the host. <a href="../overview/">Software Installation</a> is the supported
-path on both Jetson and amd64, and the setup program's <code>ci</code> profile exists
-precisely for unattended, non-interactive environments:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>./setup.sh<span class="w"> </span>--run<span class="w"> </span>--profile<span class="w"> </span>ci<span class="w"> </span>--yes
-</span></code></pre></div>
-<p>Be aware that <code>ci</code> deliberately omits Autoware itself, so it produces a machine
-that can fetch and lint but not build the workspace. A container that needs to
-build would want <code>--profile dev</code>.</p>
+<p>The image built an L4T environment from the exact commit of your local checkout.
+Its files remain under <code>docker/</code>: the <code>Dockerfile</code>, a <code>Makefile</code> (<code>build</code>, <code>run</code>,
+<code>run-rocker</code>, <code>save</code>), <code>nvidia-l4t-apt-source.list</code>, and the original
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/README.md"><code>README.md</code></a>.</p>
 <h2 id="revival-steps">Revival Steps<a class="headerlink" href="#revival-steps" title="Permanent link">#</a></h2>
-<p>The shape of the fix is known:</p>
 <ol>
-<li>Choose an L4T 36.5 base image (JetPack 6.2.2 or newer) with a matching
-   TensorRT.</li>
-<li>Replace the deleted <code>setup-dev-env.sh</code> call with
-   <code>./setup.sh --run --profile dev --yes</code>.</li>
-<li>Decide what to do about the Autoware Debian download (2-3 GB): baking it
-   into a layer makes the image very large, fetching it at run time makes the
-   container useless offline.</li>
-<li>TensorRT engines cannot be baked in at all: they are tied to the TensorRT
-   version <strong>and</strong> the specific GPU, so they must be built on the target board
-   after the container starts.</li>
-</ol>
-<p>Point 4 is the one that makes a truly self-contained AutoSDV image impossible
-rather than merely large.</p></div>
+<li>Choose an L4T 36.5 base image with a matching TensorRT.</li>
+<li>Replace the deleted script with <code>./setup.sh --run --profile dev --yes</code>.</li>
+<li>Decide whether to bake in the 2-3 GB Autoware Debian download (a very large
+   image) or fetch it at run time (no offline use).</li>
+<li>Build TensorRT engines on the target board after the container starts: they
+   are tied to the TensorRT version <strong>and</strong> the GPU, so no image can be fully
+   self-contained.</li>
+</ol></div>
 
 
 

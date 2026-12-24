@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2495,17 +2523,6 @@
     <span class="md-ellipsis">
       
         Clock Synchronization
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vertical-field-of-view" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Vertical Field of View
       
     </span>
   </a>
@@ -2730,34 +2747,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3328,8 +3317,6 @@
       
         
       
-        
-      
     
     
     
@@ -3652,34 +3639,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3752,17 +3711,6 @@
     <span class="md-ellipsis">
       
         Clock Synchronization
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vertical-field-of-view" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Vertical Field of View
       
     </span>
   </a>
@@ -3987,13 +3935,11 @@
 
 
 <div><h1 id="lidar-sensors">LiDAR Sensors<a class="headerlink" href="#lidar-sensors" title="Permanent link">#</a></h1>
-<p>Network, frame, driver and parameters of each LiDAR model. Which part of the stack each
-model can feed is in the
-<a href="../../../reference/hardware/sensor-capability-matrix/">Sensor Capability Matrix</a>.</p>
-<p>One LiDAR runs at a time. The car's sensor suite selects it, and <code>lidar_model</code> overrides
-the suite: <code>robin-w</code>, <code>vlp16</code>, <code>vlp32c</code> or <code>cube1</code>.</p>
-<p>Files named here are in
-<code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/</code> unless a path says
+<p>Network, frame, driver and parameters of each LiDAR model; which stack parts each can feed
+is in the <a href="../../../reference/hardware/sensor-capability-matrix/">Sensor Capability Matrix</a>.
+One LiDAR runs at a time, selected by the sensor suite or <code>lidar_model</code> (<code>robin-w</code>,
+<code>vlp16</code>, <code>vlp32c</code>, <code>cube1</code>). Files are in
+<a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch"><code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/</code></a> unless a path says
 otherwise.</p>
 <h2 id="robin-w">Robin-W<a class="headerlink" href="#robin-w" title="Permanent link">#</a></h2>
 <table>
@@ -4017,42 +3963,37 @@ otherwise.</p>
 <td><code>/sensing/lidar/iv_points</code>, <code>robin_w</code></td>
 </tr>
 <tr>
+<td>Horizontal field of view</td>
+<td>120°: the driver discards points outside ±60°</td>
+</tr>
+<tr>
 <td>Settings</td>
 <td><code>launch/seyond_robin_w.launch.xml</code></td>
 </tr>
 </tbody>
 </table>
 <h3 id="coordinate-transformation">Coordinate Transformation<a class="headerlink" href="#coordinate-transformation" title="Permanent link">#</a></h3>
-<p>The Robin-W's own axes are x up, y right, z forward. Its calibration entry must carry the
-rotation to ROS axes (x forward, y left, z up):</p>
+<p>The Robin-W's axes are x up, y right, z forward; its calibration entry must rotate them to
+ROS axes (x forward, y left, z up):</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">sensor_kit_base_link</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">robin_w</span><span class="p">:</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">roll</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.14159</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">pitch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1.5708</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">yaw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </span></code></pre></div>
-<p><a href="../integration-walkthrough/">Integration Walkthrough</a> explains the rotation.</p>
 <h3 id="robin-w-driver">Robin-W Driver<a class="headerlink" href="#robin-w-driver" title="Permanent link">#</a></h3>
-<p>The driver is the package <code>seyond</code>, in the submodule
-<code>src/sensor_component/external/seyond_ros_driver/</code>. It publishes <code>PointXYZIRCAEDT</code>, which
-carries the per-point time that deskewing needs. The layout is the CMake option
-<code>POINT_TYPE</code>: a driver built with <code>PointXYZIRC</code> cannot be deskewed, and with
-<code>pointcloud_backend:=cuda</code> the preprocessor rejects its cloud at run time.</p>
+<p>The package <code>seyond</code>, in the submodule
+<a href="https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed"><code>src/sensor_component/external/seyond_ros_driver/</code></a>, publishes <code>PointXYZIRCAEDT</code>, with
+the per-point time deskewing needs. The CMake option <code>POINT_TYPE</code> sets the layout: a
+<code>PointXYZIRC</code> build cannot be deskewed, and <code>pointcloud_backend:=cuda</code> rejects its cloud at
+run time.</p>
 <h3 id="clock-synchronization">Clock Synchronization<a class="headerlink" href="#clock-synchronization" title="Permanent link">#</a></h3>
-<p>The Robin-W stamps points with its own clock. The Jetson serves the time over PTP on
-<code>eno1</code>:</p>
+<p>The Robin-W stamps points with its own clock; the Jetson serves PTP time on <code>eno1</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./setup.sh<span class="w"> </span>--run<span class="w"> </span>--only<span class="w"> </span>robin-w-ptp<span class="w"> </span>--yes
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>systemctl<span class="w"> </span>is-active<span class="w"> </span>ptp4l<span class="w"> </span>phc2sys<span class="w">          </span><span class="c1"># both: active</span>
 </span></code></pre></div>
-<p>After power-on the LiDAR needs about 2.5 minutes to synchronize. The LiDAR's own PTP
-settings, and what to do when it never synchronizes, are in <code>docs/guides/robin_w_ptp.md</code>
-in the AutoSDV repository.</p>
-<h3 id="vertical-field-of-view">Vertical Field of View<a class="headerlink" href="#vertical-field-of-view" title="Permanent link">#</a></h3>
-<p>The horizontal field of view is 120°: the driver discards points outside ±60°. The
-vertical one is <strong>unverified</strong>: 25° and 70° have both been published, and the driver sets
-no limit. A recording settles it, because the driver publishes each point's elevation:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>scripts/sensor/inspect_rings.py<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>--topic<span class="w"> </span>/sensing/lidar/iv_points
-</span></code></pre></div>
+<p>The LiDAR synchronizes about 2.5 minutes after power-on. Its own PTP settings, and what to
+do when it never synchronizes: <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/robin_w_ptp.md"><code>docs/guides/robin_w_ptp.md</code></a>.</p>
 <h2 id="velodyne-vlp-16">Velodyne VLP-16<a class="headerlink" href="#velodyne-vlp-16" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4080,11 +4021,11 @@ no limit. A recording settles it, because the driver publishes each point's elev
 </tr>
 </tbody>
 </table>
-<p>The driver does not configure the sensor (<code>setup_sensor: false</code>), so the sensor itself must
-be set to send to the computer.</p>
-<p><code>calibration_file</code> is <code>VLP16_hires.yaml</code>, because car A's unit is the <strong>Hi-Res</strong> model,
-whose 16 lasers span ±10°. A standard VLP-16 spans ±15° and needs <code>VLP16.yaml</code>; with the
-wrong file every point's elevation is off by a third or more.</p>
+<p>The driver does not configure the sensor (<code>setup_sensor: false</code>): set the sensor itself to
+send to the computer.</p>
+<p><code>calibration_file</code> is <code>VLP16_hires.yaml</code>, for the <strong>Hi-Res</strong> model: 16 lasers
+over ±10°. A standard VLP-16 spans ±15° and needs <code>VLP16.yaml</code>; the wrong file puts every
+elevation off by a third or more.</p>
 <h2 id="velodyne-vlp-32c">Velodyne VLP-32C<a class="headerlink" href="#velodyne-vlp-32c" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4112,13 +4053,12 @@ wrong file every point's elevation is off by a third or more.</p>
 </tr>
 </tbody>
 </table>
-<p>If your unit is at another address, change the sensor's address or <code>sensor_ip</code>.</p>
-<p>The calibration entry shipped for <code>vlp32c</code> has a yaw of -0.2210 rad (-12.66°), derived from
-a replay rather than measured; <code>docs/reports/cuda-ndt-coss-replay.md</code> in the AutoSDV
-repository has the working. Its position is not measured.</p>
+<p>For a unit at another address, change the sensor's address or <code>sensor_ip</code>.</p>
+<p>The shipped <code>vlp32c</code> calibration (yaw -0.2210 rad) was derived from a replay, not measured;
+measure your own unit's.</p>
 <h3 id="velodyne-driver">Velodyne Driver<a class="headerlink" href="#velodyne-driver" title="Permanent link">#</a></h3>
-<p>Both Velodyne models use Nebula (<code>nebula_ros</code>), which is part of Autoware: there is nothing
-to install or build. It publishes <code>PointXYZIRCAEDT</code>.</p>
+<p>Both models use Nebula (<code>nebula_ros</code>), part of Autoware, so nothing to install or build. It
+publishes <code>PointXYZIRCAEDT</code>.</p>
 <h2 id="blickfeld-cube1">Blickfeld Cube1<a class="headerlink" href="#blickfeld-cube1" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4146,7 +4086,7 @@ to install or build. It publishes <code>PointXYZIRCAEDT</code>.</p>
 </tr>
 <tr>
 <td>Driver</td>
-<td><code>blickfeld_driver</code>, in <code>src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/</code></td>
+<td><code>blickfeld_driver</code>, in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5"><code>src/sensor_component/external/ros2_blickfeld_driver_src-v1.5.5/</code></a></td>
 </tr>
 <tr>
 <td>Library</td>
@@ -4154,39 +4094,70 @@ to install or build. It publishes <code>PointXYZIRCAEDT</code>.</p>
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>None of the current cars carries a Cube1, so its launch file is not tested on hardware.</p>
-</div>
 <h2 id="host-network">Host Network<a class="headerlink" href="#host-network" title="Permanent link">#</a></h2>
-<p>Give the computer its address on the LiDAR's interface, then check the link:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">172</span>.168.1.100/24<span class="w"> </span>dev<span class="w"> </span>eno1<span class="w">     </span><span class="c1"># the address for your LiDAR</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eno1<span class="w"> </span>up
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ping<span class="w"> </span><span class="m">172</span>.168.1.10
+<p>Give the computer its address on the LiDAR's interface and check the link:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">172</span>.168.1.100/24<span class="w"> </span>dev<span class="w"> </span>eno1<span class="w">     </span><span class="c1"># the address for your LiDAR</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eno1<span class="w"> </span>up
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ping<span class="w"> </span><span class="m">172</span>.168.1.10
 </span></code></pre></div>
-<p>The setting is lost at reboot.</p>
+<p>It is lost at reboot.</p>
 <h2 id="driver-only-launch">Driver-Only Launch<a class="headerlink" href="#driver-only-launch" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Robin-W, publishes /iv_points</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ros2<span class="w"> </span>launch<span class="w"> </span>autosdv_sensor_kit_launch<span class="w"> </span>seyond_robin_w.launch.xml
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># Velodyne, publishes /velodyne_points (VLP32 and VLP32.param.yaml for a VLP-32C)</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>ros2<span class="w"> </span>launch<span class="w"> </span>nebula_ros<span class="w"> </span>velodyne_launch_all_hw.xml<span class="w"> </span>sensor_model:<span class="o">=</span>VLP16<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span>config_file:<span class="o">=</span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>--share<span class="w"> </span>autosdv_sensor_kit_launch<span class="k">)</span>/config/VLP16.param.yaml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Robin-W, publishes /iv_points</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ros2<span class="w"> </span>launch<span class="w"> </span>autosdv_sensor_kit_launch<span class="w"> </span>seyond_robin_w.launch.xml
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Velodyne, publishes /velodyne_points (VLP32 and VLP32.param.yaml for a VLP-32C)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>ros2<span class="w"> </span>launch<span class="w"> </span>nebula_ros<span class="w"> </span>velodyne_launch_all_hw.xml<span class="w"> </span>sensor_model:<span class="o">=</span>VLP16<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span>config_file:<span class="o">=</span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>--share<span class="w"> </span>autosdv_sensor_kit_launch<span class="k">)</span>/config/VLP16.param.yaml
 </span></code></pre></div>
 <p>Without the kit's namespace, the topics lack the <code>/sensing/lidar</code> prefix.</p>
 <h2 id="preprocessing-chain">Preprocessing Chain<a class="headerlink" href="#preprocessing-chain" title="Permanent link">#</a></h2>
 <p><code>launch/pointcloud_preprocessor.launch.py</code> turns the raw topic into
-<code>/sensing/lidar/concatenated/pointcloud</code> in <code>base_link</code>. With <code>pointcloud_backend:=cpu</code> it
-only transforms the cloud. With <code>cuda</code> it also crops the car out, deskews and filters
-outliers; see <a href="../../cuda-pipeline/">CUDA Point Cloud Pipeline</a>.</p>
-<p><strong>One LiDAR only.</strong> The chain takes one raw topic and ends in a passthrough node, not in
-Autoware's concatenator, which refuses a single input. <code>sensor_kit_calibration.yaml</code> can
-hold the pose of a second LiDAR, but its cloud is not merged.</p>
+<code>/sensing/lidar/concatenated/pointcloud</code> in <code>base_link</code>. Two arguments move preprocessing to
+the GPU:</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Default</th>
+<th>Stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pointcloud_backend</code></td>
+<td><code>cpu</code></td>
+<td>sensing: <code>cpu</code> only transforms the cloud; <code>cuda</code> also crops the car out, deskews and filters ring outliers</td>
+</tr>
+<tr>
+<td><code>localization_pointcloud_backend</code></td>
+<td><code>cpu</code></td>
+<td>the NDT input chain: crop box, voxel grid, random downsample</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car pointcloud_backend:=cuda localization_pointcloud_backend:=cuda"</span>
+</span></code></pre></div>
+<ul>
+<li>Deskewing needs a per-point time, so <code>pointcloud_backend:=cuda</code> works with <code>robin-w</code> (see
+  <a href="#robin-w-driver">Robin-W Driver</a>), <code>vlp16</code> and <code>vlp32c</code>; with <code>cube1</code> the launch stops
+  with an error.</li>
+<li>Every CUDA stage must load into one container, <code>pointcloud_container</code>: the stages pass
+  GPU memory by an id that is valid only inside one process. Hence each argument covers a
+  whole stage.</li>
+<li><code>localization_pointcloud_backend:=cuda</code> gives the same pose quality as the CPU chain.</li>
+<li>Autoware 1.5.0 lacks a standalone CUDA crop box and random downsample; AutoSDV adds them
+  in <a href="https://github.com/NEWSLabNTU/cuda_pointcloud_filters/tree/6a5687be711121e040096714861809b2511ec9a7"><code>src/sensing/cuda_pointcloud_filters</code></a>,
+  submitted upstream as
+  <a href="https://github.com/autowarefoundation/autoware_universe/pull/13301">autoware_universe#13301</a>.
+  Data flow: <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/design/cuda-pipeline-data-flow.md"><code>docs/design/cuda-pipeline-data-flow.md</code></a>.</li>
+</ul>
+<p><strong>One LiDAR only.</strong> The chain takes one raw topic and ends in a passthrough node, since
+Autoware's concatenator refuses a single input. <code>sensor_kit_calibration.yaml</code> can hold a
+second LiDAR's pose, but its cloud is not merged.</p>
 <h2 id="2-d-scan-output">2-D Scan Output<a class="headerlink" href="#2-d-scan-output" title="Permanent link">#</a></h2>
-<p><code>publish_scan:=true</code> extracts a <code>LaserScan</code> for <code>pose_source:=mcl</code> from one ring of the
-cloud:</p>
+<p><code>publish_scan:=true</code> extracts a <code>LaserScan</code> for <code>pose_source:=mcl</code> from one ring:</p>
 <table>
 <thead>
 <tr>
@@ -4204,7 +4175,7 @@ cloud:</p>
 <tr>
 <td><code>scan_ring</code></td>
 <td>none</td>
-<td>the ring to extract. Measure it with <code>scripts/sensor/inspect_rings.py</code></td>
+<td>the ring to extract; measure it with <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/sensor/inspect_rings.py"><code>scripts/sensor/inspect_rings.py</code></a></td>
 </tr>
 <tr>
 <td><code>scan_input_topic</code></td>
@@ -4218,17 +4189,14 @@ cloud:</p>
 </tr>
 </tbody>
 </table>
-<p>It is meaningful only on the Velodyne models, where a ring is a constant elevation. The
-Robin-W's <code>channel</code> field is a position in the scan pattern, not an elevation, and nothing
-stops you from enabling it there. See
+<p>It is meaningful only on the Velodyne models, where a ring has constant elevation. The
+Robin-W's <code>channel</code> is a scan-pattern position, not an elevation, yet nothing stops you
+enabling it there. See
 <a href="../../localization-methods/#scan-production-from-a-3-d-lidar">Localization Methods</a>.</p>
 <h2 id="restricted-field-of-view">Restricted Field of View<a class="headerlink" href="#restricted-field-of-view" title="Permanent link">#</a></h2>
-<p>NDT matches each scan to a point cloud map, and a scan constrains the pose only where it
-contains structure. The Robin-W and the Cube1 see only a forward cone. In a corridor or
-beside buildings that is enough; across open ground the estimate leans on the IMU and
-wheel speed, most visibly in turns. Building a map is harder too, because closing a loop
-needs overlapping views. See <a href="../../ndt-tuning/">NDT Tuning</a> and
-<a href="../../localization-diagnostics/">Localization Diagnostics</a>.</p></div>
+<p>The Robin-W and Cube1 see only a forward cone. NDT works in a corridor or beside
+buildings; across open ground the pose leans on the IMU and wheel speed, most visibly in
+turns, and closing a mapping loop is harder.</p></div>
 
 
 

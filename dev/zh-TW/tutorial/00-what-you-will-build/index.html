@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1766,6 +1768,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1787,10 +1817,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1808,8 +1838,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1826,14 +1856,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2463,8 +2493,6 @@
       
         
       
-        
-      
     
     
     
@@ -2665,34 +2693,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3254,8 +3254,6 @@
       
         
       
-        
-      
     
     
     
@@ -3578,34 +3576,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3832,16 +3802,15 @@
 
 
 <div><h1 id="教學總覽">教學總覽<a class="headerlink" href="#%E6%95%99%E5%AD%B8%E7%B8%BD%E8%A6%BD" title="Permanent link">#</a></h1>
-<p>這份教學依照自駕車的啟動順序進行：先是軟體，再來是車上的感測器與致動器，最後是在你自己的地圖上定位與規劃。</p>
+<p>這份教學依照自駕車的啟動順序進行：先是軟體，再來是車上的感測器與致動器，最後是在你自己的地圖上定位與規劃。任何擁有 AutoSDV 車輛的班級、團隊或公司都能照著做第二與第三部分。</p>
 <ul>
 <li><strong>第一部分：在桌前的軟體（1-7）。</strong> 你會在沒有車的情況下駕駛自駕車兩次、拆解你所執行的東西，並撰寫一個自己的 ROS 2 節點。</li>
 <li><strong>第二部分：車輛（8-10）。</strong> 你會啟動感測器、讓車子動起來並調校它的速度控制器，再把相機對 LiDAR 校正。</li>
-<li><strong>第三部分：定位與規劃（11-14）。</strong> 你會為一個房間建圖、量測在該地圖上的定位、用 Autoware 的規劃器繞圈行駛，並為障礙物停車。</li>
-<li><strong>附加功能（15）。</strong> 以 ArUco 標記搭配 AutoSDV 自己的路徑點追蹤規劃器，取代 LiDAR 地圖與 Autoware 的規劃器。</li>
+<li><strong>第三部分：定位與規劃（11-15）。</strong> 你會為一個房間建圖、量測在該地圖上的定位、用 Autoware 的規劃器繞圈行駛、為障礙物停車，最後在模擬器中以一條四階段賽道整體測試。</li>
+<li><strong>附加功能（16）。</strong> 以 ArUco 標記搭配 AutoSDV 自己的路徑點追蹤規劃器，取代 LiDAR 地圖與 Autoware 的規劃器。</li>
 </ul>
-<p>第二與第三部分的寫法，讓任何擁有 AutoSDV 車輛的班級、團隊或公司都能照著做。</p>
 <h2 id="第一部分在桌前的軟體">第一部分：在桌前的軟體<a class="headerlink" href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86%E5%9C%A8%E6%A1%8C%E5%89%8D%E7%9A%84%E8%BB%9F%E9%AB%94" title="Permanent link">#</a></h2>
-<p>這兩種模擬各教你問題的一半，而順序很重要：<strong>先學車輛如何決策，把感知與定位拿掉；再把真實世界放回去，看著那兩者變成最難的部分。</strong></p>
+<p>順序很重要：<strong>先學車輛如何決策，把感知與定位拿掉；再把真實世界放回去，看著那兩者變成最難的部分。</strong></p>
 <h3 id="路徑規劃模擬與記錄重播模擬的比較">路徑規劃模擬與記錄重播模擬的比較<a class="headerlink" href="#%E8%B7%AF%E5%BE%91%E8%A6%8F%E5%8A%83%E6%A8%A1%E6%93%AC%E8%88%87%E8%A8%98%E9%8C%84%E9%87%8D%E6%92%AD%E6%A8%A1%E6%93%AC%E7%9A%84%E6%AF%94%E8%BC%83" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -3858,13 +3827,13 @@
 <td>真實行駛長什麼樣子</td>
 </tr>
 <tr>
-<td><strong>世界從哪來</strong></td>
-<td>一個運動學模型；車輛與障礙物都由你放置</td>
-<td>真實行駛錄下來的真實感測器資料</td>
+<td><strong>世界</strong></td>
+<td>一個運動學模型；車輛與障礙物由你放置</td>
+<td>真實行駛錄下的感測器資料</td>
 </tr>
 <tr>
 <td><strong>姿態</strong></td>
-<td><em>給定。</em> 你設定它，它依定義為真</td>
+<td><em>給定</em>：由你設定，所以為真</td>
 <td><strong>估測</strong>，由 LiDAR 對地圖匹配得出</td>
 </tr>
 <tr>
@@ -3879,7 +3848,7 @@
 </tr>
 <tr>
 <td><strong>需要</strong></td>
-<td>只要 lanelet2 地圖</td>
+<td>lanelet2 地圖</td>
 <td>地圖、點雲地圖、2.8 GB 的 rosbag</td>
 </tr>
 <tr>
@@ -3888,40 +3857,42 @@
 <td>傳兩個參數就不需要</td>
 </tr>
 <tr>
-<td><strong>大約</strong></td>
+<td><strong>時間</strong></td>
 <td>一分鐘啟動</td>
 <td>一分鐘啟動，接著 157 s 重播</td>
 </tr>
 </tbody>
 </table>
-<p>其中差別最大的是 <strong>姿態</strong> 那一列。在路徑規劃模擬中，車輛的位置是你指定的；它不可能出錯。在記錄重播模擬中，車輛必須從 LiDAR 回波推算自己在哪裡，而那個估測可能錯誤、延遲或完全失去，這就是為什麼第二種模擬感覺像真的車，而第一種不像。</p>
+<p><strong>姿態</strong> 那一列最重要：你指定的姿態不可能出錯，而由 LiDAR 估測的姿態可能錯誤、延遲或完全失去。這就是第二種模擬感覺像真車的原因。</p>
 <h3 id="管線涵蓋範圍">管線涵蓋範圍<a class="headerlink" href="#%E7%AE%A1%E7%B7%9A%E6%B6%B5%E8%93%8B%E7%AF%84%E5%9C%8D" title="Permanent link">#</a></h3>
 <p>對照 <a href="../../concepts/autoware-conventions/">Autoware 管線</a>：</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/two-simulations.webp" data-desc-position="bottom"><img alt="兩種模擬中的 Autoware 管線：在路徑規劃模擬中，感測、定位與感知由滑鼠取代，車輛由運動學模型取代，規劃與控制則真的執行；在記錄重播模擬中，除了車輛介面之外一切都真的執行，感測則由錄製的 rosbag 供應" src="../../../figures/diagrams/two-simulations.webp"></a></p>
-<p><strong>路徑規劃模擬</strong>：感測、定位與感知都被你的滑鼠取代。規劃與控制是真的在執行。</p>
-<p><strong>記錄重播模擬</strong>：除了車輛介面之外，一切都真的在執行；感測由錄製資料供應，而不是硬體。</p>
-<p>兩者都不會驅動實體車輛。這正是重點：除了致動器之外，整個堆疊的每一部分都可以在桌前演練。</p>
+<ul>
+<li><strong>路徑規劃模擬</strong>：你的滑鼠取代感測、定位與感知；規劃與控制真的在執行。</li>
+<li><strong>記錄重播模擬</strong>：除了車輛介面之外一切都真的在執行；感測由錄製資料供應。</li>
+</ul>
+<p>兩者都不會驅動實體車輛，所以除了致動器之外，整個堆疊的每一部分都可以在桌前演練。</p>
 <h3 id="前置條件">前置條件<a class="headerlink" href="#%E5%89%8D%E7%BD%AE%E6%A2%9D%E4%BB%B6" title="Permanent link">#</a></h3>
 <ul>
 <li>一台已完成<a href="../../getting-started/installation/overview/">安裝</a>與<a href="../../getting-started/installation/verify/">驗證</a>的機器</li>
-<li>一個已<a href="../../concepts/environment/">載入環境</a>的終端機：兩行，而本頁的一切都依賴它們</li>
+<li>一個已<a href="../../concepts/environment/">載入環境</a>的終端機（兩行）</li>
 <li>記錄重播模擬需要 COSS rosbag：<code>just coss download-rosbag</code>，約 2.8 GB，步驟 1 會自動取得</li>
 </ul>
 <p>你 <strong>不需要</strong> 車輛、LiDAR、相機或 GPU。</p>
 <h3 id="coss-park-地圖與錄製資料">COSS Park 地圖與錄製資料<a class="headerlink" href="#coss-park-%E5%9C%B0%E5%9C%96%E8%88%87%E9%8C%84%E8%A3%BD%E8%B3%87%E6%96%99" title="Permanent link">#</a></h3>
-<p>兩種模擬使用同一個場地：<strong>COSS Park</strong>，位於 <code>data/COSS-map-planning</code>。別被目錄名稱誤導：它同時包含道路網、點雲地圖 <em>以及</em> 一張佔據網格，而每種模擬各用其中一種。<a href="../05-map-and-rosbag/">第 5 章</a>會打開它來看。</p>
-<p>錄製資料是在那裡實際行駛的 157 秒。在你觀看之前值得知道：<strong>車輛在前 116 秒是停著的</strong>，接著行駛 41 秒，最高 1.58 m/s。兩分鐘的靜止車輛是正確的行為，不是壞掉的重播。</p>
+<p>兩種模擬都使用 <strong>COSS Park</strong>，位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>。雖然目錄名稱如此，它同時包含道路網、點雲地圖與一張佔據網格；<a href="../05-map-and-rosbag/">第 5 章</a>會打開它來看。</p>
+<p>錄製資料是在那裡實際行駛的 157 秒。<strong>車輛在前 116 秒是停著的</strong>，接著行駛 41 秒，最高 1.58 m/s；開頭長時間靜止不是壞掉的重播。</p>
 <h3 id="章節順序">章節順序<a class="headerlink" href="#%E7%AB%A0%E7%AF%80%E9%A0%86%E5%BA%8F" title="Permanent link">#</a></h3>
 <ol>
-<li><strong><a href="../01-first-run/">第一次執行</a></strong>：一條指令做完所有事，讓你在拆解之前先看到成品運作</li>
+<li><strong><a href="../01-first-run/">第一次執行</a></strong>：一條指令做完所有事，讓你在拆解之前先看到成品</li>
 <li><strong><a href="../02-planning-simulation/">路徑規劃模擬</a></strong>：單獨看規劃組件</li>
 <li><strong><a href="../03-logging-simulation/">記錄重播模擬</a></strong>：真實感測器資料，以及必須靠自己得出答案的定位</li>
-<li><strong><a href="../04-behind-the-recipe/">啟動層次</a></strong>：第一條指令實際執行了什麼，一層一層看</li>
+<li><strong><a href="../04-behind-the-recipe/">啟動層次</a></strong>：第一條指令執行了什麼，一層一層看</li>
 <li><strong><a href="../05-map-and-rosbag/">地圖與 Rosbag 資料</a></strong>：這些資料是什麼</li>
-<li><strong><a href="../06-play-launch/">play_launch</a></strong>：本專案使用的啟動器，以及何時不要用它</li>
-<li><strong><a href="../07-ros2-instrumenting-a-drive/">ROS 2 節點、主題與啟動檔</a></strong>：一個自己的套件，包含發佈者、訂閱、參數、一個服務與一個啟動檔，並對著一段錄製的行駛執行</li>
+<li><strong><a href="../06-play-launch/">play_launch</a></strong>：本專案使用的啟動器</li>
+<li><strong><a href="../07-ros2-instrumenting-a-drive/">ROS 2 節點、主題與啟動檔</a></strong>：一個自己的套件，對著一段錄製的行駛執行</li>
 </ol>
-<p>第 1-3 章是模擬本體。第 4-6 章解釋你一直在做的事，也是某天出問題時你會需要的。第 7 章是教學其餘部分所需的 ROS 2。</p>
+<p>第 4-6 章解釋你一直在做的事，也是出問題時你會需要的。</p>
 <h2 id="第二與第三部分在車上">第二與第三部分：在車上<a class="headerlink" href="#%E7%AC%AC%E4%BA%8C%E8%88%87%E7%AC%AC%E4%B8%89%E9%83%A8%E5%88%86%E5%9C%A8%E8%BB%8A%E4%B8%8A" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3939,17 +3910,17 @@
 </tr>
 <tr>
 <td><strong><a href="../08-bring-up-sensors/">8. 感測器啟動</a></strong></td>
-<td>車上的感測器都在運作，每個主題、頻率與座標系都檢查過，還有第一份錄製</td>
+<td>感測器都在運作，主題、頻率與座標系都檢查過，還有第一份錄製</td>
 <td>車輛，馬達關閉</td>
 </tr>
 <tr>
 <td><strong><a href="../09-drive-the-vehicle/">9. 車輛致動與速度控制</a></strong></td>
-<td>量測 ESC 的 PWM 點、手動駕駛車子、調校它內建的速度控制器</td>
+<td>量測 ESC 的 PWM 點、手動駕駛車子、調校它的速度控制器</td>
 <td>車輛</td>
 </tr>
 <tr>
 <td><strong><a href="../10-lidar-camera-calibration/">10. LiDAR 與相機校正</a></strong></td>
-<td>用 LCTK 從校正板資料求得相機的外部姿態，寫入車子的感測器套件，並在 TF 中驗證</td>
+<td>用 LCTK 求得相機的外部姿態，寫入感測器套件並在 TF 中檢查</td>
 <td>車輛（一次錄製），然後是筆電</td>
 </tr>
 <tr>
@@ -3960,22 +3931,27 @@
 <tr>
 <td><strong><a href="../11-build-the-map/">11. 點雲地圖與 Lanelet 地圖</a></strong></td>
 <td>用 GLIM 建立的點雲地圖，以及在 Vector Map Builder 中繪製的 lanelet2 迴圈</td>
-<td>車輛（一次行駛），然後是任何有 GPU 的機器</td>
+<td>車輛（一次行駛），然後是有 GPU 的機器</td>
 </tr>
 <tr>
 <td><strong><a href="../12-localize-on-the-map/">12. NDT 定位</a></strong></td>
 <td>把建圖行駛對著地圖重播所得的定位報告</td>
-<td>任何有 GPU 的機器</td>
+<td>有 GPU 的機器</td>
 </tr>
 <tr>
 <td><strong><a href="../13-ndt-lap/">13. 路線規劃與自動駕駛</a></strong></td>
-<td>先在 RC 模擬器中預演一圈，再自動駕駛一圈：NDT 定位、一個目標、Auto；並錄製與量測</td>
+<td>先在 RC 模擬器中預演一圈，再自動駕駛一圈，並錄製與量測</td>
 <td>車輛</td>
 </tr>
 <tr>
 <td><strong><a href="../14-stop-for-an-obstacle/">14. 障礙物偵測與停車</a></strong></td>
-<td>車道上的箱子由 LiDAR 感知偵測到，車子在它前方停下</td>
+<td>車道上的箱子由 LiDAR 偵測到，車子在它前方停下</td>
 <td>車輛</td>
+</tr>
+<tr>
+<td><strong><a href="../15-integration-test/">15. 整合測試：完整賽道</a></strong></td>
+<td>一次啟動完成停車、迴轉、障礙物與加速各階段，再重播真車的錄製</td>
+<td>任何機器</td>
 </tr>
 <tr>
 <td><a href="../vector-map-builder/">Vector Map Builder 參考</a></td>
@@ -3985,7 +3961,7 @@
 </tbody>
 </table>
 <h2 id="附加功能">附加功能<a class="headerlink" href="#%E9%99%84%E5%8A%A0%E5%8A%9F%E8%83%BD" title="Permanent link">#</a></h2>
-<p>這一章在 Autoware 的內建工具之外，使用 AutoSDV 自己的工具。請在第 9 章之後進行。</p>
+<p>這一章以 AutoSDV 自己的工具取代 Autoware 的工具。請在第 9 章之後進行。</p>
 <table>
 <thead>
 <tr>
@@ -3996,13 +3972,13 @@
 </thead>
 <tbody>
 <tr>
-<td><strong><a href="../15-aruco-waypoint-pursuit/">15. ArUco 定位與路徑點追蹤</a></strong></td>
+<td><strong><a href="../16-aruco-waypoint-pursuit/">16. ArUco 定位與路徑點追蹤</a></strong></td>
 <td>一份測繪過的 ArUco 標記板地圖，以及在貼出的路線上自動駕駛的迴轉</td>
 <td>車輛</td>
 </tr>
 </tbody>
 </table>
-<p><strong>教學之後</strong>，<a href="../../guides/customizing/">客製化 AutoSDV</a> 會說明做自己的專案時該從哪裡下手：設定如何到達節點、為不肯行駛的車子除錯、接上感知與定位，以及在 1 m 車道中測試過的規劃秘訣。</p>
+<p><strong>教學之後</strong>，<a href="../../guides/customizing/">客製化 AutoSDV</a> 會說明設定如何到達節點、如何為不肯行駛的車子除錯、如何接上感知與定位，以及在 1 m 車道中測試過的規劃秘訣。</p>
 <h3 id="車上的安全與準備">車上的安全與準備<a class="headerlink" href="#%E8%BB%8A%E4%B8%8A%E7%9A%84%E5%AE%89%E5%85%A8%E8%88%87%E6%BA%96%E5%82%99" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>軟體。</strong> 在車上建置好的 AutoSDV clone；若不在車上工作，你自己的機器上也要有一份：<a href="../../getting-started/installation/recommended/">推薦安裝方式</a>。每台車以 <code>vehicle_id:=&lt;instance&gt;</code> 選擇；參閱<a href="../../running/on-the-vehicle/">在車上執行</a>。</li>

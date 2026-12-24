@@ -5,33 +5,35 @@
       
       
       
-        <link rel="canonical" href="https://NEWSLabNTU.github.io/AutoSDV-book/dev/guides/sensor-integration/integration-walkthrough/">
+        <link rel="canonical" href="https://NEWSLabNTU.github.io/AutoSDV-book/dev/tutorial/16-aruco-waypoint-pursuit/">
       
       
-        <link rel="prev" href="../adding-sensor/">
+        <link rel="prev" href="../15-integration-test/">
       
+      
+        <link rel="next" href="../vector-map-builder/">
       
       
         
           <link rel="alternate" href="./" hreflang="en">
         
-          <link rel="alternate" href="../../../zh-TW/guides/sensor-integration/integration-walkthrough/" hreflang="zh-TW">
+          <link rel="alternate" href="../../zh-TW/tutorial/16-aruco-waypoint-pursuit/" hreflang="zh-TW">
         
       
       
-      <link rel="icon" href="../../../figures/logo/logo_gray.png">
+      <link rel="icon" href="../../figures/logo/logo_gray.png">
       <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
-        <title>Integration Walkthrough - AutoSDV Documentation</title>
+        <title>16. ArUco Localization and Waypoint Pursuit - AutoSDV Documentation</title>
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -50,17 +52,17 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/css/extra.css">
+      <link rel="stylesheet" href="../../assets/css/extra.css">
     
       <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.1.0/css/all.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
-  <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
             .gslide-title { margin-top: 0px; user-select: text; }
             .gslide-desc { color: #666; user-select: text; }
@@ -89,7 +91,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#integration-walkthrough-robin-w-lidar" class="md-skip">
+        <a href="#16-aruco-localization-and-waypoint-pursuit" class="md-skip">
           Skip to content
         </a>
       
@@ -109,7 +111,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../.." title="AutoSDV Documentation" class="md-header__button md-logo" aria-label="AutoSDV Documentation" data-md-component="logo">
+    <a href="../.." title="AutoSDV Documentation" class="md-header__button md-logo" aria-label="AutoSDV Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M135.2 117.4 109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H96v32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 304a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"></path></svg>
@@ -129,7 +131,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Integration Walkthrough
+              16. ArUco Localization and Waypoint Pursuit
             
           </span>
         </div>
@@ -182,7 +184,7 @@
           </li>
         
           <li class="md-select__item">
-            <a href="../../../zh-TW/guides/sensor-integration/integration-walkthrough/" hreflang="zh-TW" class="md-select__link">
+            <a href="../../zh-TW/tutorial/16-aruco-waypoint-pursuit/" hreflang="zh-TW" class="md-select__link">
               繁體中文
             </a>
           </li>
@@ -269,7 +271,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../.." class="md-tabs__link">
+        <a href="../.." class="md-tabs__link">
           
   
   
@@ -291,7 +293,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../concepts/overview/" class="md-tabs__link">
+        <a href="../../concepts/overview/" class="md-tabs__link">
           
   
   
@@ -309,11 +311,13 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
-        <a href="../../../tutorial/00-what-you-will-build/" class="md-tabs__link">
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../00-what-you-will-build/" class="md-tabs__link">
           
   
   
@@ -342,7 +346,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../running/on-the-vehicle/" class="md-tabs__link">
+        <a href="../../running/on-the-vehicle/" class="md-tabs__link">
           
   
   
@@ -363,13 +367,11 @@
   
   
   
-    
-  
   
     
     
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../development/" class="md-tabs__link">
+      <li class="md-tabs__item">
+        <a href="../../guides/development/" class="md-tabs__link">
           
   
   
@@ -411,7 +413,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="AutoSDV Documentation" class="md-nav__button md-logo" aria-label="AutoSDV Documentation" data-md-component="logo">
+    <a href="../.." title="AutoSDV Documentation" class="md-nav__button md-logo" aria-label="AutoSDV Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M135.2 117.4 109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H96v32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 304a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"></path></svg>
@@ -468,7 +470,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../.." class="md-nav__link ">
+            <a href="../.." class="md-nav__link ">
               
   
   
@@ -512,7 +514,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/requirements/" class="md-nav__link">
+      <a href="../../getting-started/requirements/" class="md-nav__link">
         
   
   
@@ -602,7 +604,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/installation/overview/" class="md-nav__link">
+      <a href="../../getting-started/installation/overview/" class="md-nav__link">
         
   
   
@@ -630,7 +632,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/installation/recommended/" class="md-nav__link">
+      <a href="../../getting-started/installation/recommended/" class="md-nav__link">
         
   
   
@@ -658,7 +660,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/installation/verify/" class="md-nav__link">
+      <a href="../../getting-started/installation/verify/" class="md-nav__link">
         
   
   
@@ -746,7 +748,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/installation/zed-sdk/" class="md-nav__link">
+      <a href="../../getting-started/installation/zed-sdk/" class="md-nav__link">
         
   
   
@@ -774,7 +776,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/installation/manual-environment/" class="md-nav__link">
+      <a href="../../getting-started/installation/manual-environment/" class="md-nav__link">
         
   
   
@@ -802,7 +804,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/installation/docker/" class="md-nav__link">
+      <a href="../../getting-started/installation/docker/" class="md-nav__link">
         
   
   
@@ -919,7 +921,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../concepts/overview/" class="md-nav__link">
+      <a href="../../concepts/overview/" class="md-nav__link">
         
   
   
@@ -947,7 +949,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../concepts/environment/" class="md-nav__link">
+      <a href="../../concepts/environment/" class="md-nav__link">
         
   
   
@@ -975,7 +977,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../concepts/launch-files/" class="md-nav__link">
+      <a href="../../concepts/launch-files/" class="md-nav__link">
         
   
   
@@ -1003,7 +1005,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../concepts/inspecting/" class="md-nav__link">
+      <a href="../../concepts/inspecting/" class="md-nav__link">
         
   
   
@@ -1031,7 +1033,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../concepts/autoware-conventions/" class="md-nav__link">
+      <a href="../../concepts/autoware-conventions/" class="md-nav__link">
         
   
   
@@ -1059,7 +1061,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../concepts/glossary/" class="md-nav__link">
+      <a href="../../concepts/glossary/" class="md-nav__link">
         
   
   
@@ -1091,8 +1093,10 @@
       
   
   
+    
   
   
+  
     
     
       
@@ -1130,23 +1134,28 @@
       
         
       
+        
+      
     
     
     
+      
+        
+        
       
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -1164,7 +1173,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1182,7 +1191,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/00-what-you-will-build/" class="md-nav__link">
+      <a href="../00-what-you-will-build/" class="md-nav__link">
         
   
   
@@ -1210,7 +1219,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/01-first-run/" class="md-nav__link">
+      <a href="../01-first-run/" class="md-nav__link">
         
   
   
@@ -1238,7 +1247,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/02-planning-simulation/" class="md-nav__link">
+      <a href="../02-planning-simulation/" class="md-nav__link">
         
   
   
@@ -1266,7 +1275,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/03-logging-simulation/" class="md-nav__link">
+      <a href="../03-logging-simulation/" class="md-nav__link">
         
   
   
@@ -1294,7 +1303,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/04-behind-the-recipe/" class="md-nav__link">
+      <a href="../04-behind-the-recipe/" class="md-nav__link">
         
   
   
@@ -1322,7 +1331,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/05-map-and-rosbag/" class="md-nav__link">
+      <a href="../05-map-and-rosbag/" class="md-nav__link">
         
   
   
@@ -1350,7 +1359,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/06-play-launch/" class="md-nav__link">
+      <a href="../06-play-launch/" class="md-nav__link">
         
   
   
@@ -1378,7 +1387,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/07-ros2-instrumenting-a-drive/" class="md-nav__link">
+      <a href="../07-ros2-instrumenting-a-drive/" class="md-nav__link">
         
   
   
@@ -1406,7 +1415,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/08-bring-up-sensors/" class="md-nav__link">
+      <a href="../08-bring-up-sensors/" class="md-nav__link">
         
   
   
@@ -1434,7 +1443,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/09-drive-the-vehicle/" class="md-nav__link">
+      <a href="../09-drive-the-vehicle/" class="md-nav__link">
         
   
   
@@ -1462,7 +1471,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/10-lidar-camera-calibration/" class="md-nav__link">
+      <a href="../10-lidar-camera-calibration/" class="md-nav__link">
         
   
   
@@ -1490,7 +1499,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/11-build-the-map/" class="md-nav__link">
+      <a href="../11-build-the-map/" class="md-nav__link">
         
   
   
@@ -1518,7 +1527,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/12-localize-on-the-map/" class="md-nav__link">
+      <a href="../12-localize-on-the-map/" class="md-nav__link">
         
   
   
@@ -1546,7 +1555,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/13-ndt-lap/" class="md-nav__link">
+      <a href="../13-ndt-lap/" class="md-nav__link">
         
   
   
@@ -1574,7 +1583,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/14-stop-for-an-obstacle/" class="md-nav__link">
+      <a href="../14-stop-for-an-obstacle/" class="md-nav__link">
         
   
   
@@ -1601,6 +1610,36 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
     
     
       
@@ -1611,18 +1650,21 @@
     
       
       
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1640,8 +1682,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1655,17 +1697,44 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. ArUco Localization and Waypoint Pursuit
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -1674,6 +1743,192 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#aruco-localization-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ArUco Localization Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-0-board-printing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 0: Board Printing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-route-and-board-placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Route and Board Placement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1: Route and Board Placement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rehearsal-without-the-car" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rehearsal without the Car
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-board-survey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Board Survey
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: Board Survey">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#survey-and-route-combination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Survey and Route Combination
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-manual-localization-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Manual Localization Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-speed-controller-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Speed Controller Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-route-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Route Run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-run-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Run Analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#another-path-tracker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Another Path Tracker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -1694,7 +1949,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/vector-map-builder/" class="md-nav__link">
+      <a href="../vector-map-builder/" class="md-nav__link">
         
   
   
@@ -1863,7 +2118,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../running/on-the-vehicle/" class="md-nav__link">
+      <a href="../../running/on-the-vehicle/" class="md-nav__link">
         
   
   
@@ -1891,7 +2146,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../presets/" class="md-nav__link">
+      <a href="../../guides/presets/" class="md-nav__link">
         
   
   
@@ -1919,7 +2174,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../running/container/" class="md-nav__link">
+      <a href="../../running/container/" class="md-nav__link">
         
   
   
@@ -1947,7 +2202,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/commands/" class="md-nav__link">
+      <a href="../../reference/commands/" class="md-nav__link">
         
   
   
@@ -1975,7 +2230,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../running/coss-park-scenario/" class="md-nav__link">
+      <a href="../../running/coss-park-scenario/" class="md-nav__link">
         
   
   
@@ -2003,7 +2258,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../running/datasets/" class="md-nav__link">
+      <a href="../../running/datasets/" class="md-nav__link">
         
   
   
@@ -2031,7 +2286,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rc-simulator/" class="md-nav__link">
+      <a href="../../guides/rc-simulator/" class="md-nav__link">
         
   
   
@@ -2131,7 +2386,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../platform-models/" class="md-nav__link">
+      <a href="../../platform-models/" class="md-nav__link">
         
   
   
@@ -2159,7 +2414,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/hardware-assembly/" class="md-nav__link">
+      <a href="../../getting-started/hardware-assembly/" class="md-nav__link">
         
   
   
@@ -2187,7 +2442,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/hardware/core-components/" class="md-nav__link">
+      <a href="../../reference/hardware/core-components/" class="md-nav__link">
         
   
   
@@ -2215,7 +2470,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/hardware/wiring-diagrams/" class="md-nav__link">
+      <a href="../../reference/hardware/wiring-diagrams/" class="md-nav__link">
         
   
   
@@ -2243,7 +2498,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/networking/5g-deployment/" class="md-nav__link">
+      <a href="../../reference/networking/5g-deployment/" class="md-nav__link">
         
   
   
@@ -2280,8 +2535,6 @@
   
     
     
-      
-        
       
         
       
@@ -2349,7 +2602,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../using-sensors/" class="md-nav__link">
+      <a href="../../guides/sensor-integration/using-sensors/" class="md-nav__link">
         
   
   
@@ -2377,7 +2630,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../lidar/" class="md-nav__link">
+      <a href="../../guides/sensor-integration/lidar/" class="md-nav__link">
         
   
   
@@ -2405,7 +2658,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../camera/" class="md-nav__link">
+      <a href="../../guides/sensor-integration/camera/" class="md-nav__link">
         
   
   
@@ -2433,7 +2686,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../imu/" class="md-nav__link">
+      <a href="../../guides/sensor-integration/imu/" class="md-nav__link">
         
   
   
@@ -2461,7 +2714,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../gnss/" class="md-nav__link">
+      <a href="../../guides/sensor-integration/gnss/" class="md-nav__link">
         
   
   
@@ -2489,7 +2742,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/hardware/sensor-capability-matrix/" class="md-nav__link">
+      <a href="../../reference/hardware/sensor-capability-matrix/" class="md-nav__link">
         
   
   
@@ -2517,35 +2770,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../troubleshooting/" class="md-nav__link">
+      <a href="../../guides/sensor-integration/troubleshooting/" class="md-nav__link">
         
   
   
@@ -2643,7 +2868,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../localization-methods/" class="md-nav__link">
+      <a href="../../guides/localization-methods/" class="md-nav__link">
         
   
   
@@ -2671,7 +2896,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../maps/" class="md-nav__link">
+      <a href="../../guides/maps/" class="md-nav__link">
         
   
   
@@ -2699,7 +2924,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../ndt-tuning/" class="md-nav__link">
+      <a href="../../guides/ndt-tuning/" class="md-nav__link">
         
   
   
@@ -2727,7 +2952,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../localization-diagnostics/" class="md-nav__link">
+      <a href="../../guides/localization-diagnostics/" class="md-nav__link">
         
   
   
@@ -2819,7 +3044,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../customizing/planning-recipes/" class="md-nav__link">
+      <a href="../../guides/customizing/planning-recipes/" class="md-nav__link">
         
   
   
@@ -2919,7 +3144,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vehicle-control/overview/" class="md-nav__link">
+      <a href="../../guides/vehicle-control/overview/" class="md-nav__link">
         
   
   
@@ -2947,7 +3172,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vehicle-control/hardware/" class="md-nav__link">
+      <a href="../../guides/vehicle-control/hardware/" class="md-nav__link">
         
   
   
@@ -2975,7 +3200,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vehicle-control/control-details/" class="md-nav__link">
+      <a href="../../guides/vehicle-control/control-details/" class="md-nav__link">
         
   
   
@@ -3003,7 +3228,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vehicle-control/tuning-and-testing/" class="md-nav__link">
+      <a href="../../guides/vehicle-control/tuning-and-testing/" class="md-nav__link">
         
   
   
@@ -3031,7 +3256,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../mrm/" class="md-nav__link">
+      <a href="../../guides/mrm/" class="md-nav__link">
         
   
   
@@ -3071,14 +3296,10 @@
       
   
   
-    
   
   
-  
     
     
-      
-        
       
         
       
@@ -3094,22 +3315,19 @@
     
     
       
-        
-        
-      
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -3127,7 +3345,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -3145,7 +3363,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../development/" class="md-nav__link">
+      <a href="../../guides/development/" class="md-nav__link">
         
   
   
@@ -3173,7 +3391,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../source-code/" class="md-nav__link">
+      <a href="../../guides/source-code/" class="md-nav__link">
         
   
   
@@ -3201,7 +3419,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../version-control/" class="md-nav__link">
+      <a href="../../guides/version-control/" class="md-nav__link">
         
   
   
@@ -3247,13 +3465,10 @@
       
       
         
-          
-          
-        
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
@@ -3261,7 +3476,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../customizing/" class="md-nav__link ">
+            <a href="../../guides/customizing/" class="md-nav__link ">
               
   
   
@@ -3279,7 +3494,7 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
@@ -3305,7 +3520,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../customizing/settings/" class="md-nav__link">
+      <a href="../../guides/customizing/settings/" class="md-nav__link">
         
   
   
@@ -3333,7 +3548,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../customizing/debugging/" class="md-nav__link">
+      <a href="../../guides/customizing/debugging/" class="md-nav__link">
         
   
   
@@ -3361,7 +3576,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../customizing/extending/" class="md-nav__link">
+      <a href="../../guides/customizing/extending/" class="md-nav__link">
         
   
   
@@ -3397,7 +3612,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../adding-sensor/" class="md-nav__link">
+      <a href="../../guides/sensor-integration/adding-sensor/" class="md-nav__link">
         
   
   
@@ -3413,175 +3628,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#physical-sensor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Physical Sensor
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#driver-package" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Driver Package
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mounting-position" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mounting Position
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Mounting Position">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#mounting-rotation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mounting Rotation
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#coordinate-frame" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Coordinate Frame
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#driver-start" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Driver Start
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#preprocessing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Preprocessing
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -3621,10 +3667,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#physical-sensor" class="md-nav__link">
+  <a href="#aruco-localization-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Physical Sensor
+        ArUco Localization Pipeline
       
     </span>
   </a>
@@ -3632,10 +3678,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#driver-package" class="md-nav__link">
+  <a href="#step-0-board-printing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Driver Package
+        Step 0: Board Printing
       
     </span>
   </a>
@@ -3643,22 +3689,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mounting-position" class="md-nav__link">
+  <a href="#step-1-route-and-board-placement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mounting Position
+        Step 1: Route and Board Placement
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Mounting Position">
+    <nav class="md-nav" aria-label="Step 1: Route and Board Placement">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#mounting-rotation" class="md-nav__link">
+  <a href="#rehearsal-without-the-car" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mounting Rotation
+        Rehearsal without the Car
       
     </span>
   </a>
@@ -3671,10 +3717,38 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#coordinate-frame" class="md-nav__link">
+  <a href="#step-2-board-survey" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Coordinate Frame
+        Step 2: Board Survey
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: Board Survey">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#survey-and-route-combination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Survey and Route Combination
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-manual-localization-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Manual Localization Check
       
     </span>
   </a>
@@ -3682,10 +3756,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#driver-start" class="md-nav__link">
+  <a href="#step-4-speed-controller-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Driver Start
+        Step 4: Speed Controller Check
       
     </span>
   </a>
@@ -3693,10 +3767,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#preprocessing" class="md-nav__link">
+  <a href="#step-5-route-run" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Preprocessing
+        Step 5: Route Run
       
     </span>
   </a>
@@ -3704,10 +3778,54 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
+  <a href="#step-6-run-analysis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verification
+        Step 6: Run Analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#another-path-tracker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Another Path Tracker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
       
     </span>
   </a>
@@ -3739,7 +3857,7 @@
   
   
     <li class="md-path__item">
-      <a href="../../.." class="md-path__link">
+      <a href="../.." class="md-path__link">
         
   <span class="md-ellipsis">
     Index
@@ -3757,10 +3875,28 @@
     
     
       <li class="md-path__item">
-        <a href="../../development/" class="md-path__link">
+        <a href="../00-what-you-will-build/" class="md-path__link">
           
   <span class="md-ellipsis">
-    Developer Guide
+    Tutorial
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Add-on Feature
   </span>
 
         </a>
@@ -3779,7 +3915,7 @@
 
 
   
-    <a href="https://github.com/NEWSLabNTU/AutoSDV-book/edit/main/src/guides/sensor-integration/integration-walkthrough.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/NEWSLabNTU/AutoSDV-book/edit/main/src/tutorial/16-aruco-waypoint-pursuit.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
     </a>
@@ -3788,152 +3924,444 @@
     
       
     
-    <a href="https://github.com/NEWSLabNTU/AutoSDV-book/raw/main/src/guides/sensor-integration/integration-walkthrough.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/NEWSLabNTU/AutoSDV-book/raw/main/src/tutorial/16-aruco-waypoint-pursuit.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"></path></svg>
     </a>
   
 
 
-<div><h1 id="integration-walkthrough-robin-w-lidar">Integration Walkthrough: Robin-W LiDAR<a class="headerlink" href="#integration-walkthrough-robin-w-lidar" title="Permanent link">#</a></h1>
-<p>This page follows the <strong>Seyond Robin-W LiDAR</strong> through every file that makes it part of
-AutoSDV. Every other sensor uses the same places; to add your own, continue with
-<a href="../adding-sensor/">Adding a New Sensor</a>.</p>
-<p>In the paths below, <code>&lt;kit&gt;</code> is <code>src/sensor_kit/autosdv_sensor_kit_launch</code> and <code>&lt;car&gt;</code> is
-<code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;</code>.</p>
+<div><h1 id="16-aruco-localization-and-waypoint-pursuit">16. ArUco Localization and Waypoint Pursuit<a class="headerlink" href="#16-aruco-localization-and-waypoint-pursuit" title="Permanent link">#</a></h1>
+<p>Put printed ArUco boards around a hall, survey them into a map with one drive, and let
+the car drive a taped U-turn route localized by those boards alone. In place of
+Autoware's planning, AutoSDV's waypoint follower
+(<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_waypoint_follower"><code>src/planning/autosdv_waypoint_follower</code></a>) follows a list of waypoints by pure pursuit. It needs no
+point-cloud map and no lanelets, so it is quick to set up in any hall.</p>
+<figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
+  <video autoplay="" loop="" muted="" playsinline="" controls="" poster="../../figures/labs/lab2/uturn-phone.poster.webp" style="width: 100%; border-radius: 8px;">
+    <source src="../../figures/labs/lab2/uturn-phone.webm" type="video/webm">
+  </video>
+  <figcaption>The U-turn driven autonomously at 0.8 m/s (real time). The car localizes on the six surveyed boards only: no LiDAR, no map of the room.</figcaption>
+</figure>
+
 <table>
 <thead>
 <tr>
-<th>what</th>
-<th>where</th>
+<th></th>
+<th></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>driver</td>
-<td><code>src/sensor_component/external/seyond_ros_driver/</code></td>
+<td><strong>You need</strong></td>
+<td>an AutoSDV car with a ZED X Mini camera; four to six printed boards; a hall with about 8 × 6 m of free floor; floor tape; a transmitter and a person to hold it</td>
 </tr>
 <tr>
-<td>mounting position, per car</td>
-<td><code>&lt;car&gt;/autosdv_sensor_kit/sensor_kit_calibration.yaml</code></td>
+<td><strong>Time</strong></td>
+<td>half a session to place and survey the boards; then as many runs as the batteries allow</td>
 </tr>
 <tr>
-<td>coordinate frame</td>
-<td><code>&lt;kit&gt;/autosdv_sensor_kit_description/urdf/sensor_kit.xacro</code></td>
-</tr>
-<tr>
-<td>driver start</td>
-<td><code>&lt;kit&gt;/autosdv_sensor_kit_launch/launch/lidar.launch.xml</code></td>
-</tr>
-<tr>
-<td>raw topic to Autoware</td>
-<td><code>&lt;kit&gt;/autosdv_sensor_kit_launch/launch/pointcloud_preprocessor.launch.py</code></td>
+<td><strong>Builds on</strong></td>
+<td><a href="../09-drive-the-vehicle/">Tutorial 9</a>, <a href="../../guides/localization-methods/">Localization Methods</a>, <a href="../../running/on-the-vehicle/">On the Vehicle</a></td>
 </tr>
 </tbody>
 </table>
-<h2 id="physical-sensor">Physical Sensor<a class="headerlink" href="#physical-sensor" title="Permanent link">#</a></h2>
-<p>The Robin-W is a solid-state LiDAR facing forward, with a 120° horizontal field of view.
-It sends its data over Ethernet from <code>172.168.1.10</code>. Network setup and settings are in
-<a href="../lidar/">LiDAR Sensors</a>.</p>
-<h2 id="driver-package">Driver Package<a class="headerlink" href="#driver-package" title="Permanent link">#</a></h2>
-<p>The driver is a Git submodule. It connects to the sensor and publishes
-<code>sensor_msgs/PointCloud2</code> in the <code>PointXYZIRCAEDT</code> layout, which carries a time offset for
-each point. That offset is what lets the CUDA pipeline correct for the car's motion during
-a scan.</p>
-<h2 id="mounting-position">Mounting Position<a class="headerlink" href="#mounting-position" title="Permanent link">#</a></h2>
-<p>Each car has its own file. The Robin-W's entry in car B's:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">sensor_kit_base_link</span><span class="p">:</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">robin_w</span><span class="p">:</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">y</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">z</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">roll</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.14159</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">pitch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1.5708</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nt">yaw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-</span></code></pre></div>
-<p>The position is still zero because it has not been measured on that car.</p>
-<h3 id="mounting-rotation">Mounting Rotation<a class="headerlink" href="#mounting-rotation" title="Permanent link">#</a></h3>
-<p>The rotation is there because the Robin-W's axes are not the ones ROS uses:</p>
-<table>
-<thead>
-<tr>
-<th>axis</th>
-<th>Robin-W</th>
-<th>ROS (REP-103)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>X</td>
-<td>up</td>
-<td>forward</td>
-</tr>
-<tr>
-<td>Y</td>
-<td>right</td>
-<td>left</td>
-</tr>
-<tr>
-<td>Z</td>
-<td>forward</td>
-<td>up</td>
-</tr>
-</tbody>
-</table>
-<p>A roll of 180° and a pitch of -90° turn one into the other. Without them the cloud stands
-on end in RViz.</p>
-<h2 id="coordinate-frame">Coordinate Frame<a class="headerlink" href="#coordinate-frame" title="Permanent link">#</a></h2>
-<p><code>sensor_kit.xacro</code> creates the frame <code>robin_w</code> from those six numbers:</p>
-<div class="language-xml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"robin_w_joint"</span><span class="w"> </span><span class="na">type=</span><span class="s">"fixed"</span><span class="nt">&gt;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&lt;origin</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="na">xyz=</span><span class="s">"${calibration['sensor_kit_base_link']['robin_w']['x']} ..."</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="na">rpy=</span><span class="s">"${calibration['sensor_kit_base_link']['robin_w']['roll']} ..."</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">/&gt;</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">&lt;parent</span><span class="w"> </span><span class="na">link=</span><span class="s">"sensor_kit_base_link"</span><span class="nt">/&gt;</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">&lt;child</span><span class="w"> </span><span class="na">link=</span><span class="s">"robin_w"</span><span class="nt">/&gt;</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nt">&lt;/joint&gt;</span>
-</span></code></pre></div>
-<h2 id="driver-start">Driver Start<a class="headerlink" href="#driver-start" title="Permanent link">#</a></h2>
-<p><code>lidar.launch.xml</code> starts the driver of the selected <code>lidar_model</code>:</p>
-<div class="language-xml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;push-ros-namespace</span><span class="w"> </span><span class="na">namespace=</span><span class="s">"lidar"</span><span class="nt">/&gt;</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>...
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">&lt;group</span><span class="w"> </span><span class="na">if=</span><span class="s">"$(eval &amp;quot;'$(var lidar_model)'=='robin-w'&amp;quot;)"</span><span class="nt">&gt;</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">file=</span><span class="s">"$(find-pkg-share autosdv_sensor_kit_launch)/launch/seyond_robin_w.launch.xml"</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">           </span><span class="na">if=</span><span class="s">"$(var launch_driver)"</span><span class="nt">&gt;</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">"device_ip"</span><span class="w"> </span><span class="na">value=</span><span class="s">"$(var robin_w_device_ip)"</span><span class="nt">/&gt;</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">"frame_id"</span><span class="w"> </span><span class="na">value=</span><span class="s">"robin_w"</span><span class="nt">/&gt;</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="nt">&lt;/include&gt;</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nt">&lt;/group&gt;</span>
-</span></code></pre></div>
+<h2 id="aruco-localization-pipeline">ArUco Localization Pipeline<a class="headerlink" href="#aruco-localization-pipeline" title="Permanent link">#</a></h2>
+<p>The camera sees a board, Autoware's <code>ar_tag_based_localizer</code> turns the board's known pose
+in the map into a pose for the car, and the EKF fuses those fixes with wheel speed and
+the gyroscope, carrying the pose on odometry between sightings.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/aruco-flow.webp" data-desc-position="bottom"><img alt="ArUco flow: the ZED image and the marker map feed ar_tag_based_localizer, the ZED IMU and hall sensor feed gyro_odometer, both fuse in the EKF to /localization/kinematic_state, which with path.csv drives the path tracker and the vehicle interface" src="../../figures/diagrams/aruco-flow.webp"></a></p>
+<p>Two consequences shape the chapter:</p>
 <ul>
-<li><code>frame_id</code> names the frame created above. The two must match.</li>
-<li>The driver publishes <code>iv_points</code>. The namespace makes it <code>/sensing/lidar/iv_points</code>.</li>
-<li><code>lidar_model</code> comes from the car's <code>sensor_suite</code>, for example <code>robin_zed</code>.</li>
+<li><strong>The localizer rejects a fix more than 1.0 m from the EKF's pose</strong>, so the EKF must
+  start close to the truth. <code>start_pose_init</code> seeds it from the route's start box:
+  always start the car in the box, pointing along the route.</li>
+<li><strong>The car stops itself when localization is lost.</strong> The <code>localization_monitor</code> node
+  raises a <a href="../../guides/mrm/">minimum risk manoeuvre</a> after 5 s without an accepted board
+  fix, or when the car is more than 0.8 m off the path, and the car brakes. Place boards
+  so that never happens.</li>
 </ul>
-<h2 id="preprocessing">Preprocessing<a class="headerlink" href="#preprocessing" title="Permanent link">#</a></h2>
-<p>Autoware does not read the raw topic. <code>pointcloud_preprocessor.launch.py</code> looks it up by
-model and publishes one cloud, in <code>base_link</code>, whatever the LiDAR:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">LIDAR_TOPICS</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"vlp32c"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/velodyne_points"</span><span class="p">,</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="s2">"vlp16"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/velodyne_points"</span><span class="p">,</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="s2">"cube1"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/bf_lidar/points_raw"</span><span class="p">,</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="s2">"robin-w"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/iv_points"</span><span class="p">,</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">}</span>
+<h2 id="step-0-board-printing">Step 0: Board Printing<a class="headerlink" href="#step-0-board-printing" title="Permanent link">#</a></h2>
+<p>The localizer reads the <code>DICT_5X5_1000</code> family. Print each board as large as you can
+(ours are 600 mm plates) with a white margin round the black square, and mount it rigid
+and flat; a curled board is a bent measurement.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># pip install "opencv-contrib-python&gt;=4.7"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">d</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">aruco</span><span class="o">.</span><span class="n">getPredefinedDictionary</span><span class="p">(</span><span class="n">cv2</span><span class="o">.</span><span class="n">aruco</span><span class="o">.</span><span class="n">DICT_5X5_1000</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">19</span><span class="p">):</span>                  <span class="c1"># any IDs, each used once</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">aruco</span><span class="o">.</span><span class="n">generateImageMarker</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="mi">1400</span><span class="p">)</span> <span class="c1"># the black square, 1400 px</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">copyMakeBorder</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">BORDER_CONSTANT</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">255</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="sa">f</span><span class="s2">"aruco_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">.png"</span><span class="p">,</span> <span class="n">img</span><span class="p">)</span>
 </span></code></pre></div>
-<p>The Robin-W's data therefore takes this path:</p>
+<p><strong>Measure the black square</strong> after printing, edge to edge of the black, not the plate.
+That number, <code>marker_size</code>, scales every distance in the map: a board printed at 0.48 m
+and declared 0.4667 m puts every board 3 % too far away. The default is our boards'
+0.48 m (<code>autosdv_aruco_localization/config/boards.yaml</code>); give your own with
+<code>marker_size:=</code> on the survey.</p>
+<h2 id="step-1-route-and-board-placement">Step 1: Route and Board Placement<a class="headerlink" href="#step-1-route-and-board-placement" title="Permanent link">#</a></h2>
+<p>A route is a folder: <code>route.yaml</code> (speed, laps, start box, boards), <code>path.csv</code> (the
+waypoints) and the marker map made from them. Generate one from its size:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>just<span class="w"> </span>waypoint<span class="w"> </span>make-uturn<span class="w"> </span><span class="m">1</span>.1<span class="w">            </span><span class="c1"># a dry run: prints the route and the board table</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>just<span class="w"> </span>waypoint<span class="w"> </span>make-uturn<span class="w"> </span><span class="m">1</span>.1<span class="w"> </span>--write<span class="w">    </span><span class="c1"># writes routes/uturn</span>
+</span></code></pre></div>
+<p>This is a 2 m straight, a right U-turn of radius 1.1 m and 2 m straight back: 7.45 m in
+all, the legs 2.2 m apart centre to centre, at 0.8 m/s. The command also prints a board
+layout (four boards for this route), measured from the start box; the IDs in it are
+placeholders, since the survey reads the real ones. Tape a start box for the car and a
+stop line level with it.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab2/uturn-route.webp" data-desc-position="bottom"><img alt="The U-turn route from above" src="../../figures/labs/lab2/uturn-route.webp"></a></p>
+<p><em>The route from above, with a hand-placed layout of six boards, each drawn the way it
+faces. It fits a smaller floor (about 6 × 4 m) than the generated four-board layout.</em></p>
+<div class="grid">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab2/field-overview.webp" data-desc-position="bottom"><img alt="The field from the start box" src="../../figures/labs/lab2/field-overview.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab2/field-overview-far.webp" data-desc-position="bottom"><img alt="The field from the far end" src="../../figures/labs/lab2/field-overview-far.webp"></a></p>
+</div>
+<div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab2/field-start-box.webp" data-desc-position="bottom"><img alt="The start box" src="../../figures/labs/lab2/field-start-box.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab2/field-stop-line.webp" data-desc-position="bottom"><img alt="The stop line" src="../../figures/labs/lab2/field-stop-line.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab2/field-car-view.webp" data-desc-position="bottom"><img alt="Boards seen from the start box" src="../../figures/labs/lab2/field-car-view.webp"></a></p>
+</div>
+<p><em>An example field: the taped route with the start box and stop line, and the boards
+seen from the car's start position.</em></p>
+<p>Use the printed table, or place boards by eye so that the car sees <strong>at least two from
+the start box, one at the stop line, and one all through the U-turn</strong>. A board counts
+when it is wholly in the image, at most about 5 m away, and not too oblique. Stand them
+on the floor facing the route, slightly tilted back, not flat against a far wall.</p>
+<p>Other sizes, and a straight test route beside the U-turn:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>waypoint<span class="w"> </span>make-uturn<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--leg<span class="w"> </span><span class="m">3</span><span class="w"> </span>--write<span class="w">   </span><span class="c1"># radius 1.5 m, 3 m legs; replaces routes/uturn</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>waypoint<span class="w"> </span>make-straight<span class="w"> </span><span class="m">3</span><span class="w"> </span>--write<span class="w">          </span><span class="c1"># routes/straight_3m, on the same start box and boards</span>
+</span></code></pre></div>
+<p>The shipped route <code>hall_demo</code>, a 10 × 4 m oval, has made-up board positions: survey your
+own before using it.</p>
+<h3 id="rehearsal-without-the-car">Rehearsal without the Car<a class="headerlink" href="#rehearsal-without-the-car" title="Permanent link">#</a></h3>
+<p>The vehicle bench runs the same stack on a workstation, with a model in place of the
+car's motor, wheel sensor and camera:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>waypoint<span class="w"> </span>bench<span class="w"> </span>route_dir:<span class="o">=</span><span class="nv">$PWD</span>/routes/uturn<span class="w">    </span><span class="c1"># terminal 1</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>just<span class="w"> </span>waypoint<span class="w"> </span>preflight<span class="w">                             </span><span class="c1"># terminal 2: ready?</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>just<span class="w"> </span>waypoint<span class="w"> </span>engage<span class="w">                                </span><span class="c1"># the simulated car drives the route</span>
+</span></code></pre></div>
+<p>Add <code>camera:=mock</code> in terminal 1 to have the boards drawn into camera images and read by
+the real localizer.</p>
+<h2 id="step-2-board-survey">Step 2: Board Survey<a class="headerlink" href="#step-2-board-survey" title="Permanent link">#</a></h2>
+<p>One slow drive past every board builds the map. Name the origin board and your car's
+instance:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>aruco-map<span class="w"> </span>survey<span class="w"> </span><span class="m">19</span><span class="w"> </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>--align
+</span></code></pre></div>
+<p><code>my_car</code> is your car's instance folder; see <a href="../08-bring-up-sensors/">Sensor Bring-up</a> or
+<a href="../../running/on-the-vehicle/">On the Vehicle</a>.</p>
 <ol>
-<li>The sensor sends packets over Ethernet.</li>
-<li>The driver publishes <code>/sensing/lidar/iv_points</code>, in the frame <code>robin_w</code>.</li>
-<li>The preprocessor transforms it to <code>base_link</code> and publishes
-   <code>/sensing/lidar/concatenated/pointcloud</code>.</li>
-<li>Localization and perception read that topic.</li>
+<li><strong>Scan.</strong> Push or drive the car slowly (about 0.3 m/s) past every board, from two or
+   three positions each, turning toward groups so several share a frame. End where you
+   started if you can. The log names each new board. Press Ctrl-C: the survey solves a
+   bundle adjustment of every keyframe and board.</li>
+<li><strong>Align</strong> (<code>--align</code>). The survey is in the origin board's frame; the route's frame
+   has the start box at the origin and the first leg along +x. Put the car in the start
+   box facing along the first leg; at <code>READY</code>, drive straight along it for 2 m or more,
+   stop, Ctrl-C. The fitted line becomes +x.</li>
 </ol>
-<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">#</a></h2>
-<p>With the stack running:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/iv_points
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/concatenated/pointcloud
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>sensor_kit_base_link<span class="w"> </span>robin_w
-</span></code></pre></div></div>
+<p>The result is <code>surveys/&lt;date&gt;_&lt;time&gt;/</code>, with <code>surveys/latest</code> pointing at it:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>route.yaml</code></td>
+<td>the boards (<code>x, y, z, yaw, pitch, roll</code>), <code>marker_size</code>, <code>dictionary</code>, <code>start_pose</code></td>
+</tr>
+<tr>
+<td><code>lanelet2_map.osm</code></td>
+<td>one lanelet2 <code>pose_marker</code> polygon per board, what the localizer reads</td>
+</tr>
+<tr>
+<td><code>survey_report.yaml</code></td>
+<td>per board: views, reprojection error, 1σ position and yaw; flags a board seen under 3 times, over 5 cm or 1° uncertain, or tilted over 10°</td>
+</tr>
+<tr>
+<td><code>align_report.txt</code></td>
+<td>how straight the alignment drive was, and what that means for the heading</td>
+</tr>
+<tr>
+<td><code>survey_data.npz</code></td>
+<td>the recording: <code>just aruco-map solve DIR</code> re-solves it without the car</td>
+</tr>
+</tbody>
+</table>
+<p>Read <code>survey_report.yaml</code> before moving on: a flagged board is worth another pass. A
+wrong <code>marker_size</code> is fixed without the car: <code>just aruco-map solve DIR marker_size:=0.48</code>.
+The survey frame is documented in AutoSDV's <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/aruco-map.md"><code>docs/guides/aruco-map.md</code></a>.</p>
+<h3 id="survey-and-route-combination">Survey and Route Combination<a class="headerlink" href="#survey-and-route-combination" title="Permanent link">#</a></h3>
+<p>Combine the aligned survey (where the boards really stand) with <code>routes/uturn</code> (the
+path) into the folder the car will drive:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from autosdv_marker_survey.align import write_route_map; \</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="s2">    write_route_map('surveys/latest', 'routes/uturn', 'routes/uturn_surveyed')"</span>
+</span></code></pre></div>
+<p>It refuses an unaligned survey. Run it again after every new survey; any route taped from
+the same start box combines with the same survey.</p>
+<div class="admonition note">
+<p class="admonition-title">What has been tested</p>
+<p>The commands as written were tested on recordings and on the bench; the survey and
+alignment last ran on a car with an earlier version of them. Do not skip Step 3.</p>
+</div>
+<h2 id="step-3-manual-localization-check">Step 3: Manual Localization Check<a class="headerlink" href="#step-3-manual-localization-check" title="Permanent link">#</a></h2>
+<p>Before anything drives itself, drive by hand and watch where the localizer puts the car.
+The actuator runs as a dry run, so nothing in this stack can move the car:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>waypoint<span class="w"> </span>loc-check<span class="w"> </span>routes/uturn_surveyed<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car
+</span></code></pre></div>
+<p>(<code>just aruco-map check vehicle_id:=my_car</code> is the same check on <code>surveys/latest</code>, without
+a route.) Start in the start box, then push the car or drive it by transmitter along the
+route and a little off it.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab2/loc-check-rviz.webp" data-desc-position="bottom"><img alt="loc_check in RViz" src="../../figures/labs/lab2/loc-check-rviz.webp"></a></p>
+<p><em>RViz with the <code>loc_check</code> layout: the camera's detections (left), the surveyed boards
+with their IDs, the route in white, the localized trail in red and the board fixes.</em></p>
+<p>It logs a summary every 10 s and appends one to <code>loc_check_summary.txt</code> in the route's
+folder at the end: the fix rate, the longest stretch without a fix, how far each fix
+lands from the EKF's odometry, and the distance from the route. Anywhere the trail runs
+on odometry for more than a couple of seconds needs another board.</p>
+<h2 id="step-4-speed-controller-check">Step 4: Speed Controller Check<a class="headerlink" href="#step-4-speed-controller-check" title="Permanent link">#</a></h2>
+<p>Holding 0.8 m/s through a tight U-turn needs a tuned speed controller. Do
+<a href="../09-drive-the-vehicle/">Tutorial 9</a> on this car first; the car's
+<code>individual_params/config/&lt;car&gt;/autosdv_vehicle/speed_controller.param.yaml</code> it produces
+is what this chapter drives with.</p>
+<p>The waypoint launch gives the controller a different time step than the step test
+(<code>speed_controller_dt_source</code>: <code>loop</code> here, <code>velocity_report</code> there), which makes the
+same <code>ki_speed</code> act weaker. If a good chapter-9 tuning is slow to reach 0.8 m/s here, add
+<code>speed_controller_dt_source:=velocity_report</code> to the launch in Step 5. If the speed curves
+of Step 6 show a surge after the U-turn, as the steering load releases, lower <code>ki_speed</code>
+or <code>integral_limit</code> in that file.</p>
+<h2 id="step-5-route-run">Step 5: Route Run<a class="headerlink" href="#step-5-route-run" title="Permanent link">#</a></h2>
+<div class="admonition danger">
+<p class="admonition-title">Safety</p>
+<ul>
+<li><strong>Someone holds the transmitter for every run</strong> and can take over at any moment by
+  switching to manual. Engage only when they say so.</li>
+<li><strong>Nobody stands on the route</strong> while the car is engaged. Never reach for a moving
+  car.</li>
+<li><strong>Check both batteries before every run</strong>: swap a LiPo at 3.9 V per cell: the
+  computer's 6-cell pack at 23.4 V, the motor's 3-cell at 11.7 V. A weak pack
+  weakens the motor and drifts the speed measurement.</li>
+</ul>
+</div>
+<p>Place the car in the start box, pointing along the route. Use two SSH sessions on the
+car (see <a href="#remote-access">Remote Access</a>), each inside <code>tmux</code>, so a dropped connection
+does not end them.</p>
+<p><strong>Terminal 1: the stack.</strong> With a display on the car, <code>live_view:=true</code> opens RViz with
+the route, the trail and the board fixes, and <code>rviz:=false</code> keeps Autoware's own RViz
+closed:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>just<span class="w"> </span>waypoint<span class="w"> </span>stack<span class="w"> </span>my_car<span class="w"> </span>route_dir:<span class="o">=</span><span class="nv">$PWD</span>/routes/uturn_surveyed<span class="w"> </span>rviz:<span class="o">=</span><span class="nb">false</span><span class="w"> </span>live_view:<span class="o">=</span><span class="nb">true</span>
+</span></code></pre></div>
+<p><strong>Terminal 2: checks, recording, start.</strong></p>
+<ol>
+<li>
+<p>With the car still, check the localization in the start box, then the whole stack:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>just<span class="w"> </span>waypoint<span class="w"> </span>camera-check<span class="w"> </span>routes/uturn_surveyed<span class="w">    </span><span class="c1"># 20 s: fix rate, spread, each board against the survey</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>just<span class="w"> </span>waypoint<span class="w"> </span>preflight<span class="w">                             </span><span class="c1"># nodes, rates, fixes, start box, TF, MRM, mode</span>
+</span></code></pre></div>
+<p>Do not go on while the preflight prints a <code>FAIL</code>; it names the check.</p>
+</li>
+<li>
+<p>Start the recorder in a third terminal. It asks the running stack which route it
+   drives and writes <code>rosbags/waypoint_uturn_1</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>autosdv_waypoint_follower<span class="w"> </span>record_waypoint_run<span class="w"> </span>--car<span class="w"> </span>my_car<span class="w"> </span>--name<span class="w"> </span>uturn_1
+</span></code></pre></div>
+</li>
+<li>
+<p>When the person with the transmitter says so:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>just<span class="w"> </span>waypoint<span class="w"> </span>engage
+</span></code></pre></div>
+<p>The car drives the route and stops at the stop line by itself.</p>
+</li>
+<li>
+<p>Leave autonomous mode, then Ctrl-C the recorder, then the stack:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>just<span class="w"> </span>waypoint<span class="w"> </span>disengage
+</span></code></pre></div>
+</li>
+</ol>
+<p>For another run without restarting the stack, put the car back in the box, run
+<code>just waypoint reinit</code> (the pose) and <code>just waypoint restart-run</code> (the route), then the
+preflight again.</p>
+<p>While engaged, the stack brakes the car on:</p>
+<table>
+<thead>
+<tr>
+<th>condition</th>
+<th>threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no accepted board fix</td>
+<td>5 s</td>
+</tr>
+<tr>
+<td>off the path</td>
+<td>0.8 m</td>
+</tr>
+<tr>
+<td>no route progress reported</td>
+<td>1 s</td>
+</tr>
+<tr>
+<td>any other minimum risk manoeuvre</td>
+<td>a node or topic the stack needs has failed</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing checks for a car that is engaged but blocked or crawling; the person with the
+transmitter is that check.</p>
+<h2 id="step-6-run-analysis">Step 6: Run Analysis<a class="headerlink" href="#step-6-run-analysis" title="Permanent link">#</a></h2>
+<p>Open the bag in PlotJuggler, on the car's desktop or another computer with AutoSDV:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>just<span class="w"> </span>tool<span class="w"> </span>plotjuggler
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>plot</th>
+<th>topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>target speed</td>
+<td><code>/control/command/control_cmd/longitudinal/velocity</code></td>
+</tr>
+<tr>
+<td>measured speed</td>
+<td><code>/vehicle/status/velocity_status/longitudinal_velocity</code></td>
+</tr>
+<tr>
+<td>motor PWM (<code>data[1]</code> is the steering)</td>
+<td><code>/autosdv/actuator_node/debug/pwm_values/data[0]</code></td>
+</tr>
+<tr>
+<td>distance from the path</td>
+<td><code>/planning/waypoint_path_publisher/progress/distance_to_path</code></td>
+</tr>
+<tr>
+<td>the EKF's pose</td>
+<td><code>/localization/kinematic_state</code></td>
+</tr>
+<tr>
+<td>the board fixes</td>
+<td><code>/localization/pose_estimator/pose_with_covariance</code></td>
+</tr>
+</tbody>
+</table>
+<p>For the path, click the <code>x</code> field, Ctrl-click the <code>y</code> field, and drag the pair with the
+<strong>right</strong> mouse button for an XY plot; <em>1:1</em> keeps the axes at one scale. Read in this
+order:</p>
+<ol>
+<li><strong>Distance from the path.</strong> A peak in or after the U-turn is normal; a steady offset on
+   a straight points at the steering centre or the survey.</li>
+<li><strong>The board fixes against the EKF's pose.</strong> A jump as a new board comes into view
+   means that board, or the one before, is surveyed wrong.</li>
+<li><strong>Measured against target speed.</strong> Repeating spikes and dips are the ESC's dead band
+   (<a href="../09-drive-the-vehicle/">Tutorial 9</a>).</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">A bag is a directory</p>
+<p>Offered the <code>.db3</code> file alone, PlotJuggler answers "No plugin can handle that"; open
+the <code>metadata.yaml</code> beside it. If the plots stay black on a remote desktop, start it
+with <code>ros2 run plotjuggler plotjuggler --disable_opengl</code>.</p>
+</div>
+<h2 id="another-path-tracker">Another Path Tracker<a class="headerlink" href="#another-path-tracker" title="Permanent link">#</a></h2>
+<p>The tracker is a plug-in. The default is
+<code>autosdv_waypoint_follower.pure_pursuit:PurePursuit</code>, with its lookahead and cornering
+settings in the package's <code>config/path_tracker.param.yaml</code>. Put your own class in its
+place on the command line, on the bench first:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>just<span class="w"> </span>waypoint<span class="w"> </span>bench<span class="w"> </span>route_dir:<span class="o">=</span><span class="nv">$PWD</span>/routes/uturn<span class="w"> </span>tracker_class:<span class="o">=</span>my_pkg.my_tracker:MyTracker
+</span></code></pre></div>
+<p><code>tracker_api.py</code> in the package describes the class it expects.</p>
+<h2 id="remote-access">Remote Access<a class="headerlink" href="#remote-access" title="Permanent link">#</a></h2>
+<p>Log in over the car's Wi-Fi hotspot as in <a href="../08-bring-up-sensors/#step-1-power-on-with-the-powertrain-off">Tutorial 8</a>
+(attach a monitor once to read the hotspot's name and password in <em>Settings → Wi-Fi</em>).
+The laptop has no internet while on the hotspot; move files with <code>scp</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>scp<span class="w"> </span>-r<span class="w"> </span>&lt;user&gt;@10.42.0.1:~/AutoSDV/rosbags/waypoint_uturn_1<span class="w"> </span>.
+</span></code></pre></div>
+<p>Watch RViz and the plots over <strong>RDP</strong> at the same address. If RDP does not stay
+connected, <strong>VNC</strong> starts a second desktop:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>./setup.sh<span class="w"> </span>--run<span class="w"> </span>--only<span class="w"> </span>turbovnc-virtualgl<span class="w"> </span>turbovnc-xstartup<span class="w">   </span><span class="c1"># once per car</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>/opt/TurboVNC/bin/vncpasswd<span class="w">                                    </span><span class="c1"># once</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>vncserver<span class="w"> </span>:2<span class="w">              </span><span class="c1"># a desktop at 10.42.0.1:5902; vncserver -kill :2 to stop</span>
+</span></code></pre></div>
+<p>Start RViz there with <code>vglrun -d :1 rviz2</code>.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>symptom</th>
+<th>cause, or remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the survey refuses: fewer than two boards, or the origin never seen</td>
+<td>drive closer and slower; check the origin ID and the <code>dictionary</code></td>
+</tr>
+<tr>
+<td><code>survey_report.yaml</code> flags a board</td>
+<td>another pass past it from a different angle; check it is flat and not leaning over 10°</td>
+</tr>
+<tr>
+<td>every distance in the map slightly wrong</td>
+<td><code>marker_size</code> is not the measured black square: <code>just aruco-map solve DIR marker_size:=X</code></td>
+</tr>
+<tr>
+<td>the preflight fails <em>fixes</em></td>
+<td>no board in view from the start box: the car is not in the box, or not pointing along the route</td>
+</tr>
+<tr>
+<td>the preflight fails <em>start</em></td>
+<td>the car is not in the box, or <code>just waypoint reinit</code> is needed after putting it back</td>
+</tr>
+<tr>
+<td>the stack refuses the route folder, or drives past the boards' real places</td>
+<td>the route was not combined with the survey (Step 2)</td>
+</tr>
+<tr>
+<td>the car stops mid-route with an emergency stop</td>
+<td>no board for 5 s, or more than 0.8 m off the path: add a board where the trail ran on odometry, and survey again</td>
+</tr>
+<tr>
+<td>the car does not move after engage</td>
+<td>a battery at its swap mark; the transmitter in manual; a controller that faulted three times</td>
+</tr>
+<tr>
+<td>the car lurches, coasts, lurches at low speed</td>
+<td>the ESC dead band: <code>esc_deadzone_compensation: true</code> and a measured <code>drive_floor_pwm</code></td>
+</tr>
+<tr>
+<td>a parameter edit has no effect</td>
+<td>the stack was not restarted, or you edited another copy than the one the car runs</td>
+</tr>
+<tr>
+<td>the car swings wide or cuts inside in the U-turn</td>
+<td>the steering calibration or the tracker's lookahead, not the speed controller</td>
+</tr>
+<tr>
+<td>the <code>ssh</code> connection dropped during a run</td>
+<td>switch to manual with the transmitter, log in again, <code>tmux attach</code></td>
+</tr>
+<tr>
+<td><code>ssh</code> cannot reach the car</td>
+<td>the laptop is not on the car's hotspot, or is on a second network as well</td>
+</tr>
+<tr>
+<td>the RViz window is black</td>
+<td>close it; it reopens</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">#</a></h2>
+<p>A hall map made from one drive past printed boards, a car that localizes on it, and an
+autonomous run with its bag. The survey serves any route taped from the same start box.
+For a larger space, or one without boards, <a href="../11-build-the-map/">Tutorial 11</a> builds a
+LiDAR map instead.</p></div>
 
 
 
@@ -3969,7 +4397,7 @@ model and publishes one cloud, in <code>base_link</code>, whatever the LiDAR:</p
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../adding-sensor/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Adding a Sensor">
+          <a href="../15-integration-test/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 15. Integration Test: The Full Course">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -3979,11 +4407,27 @@ model and publishes one cloud, in <code>base_link</code>, whatever the LiDAR:</p
                 Previous
               </span>
               <div class="md-ellipsis">
-                Adding a Sensor
+                15. Integration Test: The Full Course
               </div>
             </div>
           </a>
         
+        
+          
+          <a href="../vector-map-builder/" class="md-footer__link md-footer__link--next" aria-label="Next: Vector Map Builder Reference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Vector Map Builder Reference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
         
       </nav>
     
@@ -4028,12 +4472,12 @@ model and publishes one cloud, in <code>base_link</code>, whatever the LiDAR:</p
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.path", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.action.edit", "content.action.view", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.action.edit", "content.action.view", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest"], "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
-        <script src="../../../assets/js/mathjax.js"></script>
+        <script src="../../assets/js/mathjax.js"></script>
       
         <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
       

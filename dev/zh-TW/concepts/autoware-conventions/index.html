@@ -1278,6 +1278,8 @@
       
         
       
+        
+      
     
     
     
@@ -1749,6 +1751,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1767,10 +1797,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1788,8 +1818,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1806,14 +1836,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2443,8 +2473,6 @@
       
         
       
-        
-      
     
     
     
@@ -2645,34 +2673,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3234,8 +3234,6 @@
       
         
       
-        
-      
     
     
     
@@ -3558,34 +3556,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3795,9 +3765,8 @@
 
 
 <div><h1 id="autoware-管線與主題名稱">Autoware 管線與主題名稱<a class="headerlink" href="#autoware-%E7%AE%A1%E7%B7%9A%E8%88%87%E4%B8%BB%E9%A1%8C%E5%90%8D%E7%A8%B1" title="Permanent link">#</a></h1>
-<p>Autoware 是以一條組件管線組織起來的，而<strong>它的主題名稱依循那個組織方式</strong>。一旦你
-看出這一點，<code>ros2 topic list</code> 的輸出就不再是一堵字串牆，而變成一張系統的地圖。</p>
-<p><strong>邊讀邊讓系統跑著。</strong> 教學裡的路徑規劃模擬就夠了，一道指令而已：</p>
+<p>Autoware 是一條組件管線，而<strong>它的主題名稱依循這條管線</strong>，所以 <code>ros2 topic list</code>
+讀起來就是一張系統的地圖。邊讀邊讓系統跑著；路徑規劃模擬就夠了：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>coss<span class="w"> </span>planning-sim<span class="w">     </span><span class="c1"># 然後，在另一個已載入環境的終端機中：</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w">     </span><span class="c1"># 下面的管線，以名稱呈現</span>
 </span></code></pre></div>
@@ -3851,11 +3820,9 @@
 </tr>
 </tbody>
 </table>
-<p>那張圖裡有兩件事值得注意。</p>
-<p><strong>地圖餵給三個組件，不是一個。</strong> 定位對它做匹配、感知用它過濾、規劃在它上面規劃
-路線。這就是為什麼單一地圖目錄裡含有好幾種不同的產物；參閱<a href="../../guides/maps/">地圖</a>。</p>
-<p><strong>車輛介面閉合了迴路。</strong> 它不只接收命令；它也回報狀態，而定位與控制都會消費那份
-狀態。當速度回報錯誤時，症狀會出現在定位上。</p>
+<p><strong>地圖餵給三個組件</strong>：定位對它做匹配、感知用它過濾、規劃在它上面規劃路線；因此一個
+地圖目錄裡有好幾種產物（<a href="../../guides/maps/">地圖</a>）。<strong>車輛介面閉合了迴路</strong>：定位與
+控制會消費它回報的狀態，所以速度回報錯誤時，症狀會出現在定位上。</p>
 <h2 id="主題命名空間">主題命名空間<a class="headerlink" href="#%E4%B8%BB%E9%A1%8C%E5%91%BD%E5%90%8D%E7%A9%BA%E9%96%93" title="Permanent link">#</a></h2>
 <p>主題名稱的第一段就是擁有它的組件：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/sensing/lidar/concatenated/pointcloud
@@ -3865,56 +3832,13 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>/control/command/control_cmd
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>/vehicle/status/velocity_status
 </span></code></pre></div>
-<p>所以一個主題名稱會在你對問題還一無所知之前，先告訴你該看哪個組件。
-<code>ros2 topic list | grep ^/localization</code> 會顯示定位組件的整個介面。</p>
+<p>所以主題名稱告訴你該看哪個組件，而 <code>ros2 topic list | grep ^/localization</code> 會顯示
+定位的整個介面。</p>
 <h3 id="常見命名空間">常見命名空間<a class="headerlink" href="#%E5%B8%B8%E8%A6%8B%E5%91%BD%E5%90%8D%E7%A9%BA%E9%96%93" title="Permanent link">#</a></h3>
-<table>
-<thead>
-<tr>
-<th>前綴</th>
-<th>內容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>/sensing/</code></td>
-<td>感測器驅動與前處理：<code>/sensing/lidar/</code>、<code>/sensing/imu/</code>、<code>/sensing/gnss/</code>、<code>/sensing/camera/</code></td>
-</tr>
-<tr>
-<td><code>/localization/</code></td>
-<td>姿態估計與融合</td>
-</tr>
-<tr>
-<td><code>/perception/</code></td>
-<td>偵測、追蹤、預測</td>
-</tr>
-<tr>
-<td><code>/planning/</code></td>
-<td>任務、行為與運動規劃</td>
-</tr>
-<tr>
-<td><code>/control/</code></td>
-<td>軌跡跟隨與命令輸出</td>
-</tr>
-<tr>
-<td><code>/vehicle/</code></td>
-<td>車輛介面；<code>/vehicle/status/</code> 是車輛回報的內容</td>
-</tr>
-<tr>
-<td><code>/map/</code></td>
-<td>已載入的地圖資料</td>
-</tr>
-<tr>
-<td><code>/system/</code></td>
-<td>監控、診斷、緊急處理</td>
-</tr>
-<tr>
-<td><code>/api/</code></td>
-<td>對外介面：操作模式、路線規劃、engage</td>
-</tr>
-</tbody>
-</table>
-<p>以及 Autoware 樹之外的 ROS 2 標準：</p>
+<p>除了各組件的前綴（<code>/sensing/</code> 再分為 <code>lidar/</code>、<code>imu/</code>、<code>gnss/</code>、<code>camera/</code>；
+<code>/vehicle/status/</code> 是車輛回報的內容），<code>/map/</code> 存放已載入的地圖，<code>/system/</code> 是監控、
+診斷與緊急處理，<code>/api/</code> 是對外介面（操作模式、路線規劃、engage）。Autoware 樹之外
+則是 ROS 2 標準：</p>
 <table>
 <thead>
 <tr>
@@ -3938,14 +3862,35 @@
 </tbody>
 </table>
 <h3 id="完整主題名稱">完整主題名稱<a class="headerlink" href="#%E5%AE%8C%E6%95%B4%E4%B8%BB%E9%A1%8C%E5%90%8D%E7%A8%B1" title="Permanent link">#</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/localization/pose_estimator/pose_with_covariance
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a> └─ component    └─ role        └─ what it carries
-</span></code></pre></div>
-<p>三段依序是組件、角色與承載的內容。中間那一段是<em>角色</em>而非實作。這很重要：<code>pose_estimator</code> 是你以 <code>pose_source</code> 選定的
-那個估測器，所以 NDT、CUDA NDT 與 MCL 全都發佈到同一個主題。這正是它們可以互換的
-原因，也是切換定位方法不需要改動下游任何東西的原因。</p>
+<table>
+<thead>
+<tr>
+<th>片段</th>
+<th>範例</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>元件</td>
+<td><code>localization</code></td>
+<td>由哪個 Autoware 元件發佈</td>
+</tr>
+<tr>
+<td>角色</td>
+<td><code>pose_estimator</code></td>
+<td>在該元件內負責的工作</td>
+</tr>
+<tr>
+<td>內容</td>
+<td><code>pose_with_covariance</code></td>
+<td>承載的資料</td>
+</tr>
+</tbody>
+</table>
+<p>中間那一段是<em>角色</em>而非實作：<code>pose_estimator</code> 是 <code>pose_source</code> 選定的那個估測器，
+所以 NDT、CUDA NDT 與 MCL 都發佈到同一個主題，切換方法不需要改動下游任何東西。</p>
 <h2 id="座標系">座標系<a class="headerlink" href="#%E5%BA%A7%E6%A8%99%E7%B3%BB" title="Permanent link">#</a></h2>
-<p>Autoware 使用一套標準的座標系樹，名稱和主題一樣依循慣例：</p>
 <table>
 <thead>
 <tr>
@@ -3972,13 +3917,12 @@
 </tr>
 </tbody>
 </table>
-<p>這條鏈是 <code>map → odom → base_link → sensor</code>。定位提供 <code>map → odom</code>；輪速與 IMU
-里程計提供 <code>odom → base_link</code>；感測器套件的校正提供其餘部分，而最後那段是靜態的。</p>
-<p>一個有用的推論：若某個感測器安裝在 <code>base_link</code> 前方 0.5 公尺，那個位移存在於 TF
-中，任何對車輛位置做推論的東西都必須把它算進去。若有組件默默假設感測器<em>就是</em>車輛，
-就會產生一個固定偏移，而那正是 MCL 掃描正規化器要防止的失效模式。</p>
+<p>這條鏈是 <code>map → odom → base_link → sensor</code>：定位提供 <code>map → odom</code>，輪速與 IMU
+里程計提供 <code>odom → base_link</code>，感測器套件的校正提供其餘靜態的部分。感測器的安裝
+位移存在於 TF 中；假設感測器<em>就是</em>車輛的組件會偏差那段位移，而 MCL 掃描正規化器
+正是為了防止這一點。</p>
 <h2 id="訊息型別">訊息型別<a class="headerlink" href="#%E8%A8%8A%E6%81%AF%E5%9E%8B%E5%88%A5" title="Permanent link">#</a></h2>
-<p>型別依循同樣的模式：Autoware 自己的是 <code>autoware_*</code>，其餘是標準 ROS 型別：</p>
+<p><code>autoware_*</code> 型別是 Autoware 自己的；其餘是標準 ROS 型別：</p>
 <table>
 <thead>
 <tr>
@@ -4015,24 +3959,23 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title"><code>autoware_auto_*</code> 是舊的命名</p>
-<p>較舊的 Autoware 使用 <code>autoware_auto_msgs</code>。Autoware 1.5.0 根本不定義那些型別，
-所以對著它們錄製的 rosbag 會毫無錯誤地播放完畢，卻滿足不了任何訂閱者。Leo
-Drive 資料集需要遷移正是為此；參閱<a href="../../running/datasets/">資料集與 Rosbag</a>。</p>
+<p>Autoware 1.5.0 不定義較舊的 <code>autoware_auto_msgs</code> 型別，所以以它們錄製的 rosbag
+會毫無錯誤地播放，卻滿足不了任何訂閱者。這就是 Leo Drive 資料集需要遷移的原因；
+參閱<a href="../../running/datasets/">資料集與 Rosbag</a>。</p>
 </div>
 <h2 id="依命名空間除錯">依命名空間除錯<a class="headerlink" href="#%E4%BE%9D%E5%91%BD%E5%90%8D%E7%A9%BA%E9%96%93%E9%99%A4%E9%8C%AF" title="Permanent link">#</a></h2>
-<p>這套命名把一個模糊的故障變成一次二分搜尋。沿著管線往前走，找出第一個輸出缺失或
-錯誤的組件：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w">            </span><span class="c1"># 感測還活著嗎？</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/pose_estimator/pose_with_covariance<span class="w"> </span><span class="c1"># 有姿態出來嗎？</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/planning/scenario_planning/trajectory<span class="w"> </span>--once<span class="w">   </span><span class="c1"># 有規劃嗎？</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--once<span class="w">             </span><span class="c1"># 有下命令嗎？</span>
+<p>沿著管線往前走，找出第一個輸出缺失或錯誤的組件：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w">            </span><span class="c1"># 感測還活著嗎？</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/pose_estimator/pose_with_covariance<span class="w"> </span><span class="c1"># 有姿態出來嗎？</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/planning/scenario_planning/trajectory<span class="w"> </span>--once<span class="w">   </span><span class="c1"># 有規劃嗎？</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--once<span class="w">             </span><span class="c1"># 有下命令嗎？</span>
 </span></code></pre></div>
-<p>第一個沉默的就是故障所在，它下游的一切都是症狀而非成因。「車輛不動」只有在規劃
-確實產出軌跡時，才是一個控制問題。</p>
+<p>第一個沉默的就是故障所在；下游的一切都是症狀。「車輛不動」只有在規劃產出軌跡時，
+才是控制問題。</p>
 <h2 id="下一步">下一步<a class="headerlink" href="#%E4%B8%8B%E4%B8%80%E6%AD%A5" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../inspecting/">執行時檢視</a>：上面那些指令的細節</li>
-<li><a href="../../guides/localization-methods/">定位方法</a>：什麼可以插進 <code>pose_estimator</code>
+<li><a href="../inspecting/">執行時檢視</a></li>
+<li><a href="../../guides/localization-methods/">定位方法</a>：什麼可以擔任 <code>pose_estimator</code>
   這個角色</li>
 <li><a href="../glossary/">詞彙表</a></li>
 </ul></div>

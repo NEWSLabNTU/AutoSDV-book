@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2442,8 +2472,6 @@
       
         
       
-        
-      
     
     
     
@@ -2647,34 +2675,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3245,8 +3245,6 @@
       
         
       
-        
-      
     
     
     
@@ -3569,34 +3567,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3821,13 +3791,13 @@
 
 
 <div><h1 id="車輛組裝">車輛組裝<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E7%B5%84%E8%A3%9D" title="Permanent link">#</a></h1>
-<p>車輛如何在 16 × 11 × 5 英吋的底盤上組裝起來，以及如何安裝電池並開啟電源。零件請從<a href="../../reference/hardware/core-components/">核心組件</a>取得，並依照<a href="../../reference/hardware/wiring-diagrams/">配線圖</a>連接。</p>
+<p>在 16 × 11 × 5 英吋的底盤上組裝車輛，以及安裝電池並開啟電源。零件：<a href="../../reference/hardware/core-components/">核心組件</a>；連接：<a href="../../reference/hardware/wiring-diagrams/">配線圖</a>。</p>
 <h2 id="車輛分層">車輛分層<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E5%88%86%E5%B1%A4" title="Permanent link">#</a></h2>
-<p>車輛分為三層，由上到下是：</p>
+<p>三層，由上到下：</p>
 <ul>
 <li><span style="color: Yellow">黃色</span>：車載電腦、感測器與額外的安裝架。</li>
 <li><span style="color: Red">紅色</span>：黃色層的電源供應。</li>
-<li><span style="color: DodgerBlue">藍色</span>：動力系統與它自己的電池，因為它需要不同的電壓。</li>
+<li><span style="color: DodgerBlue">藍色</span>：動力系統，有自己的電池以供應不同的電壓。</li>
 </ul>
 <figure style="width: 80%; text-align: center;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/vehicle_parts.jpg" data-desc-position="bottom"><img src="../../../figures/vehicle_parts.jpg" alt="車輛零件"></a>
@@ -3837,7 +3807,7 @@
 <h2 id="轉向伺服">轉向伺服<a class="headerlink" href="#%E8%BD%89%E5%90%91%E4%BC%BA%E6%9C%8D" title="Permanent link">#</a></h2>
 <ol>
 <li>把伺服固定在底盤上。</li>
-<li>連接連桿之前先讓伺服置中：對它送出該車的 <code>init_steer</code> 計數（參閱<a href="../../guides/vehicle-control/hardware/#%E8%BD%89%E5%90%91%E4%BC%BA%E6%9C%8D">轉向伺服</a>）。</li>
+<li>連接連桿之前，以該車的 <code>init_steer</code> 計數讓伺服置中（參閱<a href="../../guides/vehicle-control/hardware/#%E8%BD%89%E5%90%91%E4%BC%BA%E6%9C%8D">轉向伺服</a>）。</li>
 <li>在前輪指向正前方時，把伺服擺臂連接到轉向連桿。</li>
 <li>檢查車輪能到達兩端而不會卡住。</li>
 </ol>
@@ -3845,19 +3815,19 @@
 <h2 id="霍爾感測器與磁鐵">霍爾感測器與磁鐵<a class="headerlink" href="#%E9%9C%8D%E7%88%BE%E6%84%9F%E6%B8%AC%E5%99%A8%E8%88%87%E7%A3%81%E9%90%B5" title="Permanent link">#</a></h2>
 <ol>
 <li>清潔後輪的輪框。</li>
-<li>把 12 顆磁鐵沿著輪框黏上，間距均等（每 30° 一顆），且全部以相同的磁極朝向感測器。</li>
-<li>把 KY-003 模組固定在底盤上，距離磁鐵的路徑小於 5 mm。它不可以碰到車輪。</li>
-<li>在感測器通電時，用手轉動車輪。每經過一顆磁鐵，模組的 LED 必須閃爍一次。如果沒有，請調整位置或間隙。</li>
+<li>把 12 顆磁鐵沿輪框黏上，每 30° 一顆，全部以相同磁極朝向感測器。</li>
+<li>把 KY-003 模組固定在底盤上，距離磁鐵路徑小於 5 mm，且不碰到車輪。</li>
+<li>感測器通電時用手轉動車輪：每經過一顆磁鐵，LED 必須閃爍一次。否則請調整位置或間隙。</li>
 </ol>
 <p>然後在車子放在地面上時<a href="../../tutorial/09-drive-the-vehicle/#%E6%AD%A5%E9%A9%9F-1%E8%BC%AA%E9%80%9F%E6%84%9F%E6%B8%AC%E5%99%A8%E6%AA%A2%E6%9F%A5">檢查輪速</a>。</p>
 <h2 id="電池">電池<a class="headerlink" href="#%E9%9B%BB%E6%B1%A0" title="Permanent link">#</a></h2>
-<p><em>上層</em> 電池（圖 2 中的 1）供電給電腦與感測器。<em>下層</em> 電池（2）供電給馬達與轉向。電壓與負載在<a href="../../reference/hardware/wiring-diagrams/#%E9%9B%BB%E6%BA%90">電源</a>。</p>
+<p><em>上層</em> 電池（圖 2 中的 1）供電給電腦與感測器，<em>下層</em>（2）供電給馬達與轉向。電壓與負載：<a href="../../reference/hardware/wiring-diagrams/#%E9%9B%BB%E6%BA%90">電源</a>。</p>
 <figure style="width: 80%; text-align: center; margin: auto;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/lipo_batteries.webp" data-desc-position="bottom"><img src="../../../figures/lipo_batteries.webp" alt="鋰聚合物電池範例"></a>
     <figcaption>圖 2. 電池範例。照片中的下層電池是 2S 電池組；車輛現在使用 3S。</figcaption>
 </figure>
 
-<p>每顆電池都有一個黃色的 XT60 電源插頭與一個白色的 JST-XH 平衡插頭（圖 3）。把 JST-XH 插入電壓監視器（圖 4）。電壓過低時它會發出嗶嗶聲。</p>
+<p>每顆電池都有一個黃色的 XT60 電源插頭與一個白色的 JST-XH 平衡插頭（圖 3）。把 JST-XH 插入電壓監視器（圖 4），電壓過低時它會發出嗶嗶聲。</p>
 <figure style="width: 50%; text-align: center; margin: auto;">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/battery_connectors.webp" data-desc-position="bottom"><img src="../../../figures/battery_connectors.webp" alt="電池連接器"></a>
     <figcaption>圖 3. XT60 與 JST-XH 連接器。</figcaption>
@@ -3899,7 +3869,7 @@
 </figure>
 
 <h2 id="安裝座">安裝座<a class="headerlink" href="#%E5%AE%89%E8%A3%9D%E5%BA%A7" title="Permanent link">#</a></h2>
-<p>車輛有三個供感測器與通訊設備使用的安裝座：前方安裝座（1）、頂部安裝座（2）與後方安裝座（3）。圖中顯示兩種組裝。</p>
+<p>三個安裝座用於感測器與通訊設備：前方（1）、頂部（2）與後方（3）。圖中顯示兩種組裝。</p>
 <table align="center" border="0">
   <tbody>
     <tr>
@@ -3913,7 +3883,6 @@
   </tbody>
 </table>
 
-<p>各組裝搭載的設備：</p>
 <table align="center" border="0">
   <thead>
     <tr>
@@ -3961,7 +3930,7 @@
   </tbody>
 </table>
 
-<p>常見的組合在<a href="../../platform-models/">車輛組裝變體</a>。</p></div>
+<p>常見的組合：<a href="../../platform-models/">車輛組裝變體</a>。</p></div>
 
 
 

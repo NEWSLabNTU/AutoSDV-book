@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2625,34 +2653,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3223,8 +3223,6 @@
       
         
       
-        
-      
     
     
     
@@ -3547,34 +3545,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3777,7 +3747,7 @@
 
 
 <div><h1 id="gnss-感測器">GNSS 感測器<a class="headerlink" href="#gnss-%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h1>
-<p>GNSS 接收器的設定。每台車的 GNSS 預設都是關閉的；以 <code>use_gnss:=true</code> 開啟。沒有它時，由你在 RViz 中給定初始姿態。</p>
+<p>每台車的 GNSS 預設關閉（以 <code>use_gnss:=true</code> 開啟）；沒有它時，由你在 RViz 中給定初始姿態。</p>
 <table>
 <thead>
 <tr>
@@ -3808,8 +3778,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>autoware_gnss_poser</code> 會把定位解轉成地圖座標系中的姿態，發佈在 <code>/sensing/gnss/pose</code> 與 <code>/sensing/gnss/pose_with_covariance</code>。</p>
-<p>啟動檔是 <code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/</code> 中的 <code>gnss.launch.xml</code> 與 <code>ntrip.launch.xml</code>。</p>
+<p><code>autoware_gnss_poser</code> 把定位解轉成地圖座標系的姿態，發佈在 <code>/sensing/gnss/pose</code> 與 <code>/sensing/gnss/pose_with_covariance</code>。啟動檔是 <a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764/autosdv_sensor_kit_launch/launch"><code>src/sensor_kit/autosdv_sensor_kit_launch/autosdv_sensor_kit_launch/launch/</code></a> 中的 <code>gnss.launch.xml</code> 與 <code>ntrip.launch.xml</code>。</p>
 <h2 id="u-blox-zed-f9r">u-blox ZED-F9R<a class="headerlink" href="#u-blox-zed-f9r" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3825,7 +3794,7 @@
 </tr>
 <tr>
 <td>裝置規則</td>
-<td><code>./setup.sh --run --only ublox-udev</code>；之後請登出再登入</td>
+<td><code>./setup.sh --run --only ublox-udev</code>，然後登出再登入</td>
 </tr>
 <tr>
 <td>驅動程式</td>
@@ -3842,7 +3811,7 @@
 </tbody>
 </table>
 <h3 id="rtk-修正">RTK 修正<a class="headerlink" href="#rtk-%E4%BF%AE%E6%AD%A3" title="Permanent link">#</a></h3>
-<p>NTRIP 用戶端透過網際網路接收 RTCM 修正資料，並交給接收器。使用 <code>gnss_receiver:=ublox</code> 且 GNSS 開啟時它就會啟動，除非設定 <code>use_ntrip:=false</code>。</p>
+<p>NTRIP 用戶端把來自網際網路的 RTCM 修正資料交給接收器。使用 <code>gnss_receiver:=ublox</code> 且 GNSS 開啟時它就會啟動，除非設定 <code>use_ntrip:=false</code>。</p>
 <table>
 <thead>
 <tr>
@@ -3861,7 +3830,7 @@
 </tr>
 <tr>
 <td><code>username</code>、<code>password</code></td>
-<td><code>FIXME</code>：在這裡設定你自己的帳號，並且不要 commit 它</td>
+<td><code>FIXME</code>：設定你自己的帳號，並且不要 commit 它</td>
 </tr>
 </tbody>
 </table>
@@ -3938,9 +3907,9 @@
 </tr>
 </tbody>
 </table>
-<p>這裡不使用 <code>gpsd</code>。如果它正在機器上執行，請停止它：只有一支程式能讀取該連接埠。</p>
+<p>不使用 <code>gpsd</code>；若它正在執行請停止，因為只有一支程式能讀取該連接埠。</p>
 <h2 id="septentrio">Septentrio<a class="headerlink" href="#septentrio" title="Permanent link">#</a></h2>
-<p>驅動程式是 <code>septentrio_gnss_driver</code>，以它自己的 <code>mosaic_x5_rover.launch.xml</code> 與設定啟動。</p></div>
+<p><code>septentrio_gnss_driver</code>，以它自己的 <code>mosaic_x5_rover.launch.xml</code> 與設定啟動。</p></div>
 
 
 

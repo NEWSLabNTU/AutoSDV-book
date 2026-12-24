@@ -8,7 +8,7 @@
         <link rel="canonical" href="https://NEWSLabNTU.github.io/AutoSDV-book/dev/zh-TW/guides/sensor-integration/troubleshooting/">
       
       
-        <link rel="prev" href="../../cuda-pipeline/">
+        <link rel="prev" href="../../../reference/hardware/sensor-capability-matrix/">
       
       
         <link rel="next" href="../../localization-methods/">
@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2517,34 +2545,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3228,8 +3228,6 @@
       
         
       
-        
-      
     
     
     
@@ -3552,34 +3550,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3787,8 +3757,7 @@
 
 
 <div><h1 id="感測器疑難排解">感測器疑難排解<a class="headerlink" href="#%E6%84%9F%E6%B8%AC%E5%99%A8%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h1>
-<p>依感測器分類的症狀、原因與修正。主題、頻率、座標系與轉換的檢查在<a href="../../../tutorial/08-bring-up-sensors/">感測器啟動</a>中，檢視指令則在<a href="../../../concepts/inspecting/">執行時檢視</a>中。</p>
-<p>節點的紀錄在 <code>play_log/latest/node/&lt;node_name&gt;/</code>（<code>out</code> 與 <code>err</code>）中，也可在連接埠 8081 的網頁介面中查看。</p>
+<p>依感測器分類的症狀、原因與修正。主題、頻率、座標系與轉換的檢查：<a href="../../../tutorial/08-bring-up-sensors/">感測器啟動</a>；檢視指令：<a href="../../../concepts/inspecting/">執行時檢視</a>。節點紀錄在 <code>play_log/latest/node/&lt;node_name&gt;/</code>（<code>out</code>、<code>err</code>）與連接埠 8081 的網頁介面。</p>
 <h2 id="任何感測器">任何感測器<a class="headerlink" href="#%E4%BB%BB%E4%BD%95%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3831,7 +3800,7 @@
 </tr>
 </tbody>
 </table>
-<p>在 Jetson 上，請用 <code>tegrastats</code> 或 <code>scripts/profiling/jetson_gpu_sampler.py</code> 查看 GPU 負載；<code>nvidia-smi</code> 不會回報它。</p>
+<p>在 Jetson 上，請用 <code>tegrastats</code> 或 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/profiling/jetson_gpu_sampler.py"><code>scripts/profiling/jetson_gpu_sampler.py</code></a> 查看 GPU 負載；<code>nvidia-smi</code> 不會回報它。</p>
 <h2 id="lidar">LiDAR<a class="headerlink" href="#lidar" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3879,7 +3848,7 @@
 </tr>
 </tbody>
 </table>
-<p>第一次啟動感知時，會花 10-30 分鐘編譯 TensorRT 模型。如果模型目錄不可寫入，每次啟動都會重複這個過程；參閱 <a href="../../../reference/commands/#tensorrt-%E5%BC%95%E6%93%8E">TensorRT 引擎</a>。</p>
+<p>第一次啟動感知時會花 10-30 分鐘編譯 TensorRT 模型，若模型目錄不可寫入，每次啟動都會重複；參閱 <a href="../../../reference/commands/#tensorrt-%E5%BC%95%E6%93%8E">TensorRT 引擎</a>。</p>
 <h2 id="相機">相機<a class="headerlink" href="#%E7%9B%B8%E6%A9%9F" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3927,7 +3896,7 @@
 </tr>
 </tbody>
 </table>
-<p>常駐程式的紀錄是 <code>journalctl -u zed_x_daemon</code>。</p>
+<p>常駐程式紀錄：<code>journalctl -u zed_x_daemon</code>。</p>
 <h2 id="imu">IMU<a class="headerlink" href="#imu" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4003,7 +3972,7 @@
 </tbody>
 </table>
 <h2 id="問題回報">問題回報<a class="headerlink" href="#%E5%95%8F%E9%A1%8C%E5%9B%9E%E5%A0%B1" title="Permanent link">#</a></h2>
-<p>請先搜尋 <a href="https://github.com/NEWSLabNTU/AutoSDV/issues">AutoSDV issues</a>。建立新的 issue 時，請提供車輛與其感測器、完整的啟動指令、<code>ros2 topic list</code> 的輸出，以及相關節點在 <code>play_log/latest/</code> 中的紀錄。</p></div>
+<p>請先搜尋 <a href="https://github.com/NEWSLabNTU/AutoSDV/issues">AutoSDV issues</a>。新的 issue 請提供車輛與感測器、完整的啟動指令、<code>ros2 topic list</code> 的輸出，以及相關節點在 <code>play_log/latest/</code> 中的紀錄。</p></div>
 
 
 
@@ -4039,7 +4008,7 @@
       <nav class="md-footer__inner md-grid" aria-label="頁腳">
         
           
-          <a href="../../cuda-pipeline/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: CUDA 點雲管線">
+          <a href="../../../reference/hardware/sensor-capability-matrix/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 感測器能力對照表">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -4049,7 +4018,7 @@
                 上一頁
               </span>
               <div class="md-ellipsis">
-                CUDA 點雲管線
+                感測器能力對照表
               </div>
             </div>
           </a>

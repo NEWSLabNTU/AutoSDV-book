@@ -11,7 +11,7 @@
         <link rel="prev" href="../../../guides/sensor-integration/gnss/">
       
       
-        <link rel="next" href="../../../guides/cuda-pipeline/">
+        <link rel="next" href="../../../guides/sensor-integration/troubleshooting/">
       
       
         
@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2601,49 +2629,10 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#依需求選擇" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        依需求選擇
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -3206,8 +3195,6 @@
       
         
       
-        
-      
     
     
     
@@ -3530,34 +3517,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3618,17 +3577,6 @@
     <span class="md-ellipsis">
       
         LiDAR 堆疊支援
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#依需求選擇" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        依需求選擇
       
     </span>
   </a>
@@ -3743,7 +3691,7 @@
 
 
 <div><h1 id="感測器能力對照表">感測器能力對照表<a class="headerlink" href="#%E6%84%9F%E6%B8%AC%E5%99%A8%E8%83%BD%E5%8A%9B%E5%B0%8D%E7%85%A7%E8%A1%A8" title="Permanent link">#</a></h1>
-<p>並排比較各款 LiDAR：各自發佈什麼，以及堆疊的哪個部分能使用它。它們的設定在 <a href="../../../guides/sensor-integration/lidar/">LiDAR 感測器</a>中；選用它們的感測器組合在<a href="../../../guides/sensor-integration/using-sensors/#%E6%84%9F%E6%B8%AC%E5%99%A8%E7%B5%84%E5%90%88">使用感測器</a>中。</p>
+<p>並排比較各款 LiDAR：各自發佈什麼，以及堆疊的哪些部分能使用。設定：<a href="../../../guides/sensor-integration/lidar/">LiDAR 感測器</a>；感測器組合：<a href="../../../guides/sensor-integration/using-sensors/#%E6%84%9F%E6%B8%AC%E5%99%A8%E7%B5%84%E5%90%88">使用感測器</a>。</p>
 <h2 id="lidar-硬體">LiDAR 硬體<a class="headerlink" href="#lidar-%E7%A1%AC%E9%AB%94" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3779,7 +3727,7 @@
 </tr>
 <tr>
 <td>垂直視野</td>
-<td>未經查證：25° 或 70°</td>
+<td></td>
 <td>30°，Hi-Res 版本為 20°</td>
 <td>40°</td>
 <td>30°</td>
@@ -3800,7 +3748,7 @@
 </tr>
 </tbody>
 </table>
-<p>「設定為」指的是參數檔中的 <code>max_range</code>，不是量測到的距離；其他距離與 Cube1 的視野是廠商數據。Robin-W 垂直視野的討論在 <a href="../../../guides/sensor-integration/lidar/#%E5%9E%82%E7%9B%B4%E8%A6%96%E9%87%8E">LiDAR 感測器</a>中。</p>
+<p>「設定為」是參數檔的 <code>max_range</code>，不是量測值；其他距離與 Cube1 的視野是廠商數據。</p>
 <h2 id="lidar-驅動程式輸出">LiDAR 驅動程式輸出<a class="headerlink" href="#lidar-%E9%A9%85%E5%8B%95%E7%A8%8B%E5%BC%8F%E8%BC%B8%E5%87%BA" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3877,29 +3825,6 @@
 <td>否</td>
 </tr>
 </tbody>
-</table>
-<h2 id="依需求選擇">依需求選擇<a class="headerlink" href="#%E4%BE%9D%E9%9C%80%E6%B1%82%E9%81%B8%E6%93%87" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>你需要</th>
-<th>使用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>從頭到尾使用 CUDA 的感測與定位</td>
-<td><code>robin-w</code>、<code>vlp16</code> 或 <code>vlp32c</code></td>
-</tr>
-<tr>
-<td>對佔據網格進行 2D MCL</td>
-<td><code>vlp16</code> 或 <code>vlp32c</code>，或一顆 2D LiDAR</td>
-</tr>
-<tr>
-<td>用於建圖的全周視野</td>
-<td><code>vlp16</code> 或 <code>vlp32c</code></td>
-</tr>
-</tbody>
 </table></div>
 
 
@@ -3953,13 +3878,13 @@
         
         
           
-          <a href="../../../guides/cuda-pipeline/" class="md-footer__link md-footer__link--next" aria-label="下一頁: CUDA 點雲管線">
+          <a href="../../../guides/sensor-integration/troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="下一頁: 感測器疑難排解">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一頁
               </span>
               <div class="md-ellipsis">
-                CUDA 點雲管線
+                感測器疑難排解
               </div>
             </div>
             <div class="md-footer__button md-icon">

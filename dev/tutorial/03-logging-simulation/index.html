@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1754,6 +1756,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1775,10 +1805,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1796,8 +1826,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1814,14 +1844,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2451,8 +2481,6 @@
       
         
       
-        
-      
     
     
     
@@ -2653,34 +2681,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3242,8 +3242,6 @@
       
         
       
-        
-      
     
     
     
@@ -3566,34 +3564,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3808,13 +3778,11 @@
 
 
 <div><h1 id="3-logging-simulation">3. Logging Simulation<a class="headerlink" href="#3-logging-simulation" title="Permanent link">#</a></h1>
-<p>The same stack as the last page, with sensing, localization and perception put
-back, fed from a recording of a real drive instead of from hardware.</p>
-<p>One thing changes, and it changes everything: <strong>the vehicle is no longer told
-where it is.</strong> It has to work that out, ten times a second, by matching LiDAR
-returns against a map. That estimate can be slow, wrong, or lost, and watching it
-succeed or fail is what this page is for.</p>
-<p>This is what <a href="../01-first-run/">step 1</a> ran for you.</p>
+<p>The same stack as the last page, with sensing, localization and perception put back,
+fed from a recording of a real drive. <strong>The vehicle is no longer told where it is</strong>: it
+works that out ten times a second by matching LiDAR returns against a map, and that
+estimate can be slow, wrong or lost. This is what <a href="../01-first-run/">chapter 1</a> ran
+for you.</p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay="" loop="" muted="" playsinline="" controls="" style="width: 100%; border-radius: 8px;">
     <source src="../../figures/logging_sim_video/logging-sim.webm" type="video/webm">
@@ -3823,52 +3791,20 @@ succeed or fail is what this page is for.</p>
 </figure>
 
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">#</a></h2>
-<p><strong>The map is already there.</strong> <code>data/COSS-map-planning</code> is committed to the
-repository, so cloning it gave you the point cloud, the lanelet2 map and the
-occupancy grid. Nothing to download, nothing to configure.</p>
-<p><strong>The recording is not</strong>, because it is 2.8 GB:</p>
+<p>The map, <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>, is
+committed to the repository. The 2.8 GB recording is not:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>coss<span class="w"> </span>download-rosbag<span class="w">    </span><span class="c1"># once</span>
 </span></code></pre></div>
-<p>What that does, so none of it is a surprise:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>needs</td>
-<td><code>synology-dl</code>, which it installs with <code>cargo install</code> if missing, so <a href="https://rustup.rs/">Rust</a> must be present, or it stops and says so</td>
-</tr>
-<tr>
-<td>downloads</td>
-<td>a 1.6 GiB zip from the lab's Synology Drive</td>
-</tr>
-<tr>
-<td>leaves</td>
-<td><code>data/rosbags/outdoor_20251226_153115</code>, 2.8 GiB, zip deleted</td>
-</tr>
-<tr>
-<td>needs free</td>
-<td>about 4.4 GiB while it works, 2.8 GiB after</td>
-</tr>
-<tr>
-<td>verifies</td>
-<td>the SHA-256 of the <code>.db3</code>, and deletes the download if it fails</td>
-</tr>
-</tbody>
-</table>
-<p>Run it twice and the second run checks the checksum and exits, so it is safe in
-a script, and safe to re-run if a download was interrupted.</p>
-<p><code>just demo run</code> fetches it automatically, so you may already have it.</p>
+<p>It downloads a 1.6 GiB zip from NEWSLab's Synology Drive with <code>synology-dl</code> (installed
+with <code>cargo install</code>, so <a href="https://rustup.rs/">Rust</a> must be present), extracts
+<code>data/rosbags/outdoor_20251226_153115</code>, and verifies its SHA-256. It needs about
+4.4 GiB free while it works. Re-running only checks the checksum, so it is safe after
+an interrupted download. <code>just demo run</code> fetches it too, so you may already have it.</p>
 <div class="admonition tip">
-<p class="admonition-title">Teaching a class</p>
-<p>Fifty people pulling 1.6 GiB from one NAS at once is the slowest part of any
-workshop. Copy the extracted <code>data/rosbags/outdoor_20251226_153115</code>
-directory to each machine beforehand, or hand out a USB drive; the checksum
-check then makes <code>just coss download-rosbag</code> a no-op rather than a download.</p>
+<p class="admonition-title">Setting up many machines</p>
+<p>Many machines pulling 1.6 GiB from one file server at once is slow. Copy the
+extracted <code>data/rosbags/outdoor_20251226_153115</code> directory to each machine
+beforehand; the checksum check then makes <code>just coss download-rosbag</code> a no-op.</p>
 </div>
 <h2 id="launch">Launch<a class="headerlink" href="#launch" title="Permanent link">#</a></h2>
 <p>Both terminals need <a href="../../concepts/environment/">the environment</a>.</p>
@@ -3879,14 +3815,9 @@ check then makes <code>just coss download-rosbag</code> a no-op rather than a do
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>pose_source:<span class="o">=</span>ndt<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>launch_perception:<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
-<p><code>pose_source:=ndt</code> picks the CPU scan matcher over the CUDA one, and
-<code>launch_perception:=false</code> leaves the object-detection models unstarted. Between
-them, that is what makes this run on any machine. The next section says why.</p>
-<p>Mind the <code>.yaml</code>: a <code>logging_simulator.launch.xml</code> sits beside it. That one is Autoware's
-version, and does not know AutoSDV's sensors.</p>
-<p>Wait for it. The point cloud map is 4.9 million points and takes tens of seconds
-to load; the scan matcher cannot do anything until it has finished. Starting the
-recording early simply wastes the beginning of it.</p>
+<p>Mind the <code>.yaml</code>: the <code>logging_simulator.launch.xml</code> beside it is Autoware's version
+and does not know AutoSDV's sensors. Wait tens of seconds for the 4.9-million-point
+map to load before starting the recording; the scan matcher can do nothing until then.</p>
 <p><strong>Terminal 2, the data:</strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -3894,12 +3825,10 @@ recording early simply wastes the beginning of it.</p>
 </span></code></pre></div>
 <div class="admonition danger">
 <p class="admonition-title"><code>--clock</code> is not optional</p>
-<p><code>logging_simulator.launch.yaml</code> sets <code>use_sim_time:=true</code>, so the entire
-stack runs on simulated time taken from the <code>/clock</code> topic. Without
-<code>--clock</code>, nothing publishes that topic, the clock never advances, and the
-system sits there doing nothing at all, with no error.</p>
-<p>This is the single most common failure on this page. If nothing happens,
-check this first:</p>
+<p>The stack runs on simulated time from the <code>/clock</code> topic. Without <code>--clock</code>
+nothing publishes it, the clock never advances, and the system does nothing,
+with no error. This is the most common failure on this page. If nothing
+happens, check:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/clock<span class="w"> </span>--once
 </span></code></pre></div>
 </div>
@@ -3911,62 +3840,43 @@ check this first:</p>
 </span></code></pre></div>
 </details>
 <h2 id="running-without-a-supported-gpu">Running without a Supported GPU<a class="headerlink" href="#running-without-a-supported-gpu" title="Permanent link">#</a></h2>
-<p>The defaults assume one: <code>pose_source:=cuda_ndt</code> needs CUDA, and perception
-loads TensorRT models. Two arguments remove both requirements:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>pose_source:<span class="o">=</span>ndt<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>launch_perception:<span class="o">=</span><span class="nb">false</span>
-</span></code></pre></div>
+<p>The defaults need a GPU: <code>pose_source:=cuda_ndt</code> uses CUDA, and perception loads
+TensorRT models. The two arguments in the launch above remove both:</p>
 <ul>
-<li><code>pose_source:=ndt</code> selects Autoware's OpenMP <strong>CPU</strong> scan matcher. Slower per
-  scan, and correct.</li>
-<li><code>launch_perception:=false</code> publishes empty object lists instead of loading any
-  model. Localization does not depend on perception, so if localization is what
-  you are here to watch, this costs you nothing.</li>
+<li><code>pose_source:=ndt</code> selects Autoware's OpenMP <strong>CPU</strong> scan matcher: slower per scan,
+  and correct. On a desktop CPU it held the full 10 Hz, with a driving-phase p95 of
+  44 ms against the 100 ms budget. If the pose lags behind the vehicle, the machine
+  has run out of budget.</li>
+<li><code>launch_perception:=false</code> publishes empty object lists instead of loading models.
+  Localization does not depend on perception.</li>
 </ul>
-<p>Measured with <code>pose_source:=ndt</code> on a desktop CPU, the matcher held the sensor's
-full 10 Hz with a driving-phase p95 of 44 ms against a 100 ms budget. On a
-laptop expect worse; if the pose starts lagging behind the vehicle, that is what
-running out of budget looks like.</p>
 <div class="admonition warning">
 <p class="admonition-title">A GPU newer than the CUDA toolkit fails the same way as no GPU</p>
-<p><code>cuda_ndt</code> compiles its kernels at run time, so the toolkit on the machine
-has to know the GPU's architecture. On an RTX 5090 (compute capability 12.0)
-with CUDA 12.3 it does not, and the matcher dies at the first scan:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>thread 'main' panicked at cubecl-cuda-0.8.1/src/compute/context.rs:161:17:
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>[Compilation Error]
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    nvrtc: error: invalid value for --gpu-architecture (-arch)
+<p><code>cuda_ndt</code> compiles its kernels at run time, so the toolkit must know the GPU's
+architecture. If it does not, the matcher dies at the first scan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>thread 'main' panicked at cubecl-cuda-0.8.1/src/compute/context.rs:161:17:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>[Compilation Error]
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    nvrtc: error: invalid value for --gpu-architecture (-arch)
 </span></code></pre></div>
-<p>The launcher reports every node ready either way, and <strong>nothing</strong> downstream
-publishes (not the matcher, not even the EKF), so the symptom is a stack
-that starts perfectly and localizes not at all.</p>
-<p>No rebuild fixes this, because nothing is compiled in advance. Point the
-workspace at a toolkit new enough for the card (sm_120 needs CUDA 12.8)
-and it works unchanged:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check<span class="w">                                  </span><span class="c1"># says whether they agree</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">CUDA_HOME</span><span class="o">=</span>/usr/local/cuda-12.8<span class="w"> </span>direnv<span class="w"> </span>reload<span class="w">     </span><span class="c1"># or update-alternatives</span>
+<p>The launcher still reports every node ready, but nothing downstream publishes,
+not even the EKF. No rebuild fixes it; point the workspace at a toolkit new
+enough for the card (an RTX 5090, sm_120, needs CUDA 12.8):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check<span class="w">                                  </span><span class="c1"># says whether they agree</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nv">CUDA_HOME</span><span class="o">=</span>/usr/local/cuda-12.8<span class="w"> </span>direnv<span class="w"> </span>reload<span class="w">     </span><span class="c1"># or update-alternatives</span>
 </span></code></pre></div>
 <p><code>.envrc</code> resolves <code>CUDA_HOME</code>, then <code>CUDA_PATH</code>, then <code>/usr/local/cuda</code>, and
-puts that toolkit's <code>lib64</code> on <code>LD_LIBRARY_PATH</code>, which is what selects the
-NVRTC that runs. With CUDA 12.8 selected, the same replay publishes poses at
-the sensor's full rate.</p>
-<p>If no new-enough toolkit is installed, <code>pose_source:=ndt</code> is the way
-through. The Jetson Orin the vehicle runs on is compute capability 8.7 and
-unaffected either way.</p>
+puts that toolkit's <code>lib64</code> on <code>LD_LIBRARY_PATH</code>. Without a new-enough toolkit,
+use <code>pose_source:=ndt</code>. The vehicle's Jetson Orin is unaffected.</p>
 </div>
 <h2 id="initial-pose">Initial Pose<a class="headerlink" href="#initial-pose" title="Permanent link">#</a></h2>
-<p>NDT needs somewhere to start. It refines an estimate; it does not search the
-whole map.</p>
+<p>NDT refines an estimate; it does not search the whole map, so it needs a start.</p>
 <ul>
-<li><strong>In RViz</strong>: <code>2D Pose Estimate</code>, as in the planning simulation, clicked near
-  where the recording starts.</li>
-<li><strong>Automatically</strong>: <code>just coss demo</code> publishes a known pose 8 seconds into
-  playback, which is what makes its results reproducible. Without that seed, two
-  runs of the same recording can differ.</li>
+<li><strong>In RViz</strong>: <code>2D Pose Estimate</code>, clicked near where the recording starts.</li>
+<li><strong>Automatically</strong>: <code>just coss demo</code> publishes a known pose 8 seconds into playback,
+  which makes its results reproducible.</li>
 </ul>
-<p><strong>Set it while the bag is playing.</strong> The initialiser runs an NDT alignment, and
-that needs a live scan and a running clock. Clicking before the replay starts
-does nothing.</p>
+<p><strong>Set it while the bag is playing.</strong> The initialiser runs an NDT alignment, which needs
+a live scan and a running clock; clicking before the replay does nothing.</p>
 <div class="admonition tip">
 <p class="admonition-title">Where the recording starts</p>
 <table>
@@ -3987,41 +3897,32 @@ does nothing.</p>
 </tr>
 </tbody>
 </table>
-<p>Metres in the <code>map</code> frame. NDT refines whatever you give it, so clicking
-within a couple of metres and roughly along the road is enough; it is the
-<em>heading</em> that matters most, because a pose facing the wrong way down the
-road will not converge.</p>
+<p>Metres in the <code>map</code> frame. Within a couple of metres is enough; the <em>heading</em>
+matters most, because a pose facing the wrong way will not converge.</p>
 </div>
-<p>The recording's own GNSS is <em>not</em> used (<code>use_gnss:=false</code>): it is single-point
-with about 20 m of scatter and disagrees with the direction of travel, so
-letting it seed localization puts the vehicle somewhere different every time.
-That is a realistic problem, not a quirk of this dataset.</p>
+<p>The recording's GNSS is <em>not</em> used (<code>use_gnss:=false</code>): it is single-point, scatters
+about 20 m and disagrees with the direction of travel, so it would seed the vehicle
+somewhere different every time.</p>
 <h2 id="replay-monitoring">Replay Monitoring<a class="headerlink" href="#replay-monitoring" title="Permanent link">#</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">The vehicle is parked for the first 116 seconds</p>
-<p>The recording is 157 seconds long. First motion above 0.2 m/s is at
-<strong>+116.3 s</strong>, then it drives for 41 seconds at up to 1.58 m/s. Two minutes
-of a stationary vehicle is the recording.</p>
+<p>First motion above 0.2 m/s is at <strong>+116.3 s</strong>; then it drives for 41 seconds at
+up to 1.58 m/s.</p>
 </div>
-<p><strong>In RViz</strong>, the thing to look at is the live point cloud against the map. If
-localization is working, the cloud sits <em>on</em> the map: walls line up with walls.
-If it is failing, the cloud slides relative to the map, or sits beside it at a
-constant offset. That visual is more reliable than any node's self-reported
-state.</p>
-<p><strong>In a third terminal</strong>, the numbers:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/pose_estimator/pose_with_covariance
+<p><strong>In RViz</strong>, watch the live point cloud against the map. When localization works, the
+cloud sits <em>on</em> the map, walls on walls; when it fails, the cloud slides or sits at a
+constant offset. This is more reliable than any node's self-reported state.</p>
+<p><strong>In a third terminal</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/pose_estimator/pose_with_covariance
 </span></code></pre></div>
-<p>Expect ~10 Hz, matching the LiDAR, because NDT runs once per scan. A rate well
-below that means the matcher is not keeping up.</p>
-<p>AutoSDV ships checks for the distinction between "the node is running" and
-"localization is working", which are not the same claim:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_ndt_activated.py
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_alignment_report.py
+<p>Expect ~10 Hz, one pose per LiDAR scan; well below means the matcher is not keeping
+up. These scripts check that localization works, not only that the node runs:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_ndt_activated.py
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_alignment_report.py
 </span></code></pre></div>
 <h2 id="results-report">Results Report<a class="headerlink" href="#results-report" title="Permanent link">#</a></h2>
-<p>The metrics <code>just demo run</code> prints (and that these scripts produce) are worth
-understanding once.</p>
+<p>The metrics <code>just demo run</code> and these scripts print:</p>
 <table>
 <thead>
 <tr>
@@ -4060,44 +3961,39 @@ understanding once.</p>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Iterations pinned at the limit means no pose at all</p>
-<p><code>max_iterations</code> is a cap, and hitting it is not "the answer took longer".
-Autoware treats a frame that reaches the cap as <strong>not converged</strong> and throws
-the result away, so no pose is published:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>The number of iterations has reached its upper limit.
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>The number of iterations: 30, Limit: 30.
+<p>A frame that reaches <code>max_iterations</code> is treated as <strong>not converged</strong> and
+dropped, so no pose is published:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>The number of iterations has reached its upper limit.
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>The number of iterations: 30, Limit: 30.
 </span></code></pre></div>
 <p>The stack still <em>looks</em> localized, because the EKF keeps publishing
-<code>/localization/kinematic_state</code> from wheel odometry and IMU alone. The
-telling pair is <code>/localization/pose_estimator/pose_with_covariance</code> at zero
-messages while <code>/localization/kinematic_state</code> has thousands.</p>
+<code>/localization/kinematic_state</code> from wheel odometry and IMU. The tell:
+<code>/localization/pose_estimator/pose_with_covariance</code> has zero messages while
+<code>/localization/kinematic_state</code> has thousands.</p>
 </div>
-<p>The most informative split is <strong><code>init</code> versus <code>track</code></strong>: while parked, matching
-is easy, because each scan resembles the last. Once the vehicle moves, the same
-work costs roughly twice as much. If a machine is marginal, that is where it
-fails, not at startup.</p>
+<p>Matching costs about twice as much in <code>track</code> (moving) as in <code>init</code> (parked), so a
+marginal machine fails once the vehicle moves, not at startup.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
-<p><strong>Nothing happens when the bag plays.</strong> <code>--clock</code>. See above.</p>
-<p><strong>The pose never appears, or jumps to the origin.</strong> No initial pose was set, or
-it was set too far from the truth for NDT to converge. Set it again, closer.</p>
-<p><strong>The cloud drifts away from the map partway through.</strong> The match was lost.
-Watch NVTL: it will have collapsed before the visual drift was obvious.</p>
+<p><strong>Nothing happens when the bag plays.</strong> <code>--clock</code>; see above.</p>
+<p><strong>The pose never appears, or jumps to the origin.</strong> No initial pose, or one too far
+from the truth to converge. Set it again, closer.</p>
+<p><strong>The cloud drifts away from the map partway through.</strong> The match was lost; NVTL
+collapses before the drift is visible.</p>
 <p><strong>Topics exist but nothing subscribes.</strong> Compare QoS on both ends:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>-v<span class="w"> </span>/sensing/lidar/concatenated/pointcloud
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>-v<span class="w"> </span>/sensing/lidar/concatenated/pointcloud
 </span></code></pre></div>
 <p>A <code>RELIABLE</code> subscriber will not receive from a <code>BEST_EFFORT</code> publisher. See
 <a href="../../concepts/inspecting/">Runtime Inspection</a>.</p>
-<p><strong>Perception takes minutes to start.</strong> TensorRT compiling engines. Run
-<code>just setup-autoware-data</code> then <code>just build-engines</code> once; without the first,
-the engines cannot be cached and it happens on <em>every</em> launch.</p>
+<p><strong>Perception takes minutes to start.</strong> TensorRT is compiling engines. Run
+<code>just setup-autoware-data</code> then <code>just build-engines</code> once; without the first, the
+engines are rebuilt on <em>every</em> launch.</p>
 <h2 id="localization-method-comparison">Localization Method Comparison<a class="headerlink" href="#localization-method-comparison" title="Permanent link">#</a></h2>
-<p>The replay is the right place to compare them, because the input is byte for
-byte identical every run:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>cuda_ndt
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>ndt
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>mcl
+<p>The replay feeds identical input every run, so it is the place to compare methods:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>cuda_ndt
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>ndt
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>mcl
 </span></code></pre></div>
-<p><code>mcl</code> needs an occupancy grid rather than a point cloud map, and a 2-D
-<code>LaserScan</code> rather than a 3-D cloud. See
+<p><code>mcl</code> needs an occupancy grid and a 2-D <code>LaserScan</code>. See
 <a href="../../guides/localization-methods/">Localization Methods</a>.</p>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">#</a></h2>
 <table>
@@ -4132,7 +4028,7 @@ byte identical every run:</p>
 </tbody>
 </table>
 <p><strong>Next:</strong> <a href="../04-behind-the-recipe/">4. Launch Layers</a>, what <code>just demo run</code>
-was actually doing all along.</p></div>
+was doing all along.</p></div>
 
 
 

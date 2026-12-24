@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1804,6 +1806,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1825,10 +1855,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1846,8 +1876,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1864,14 +1894,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2501,8 +2531,6 @@
       
         
       
-        
-      
     
     
     
@@ -2703,34 +2731,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3292,8 +3292,6 @@
       
         
       
-        
-      
     
     
     
@@ -3616,34 +3614,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3908,10 +3878,10 @@
 
 
 <div><h1 id="9-vehicle-actuation-and-speed-control">9. Vehicle Actuation and Speed Control<a class="headerlink" href="#9-vehicle-actuation-and-speed-control" title="Permanent link">#</a></h1>
-<p>Make the car drivable before anything drives it on its own. You check the wheel-speed
-sensor, measure the motor's PWM points and the steering servo's centre and ends, write
-them into the car's own parameter file, drive the car by hand through the vehicle
-interface, and tune the speed controller that every later chapter relies on.</p>
+<p>Make the car drivable before anything drives it on its own: check the wheel-speed sensor,
+measure the motor's PWM points and the steering servo, write them into the car's
+parameter file, drive by hand through the vehicle interface, and tune the speed
+controller every later chapter relies on.</p>
 <table>
 <thead>
 <tr>
@@ -3920,10 +3890,6 @@ interface, and tune the speed controller that every later chapter relies on.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>You will</strong></td>
-<td>check the hall sensor, measure the ESC's PWM points and dead band, calibrate the steering, fill the car's <code>individual_params</code> files, drive by hand from the keyboard, step-test and tune <code>AckermannSpeedPID</code></td>
-</tr>
 <tr>
 <td><strong>You need</strong></td>
 <td>an AutoSDV car with its sensors brought up; a stand that lifts the rear wheels; about 5 m of clear, flat floor; a tape measure and chalk; a transmitter and a person to hold it</td>
@@ -3939,26 +3905,24 @@ interface, and tune the speed controller that every later chapter relies on.</p>
 </tbody>
 </table>
 <h2 id="command-path">Command Path<a class="headerlink" href="#command-path" title="Permanent link">#</a></h2>
-<p>Autoware's controller ends at one topic, <code>/control/command/control_cmd</code>: a target
-speed and a tire angle. Everything below it is AutoSDV's vehicle interface, in
-<code>autosdv_vehicle_interface</code>, and it is what this chapter calibrates.</p>
+<p>Autoware's controller ends at <code>/control/command/control_cmd</code>: a target speed and a tire
+angle. Everything below it is AutoSDV's vehicle interface, <code>autosdv_vehicle_interface</code>,
+which this chapter calibrates.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/command-path.webp" data-desc-position="bottom"><img alt="How a command reaches the wheels: control_cmd to actuator_node, over I2C to the PCA9685, channel 0 to the ESC and motor, channel 1 to the steering servo; the KY-003 hall sensor feeds velocity_report_node, whose speed goes to the actuator and Autoware; steering_status_node echoes the command" src="../../figures/diagrams/command-path.webp"></a></p>
 <ul>
-<li><strong>The motor is open-loop hardware.</strong> The ESC takes a PWM count, not a speed. The
-  actuator closes the loop itself: its speed controller turns the target speed and the
-  hall sensor's speed into a count, 100 times a second.</li>
-<li><strong>The steering is open-loop, full stop.</strong> The car has no steering-angle sensor. The
-  actuator converts the tire angle to servo counts,
-  <code>pwm = init_steer + int(average_angle * tire_angle_to_steer_ratio)</code>, clamped to
-  <code>min_steer..max_steer</code>, and <code>steering_status</code> republishes the <strong>command</strong> as if it
-  were a measurement. Autoware's controller therefore sees exactly the angle it asked
-  for, right or wrong.</li>
+<li><strong>The motor is open-loop hardware.</strong> The ESC takes a PWM count, not a speed; the
+  actuator's speed controller turns the target and the hall sensor's speed into a count,
+  100 times a second.</li>
+<li><strong>The steering is fully open-loop.</strong> There is no steering-angle sensor. The actuator
+  sets <code>pwm = init_steer + int(average_angle * tire_angle_to_steer_ratio)</code>, clamped to
+  <code>min_steer..max_steer</code>, and <code>steering_status</code> republishes the <strong>command</strong> as if it were
+  a measurement, so Autoware sees the angle it asked for, right or wrong.</li>
 <li><strong>The actuator stops the car on its own</strong> when commands stop for 0.3 s
-  (<code>control_cmd_timeout</code>) or speed reports stop for 0.5 s (<code>velocity_timeout</code>): brake,
-  then neutral, steering centred.</li>
+  (<code>control_cmd_timeout</code>) or speed reports for 0.5 s (<code>velocity_timeout</code>): brake, then
+  neutral, steering centred.</li>
 </ul>
-<p>Defaults live in <code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml</code>.
-What differs between physical cars lives in Autoware's instance layer,
+<p>Defaults live in <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml</code></a>.
+Per-car values live in Autoware's instance layer,
 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/autosdv_vehicle/</code>,
 loaded after the defaults so the car's values win:</p>
 <table>
@@ -3979,10 +3943,12 @@ loaded after the defaults so the car's values win:</p>
 </tr>
 </tbody>
 </table>
-<p>The instances shipped are <code>car_a</code>, <code>car_b</code>, <code>car_c</code> and <code>sim</code> (the simulated nominal
-car, never a physical one). Every launch that drives a car takes <code>vehicle_id:=&lt;car&gt;</code>
-and has no default: the cars stop at different counts (A 380, B 390, C 385), and the
-wrong file drives a car instead of stopping it.</p>
+<p>Your car's folder is the instance you created in
+<a href="../08-bring-up-sensors/#step-2-per-car-sensor-configuration">tutorial 8</a>, <code>my_car</code> in
+this chapter; <code>sim</code> is the simulated nominal car it was copied from. Every launch that
+drives a car takes <code>vehicle_id:=my_car</code> with no default: cars stop at different counts
+(neutrals from 380 to 390 have been measured), and the wrong file drives a car instead of
+stopping it.</p>
 <div class="admonition danger">
 <p class="admonition-title">Before the motor turns</p>
 <ul>
@@ -3998,57 +3964,51 @@ wrong file drives a car instead of stopping it.</p>
 </div>
 <h2 id="step-1-wheel-speed-sensor-check">Step 1: Wheel Speed Sensor Check<a class="headerlink" href="#step-1-wheel-speed-sensor-check" title="Permanent link">#</a></h2>
 <p>The speed controller is only as good as <code>/vehicle/status/velocity_status</code>. The KY-003
-times 12 magnets on a rear wheel of 10.5 cm (<code>params/velocity_report.yaml</code>), about 36
-pulses per metre. Check it alone first, with nothing driving the motor:</p>
+times 12 magnets on a 10.5 cm rear wheel (<code>params/velocity_report.yaml</code>), about 36
+pulses per metre. Check it with nothing driving the motor:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3<span class="w"> </span>scripts/testing/speed_control/hall_edges.py<span class="w"> </span><span class="m">45</span><span class="w">    </span><span class="c1"># then push the car along the floor</span>
 </span></code></pre></div>
-<p>Expect rising and falling counts that match, roughly 36 rising edges per metre pushed.
-Do this <strong>on the floor</strong>: on the stand the suspension drops the wheel away from the
-sensor and it reads nothing. A pin that stays LOW while the module's LED flashes means
-the signal is not reaching the Jetson; check the wiring to BOARD pin 16.</p>
+<p>Expect matching rising and falling counts, about 36 rising edges per metre. Do this <strong>on
+the floor</strong>; on the stand the wheel drops away from the sensor. A pin that stays LOW while
+the module's LED flashes means the signal is not reaching BOARD pin 16.</p>
 <h2 id="step-2-esc-pwm-points">Step 2: ESC PWM Points<a class="headerlink" href="#step-2-esc-pwm-points" title="Permanent link">#</a></h2>
-<p>The ESC is not a linear amplifier. From rest it does nothing until the command reaches
-a <strong>forward start</strong> point; once moving it keeps driving down to a lower <strong>forward
-hold</strong> point; below a still band around neutral it <strong>brakes</strong>, and it reverses only
-after an arming pull far below neutral. A stop is a count inside the band where
-nothing moves.</p>
+<p>The ESC is not linear. From rest it does nothing until the command reaches <strong>forward
+start</strong>; once moving it keeps driving down to a lower <strong>forward hold</strong>; below a still band
+around neutral it <strong>brakes</strong>; it reverses only after an arming pull far below neutral. A
+stop is a count inside the still band.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab2/pwm-line.webp" data-desc-position="bottom"><img alt="The simulated car's PWM line" src="../../figures/labs/lab2/pwm-line.webp"></a></p>
 <p><em>The PWM line of the simulated car (<code>sim</code>): neutral 370, still band 365-375, forward
 start 376 from rest, forward hold 375 once moving, brake below. A real car has the same
-marks at its own counts: car C is still from 380 to 390, starts at 400 and holds above
-390.</em></p>
+marks at its own counts: the example car in this chapter is still from 380 to 390,
+starts at 400 and holds above 390.</em></p>
 <p>Put the car on its stand, stop the stack, and drive the PCA9685 directly:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>scripts/control/keyboard_pwm_control.py<span class="w"> </span>--vehicle-id<span class="w"> </span>car_c<span class="w"> </span>--motor-step<span class="w"> </span><span class="m">1</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>scripts/control/keyboard_pwm_control.py<span class="w"> </span>--vehicle-id<span class="w"> </span>my_car<span class="w"> </span>--motor-step<span class="w"> </span><span class="m">1</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">#   w / s : motor one count up / down       q : stop (brake, then neutral)</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">#   a / d : steering up / down              e : steering centre       h : help</span>
 </span></code></pre></div>
-<p>It reads the car's neutral and limits from its <code>individual_params</code> and prints them.
-Write down the neutral it starts at, <span class="arithmatex">\(n\)</span>, then:</p>
+<p>It prints the car's neutral and limits from its <code>individual_params</code>. Note the neutral,
+<span class="arithmatex">\(n\)</span>, then:</p>
 <ol>
 <li>Press <code>w</code> one count at a time, about 2 s apart, until the wheels start: <strong>forward
    start</strong> (<code>forward_start_pwm</code>).</li>
-<li>Go about 10 counts higher, then press <code>s</code> one count at a time until the wheels stop
-   driving and coast: <strong>forward hold</strong> (<code>forward_hold_pwm</code>), the highest count at which
-   a moving car coasts.</li>
-<li>With the wheels turning at about <span class="arithmatex">\(n + 15\)</span>, step down to <span class="arithmatex">\(n - 3\)</span>, then <span class="arithmatex">\(n - 5\)</span>, then
+<li>Go about 10 counts higher, then press <code>s</code> one count at a time until the wheels coast:
+   <strong>forward hold</strong> (<code>forward_hold_pwm</code>), the highest count at which a moving car coasts.</li>
+<li>With the wheels turning at about <span class="arithmatex">\(n + 15\)</span>, step down to <span class="arithmatex">\(n - 3\)</span>, <span class="arithmatex">\(n - 5\)</span>, then
    <span class="arithmatex">\(n - 8\)</span>, returning to <span class="arithmatex">\(n + 15\)</span> between tries. Below the brake point the wheels stop
-   sharply; at it and above they coast. Stay within 10 counts of neutral.</li>
-<li>Check neutral itself: from rest, at <span class="arithmatex">\(n\)</span>, nothing moves. If the wheels creep, <span class="arithmatex">\(n\)</span> is
-   outside the still band; try another value with <code>--stop</code>, which overrides the file's
-   neutral for this run only.</li>
+   sharply; at and above it they coast. Stay within 10 counts of neutral.</li>
+<li>From rest at <span class="arithmatex">\(n\)</span>, nothing should move. If the wheels creep, try another neutral with
+   <code>--stop</code>, which overrides the file for this run only.</li>
 </ol>
-<p>The dead band is the gap from forward hold to forward start: the counts where a
-stopped car stays stopped and a moving car keeps moving. On car C it is 391-399. On
-the floor the car needs a few counts more than on the stand, which is why Step 6 tunes
-on the floor.</p>
-<p>The reverse thresholds (<code>reverse_stop_pwm</code>, <code>reverse_start_pwm</code>, <code>reverse_arm_pwm</code>)
-need the arming pull this chapter forbids; cars A, B and C already carry them. Leave
-them at 0 (not measured) on a new car. With them set, the actuator refuses a profile
-whose <code>brake_pwm</code> could arm reverse and never reverses the car unasked.</p>
+<p>The dead band runs from forward hold to forward start (391-399 on the example car). On
+the floor the car needs a few counts more than on the stand, so Step 6 tunes on the floor.</p>
+<p>The reverse thresholds (<code>reverse_stop_pwm</code>, <code>reverse_start_pwm</code>, <code>reverse_arm_pwm</code>) need
+the arming pull this chapter forbids. A copy of <code>sim</code> carries the simulated ESC's
+numbers, which do not fit a real one: set them to 0 (not measured) until they are
+measured. With them set, the actuator refuses a <code>brake_pwm</code> that
+could arm reverse and never reverses the car unasked.</p>
 <h2 id="step-3-steering-calibration">Step 3: Steering Calibration<a class="headerlink" href="#step-3-steering-calibration" title="Permanent link">#</a></h2>
-<p>Still on the stand, with <code>keyboard_pwm_control.py</code>, measure the servo per car. These
-are the values that differ between cars, and the only ones you set:</p>
+<p>Still on the stand, measure the servo with <code>keyboard_pwm_control.py</code>:</p>
 <table>
 <thead>
 <tr>
@@ -4075,24 +4035,22 @@ are the values that differ between cars, and the only ones you set:</p>
 </tr>
 <tr>
 <td>dead band</td>
-<td>counts around the centre where the wheels do not move, if any (car C: about 13)</td>
+<td>counts around the centre where the wheels do not move, if any (the example car: about 13)</td>
 <td><code>steer_deadband</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>The direction differs between cars</strong>, and the known "steering reversed" issue is
-this sign. Autoware's tire angle is positive to the <strong>left</strong>. On cars A and B a higher
-count turns right, so their ratio is negative; on car C a higher count turns left, so
-its ratio is positive. The tool's own <code>a</code>/<code>d</code> labels assume one direction, so trust
-the wheels, not the labels.</p>
-<p><strong>The ratio needs circles on the floor.</strong> <code>actuator.yaml</code>'s default of -1000 counts/rad
-is suspected to be several times too large: with a 50-count window it reaches full
-lock at 0.05 rad (about 3°), so every larger command is full lock. Measure it instead:</p>
+<p><strong>The direction differs between cars</strong>; the known "steering reversed" issue is this
+sign. Autoware's tire angle is positive to the <strong>left</strong>. Where a higher count turns
+right the ratio is negative; where it turns left the ratio is positive. Both occur. Trust the wheels, not the tool's <code>a</code>/<code>d</code> labels.</p>
+<p><strong>The ratio needs circles on the floor.</strong> The default of -1000 counts/rad reaches full
+lock at 0.05 rad (about 3°) with a 50-count window, so every larger command is full lock.
+Measure it:</p>
 <ol>
-<li>On the floor, hold the steering at an offset <span class="arithmatex">\(k\)</span> counts from the centre (<code>a</code>/<code>d</code>),
-   drive one slow full circle (<code>w</code> just past forward start), and mark the rear axle's
-   centre with chalk every quarter turn.</li>
-<li>Measure the circle's radius <span class="arithmatex">\(R\)</span> at the rear axle, and repeat on the other side.</li>
+<li>On the floor, hold the steering <span class="arithmatex">\(k\)</span> counts from the centre (<code>a</code>/<code>d</code>), drive one slow
+   full circle (<code>w</code> just past forward start), and chalk the rear axle's centre every
+   quarter turn.</li>
+<li>Measure the radius <span class="arithmatex">\(R\)</span> at the rear axle; repeat on the other side.</li>
 <li>The actuator multiplies the ratio by the Ackermann <strong>average</strong> wheel angle. With
    wheelbase <span class="arithmatex">\(L = 0.319\)</span> m and track <span class="arithmatex">\(T = 0.263\)</span> m:</li>
 </ol>
@@ -4101,16 +4059,15 @@ lock at 0.05 rad (about 3°), so every larger command is full lock. Measure it i
 \qquad
 \text{ratio} = \pm\frac{k}{\bar\delta}
 \]</div>
-<p>with the sign from the direction row above. Car A, for example, drove <span class="arithmatex">\(R = 0.815\)</span> m at
-95 counts: <span class="arithmatex">\(\bar\delta = 0.381\)</span> rad, ratio <span class="arithmatex">\(-249\)</span>.</p>
-<p><strong>Leave alone</strong> the geometry in
-<code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml</code>:
-<code>wheel_base</code>, <code>wheel_tread</code> and <code>max_steer_angle</code> (0.349 rad) are shared by all cars
-and are what the planner sizes every trajectory against. The actuator reads them from
-there; do not copy them into a car file.</p>
+<p>with the sign from the direction row. A VLP-16 car drove <span class="arithmatex">\(R = 0.815\)</span> m at 95 counts:
+<span class="arithmatex">\(\bar\delta = 0.381\)</span> rad, ratio <span class="arithmatex">\(-249\)</span>.</p>
+<p><strong>Leave alone</strong> <code>wheel_base</code>, <code>wheel_tread</code> and <code>max_steer_angle</code> (0.349 rad) in
+<a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/vehicle_info.param.yaml"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml</code></a>:
+they are shared by all cars, the planner sizes trajectories against them, and the
+actuator reads them from there. Do not copy them into a car file.</p>
 <h2 id="step-4-per-car-parameter-files">Step 4: Per-Car Parameter Files<a class="headerlink" href="#step-4-per-car-parameter-files" title="Permanent link">#</a></h2>
-<p>Put what you measured in the car's <code>actuator.param.yaml</code>. Car C's, abridged:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># individual_params/config/car_c/autosdv_vehicle/actuator.param.yaml</span>
+<p>Put what you measured in the car's <code>actuator.param.yaml</code>. The example car's, abridged:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># individual_params/config/my_car/autosdv_vehicle/actuator.param.yaml</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">/**</span><span class="p">:</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">init_pwm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">385</span><span class="w">            </span><span class="c1"># neutral, the middle of the still band 380..390</span>
@@ -4124,26 +4081,24 @@ there; do not copy them into a car file.</p>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nt">min_steer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">320</span>
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="nt">max_steer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">480</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">steer_deadband</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">13</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="nt">tire_angle_to_steer_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">132.0</span><span class="w">   </span><span class="c1"># provisional: not yet measured on car C</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="nt">tire_angle_to_steer_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">132.0</span><span class="w">   </span><span class="c1"># provisional: not yet measured</span>
 </span></code></pre></div>
-<p>Write a comment beside each value saying when and how it was measured; the shipped
-files do, and that is how the next person knows which numbers to trust. A value not
-measured stays out of the file (or at 0 for the ESC thresholds), so the default
-applies and nobody mistakes it for a measurement.</p>
-<p>For a <strong>new car</strong>, copy an existing instance directory, for example
-<code>config/car_c</code> to <code>config/car_d</code>, replace the values, and run <code>just build</code> so the new
-files are installed. Editing an existing file needs no rebuild (the workspace is built
-with <code>--symlink-install</code>), only a restart of whatever reads it.</p>
+<p>Comment each value with when and how it was measured, so the next person knows which
+numbers to trust. Leave unmeasured values out (or at 0 for the ESC thresholds), so the
+default applies.</p>
+<p>A <strong>new instance</strong> (a copy of <code>sim</code>, as in
+<a href="../08-bring-up-sensors/#step-2-per-car-sensor-configuration">tutorial 8</a>) needs
+<code>just build</code> to install its files. Editing an existing file needs
+only a restart of whatever reads it (the workspace uses <code>--symlink-install</code>).</p>
 <h2 id="step-5-manual-driving">Step 5: Manual Driving<a class="headerlink" href="#step-5-manual-driving" title="Permanent link">#</a></h2>
-<p>Now drive through the vehicle interface rather than around it. Put the car on the
-floor with space ahead, the transmitter in hand, and start the vehicle interface on its
-own, with no Autoware:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>control<span class="w"> </span>basic<span class="w"> </span>vehicle_id:<span class="o">=</span>car_c<span class="w">     </span><span class="c1"># terminal 1: actuator, velocity_report, gear manager, ZED for its IMU</span>
+<p>Now drive through the vehicle interface. Put the car on the floor with space ahead, the
+transmitter in hand, and start the vehicle interface without Autoware:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>control<span class="w"> </span>basic<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car<span class="w">    </span><span class="c1"># terminal 1: actuator, velocity_report, gear manager, ZED for its IMU</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>just<span class="w"> </span>tool<span class="w"> </span>controller<span class="w">                     </span><span class="c1"># terminal 2: a keyboard window (needs a display)</span>
 </span></code></pre></div>
-<p>In the controller window, choose the <strong>Direct (Bypass)</strong> output preset, which
-publishes to <code>/control/command/control_cmd</code> itself, click the window to focus it, press
-<code>x</code> for DRIVE, and drive:</p>
+<p>In the controller window choose the <strong>Direct (Bypass)</strong> output preset (it publishes to
+<code>/control/command/control_cmd</code>), click the window to focus it, press <code>x</code> for DRIVE, and
+drive:</p>
 <table>
 <thead>
 <tr>
@@ -4170,19 +4125,17 @@ publishes to <code>/control/command/control_cmd</code> itself, click the window 
 </tr>
 </tbody>
 </table>
-<p>The step and the cap come from <code>src/vehicle/control_test/config/keyboard_control.yaml</code>.
+<p>The step and cap come from <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/vehicle/control_test/config/keyboard_control.yaml"><code>src/vehicle/control_test/config/keyboard_control.yaml</code></a>.
 Check three things:</p>
 <ul>
-<li><strong>Left turns left.</strong> If Left turns the car right, the sign of
-  <code>tire_angle_to_steer_ratio</code> is wrong (Step 3).</li>
+<li><strong>Left turns left.</strong> If not, the sign of <code>tire_angle_to_steer_ratio</code> is wrong (Step 3).</li>
 <li><strong>Enter drives straight.</strong> If not, <code>init_steer</code> is off centre.</li>
-<li><strong>Space stops the car</strong> without rolling backward: brake while faster than
-  <code>brake_threshold</code> (0.2 m/s), then neutral.</li>
+<li><strong>Space stops the car</strong> without rolling backward: brake above <code>brake_threshold</code>
+  (0.2 m/s), then neutral.</li>
 </ul>
-<p><code>just control basic</code> loads the same files as the full stack: <code>actuator.yaml</code>, the car's
-<code>actuator.param.yaml</code>, then its <code>speed_controller.param.yaml</code>. A car whose tuning file is
-still empty runs on the default gains with no dead-band compensation, and may lurch and
-coast at 0.1-0.3 m/s; that is what Step 6 fixes, not a fault in this step.</p>
+<p><code>just control basic</code> loads the same files as the full stack. A car with an empty tuning
+file runs on default gains without dead-band compensation and may lurch and coast at
+0.1-0.3 m/s; Step 6 fixes that.</p>
 <details class="note">
 <summary>The <code>just control straight</code> recipe</summary>
 <p>With <code>just control basic</code> running, it replays <code>straight_10m.yaml</code> open-loop: up to
@@ -4191,37 +4144,32 @@ or stall guard, so keep the transmitter in hand and leave more than 10 m clear. 
 uses a guarded step test instead.</p>
 </details>
 <h2 id="step-6-speed-controller-tuning">Step 6: Speed Controller Tuning<a class="headerlink" href="#step-6-speed-controller-tuning" title="Permanent link">#</a></h2>
-<p>The car's default speed controller is <code>AckermannSpeedPID</code>. In its active mode, with
+<p>The default speed controller is <code>AckermannSpeedPID</code>. In its active mode, with
 <span class="arithmatex">\(e = v^* - v\)</span>:</p>
 <div class="arithmatex">\[
 \mathrm{PWM} = n + \mathrm{clip}_{\pm m}\left(K_p e + K_i \int e\,dt - K_d \dot v\right)
 \]</div>
-<p>with <span class="arithmatex">\(n\)</span> the car's neutral and <span class="arithmatex">\(m\)</span> half its PWM range. It has no feed-forward: the
-command starts at neutral and the integral must carry it through the dead band. The
-shell around it handles stopping: with a target near zero it brakes (<code>brake_pwm</code>) while
-the speed is above <code>brake_threshold</code>, and holds neutral once the speed is below
+<p>with <span class="arithmatex">\(n\)</span> the car's neutral and <span class="arithmatex">\(m\)</span> half its PWM range. There is no feed-forward: the
+integral must carry the command through the dead band. With a target near zero it brakes
+(<code>brake_pwm</code>) while the speed is above <code>brake_threshold</code>, and holds neutral below
 <code>full_stop_threshold</code> (0.1 m/s).</p>
-<p><strong>The dead band, compensated.</strong> Without help the PID climbs through the dead band on
-its integrator, the car lurches when it crosses forward start, the PID backs off to
-forward hold or below, the ESC lets go, the car coasts, and it repeats: a stick-slip
-cycle that retuning only speeds up. <code>esc_deadzone_compensation</code> breaks it. For a
-positive target the PID's zero moves to just above forward hold, so the ESC keeps
-driving, and from rest the command starts at forward start. <code>drive_floor_pwm</code> raises
-that floor when rolling friction needs more; it must lie between <code>forward_hold_pwm</code> and
-<code>forward_start_pwm</code>. The compensation <strong>needs both measured</strong> (Step 2): the actuator
-refuses to start with it on and <code>forward_hold_pwm</code> missing.</p>
+<p><strong>The dead band, compensated.</strong> Without help the PID climbs the dead band on its
+integrator, the car lurches at forward start, the PID backs off below forward hold, the
+car coasts, and the cycle repeats; retuning only speeds it up.
+<code>esc_deadzone_compensation</code> moves the PID's zero just above forward hold for a positive
+target, and starts from forward start at rest. <code>drive_floor_pwm</code> raises that floor when
+rolling friction needs more; it must lie between <code>forward_hold_pwm</code> and
+<code>forward_start_pwm</code>. The actuator refuses compensation unless both are measured (Step 2).</p>
 <h3 id="step-test">Step Test<a class="headerlink" href="#step-test" title="Permanent link">#</a></h3>
-<p>The test runs only <code>velocity_report</code> and the actuator, loaded the way the stack loads
-them (<code>actuator.yaml</code>, the vehicle geometry, the car's <code>actuator.param.yaml</code>, then its
-<code>speed_controller.param.yaml</code>), and publishes a speed profile onto
-<code>/control/command/control_cmd</code> in place of Autoware. Stop the stack first, put the car
-on the floor with 3 m clear ahead, transmitter in hand:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>car_c<span class="w"> </span>base<span class="w">                     </span><span class="c1"># the car's current tuning</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>car_c<span class="w"> </span>kp8<span class="w"> </span>-p<span class="w"> </span>kp_speed:<span class="o">=</span><span class="m">8</span>.0<span class="w"> </span>-p<span class="w"> </span>ki_speed:<span class="o">=</span><span class="m">4</span>.0
+<p>The test runs only <code>velocity_report</code> and the actuator, loaded as the stack loads them,
+and publishes a speed profile onto <code>/control/command/control_cmd</code> in place of Autoware.
+Stop the stack, put the car on the floor with 3 m clear ahead, transmitter in hand:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>my_car<span class="w"> </span>base<span class="w">                    </span><span class="c1"># the car's current tuning</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>my_car<span class="w"> </span>kp8<span class="w"> </span>-p<span class="w"> </span>kp_speed:<span class="o">=</span><span class="m">8</span>.0<span class="w"> </span>-p<span class="w"> </span>ki_speed:<span class="o">=</span><span class="m">4</span>.0
 </span></code></pre></div>
-<p>Arguments before <code>--</code> are actuator parameter overrides, so you can try a setting
-without editing a file; after <code>--</code> they go to <code>step_test.py</code> (<code>--help</code> lists them). The
-default profile is 2 s stopped, 3 s at 0.3 m/s, 3 s at 0.5 m/s, 3 s stopped. Its guards:</p>
+<p>Arguments before <code>--</code> override actuator parameters without editing a file; after <code>--</code>
+they go to <code>step_test.py</code> (<code>--help</code> lists them). The default profile is 2 s stopped, 3 s
+at 0.3 m/s, 3 s at 0.5 m/s, 3 s stopped. Its guards:</p>
 <table>
 <thead>
 <tr>
@@ -4256,18 +4204,17 @@ default profile is 2 s stopped, 3 s at 0.3 m/s, 3 s at 0.5 m/s, 3 s stopped. Its
 </tr>
 </tbody>
 </table>
-<p>It refuses a car with no measured <code>forward_start_pwm</code>. To test closer to the speed the
-later chapters drive, ramp as the planner does and allow more room and PWM (car C's
-numbers):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">MAX_PWM</span><span class="o">=</span><span class="m">415</span><span class="w"> </span>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>car_c<span class="w"> </span>ramp08<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+<p>It refuses a car with no measured <code>forward_start_pwm</code>. To test nearer the speed later
+chapters drive, ramp as the planner does, with more room and PWM (the example car's numbers):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">MAX_PWM</span><span class="o">=</span><span class="m">415</span><span class="w"> </span>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>my_car<span class="w"> </span>ramp08<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--profile<span class="w"> </span><span class="m">0</span>:1,0.8:4,0:3<span class="w"> </span>--ramp<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--max-distance<span class="w"> </span><span class="m">5</span>.0
 </span></code></pre></div>
 <h3 id="response-curves">Response Curves<a class="headerlink" href="#response-curves" title="Permanent link">#</a></h3>
-<p><code>step_test.py</code> prints one line per step: steady mean and error, standard deviation,
-rise time, peak, and the PWM range over the step's last two seconds. Every 20 ms sample
-goes to <code>tmp/speed_control/&lt;car&gt;/&lt;name&gt;.csv</code>: target, speed, PWM, the P, I and D terms,
-the actuator's mode and the ESC state. Open it with <code>just tool plotjuggler</code> (load the
-CSV, <code>t</code> as the time axis), or watch live with PlotJuggler's ROS 2 topic subscriber:</p>
+<p><code>step_test.py</code> prints one line per step: steady mean and error, standard deviation, rise
+time, peak, and the PWM range over the last two seconds. Every 20 ms sample (target,
+speed, PWM, P, I and D terms, mode, ESC state) goes to
+<code>tmp/speed_control/&lt;car&gt;/&lt;name&gt;.csv</code>. Open it with <code>just tool plotjuggler</code> (<code>t</code> as the
+time axis), or watch live with PlotJuggler's ROS 2 subscriber:</p>
 <table>
 <thead>
 <tr>
@@ -4333,11 +4280,11 @@ CSV, <code>t</code> as the time axis), or watch live with PlotJuggler's ROS 2 to
 </tr>
 </tbody>
 </table>
-<p>The PWM for a given speed drifts as the battery drains, so a fixed map cannot replace
-the integrator; re-run <code>base</code> on a fresh and a tired pack before you call it done.</p>
+<p>The PWM for a given speed drifts as the battery drains, so re-run <code>base</code> on a fresh and a
+tired pack before you call it done.</p>
 <h3 id="saving-the-tuning">Saving the Tuning<a class="headerlink" href="#saving-the-tuning" title="Permanent link">#</a></h3>
-<p>Write the tuning into the car's own file. Car C's, measured with these tests:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># individual_params/config/car_c/autosdv_vehicle/speed_controller.param.yaml</span>
+<p>Write the tuning into the car's file. The example car's:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># individual_params/config/my_car/autosdv_vehicle/speed_controller.param.yaml</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">/**</span><span class="p">:</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">kp_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.0</span>
@@ -4345,21 +4292,20 @@ the integrator; re-run <code>base</code> on a fresh and a tired pack before you 
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">esc_deadzone_compensation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">drive_floor_pwm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">397</span><span class="w">      </span><span class="c1"># inside forward_hold_pwm (390) .. forward_start_pwm (400)</span>
 </span></code></pre></div>
-<p>An empty file (<code>ros__parameters: {}</code>, as cars A and B ship) means the defaults in
+<p>An empty file (<code>ros__parameters: {}</code>, as <code>sim</code> ships) means the defaults in
 <code>actuator.yaml</code>: <code>kp_speed</code> 12.0, <code>ki_speed</code> 10.0, <code>kd_speed</code> 0.001, <code>integral_limit</code>
 50, <code>enable_conditional_integration</code> true, <code>derivative_filter_alpha</code> 0.15, no
 compensation.</p>
 <h2 id="step-7-full-stack-verification">Step 7: Full-Stack Verification<a class="headerlink" href="#step-7-full-stack-verification" title="Permanent link">#</a></h2>
-<p><code>just launch</code> starts the vehicle interface through
-<code>autosdv_vehicle_launch/launch/vehicle_interface.launch.xml</code>, which loads both car
-files in the same order as the step test. Confirm it on the running stack:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_c<span class="w">                              </span><span class="c1"># terminal 1</span>
+<p><code>just launch</code> loads both car files in the same order as the step test, through
+<code>autosdv_vehicle_launch/launch/vehicle_interface.launch.xml</code>. Confirm it:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car<span class="w">                             </span><span class="c1"># terminal 1</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/autosdv/actuator_node<span class="w"> </span>kp_speed<span class="w">             </span><span class="c1"># terminal 2: your value</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/autosdv/actuator_node<span class="w"> </span>esc_deadzone_compensation
 </span></code></pre></div>
-<p>From here the stack's speed limit applies as well: <code>autosdv_speed_limit</code> publishes a
-default limit of 3 km/h (0.83 m/s). Try settings with <code>run_trial.sh</code>'s <code>-p</code> overrides;
-<code>just launch</code> reads only the car's file and ignores <code>speed_controller_params:=</code>.</p>
+<p>From here <code>autosdv_speed_limit</code> also applies a default limit of 3 km/h (0.83 m/s). Try
+settings with <code>run_trial.sh</code>'s <code>-p</code> overrides; <code>just launch</code> reads only the car's file and
+ignores <code>speed_controller_params:=</code>.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4375,7 +4321,7 @@ default limit of 3 km/h (0.83 m/s). Try settings with <code>run_trial.sh</code>'
 </tr>
 <tr>
 <td>the actuator refuses to start, naming <code>vehicle_id</code></td>
-<td>every launch on a car needs <code>vehicle_id:=car_x</code>; there is no default</td>
+<td>every launch on a car needs <code>vehicle_id:=my_car</code> (your instance); there is no default</td>
 </tr>
 <tr>
 <td>the actuator refuses the profile, naming <code>brake_pwm</code> or <code>init_pwm</code></td>
@@ -4424,12 +4370,11 @@ default limit of 3 km/h (0.83 m/s). Try settings with <code>run_trial.sh</code>'
 </tbody>
 </table>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">#</a></h2>
-<p>A car whose motor, steering and wheel-speed sensor are measured, recorded with their
-dates in its own <code>individual_params</code> files, driven by hand through the same vehicle
-interface Autoware uses, and a speed controller tuned on the floor with the curves to
-show why. Every later chapter drives through this. Next,
-<a href="../10-lidar-camera-calibration/">10. LiDAR-Camera Calibration</a> gives the
-sensors their poses on this car.</p></div>
+<p>A car whose motor, steering and wheel-speed sensor are measured and recorded in its own
+<code>individual_params</code> files, driven by hand through the vehicle interface Autoware uses,
+with a speed controller tuned on the floor. Next,
+<a href="../10-lidar-camera-calibration/">10. LiDAR-Camera Calibration</a> gives the sensors their
+poses on this car.</p></div>
 
 
 

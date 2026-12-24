@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3511,34 +3509,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3698,43 +3668,31 @@
 
 
 <div><h1 id="development-guide">Development Guide<a class="headerlink" href="#development-guide" title="Permanent link">#</a></h1>
-<p>For developers extending, modifying or contributing to AutoSDV.</p>
 <h2 id="code-development">Code Development<a class="headerlink" href="#code-development" title="Permanent link">#</a></h2>
 <ul>
-<li><strong><a href="../source-code/">Source Code Walkthrough</a></strong>: repository structure and how
-  the packages relate</li>
-<li><strong><a href="../version-control/">Version Control</a></strong>: the git superproject and its
-  submodules, which is most of this workspace</li>
+<li><strong><a href="../source-code/">Source Code Walkthrough</a></strong>: the repository's structure</li>
+<li><strong><a href="../version-control/">Version Control</a></strong>: the superproject and its submodules</li>
 </ul>
 <h2 id="system-configuration">System Configuration<a class="headerlink" href="#system-configuration" title="Permanent link">#</a></h2>
 <ul>
-<li><strong><a href="../presets/">Presets</a></strong>: how <code>perception_preset</code> and
-  <code>localization_preset</code> group arguments, and how to add one</li>
-<li><strong><a href="../localization-methods/">Localization Methods</a></strong>: what <code>pose_source</code>
-  selects between, and what each option requires</li>
-<li><strong><a href="../maps/">Maps</a></strong>: which map artefact each method consumes, and how to
-  build and validate one</li>
-<li><strong><a href="../cuda-pipeline/">The CUDA Point Cloud Pipeline</a></strong>: GPU preprocessing,
-  and the single-container constraint that governs it</li>
+<li><strong><a href="../presets/">Presets</a></strong>: <code>perception_preset</code> and <code>localization_preset</code></li>
+<li><strong><a href="../localization-methods/">Localization Methods</a></strong>: the <code>pose_source</code> options</li>
+<li><strong><a href="../maps/">Maps</a></strong>: the map each method needs, built and validated</li>
+<li><strong><a href="../sensor-integration/lidar/#preprocessing-chain">The CUDA Point Cloud Pipeline</a></strong>: GPU preprocessing</li>
 </ul>
 <h2 id="sensors-and-vehicle">Sensors and Vehicle<a class="headerlink" href="#sensors-and-vehicle" title="Permanent link">#</a></h2>
 <ul>
-<li><strong><a href="../sensor-integration/using-sensors/">Sensor Integration</a></strong>: the sensors
-  available, their drivers and configuration, and how to add one</li>
+<li><strong><a href="../sensor-integration/using-sensors/">Sensor Integration</a></strong>: the sensors,
+  their drivers and configuration</li>
 <li><strong><a href="../vehicle-control/overview/">Vehicle Control</a></strong>: the control system, its
-  hardware, and tuning</li>
+  hardware and tuning</li>
 </ul>
 <h2 id="working-habits">Working Habits<a class="headerlink" href="#working-habits" title="Permanent link">#</a></h2>
-<p>Two habits from the repository's own guidance are worth repeating, because both
-prevent work that has to be redone.</p>
 <p><strong>Read configuration out of git, not out of a submodule working tree.</strong> A
 working tree can be ahead of, behind, or unrelated to the commit the
-superproject actually pins, so a conclusion drawn from it may be about code no
-one else has.</p>
-<p><strong>Push the submodule before the pin.</strong> A superproject pin is a commit hash, and
-a hash that exists only in your local checkout is a pin nobody can resolve:
-their <code>git submodule update</code> fails, and CI fails with it. See
-<a href="../version-control/">Version Control</a>.</p></div>
+superproject pins, so a conclusion drawn from it may be about code no one else
+has. <strong>Push a submodule before its pin</strong>; see
+<a href="../version-control/#submodule-commits">Version Control</a>.</p></div>
 
 
 

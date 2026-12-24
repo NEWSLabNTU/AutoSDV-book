@@ -1322,6 +1322,8 @@
       
         
       
+        
+      
     
     
     
@@ -1793,6 +1795,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1811,10 +1841,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1832,8 +1862,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1850,14 +1880,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2487,8 +2517,6 @@
       
         
       
-        
-      
     
     
     
@@ -2689,34 +2717,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3278,8 +3278,6 @@
       
         
       
-        
-      
     
     
     
@@ -3602,34 +3600,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3883,32 +3853,24 @@
 
 
 <div><h1 id="runtime-inspection">Runtime Inspection<a class="headerlink" href="#runtime-inspection" title="Permanent link">#</a></h1>
-<p>When something does not work, the question is almost always one of two:</p>
-<ol>
-<li><strong>Is it publishing, and at the rate it should be?</strong></li>
-<li><strong>Why is my subscriber getting nothing, when the publisher is clearly there?</strong></li>
-</ol>
-<p>This page is the small set of commands that answer those, which is what you will
-actually use day to day on AutoSDV.</p>
-<p>Every command here needs a terminal with the environment sourced; see
-<a href="../environment/">Environment Setup</a>.</p>
+<p>When something does not work, the question is almost always <strong>is it publishing, at
+the right rate?</strong> or <strong>why does my subscriber get nothing when the publisher is
+there?</strong> These commands answer both. Each needs a terminal with the
+<a href="../environment/">environment</a> sourced.</p>
 <h2 id="running-nodes">Running Nodes<a class="headerlink" href="#running-nodes" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list
 </span></code></pre></div>
-<p><code>ros2 node list</code> is also the orphan check. After stopping the system it should
-be empty; anything still listed is a process that outlived its launcher.</p>
-<p>For one node, what it publishes, subscribes to, and offers:</p>
+<p><code>ros2 node list</code> is also the orphan check: after stopping the system, anything
+still listed outlived its launcher. For one node's publications, subscriptions and
+services:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>info<span class="w"> </span>/localization/pose_estimator/ndt_scan_matcher
 </span></code></pre></div>
 <h2 id="topic-rates">Topic Rates<a class="headerlink" href="#topic-rates" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/concatenated/pointcloud
 </span></code></pre></div>
-<p>This prints the measured rate until you stop it. It is the single most useful
-command in this list, because on a vehicle most faults are <em>rate</em> faults rather
-than absence faults: the data is there, but slower or burstier than the
-consumer needs.</p>
-<p>Some known-good numbers for AutoSDV:</p>
+<p>The most useful command here: on a vehicle most faults are <em>rate</em> faults, data
+that arrives slower or burstier than the consumer needs. Known-good numbers:</p>
 <table>
 <thead>
 <tr>
@@ -3931,89 +3893,69 @@ consumer needs.</p>
 </tr>
 </tbody>
 </table>
-<p><code>ros2 topic hz</code> also reports the standard deviation and min/max interval. A rate
-that averages correctly with a large spread is a different problem from a rate
-that is simply low, and usually points at CPU contention.</p>
-<p>Two related commands:</p>
+<p>It also reports the interval's spread; a correct average with a large spread
+usually points at CPU contention, not a slow source.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>bw<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w">   </span><span class="c1"># bandwidth</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>delay<span class="w"> </span>/some/topic<span class="w">                            </span><span class="c1"># header stamp vs now</span>
 </span></code></pre></div>
-<p><code>ros2 topic delay</code> only works on messages with a header, and it measures
-<em>latency</em>, which is what you want when the rate looks fine but the system behaves
-as though data is stale.</p>
+<p><code>ros2 topic delay</code> measures <em>latency</em> on messages with a header: use it when the
+rate looks fine but data seems stale.</p>
 <h2 id="connections-and-qos">Connections and QoS<a class="headerlink" href="#connections-and-qos" title="Permanent link">#</a></h2>
-<p>First, is anyone actually connected:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>-v<span class="w"> </span>/sensing/lidar/concatenated/pointcloud
 </span></code></pre></div>
-<p>The <code>-v</code> is the important part. Without it you get counts; with it you get every
-publisher and subscriber <strong>and the QoS profile of each</strong>. That output is the
-answer to most "the topic exists but my node sees nothing" problems.</p>
+<p>With <code>-v</code> you get every publisher and subscriber <strong>and the QoS profile of each</strong>,
+which answers most "the topic exists but my node sees nothing" problems.</p>
 <h3 id="qos-incompatibility">QoS Incompatibility<a class="headerlink" href="#qos-incompatibility" title="Permanent link">#</a></h3>
-<p>Compare the two QoS blocks before looking anywhere else. The mismatch that bites in
-AutoSDV: <strong>a RELIABLE subscriber never connects to a BEST_EFFORT publisher</strong>, with no
-error, and the LiDAR drivers and the ZED publish sensor data best-effort. The other is
-durability: the map and <code>/tf_static</code> are TRANSIENT_LOCAL, so a late VOLATILE subscriber
-waits for a message that was already sent. The rules are in the ROS 2 docs
-(<a href="https://docs.ros.org/en/humble/Concepts/Intermediate/About-Quality-of-Service-Settings.html">About QoS settings</a>);
+<p>Compare the two QoS blocks first. <strong>A RELIABLE subscriber never connects to a
+BEST_EFFORT publisher</strong>, with no error, and the LiDAR drivers and the ZED publish
+best-effort. Durability is the other trap: the map and <code>/tf_static</code> are
+TRANSIENT_LOCAL, so a late VOLATILE subscriber waits for a message already sent.
+See <a href="https://docs.ros.org/en/humble/Concepts/Intermediate/About-Quality-of-Service-Settings.html">About QoS settings</a>;
 <a href="../../tutorial/07-ros2-instrumenting-a-drive/">Tutorial 7</a> diagnoses one by hand.</p>
 <div class="admonition note">
-<p class="admonition-title">QoS is not only a debugging concern here</p>
-<p>Reliability on a high-rate topic has a real cost. In this project a LiDAR
-driver publishing its cloud as RELIABLE was measured discarding roughly 60 %
-of the sensor's points, because the reliable writer blocked the same thread
-that parses incoming packets. The fix was to offer best-effort. If you are
-choosing a QoS for a sensor topic, that is the precedent.</p>
+<p class="admonition-title">Publish sensor topics best-effort</p>
+<p>A LiDAR driver publishing RELIABLE was measured here dropping about 60 % of
+its points, because the reliable writer blocked its packet-parsing thread.</p>
 </div>
 <h2 id="message-data">Message Data<a class="headerlink" href="#message-data" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/localization/pose_estimator/pose_with_covariance
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/vehicle/status/velocity_status<span class="w"> </span>--once
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/some/topic<span class="w"> </span>--field<span class="w"> </span>header.stamp
 </span></code></pre></div>
-<p><code>--once</code> prints one message and exits, which is what you want for anything large.
-Echoing a point cloud without it will fill your terminal with several megabytes
-per second.</p>
-<p>If <code>echo</code> prints nothing, that is the QoS question above: <code>echo</code> picks a
-profile, and it can be the incompatible one. <code>ros2 topic echo --qos-reliability
-best_effort &lt;topic&gt;</code> is the quick test.</p>
+<p>Use <code>--once</code> for anything large; a point cloud otherwise floods the terminal. If
+<code>echo</code> prints nothing, it may have picked an incompatible QoS: try
+<code>ros2 topic echo --qos-reliability best_effort &lt;topic&gt;</code>.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ros2<span class="w"> </span>param<span class="w"> </span>list<span class="w"> </span>/node_name
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/node_name<span class="w"> </span>parameter_name
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/node_name<span class="w"> </span>parameter_name<span class="w"> </span>value
 </span></code></pre></div>
-<p><code>ros2 param get</code> is how you confirm that a launch argument actually reached the
-node, the end of the chain described in <a href="../launch-files/">Launch Files</a>. A
-value you passed that does not appear here did not arrive.</p>
+<p><code>ros2 param get</code> confirms that a launch argument reached the node, the end of the
+chain in <a href="../launch-files/">Launch Files</a>.</p>
 <h2 id="transforms">Transforms<a class="headerlink" href="#transforms" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_tools<span class="w"> </span>view_frames<span class="w">        </span><span class="c1"># writes a PDF of the whole TF tree</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>map
 </span></code></pre></div>
-<p>Missing transforms are a common cause of a system that runs without error and
-produces nothing useful. <code>/tf_static</code> in particular is easy to omit when
-recording a bag, and its absence leaves every frame relationship unresolved.</p>
+<p>Missing transforms often make a system run without error and produce nothing
+useful; <code>/tf_static</code> is easy to omit when recording a bag.</p>
 <h2 id="diagnostics">Diagnostics<a class="headerlink" href="#diagnostics" title="Permanent link">#</a></h2>
-<p>Autoware nodes publish health on <code>/diagnostics</code>:</p>
+<p>Autoware nodes publish health on <code>/diagnostics</code>, including "alive but not
+converged", the difference between localization running and working:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/diagnostics
 </span></code></pre></div>
-<p>This is more informative than it first looks: it is where a node says it is
-alive but not converged, which is exactly the distinction between "localization
-is running" and "localization is working".</p>
-<p>AutoSDV ships purpose-built checks for the localization case:</p>
+<p>AutoSDV's localization checks:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_ndt_activated.py<span class="w">    </span><span class="c1"># activated, or merely alive?</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py<span class="w">     </span><span class="c1"># pose quality</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>python3<span class="w"> </span>scripts/testing/localization/check_imu_velocity.py<span class="w">     </span><span class="c1"># the EKF's two inputs</span>
 </span></code></pre></div>
 <h2 id="web-ui">Web UI<a class="headerlink" href="#web-ui" title="Permanent link">#</a></h2>
-<p>When the system was started with <code>play_launch</code>, a browser page lists every node
-with its state, its logs, and per-process CPU, memory and GPU:</p>
+<p>A system started with <code>play_launch</code> serves a page with every node's state, logs,
+and per-process CPU, memory and GPU. The wrong address shows nothing:</p>
 <ul>
 <li><code>http://127.0.0.1:8080</code>: the <code>play_launch</code> default</li>
-<li><code>http://localhost:8081</code>: what <code>just launch</code> uses, because it passes
-  <code>--web-addr 0.0.0.0:8081</code></li>
+<li><code>http://localhost:8081</code>: <code>just launch</code>, which passes <code>--web-addr 0.0.0.0:8081</code></li>
 </ul>
-<p>Worth knowing both, because opening the wrong one shows nothing and looks like a
-failure.</p>
 <h2 id="debugging-order">Debugging Order<a class="headerlink" href="#debugging-order" title="Permanent link">#</a></h2>
-<p>When something does not work, in this order:</p>
 <ol>
 <li><code>ros2 node list</code>: is the node even running?</li>
 <li><code>ros2 topic list</code>: does the topic exist?</li>
@@ -4025,25 +3967,18 @@ failure.</p>
 </ol>
 <p>Most problems are answered by step 3.</p>
 <h2 id="autosdv-tools">AutoSDV Tools<a class="headerlink" href="#autosdv-tools" title="Permanent link">#</a></h2>
-<p>Everything above is plain ROS 2, and works on any system. This project also
-ships tools of its own:</p>
 <ul>
-<li><a href="../../guides/localization-diagnostics/">Localization Diagnostics</a>: purpose-built
-  scripts that answer localization questions <code>ros2 topic</code> cannot: is NDT
-  <em>activated</em> or merely alive, how good is the pose, what is the scan-to-map
-  residual.</li>
-<li><a href="../../reference/commands/#tool-development-and-monitoring">Command Reference</a>: <code>just tool tui</code> is a
-  drive monitor and control surface (pose, speed, component states, and the
-  initialise/route/engage sequence without RViz); <code>just tool plotjuggler</code> plots
-  any topic over time.</li>
-<li><code>/system/fail_safe/mrm_state</code> and <code>/system/operation_mode/availability</code> are
-  the two topics to echo when the vehicle stops on its own; see
-  <a href="../../guides/mrm/">Minimum Risk Manoeuvre</a>.</li>
+<li><a href="../../guides/localization-diagnostics/">Localization Diagnostics</a>: the scripts
+  above and more, such as the scan-to-map residual.</li>
+<li><a href="../../reference/commands/#tool-development-and-monitoring">Command Reference</a>: <code>just tool tui</code> monitors a
+  drive and runs initialise/route/engage without RViz; <code>just tool plotjuggler</code>
+  plots any topic over time.</li>
+<li>When the vehicle stops on its own, echo <code>/system/fail_safe/mrm_state</code> and
+  <code>/system/operation_mode/availability</code>; see <a href="../../guides/mrm/">Minimum Risk Manoeuvre</a>.</li>
 </ul>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../autoware-conventions/">Autoware Pipeline and Topic Names</a>: what topic names tell you</li>
-<li><a href="../environment/">Environment Setup</a></li>
+<li><a href="../autoware-conventions/">Autoware Pipeline and Topic Names</a></li>
 </ul></div>
 
 

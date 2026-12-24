@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3106,17 +3106,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3261,8 +3250,6 @@
   
     
     
-      
-        
       
         
       
@@ -3596,34 +3583,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3756,17 +3715,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3875,9 +3823,9 @@
 
 
 <div><h1 id="vehicle-control-overview">Vehicle Control Overview<a class="headerlink" href="#vehicle-control-overview" title="Permanent link">#</a></h1>
-<p>The vehicle interface turns Autoware's control command into motor and steering PWM,
-and reports the car's speed, steering, gear and mode back to Autoware. It lives in
-<code>src/vehicle/autosdv_vehicle_launch</code>, in three packages:</p>
+<p>The vehicle interface turns Autoware's control command into motor and steering PWM, and
+reports speed, steering, gear and mode back. It lives in
+<a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a"><code>src/vehicle/autosdv_vehicle_launch</code></a>, in three packages:</p>
 <table>
 <thead>
 <tr>
@@ -3900,20 +3848,14 @@ and reports the car's speed, steering, gear and mode back to Autoware. It lives 
 </tr>
 </tbody>
 </table>
-<p>To calibrate, drive and tune a car step by step, follow
+<p>Step-by-step calibration, driving and tuning:
 <a href="../../../tutorial/09-drive-the-vehicle/">Vehicle Actuation and Speed Control</a>.</p>
 <h2 id="command-path">Command Path<a class="headerlink" href="#command-path" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/command-path.webp" data-desc-position="bottom"><img alt="How a command reaches the wheels: control_cmd to actuator_node, over I2C to the PCA9685, channel 0 to the ESC and motor, channel 1 to the steering servo; the KY-003 hall sensor feeds velocity_report_node, whose speed goes to the actuator and Autoware; steering_status_node echoes the command" src="../../../figures/diagrams/command-path.webp"></a></p>
-<ol>
-<li>Planning publishes a trajectory.</li>
-<li>Autoware's trajectory follower turns it into a target speed and a tire angle.</li>
-<li><code>vehicle_cmd_gate</code> selects the command source, applies its limits, and publishes
-   <code>/control/command/control_cmd</code>.</li>
-<li><code>actuator_node</code> converts the command to two PWM counts, 100 times a second, and
-   writes them to the PCA9685.</li>
-</ol>
-<p>The actuator uses the command's velocity and tire angle only. It ignores the
-acceleration field.</p>
+<p>Autoware's trajectory follower turns the planned trajectory into a target speed and a tire
+angle, and <code>vehicle_cmd_gate</code> publishes them on <code>/control/command/control_cmd</code>.
+<code>actuator_node</code> converts them (ignoring the command's acceleration) to two PWM counts,
+100 times a second, and writes them to the PCA9685.</p>
 <h2 id="nodes">Nodes<a class="headerlink" href="#nodes" title="Permanent link">#</a></h2>
 <p>All nodes run in the <code>/autosdv</code> namespace.</p>
 <table>
@@ -4036,17 +3978,15 @@ acceleration field.</p>
 </tr>
 </tbody>
 </table>
-<p>The actuator's debug topics are in <a href="../control-details/#debug-topics">Control Details</a>.</p>
+<p>Actuator debug topics: <a href="../control-details/#debug-topics">Control Details</a>.</p>
 <h2 id="launch">Launch<a class="headerlink" href="#launch" title="Permanent link">#</a></h2>
-<p>The interface starts with the full stack. <code>launch_vehicle:=false</code> leaves it out:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>launch_vehicle:<span class="o">=</span><span class="nb">false</span>
+<p>The interface starts with the full stack (<code>launch_vehicle:=false</code> leaves it out). To start
+it alone:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_vehicle_launch<span class="w"> </span>vehicle_interface.launch.xml<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car
 </span></code></pre></div>
-<p>To start it alone:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_vehicle_launch<span class="w"> </span>vehicle_interface.launch.xml<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b
-</span></code></pre></div>
-<p>Arguments of <code>vehicle_interface.launch.xml</code>. <code>just launch</code> forwards only <code>vehicle_id</code>,
-so the others apply to a direct launch or to a launch file that passes them on.</p>
+<p>Arguments of <code>vehicle_interface.launch.xml</code>. <code>just launch</code> forwards only <code>vehicle_id</code>; the
+others apply to a direct launch or a launch file that passes them on.</p>
 <table>
 <thead>
 <tr>
@@ -4059,7 +3999,7 @@ so the others apply to a direct launch or to a launch file that passes them on.<
 <tr>
 <td><code>vehicle_id</code></td>
 <td>none, required</td>
-<td>the physical car: <code>car_a</code>, <code>car_b</code>, <code>car_c</code></td>
+<td>the car's instance folder; see <a href="#per-car-files">Per-Car Files</a></td>
 </tr>
 <tr>
 <td><code>hardware</code></td>
@@ -4104,7 +4044,7 @@ so the others apply to a direct launch or to a launch file that passes them on.<
 </tbody>
 </table>
 <h2 id="per-car-files">Per-Car Files<a class="headerlink" href="#per-car-files" title="Permanent link">#</a></h2>
-<p>What differs between physical cars lives in
+<p>What differs between physical cars is in
 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>:</p>
 <table>
 <thead>
@@ -4132,12 +4072,14 @@ so the others apply to a direct launch or to a launch file that passes them on.<
 </tr>
 </tbody>
 </table>
-<p>The actuator loads <code>actuator.yaml</code>, <code>vehicle_info.param.yaml</code>, <code>actuator_param_overrides</code>,
-the car's <code>actuator.param.yaml</code>, then its <code>speed_controller.param.yaml</code>. The last file
-wins.</p>
-<p><code>car_a</code>, <code>car_b</code> and <code>car_c</code> are physical cars. <code>sim</code> and <code>twin</code> are simulated ones.
-The actuator refuses to start without a <code>vehicle_id</code>, because the cars stop at different
-PWM counts and the wrong value drives a car instead of stopping it.</p>
+<p>The actuator loads, last winning, <code>actuator.yaml</code>, <code>vehicle_info.param.yaml</code>,
+<code>actuator_param_overrides</code>, the car's <code>actuator.param.yaml</code>, then its
+<code>speed_controller.param.yaml</code>.</p>
+<p><code>sim</code> (the nominal car) and <code>twin</code> (the digital twin) are simulated instances; the others
+name physical cars. To add yours, see
+<a href="../../../running/on-the-vehicle/#vehicle-instances">Vehicle Instances</a>. The actuator
+refuses to start without a <code>vehicle_id</code>: the cars stop at different PWM counts, and the
+wrong value drives a car instead of stopping it.</p>
 <h2 id="control-modes">Control Modes<a class="headerlink" href="#control-modes" title="Permanent link">#</a></h2>
 <p><code>control_mode_manager_node</code> infers the mode it reports on <code>/vehicle/status/control_mode</code>:</p>
 <table>
@@ -4172,17 +4114,16 @@ PWM counts and the wrong value drives a car instead of stopping it.</p>
 </tbody>
 </table>
 <p>The service takes <code>AUTONOMOUS</code> (1) or <code>MANUAL</code> (4):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/control/control_mode_request<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>autoware_vehicle_msgs/srv/ControlModeCommand<span class="w"> </span><span class="s2">"{mode: 4}"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/control/control_mode_request<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>autoware_vehicle_msgs/srv/ControlModeCommand<span class="w"> </span><span class="s2">"{mode: 4}"</span>
 </span></code></pre></div>
 <p>The mode is a status for Autoware. <strong>The actuator does not read it</strong>, so requesting
-<code>MANUAL</code> does not stop the motor. Neither does the mode follow the
-<a href="../../../reference/hardware/wiring-diagrams/#signals-and-data">selector switch</a> that
-gives the wheels to the transmitter.</p>
+<code>MANUAL</code> does not stop the motor, nor does the mode follow the
+<a href="../../../reference/hardware/wiring-diagrams/#signals-and-data">selector switch</a> that gives
+the wheels to the transmitter.</p>
 <h2 id="safety-stops">Safety Stops<a class="headerlink" href="#safety-stops" title="Permanent link">#</a></h2>
-<p>A safety stop always wins over the speed controller. It applies <code>brake_pwm</code> while the
-car moves faster than <code>brake_threshold</code> (0.2 m/s), for at most 1.5 s
-(<code>override_brake_duration</code>), then holds neutral.</p>
+<p>A safety stop always beats the speed controller: <code>brake_pwm</code> while faster than
+<code>brake_threshold</code> (0.2 m/s), for at most 1.5 s (<code>override_brake_duration</code>), then neutral.</p>
 <table>
 <thead>
 <tr>
@@ -4225,10 +4166,11 @@ car moves faster than <code>brake_threshold</code> (0.2 m/s), for at most 1.5 s
 </tbody>
 </table>
 <ul>
-<li>Each stop clears when its cause does, except two. The wheel motion stop holds until the
-  command has been a stop for 1 s. The controller stays disabled after three faults,
+<li>Each stop clears with its cause, except two: the wheel motion stop holds until the
+  command has been a stop for 1 s, and after three faults the controller stays disabled
   until the node restarts.</li>
-<li>The wheel motion check needs the car's <code>forward_start_pwm</code>. Car B allows 3 s.</li>
+<li>The wheel motion check needs the car's <code>forward_start_pwm</code>. A car that starts slowly can
+  lengthen it with <code>wheel_speed_check_time</code> in its <code>actuator.param.yaml</code> (3 s on one of ours).</li>
 <li>On a normal exit the actuator writes neutral and centres the steering. <strong>It cannot do so
   after <code>kill -9</code> or a crash of the computer</strong>: the PCA9685 keeps sending its last pulse.
   Keep the transmitter in reach, and see the
@@ -4237,11 +4179,10 @@ car moves faster than <code>brake_threshold</code> (0.2 m/s), for at most 1.5 s
 <p>Autoware's own stop mechanisms are in <a href="../../mrm/">Minimum Risk Manoeuvre</a>.</p>
 <h2 id="speed-limits">Speed Limits<a class="headerlink" href="#speed-limits" title="Permanent link">#</a></h2>
 <p><code>autosdv_speed_limit</code> limits what the planner asks for: 3 km/h as shipped, 10 km/h at
-most (<code>max_speed_kmh</code> in <code>src/planning/autosdv_speed_limit/config/</code>). It acts on planning,
-so a tool that publishes <code>/control/command/control_cmd</code> directly bypasses it.
-<code>vehicle_cmd_gate</code> runs with Autoware's limits (25 m/s), which do not constrain a car of
-this size; they are in
-<code>src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml</code>. The actuator clamps the tire angle to <code>max_steer_angle</code>, 0.349 rad.</p>
+most (<code>max_speed_kmh</code> in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_speed_limit/config"><code>src/planning/autosdv_speed_limit/config/</code></a>). A tool publishing
+<code>/control/command/control_cmd</code> directly bypasses it. <code>vehicle_cmd_gate</code> keeps Autoware's
+limits (25 m/s), no constraint for a car this size, in
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml"><code>src/launcher/autosdv_launch/config/control/vehicle_cmd_gate/vehicle_cmd_gate.param.yaml</code></a>. The actuator clamps the tire angle to <code>max_steer_angle</code>, 0.349 rad.</p>
 <h2 id="steering-feedback">Steering Feedback<a class="headerlink" href="#steering-feedback" title="Permanent link">#</a></h2>
 <div class="admonition warning">
 <p class="admonition-title"><code>steering_status</code> is the command, not a measurement</p>
@@ -4250,27 +4191,15 @@ commanded tire angle, clamps it to <code>max_steer_angle</code>, applies a first
 0.1 s (<code>steering_response_time</code>) and publishes the result. Nothing observes the
 wheels.</p>
 </div>
-<p>Consequences:</p>
 <ul>
 <li><strong>The lateral controller has no feedback.</strong> Autoware's MPC reads this topic as the
-  current steering, so servo lag, dead band, saturation and linkage play are invisible to
-  it. A gain that looks stable in the controller's own state may not be stable on the car.</li>
-<li><strong>It reads 0 in any bag recorded while disengaged</strong>, because there is no command to
-  echo. A manually driven recording cannot validate the steering geometry.</li>
+  current steering, blind to servo lag, dead band and saturation; a gain stable
+  against this echoed state may not be stable on the car.</li>
+<li><strong>It reads 0 in any bag recorded while disengaged</strong>, so a manually driven recording
+  cannot validate the steering geometry.</li>
 </ul>
-<p>To compare the two:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--field<span class="w"> </span>lateral.steering_tire_angle
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/vehicle/status/steering_status<span class="w"> </span>--field<span class="w"> </span>steering_tire_angle
-</span></code></pre></div>
-<p>The tire angle can be estimated from the yaw rate and the speed, but this is not wired in.
-The measurements and limits are in
-<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/develop/docs/reports/steering-status-has-no-feedback.md"><code>steering-status-has-no-feedback.md</code></a>.</p>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../hardware/">Hardware</a>: the PWM board, the ESC, the servo and the speed sensor</li>
-<li><a href="../control-details/">Control Details</a>: algorithms and parameters</li>
-<li><a href="../tuning-and-testing/">Tuning &amp; Testing</a>: test tools and troubleshooting</li>
-</ul></div>
+<p>Measurements and limits:
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/reports/steering-status-has-no-feedback.md"><code>steering-status-has-no-feedback.md</code></a>.</p></div>
 
 
 

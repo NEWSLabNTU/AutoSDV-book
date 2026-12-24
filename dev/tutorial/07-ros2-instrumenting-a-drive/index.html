@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1776,6 +1778,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1797,10 +1827,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1818,8 +1848,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1836,14 +1866,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2473,8 +2503,6 @@
       
         
       
-        
-      
     
     
     
@@ -2675,34 +2703,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3264,8 +3264,6 @@
       
         
       
-        
-      
     
     
     
@@ -3588,34 +3586,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3852,11 +3822,11 @@
 
 
 <div><h1 id="7-ros-2-nodes-topics-and-launch">7. ROS 2 Nodes, Topics and Launch<a class="headerlink" href="#7-ros-2-nodes-topics-and-launch" title="Permanent link">#</a></h1>
-<p>Write one small ROS 2 package that watches a recorded AutoSDV drive: it subscribes to
-the car's state, works out how far it went and how fast, publishes those numbers, and
-answers a reset request. Along the way you use the five mechanisms everything else in
-AutoSDV is built from (<strong>publish/subscribe, parameters, services, launch files, and
-recording and replay</strong>) on real vehicle topics, without touching Autoware itself.</p>
+<p>Write a small ROS 2 package that watches a recorded AutoSDV drive: it subscribes to the
+car's state, works out how far and how fast it went, publishes those numbers, and
+answers a reset request. Along the way you use the five mechanisms the rest of AutoSDV
+is built from: <strong>publish/subscribe, parameters, services, launch files, and recording
+and replay</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -3865,10 +3835,6 @@ recording and replay</strong>) on real vehicle topics, without touching Autoware
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>You will</strong></td>
-<td>inspect a recording, write a Python node with parameters, a timer and a service, a second node that displays it, a launch file, record your node's output and replay it, and diagnose a subscriber that receives nothing</td>
-</tr>
 <tr>
 <td><strong>You need</strong></td>
 <td>any AutoSDV machine (no car): <a href="../../getting-started/installation/recommended/">Recommended Installation</a> or the <a href="../../running/container/">container</a></td>
@@ -3884,7 +3850,7 @@ recording and replay</strong>) on real vehicle topics, without touching Autoware
 </tbody>
 </table>
 <h2 id="system-overview">System Overview<a class="headerlink" href="#system-overview" title="Permanent link">#</a></h2>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/ros2-monitor.webp" data-desc-position="bottom"><img alt="A played drive_bag feeds /localization/kinematic_state and /vehicle/status/velocity_status to vehicle_monitor, which publishes /lab0/distance, /lab0/max_speed and /lab0/seconds_over to the dashboard node and answers ~/reset from ros2 service call" src="../../figures/diagrams/ros2-monitor.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/ros2-monitor.webp" data-desc-position="bottom"><img alt="A played drive_bag feeds /localization/kinematic_state and /vehicle/status/velocity_status to vehicle_monitor, which publishes /drive_monitor/distance, /drive_monitor/max_speed and /drive_monitor/seconds_over to the dashboard node and answers ~/reset from ros2 service call" src="../../figures/diagrams/ros2-monitor.webp"></a></p>
 <table>
 <thead>
 <tr>
@@ -3897,11 +3863,11 @@ recording and replay</strong>) on real vehicle topics, without touching Autoware
 <tr>
 <td><code>vehicle_monitor</code></td>
 <td><code>/localization/kinematic_state</code> (<code>nav_msgs/msg/Odometry</code>), <code>/vehicle/status/velocity_status</code> (<code>autoware_vehicle_msgs/msg/VelocityReport</code>)</td>
-<td><code>/lab0/distance</code>, <code>/lab0/max_speed</code>, <code>/lab0/seconds_over</code> (all <code>std_msgs/msg/Float32</code>)</td>
+<td><code>/drive_monitor/distance</code>, <code>/drive_monitor/max_speed</code>, <code>/drive_monitor/seconds_over</code> (all <code>std_msgs/msg/Float32</code>)</td>
 </tr>
 <tr>
 <td><code>dashboard</code></td>
-<td>the three <code>/lab0/...</code> topics</td>
+<td>the three <code>/drive_monitor/...</code> topics</td>
 <td>the terminal</td>
 </tr>
 </tbody>
@@ -3932,83 +3898,76 @@ recording and replay</strong>) on real vehicle topics, without touching Autoware
 <td><code>window_seconds</code></td>
 <td>double</td>
 <td>30.0</td>
-<td>the span of recent history for any rolling figure the node logs, <strong>not</strong> for the published statistics</td>
+<td>the span of any rolling figure the node logs, <strong>not</strong> of the published statistics</td>
 </tr>
 </tbody>
 </table>
-<p><code>vehicle_monitor</code> also offers <code>~/reset</code> (<code>std_srvs/srv/Trigger</code>): it zeroes the three
-statistics and replies <code>success: true</code> with a message naming what it cleared.</p>
-<p><strong>The three statistics are cumulative</strong> since the node started or was last reset: total
-distance, greatest speed, total time above the threshold. A distance confined to the
-last 30 s is not the distance the vehicle travelled.</p>
+<p><code>vehicle_monitor</code> also offers <code>~/reset</code> (<code>std_srvs/srv/Trigger</code>), which zeroes the
+statistics. <strong>The three statistics are cumulative</strong> since the node started or was last
+reset: total distance, greatest speed, total time above the threshold.</p>
 <h2 id="step-0-drive-recording">Step 0: Drive Recording<a class="headerlink" href="#step-0-drive-recording" title="Permanent link">#</a></h2>
-<p>A recording stands in for the car: replaying it puts the topics back on the graph, and a
-node that subscribes cannot tell the recording from the vehicle. Make one from the
-planning simulator: start it as in <a href="../02-planning-simulation/">Planning Simulation</a>,
+<p>A recording stands in for the car: a subscriber cannot tell a replay from the vehicle.
+Start the planning simulator as in <a href="../02-planning-simulation/">Planning Simulation</a>,
 set a pose and a goal, and while the car drives:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/lab0/drive_bag<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/drive_monitor_ws/drive_bag<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>/localization/kinematic_state<span class="w"> </span>/vehicle/status/velocity_status
 </span></code></pre></div>
-<p>Drive for a couple of minutes, through a few speed changes, then Ctrl-C the recorder
-and stop the simulator. Keep this bag: every figure below is read from it, and you will
-know its true distance and peak speed from the simulator's own route.</p>
+<p>Drive for a couple of minutes through a few speed changes, then Ctrl-C the recorder and
+stop the simulator. Keep this bag; every figure below is read from it.</p>
 <h2 id="step-1-bag-inspection">Step 1: Bag Inspection<a class="headerlink" href="#step-1-bag-inspection" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/drive_monitor_ws
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>drive_bag<span class="w">          </span><span class="c1"># duration, topics, message counts; publishes nothing</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>drive_bag<span class="w">          </span><span class="c1"># puts the messages back on the graph at the recorded rate</span>
 </span></code></pre></div>
-<p>While it plays, in a second terminal, one command at a time:</p>
+<p>While it plays, in a second terminal:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>-v<span class="w"> </span>/localization/kinematic_state
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/localization/kinematic_state<span class="w"> </span>--once
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/vehicle/status/velocity_status
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>autoware_vehicle_msgs/msg/VelocityReport
 </span></code></pre></div>
-<p>Write down three things before writing any code:</p>
+<p>Before writing code, note:</p>
 <ol>
-<li>the message type on each topic, and the field of <code>nav_msgs/msg/Odometry</code> that holds
-   the position (<code>pose.pose.position</code>, in the map frame);</li>
-<li>the rate <code>ros2 topic hz</code> reports, against the message count divided by the duration
-   from <code>ros2 bag info</code>; they must agree;</li>
-<li>what <code>ros2 topic info -v</code> reports: publishers, subscribers, and the <strong>reliability</strong>
-   the publisher offers. Step 7 compares this with a publisher that does not work.</li>
+<li>each topic's message type, and the <code>Odometry</code> field holding the position
+   (<code>pose.pose.position</code>, in the map frame);</li>
+<li>the <code>ros2 topic hz</code> rate, which must agree with message count over duration from
+   <code>ros2 bag info</code>;</li>
+<li>the publisher's <strong>reliability</strong> in <code>ros2 topic info -v</code>; step 7 needs it.</li>
 </ol>
-<p>If <code>ros2 topic hz</code> prints nothing, the replay has ended, or the two terminals are on
-different <code>ROS_DOMAIN_ID</code>s or middleware.</p>
+<p>If <code>ros2 topic hz</code> prints nothing, the replay has ended, or the terminals differ in
+<code>ROS_DOMAIN_ID</code> or middleware.</p>
 <h2 id="step-2-package-setup">Step 2: Package Setup<a class="headerlink" href="#step-2-package-setup" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/lab0/src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/lab0/src
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_python<span class="w"> </span>--license<span class="w"> </span>Apache-2.0<span class="w"> </span>lab0_monitor<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/drive_monitor_ws/src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/drive_monitor_ws/src
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_python<span class="w"> </span>--license<span class="w"> </span>Apache-2.0<span class="w"> </span>drive_monitor<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--dependencies<span class="w"> </span>rclpy<span class="w"> </span>nav_msgs<span class="w"> </span>autoware_vehicle_msgs<span class="w"> </span>std_msgs<span class="w"> </span>std_srvs
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">cd</span><span class="w"> </span>lab0_monitor<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>launch<span class="w"> </span>config
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">cd</span><span class="w"> </span>drive_monitor<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>launch<span class="w"> </span>config
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lab0_monitor/
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>drive_monitor/
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>├── package.xml
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>├── setup.py                 ← entry_points and data_files to edit
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>├── lab0_monitor/            the Python module: the nodes are files in it
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>│   ├── vehicle_monitor.py   ← to write
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>│   ├── dashboard.py         ← to write
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>│   └── sensor_echo.py       ← Step 7
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>├── launch/lab0.launch.xml   ← to write
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>└── config/params.yaml       ← to write
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>├── setup.py                        ← entry_points and data_files to edit
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>├── drive_monitor/                  the Python module: the nodes are files in it
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>│   ├── vehicle_monitor.py          ← to write
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>│   ├── dashboard.py                ← to write
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>│   └── sensor_echo.py              ← Step 7
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>├── launch/drive_monitor.launch.xml ← to write
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>└── config/params.yaml              ← to write
 </span></code></pre></div>
-<p>Two things about this layout cause most first-week errors: <code>lab0_monitor/lab0_monitor/</code>
-is the <strong>module</strong>, and a file there is <strong>not</strong> runnable with <code>ros2 run</code> until it is
-declared under <code>entry_points</code> in <code>setup.py</code>. Install the launch and config directories
-too: add <code>import os</code> and <code>from glob import glob</code> at the head of <code>setup.py</code>, and to
-<code>data_files</code>:</p>
+<p>A file in the module <code>drive_monitor/drive_monitor/</code> is <strong>not</strong> runnable with <code>ros2 run</code>
+until it is declared under <code>entry_points</code> in <code>setup.py</code>. To install the launch and
+config directories, add <code>import os</code> and <code>from glob import glob</code> at the head of
+<code>setup.py</code>, and to <code>data_files</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'share'</span><span class="p">,</span> <span class="n">package_name</span><span class="p">,</span> <span class="s1">'launch'</span><span class="p">),</span> <span class="n">glob</span><span class="p">(</span><span class="s1">'launch/*.xml'</span><span class="p">)),</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'share'</span><span class="p">,</span> <span class="n">package_name</span><span class="p">,</span> <span class="s1">'config'</span><span class="p">),</span> <span class="n">glob</span><span class="p">(</span><span class="s1">'config/*.yaml'</span><span class="p">)),</span>
 </span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>~/lab0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>~/drive_monitor_ws
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>ros2<span class="w"> </span>pkg<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>lab0_monitor
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>ros2<span class="w"> </span>pkg<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>drive_monitor
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title"><code>source install/setup.bash</code> is per terminal</p>
-<p>Repeat it in every terminal, and after any build that adds a file. <code>Package
-'lab0_monitor' not found</code> almost always means this. With <code>--symlink-install</code>, edits
-to an existing <code>.py</code> file take effect without a rebuild; a new file still needs one.</p>
+<p>Repeat it in every terminal, and after any build that adds a file. With
+<code>--symlink-install</code>, edits to an existing <code>.py</code> file need no rebuild; a new file does.</p>
 </div>
 <h2 id="step-3-the-vehicle_monitor-node">Step 3: The <code>vehicle_monitor</code> Node<a class="headerlink" href="#step-3-the-vehicle_monitor-node" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab0/ros2-node.webp" data-desc-position="bottom"><img alt="Anatomy of a node" src="../../figures/labs/lab0/ros2-node.webp"></a></p>
@@ -4033,7 +3992,7 @@ never called by the node itself.</em></p>
 </span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'window_seconds'</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">)</span>
 </span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>        <span class="n">rate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'publish_rate_hz'</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">value</span>
 </span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>
-</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pub_distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span><span class="n">Float32</span><span class="p">,</span> <span class="s1">'/lab0/distance'</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pub_distance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span><span class="n">Float32</span><span class="p">,</span> <span class="s1">'/drive_monitor/distance'</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 </span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>        <span class="c1"># ... the other two publishers</span>
 </span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span><span class="n">Odometry</span><span class="p">,</span> <span class="s1">'/localization/kinematic_state'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_odom</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 </span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>        <span class="c1"># ... the VelocityReport subscription</span>
@@ -4053,51 +4012,46 @@ never called by the node itself.</em></p>
 </span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a>    <span class="n">rclpy</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="n">VehicleMonitor</span><span class="p">())</span>
 </span></code></pre></div>
 <ul>
-<li><strong>Distance</strong> is the sum, over consecutive <code>pose.pose.position</code>s, of
-  <span class="arithmatex">\(\sqrt{\Delta x^2 + \Delta y^2}\)</span>: the path, not the straight line from the start.</li>
+<li><strong>Distance</strong> is the sum of <span class="arithmatex">\(\sqrt{\Delta x^2 + \Delta y^2}\)</span> over consecutive
+  <code>pose.pose.position</code>s: the path, not the straight line.</li>
 <li><strong>Speed</strong> is <code>longitudinal_velocity</code> of <code>VelocityReport</code>.</li>
-<li><strong><code>seconds_over</code></strong> is the sum of the gaps between consecutive <code>VelocityReport</code>
-  <strong><code>header.stamp</code>s</strong>: add a gap when the report that ends it is above the threshold;
-  the first report adds nothing.</li>
+<li><strong><code>seconds_over</code></strong> sums the gaps between consecutive <code>VelocityReport</code>
+  <strong><code>header.stamp</code>s</strong>, adding a gap when the report that ends it is above the threshold.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Use <code>header.stamp</code>, never the wall clock</p>
-<p>The stamps describe the drive at any replay rate; <code>time.time()</code> describes the
-replay. A monitor that uses the clock is right at real time and five times too small
-at <code>ros2 bag play -r 5</code>. Counting messages instead of integrating the gaps is the
-other common mistake.</p>
+<p><code>time.time()</code> describes the replay, not the drive, so a clock-based figure is five
+times too small at <code>ros2 bag play -r 5</code>. Counting messages instead of integrating
+the gaps is the other common mistake.</p>
 </div>
-<p>Register it in <code>setup.py</code>. The name on the left is what <code>ros2 run</code> takes:</p>
+<p>Register it in <code>setup.py</code>; the name on the left is what <code>ros2 run</code> takes:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">entry_points</span><span class="o">=</span><span class="p">{</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="s1">'console_scripts'</span><span class="p">:</span> <span class="p">[</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="s1">'vehicle_monitor = lab0_monitor.vehicle_monitor:main'</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="s1">'vehicle_monitor = drive_monitor.vehicle_monitor:main'</span><span class="p">,</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="p">],</span>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">},</span>
 </span></code></pre></div>
-<p>Build, start the monitor, then play the bag <strong>once</strong> in another terminal and watch:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>lab0_monitor<span class="w"> </span>vehicle_monitor<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>speed_threshold:<span class="o">=</span><span class="m">2</span>.4
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>~/lab0/drive_bag<span class="w">            </span><span class="c1"># terminal 2</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/lab0/distance<span class="w">            </span><span class="c1"># terminal 3</span>
+<p>Build, start the monitor, then play the bag <strong>once</strong> in another terminal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>drive_monitor<span class="w"> </span>vehicle_monitor<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>speed_threshold:<span class="o">=</span><span class="m">2</span>.4
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>~/drive_monitor_ws/drive_bag<span class="w">   </span><span class="c1"># terminal 2</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/drive_monitor/distance<span class="w">      </span><span class="c1"># terminal 3</span>
 </span></code></pre></div>
 <p>The distance climbs while the bag plays and stops when it ends. Read each figure after
-exactly one complete pass: the statistics are cumulative, so two plays report twice the
-distance. Then try <code>ros2 bag play drive_bag -r 5</code>: the three figures must not change.</p>
+exactly one pass (two plays report twice the distance). Then try
+<code>ros2 bag play drive_bag -r 5</code>: the three figures must not change.</p>
 <h2 id="step-4-reset-service">Step 4: Reset Service<a class="headerlink" href="#step-4-reset-service" title="Permanent link">#</a></h2>
 <p>Add <code>~/reset</code> (<code>std_srvs/srv/Trigger</code>): zero the statistics, reply <code>success=True</code> and a
 message naming what was cleared.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ros2<span class="w"> </span>service<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>reset
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/vehicle_monitor/reset<span class="w"> </span>std_srvs/srv/Trigger
 </span></code></pre></div>
-<p>The point is a distance that really falls back to zero, so a second pass can be read
-without restarting the node. <strong>Why a service and not a topic?</strong> A topic is a broadcast
-with no answer; a service pairs a request with a reply, which is what you want when the
-caller needs to know the thing was done.</p>
+<p>The distance must fall back to zero, so a second pass can be read without restarting.
+A service rather than a topic, because the caller needs a reply confirming it was done.</p>
 <h2 id="step-5-dashboard-launch-file-and-parameters">Step 5: Dashboard, Launch File and Parameters<a class="headerlink" href="#step-5-dashboard-launch-file-and-parameters" title="Permanent link">#</a></h2>
-<p><code>dashboard.py</code> subscribes to the three <code>/lab0/...</code> topics and redraws a table on a
-timer. It computes nothing; every figure arrived over a topic. It shows the threshold
-in use from a <code>speed_threshold</code> parameter <strong>of its own</strong>: a node reads only the
-parameters it declares. Register it in <code>setup.py</code> beside the monitor:
-<code>'dashboard = lab0_monitor.dashboard:main',</code>. For example, at the end of one pass of a recording:</p>
+<p><code>dashboard.py</code> subscribes to the three <code>/drive_monitor/...</code> topics and redraws a table
+on a timer, computing nothing. It shows the threshold from a <code>speed_threshold</code> parameter <strong>of its
+own</strong>, since a node reads only the parameters it declares. Register it beside the
+monitor: <code>'dashboard = drive_monitor.dashboard:main',</code>. At the end of one pass:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>  AutoSDV monitor           threshold 2.4 m/s
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  --------------------------------------------
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  distance           229.9 m
@@ -4111,53 +4065,49 @@ parameters it declares. Register it in <code>setup.py</code> beside the monitor:
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="nt">window_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">90.0</span>
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="nt">publish_rate_hz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
 </span></code></pre></div>
-<p><code>launch/lab0.launch.xml</code> starts both nodes and loads the file:</p>
+<p><code>launch/drive_monitor.launch.xml</code> starts both nodes and loads the file:</p>
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">&lt;launch&gt;</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">&lt;arg</span><span class="w"> </span><span class="na">name=</span><span class="s">"speed_threshold"</span><span class="w"> </span><span class="na">default=</span><span class="s">"2.4"</span><span class="nt">/&gt;</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">"lab0_monitor"</span><span class="w"> </span><span class="na">exec=</span><span class="s">"vehicle_monitor"</span><span class="w"> </span><span class="na">name=</span><span class="s">"vehicle_monitor"</span><span class="nt">&gt;</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">from=</span><span class="s">"$(find-pkg-share lab0_monitor)/config/params.yaml"</span><span class="nt">/&gt;</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">"drive_monitor"</span><span class="w"> </span><span class="na">exec=</span><span class="s">"vehicle_monitor"</span><span class="w"> </span><span class="na">name=</span><span class="s">"vehicle_monitor"</span><span class="nt">&gt;</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">from=</span><span class="s">"$(find-pkg-share drive_monitor)/config/params.yaml"</span><span class="nt">/&gt;</span>
 </span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"speed_threshold"</span><span class="w"> </span><span class="na">type=</span><span class="s">"float"</span><span class="w"> </span><span class="na">value=</span><span class="s">"$(var speed_threshold)"</span><span class="nt">/&gt;</span>
 </span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span><span class="nt">&lt;/node&gt;</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">"lab0_monitor"</span><span class="w"> </span><span class="na">exec=</span><span class="s">"dashboard"</span><span class="w"> </span><span class="na">name=</span><span class="s">"dashboard"</span><span class="w"> </span><span class="na">output=</span><span class="s">"screen"</span><span class="nt">&gt;</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">pkg=</span><span class="s">"drive_monitor"</span><span class="w"> </span><span class="na">exec=</span><span class="s">"dashboard"</span><span class="w"> </span><span class="na">name=</span><span class="s">"dashboard"</span><span class="w"> </span><span class="na">output=</span><span class="s">"screen"</span><span class="nt">&gt;</span>
 </span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"speed_threshold"</span><span class="w"> </span><span class="na">type=</span><span class="s">"float"</span><span class="w"> </span><span class="na">value=</span><span class="s">"$(var speed_threshold)"</span><span class="nt">/&gt;</span>
 </span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">  </span><span class="nt">&lt;/node&gt;</span>
 </span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="nt">&lt;/launch&gt;</span>
 </span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>lab0_monitor<span class="w"> </span>lab0.launch.xml
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>ros2<span class="w"> </span>launch<span class="w"> </span>lab0_monitor<span class="w"> </span>lab0.launch.xml<span class="w"> </span>speed_threshold:<span class="o">=</span><span class="m">8</span>.0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>drive_monitor<span class="w"> </span>drive_monitor.launch.xml
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>ros2<span class="w"> </span>launch<span class="w"> </span>drive_monitor<span class="w"> </span>drive_monitor.launch.xml<span class="w"> </span>speed_threshold:<span class="o">=</span><span class="m">8</span>.0
 </span></code></pre></div>
 <p>The dashboard should report 2.4, then 8.0.</p>
 <div class="admonition warning">
-<p class="admonition-title">Four launch-file traps, three of them cryptic</p>
+<p class="admonition-title">Four launch-file traps</p>
 <ul>
-<li>A ROS 2 <em>double</em> is <code>type="float"</code> in XML; <code>type="double"</code> raises
-  <code>ValueError: Got invalid type identifier 'double'</code>.</li>
-<li>An XML comment may not contain two consecutive hyphens: commenting out a
-  <code>--flag</code> makes the whole file unparseable (<code>not well-formed (invalid token)</code>).</li>
-<li><code>&lt;param from="…"/&gt;</code> must come <strong>before</strong> the override: written after it, the file
-  overwrites the command-line value, silently.</li>
-<li>Without <code>output="screen"</code> the dashboard runs correctly and shows nothing: a launch
-  file sends a node's standard output to its log unless told otherwise.</li>
+<li>A ROS 2 <em>double</em> is <code>type="float"</code> in XML.</li>
+<li>An XML comment may not contain two consecutive hyphens, so commenting out a
+  <code>--flag</code> breaks the file (<code>not well-formed (invalid token)</code>).</li>
+<li><code>&lt;param from="…"/&gt;</code> must come <strong>before</strong> the override, or the file silently
+  overwrites the command-line value.</li>
+<li>Without <code>output="screen"</code> the dashboard's output goes to its log, not the terminal.</li>
 </ul>
 </div>
 <h2 id="step-6-recording-and-replay">Step 6: Recording and Replay<a class="headerlink" href="#step-6-recording-and-replay" title="Permanent link">#</a></h2>
-<p>Record what your nodes publish (not the vehicle) while the drive plays through them.
-Three terminals:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>lab0_monitor<span class="w"> </span>lab0.launch.xml<span class="w">                                     </span><span class="c1"># 1</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/lab0/monitor_bag<span class="w"> </span>/lab0/distance<span class="w"> </span>/lab0/max_speed<span class="w"> </span>/lab0/seconds_over<span class="w">   </span><span class="c1"># 2, before 3</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>~/lab0/drive_bag<span class="w"> </span>-r<span class="w"> </span><span class="m">5</span><span class="w">                                          </span><span class="c1"># 3</span>
+<p>Record what your nodes publish while the drive plays through them. Three terminals:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>ros2<span class="w"> </span>launch<span class="w"> </span>drive_monitor<span class="w"> </span>drive_monitor.launch.xml<span class="w">   </span><span class="c1"># 1</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>~/drive_monitor_ws/monitor_bag<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span>/drive_monitor/distance<span class="w"> </span>/drive_monitor/max_speed<span class="w"> </span>/drive_monitor/seconds_over<span class="w">   </span><span class="c1"># 2, before 3</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>~/drive_monitor_ws/drive_bag<span class="w"> </span>-r<span class="w"> </span><span class="m">5</span><span class="w">      </span><span class="c1"># 3</span>
 </span></code></pre></div>
-<p>Stop the recorder after the replay ends; <code>ros2 bag info monitor_bag</code> should show the
-three topics with equal counts. Then stop the launch and replay the new bag into a
-dashboard on its own:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>lab0_monitor<span class="w"> </span>dashboard
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>~/lab0/monitor_bag
+<p>Stop the recorder after the replay; <code>ros2 bag info monitor_bag</code> should show the three
+topics with equal counts. Stop the launch and replay the new bag into a dashboard alone:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>drive_monitor<span class="w"> </span>dashboard
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>~/drive_monitor_ws/monitor_bag
 </span></code></pre></div>
-<p>The figures fill in exactly as before, with no monitor running and no vehicle anywhere.
-To a subscriber a replayed recording and a live publisher are the same thing, which is
-why you can develop against a bag at a desk and validate on the car later.</p>
+<p>The figures fill in as before, with no monitor and no vehicle. To a subscriber a replay
+and a live publisher are the same, which is why you can develop against a bag at a desk.</p>
 <h2 id="step-7-qos-mismatch-diagnosis">Step 7: QoS Mismatch Diagnosis<a class="headerlink" href="#step-7-qos-mismatch-diagnosis" title="Permanent link">#</a></h2>
-<p>Two small programs. A sensor stub that publishes a speed at 20 Hz:</p>
+<p>A sensor stub that publishes a speed at 20 Hz:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># speed_sensor.py: run with: python3 speed_sensor.py</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rclpy</span>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
@@ -4196,27 +4146,24 @@ rebuild:</p>
 </span><span id="__span-18-22"><a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
 </span><span id="__span-18-23"><a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>    <span class="n">rclpy</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="n">SensorEcho</span><span class="p">())</span>
 </span></code></pre></div>
-<p>Run both. The echo reports zero every second, while a third terminal says otherwise:</p>
+<p>Run both. The echo reports zero every second, while a third terminal shows traffic:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/speed_raw<span class="w">          </span><span class="c1"># about 20 Hz: the traffic is real</span>
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>-v<span class="w"> </span>/sensing/speed_raw<span class="w">     </span><span class="c1"># compare the two endpoints' QoS</span>
 </span></code></pre></div>
 <p>Neither file is wrong by itself; the fault is in how the subscription <em>matches</em> the
-publisher. Find it from <code>ros2 topic info -v</code>, fix <code>sensor_echo.py</code> in place, and write
-down: what each command reported, the cause in one or two sentences, the exact change,
-and the two QoS profiles side by side.</p>
+publisher. Find it with <code>ros2 topic info -v</code>, fix <code>sensor_echo.py</code>, and write down what
+each command reported, the cause, the change, and the two QoS profiles side by side.</p>
 <details class="note">
 <summary>The answer: open after you have found it yourself</summary>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/labs/lab0/ros2-qos.webp" data-desc-position="bottom"><img alt="A QoS mismatch" src="../../figures/labs/lab0/ros2-qos.webp"></a></p>
-<p>The stub publishes <code>BEST_EFFORT</code>. The default subscription (<code>depth 10</code>) asks for
-<code>RELIABLE</code>. A reliable reader will not accept a best-effort writer, so DDS never
-joins them: the subscription is created, the callback never fires, <code>ros2 topic hz</code>
-keeps reporting traffic, and nothing logs an error because nothing failed, apart
-from rclpy's one-line warning naming the incompatible policy, <code>RELIABILITY</code>. The fix
-is one argument, <code>qos_profile_sensor_data</code> (or a <code>QoSProfile</code> with
-<code>reliability=BEST_EFFORT</code>) in <code>create_subscription</code>. The rule is one-way: a
-best-effort subscriber matches both kinds of publisher, so asking for best effort
-only adds matches. Sensor drivers publish best-effort on purpose, which is why this
-is the first thing to check when a subscriber of yours hears nothing from a sensor.</p>
+<p>The stub publishes <code>BEST_EFFORT</code>; the default subscription (<code>depth 10</code>) asks for
+<code>RELIABLE</code>. A reliable reader does not accept a best-effort writer, so DDS never
+joins them: the callback never fires, <code>ros2 topic hz</code> still shows traffic, and the
+only sign is rclpy's one-line warning naming <code>RELIABILITY</code>. The fix is
+<code>qos_profile_sensor_data</code> (or a <code>QoSProfile</code> with <code>reliability=BEST_EFFORT</code>) in
+<code>create_subscription</code>. A best-effort subscriber matches both kinds of publisher.
+Sensor drivers publish best-effort, so check this first when your subscriber hears
+nothing from a sensor.</p>
 </details>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
@@ -4228,7 +4175,7 @@ is the first thing to check when a subscriber of yours hears nothing from a sens
 </thead>
 <tbody>
 <tr>
-<td><code>Package 'lab0_monitor' not found</code></td>
+<td><code>Package 'drive_monitor' not found</code></td>
 <td>this terminal was not sourced after the build, or the build failed</td>
 </tr>
 <tr>
@@ -4252,7 +4199,7 @@ is the first thing to check when a subscriber of yours hears nothing from a sens
 <td>the statistics windowed instead of cumulative</td>
 </tr>
 <tr>
-<td>a topic named <code>lab0/distance</code> appears under the node's namespace</td>
+<td>a topic named <code>drive_monitor/distance</code> appears under the node's namespace</td>
 <td>the leading slash is missing</td>
 </tr>
 <tr>
@@ -4274,10 +4221,9 @@ is the first thing to check when a subscriber of yours hears nothing from a sens
 </tbody>
 </table>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">#</a></h2>
-<p>A working package that turns vehicle topics into derived quantities, with parameters, a
-service, a launch file and a recording of its own output, and the habit of checking
-<code>ros2 topic info -v</code> before reading code when data does not arrive. The same pieces, at a
-larger scale, are what every later chapter drives.</p></div>
+<p>A package that turns vehicle topics into derived quantities, with parameters, a service,
+a launch file and a recording of its own output, and the habit of checking
+<code>ros2 topic info -v</code> first when data does not arrive.</p></div>
 
 
 

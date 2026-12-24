@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3602,34 +3600,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3896,9 +3866,9 @@
 
 
 <div><h1 id="設定的解析順序">設定的解析順序<a class="headerlink" href="#%E8%A8%AD%E5%AE%9A%E7%9A%84%E8%A7%A3%E6%9E%90%E9%A0%86%E5%BA%8F" title="Permanent link">#</a></h1>
-<p>節點所使用的參數，會從命令列或某個檔案出發，經過數個啟動檔，最後才由節點讀取。本頁說明 AutoSDV 中的這條路徑、可以更改設定的各個地方、以哪一個為準，以及如何證明節點載入了哪個值。啟動檔的配置方式見<a href="../../../concepts/launch-files/">啟動檔與設定</a>。</p>
+<p>參數如何從命令列或檔案抵達節點、可以在哪裡更改、以哪個值為準，以及如何證明節點載入了什麼。啟動檔的配置方式見<a href="../../../concepts/launch-files/">啟動檔與設定</a>。</p>
 <h2 id="啟動樹">啟動樹<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E6%A8%B9" title="Permanent link">#</a></h2>
-<p><code>just launch</code> 會啟動 <code>src/launcher/autosdv_launch/launch/autosdv.launch.yaml</code>。它的 include 樹如下：</p>
+<p><code>just launch</code> 會啟動 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/launch/autosdv.launch.yaml"><code>src/launcher/autosdv_launch/launch/autosdv.launch.yaml</code></a>：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>autosdv.launch.yaml
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├─ individual_params/config/$(vehicle_id)/autosdv.preset.yaml     the car's defaults
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├─ config/localization/preset/$(localization_preset)_preset.yaml  default "default"
@@ -3917,9 +3887,9 @@
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>├─ autosdv_speed_limit node                                       overall speed cap (use_speed_limit)
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>└─ autosdv_system_monitor                                         web monitor (launch_system_monitor)
 </span></code></pre></div>
-<p>除非指名了套件，否則路徑都相對於 <code>src/launcher/autosdv_launch/</code>。<code>components/</code> 中的檔案決定每個 Autoware 模組讀取哪個參數檔。</p>
+<p>除非指名了套件，否則路徑都相對於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch/</code></a>。<code>components/</code> 中的檔案決定每個 Autoware 模組讀取哪個參數檔。</p>
 <h2 id="autoware_launch-的-fork"><code>autoware_launch</code> 的 fork<a class="headerlink" href="#autoware_launch-%E7%9A%84-fork" title="Permanent link">#</a></h2>
-<p><code>autosdv_launch</code> 是 Autoware 1.5.0 的 <code>autoware_launch</code> 的 fork。它的 <code>config/</code> 與 <code>launch/</code> 在相同的子路徑上保有每一個上游檔案，所以堆疊從不讀取 <code>/opt/autoware/1.5.0/share/autoware_launch</code>；當 Autoware 文件的某一頁提到 <code>autoware_launch/config/</code> 之下的檔案時，要編輯的就是 <code>src/launcher/autosdv_launch/config/</code> 之下的同名檔案。</p>
+<p><code>autosdv_launch</code> 是 Autoware 1.5.0 的 <code>autoware_launch</code> 的 fork，在相同的子路徑上保有每一個上游檔案；堆疊從不讀取 <code>/opt/autoware/1.5.0/share/autoware_launch</code>。Autoware 文件提到的 <code>autoware_launch/config/</code> 之下的檔案，要在 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config"><code>src/launcher/autosdv_launch/config/</code></a> 之下編輯。</p>
 <table>
 <thead>
 <tr>
@@ -3942,7 +3912,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>scripts/launch/diff-autoware-launch.sh --check-headers</code> 會列出各種檔案。當缺少某個上游檔案，或某個修改過的檔案沒有這樣的第一行時，它會失敗。</p>
+<p><code>scripts/launch/diff-autoware-launch.sh --check-headers</code> 會列出各種檔案，並在缺少某個上游檔案、或某個修改過的檔案缺少那一行時失敗。</p>
 <div class="admonition note">
 <p class="admonition-title">兩組相似的名稱</p>
 <p><code>launch/logging_simulator.launch.yaml</code> 是 AutoSDV 的重播啟動檔；<code>launch/logging_simulator.launch.xml</code> 則是 Autoware 那一份的複本。車上的啟動檔是 <code>autosdv.launch.yaml</code>；<code>autoware.launch.xml</code> 是它所引入的檔案。</p>
@@ -3980,9 +3950,9 @@
 </tr>
 </tbody>
 </table>
-<p>另有兩個地方，各自只存放一種數值：</p>
+<p>另有兩個地方，各自存放一種數值：</p>
 <ul>
-<li><strong>各車數值：</strong><code>vehicle_id:=car_b</code> 選定 <code>src/param/autoware_individual_params/individual_params/config/car_b/</code>：校正、致動器的 PWM 點、速度控制器與預設組態。只有在有量測依據、且是該車特有的理由時才更改它。</li>
+<li><strong>各車數值：</strong><code>vehicle_id:=my_car</code> 選定 <a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config"><code>src/param/autoware_individual_params/individual_params/config/my_car/</code></a>：校正、致動器的 PWM 點、速度控制器與預設組態（參閱<a href="../../../running/on-the-vehicle/#%E8%BB%8A%E8%BC%9B%E5%AF%A6%E4%BE%8B">車輛實例</a>）。只有在有量測依據時才更改它。</li>
 <li><strong>車輛幾何：</strong><code>autosdv_vehicle_description/config/</code> 中的 <code>vehicle_info.param.yaml</code>，由規劃、控制與致動器讀取。</li>
 </ul>
 <h3 id="優先順序">優先順序<a class="headerlink" href="#%E5%84%AA%E5%85%88%E9%A0%86%E5%BA%8F" title="Permanent link">#</a></h3>
@@ -3993,9 +3963,9 @@
 <li>定位或感知的預設組態；</li>
 <li><code>autosdv.launch.yaml</code> 中的預設值。</li>
 </ol>
-<p>所以 <code>localization_preset:=indoor</code> 會選定室內的 NDT 檔案，而同一個命令列上的 <code>ndt_param_file:=</code> 仍會取代其中一個。</p>
+<p>所以命令列上的 <code>ndt_param_file:=</code> 會取代 <code>localization_preset:=indoor</code> 所選檔案中的一個。</p>
 <h2 id="rc-規劃檔">RC 規劃檔<a class="headerlink" href="#rc-%E8%A6%8F%E5%8A%83%E6%AA%94" title="Permanent link">#</a></h2>
-<p>Autoware 的規劃數值是依全尺寸車輛設定的。1/10 比例的車需要更改的七個檔案位於 <code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code>，子路徑與它們在 <code>autosdv_launch/config/planning/</code> 中的相同：</p>
+<p>有七個規劃檔依 1/10 比例的車重新設定，位於 <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code></a>，子路徑與 <code>autosdv_launch/config/planning/</code> 中的相同：</p>
 <table>
 <thead>
 <tr>
@@ -4034,8 +4004,8 @@
 </tr>
 </tbody>
 </table>
-<p>每一行修改都標有 <code>AutoSDV rc:</code>，而該資料夾的 <code>README.md</code> 說明每一項的理由。</p>
-<p>**由車輛模型選定它們。**對這七個檔案中的每一個，如果套件 <code>&lt;vehicle_model&gt;_description</code> 有該檔案，規劃組件就採用它，否則採用 <code>autosdv_launch/config/</code> 中的那一個：</p>
+<p>每一行修改都標有 <code>AutoSDV rc:</code>；該資料夾的 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/README.md"><code>README.md</code></a> 說明理由。</p>
+<p>**由車輛模型選定它們。**規劃組件從 <code>&lt;vehicle_model&gt;_description</code> 取用每個檔案（若該套件有它），否則從 <code>autosdv_launch/config/</code> 取用：</p>
 <table>
 <thead>
 <tr>
@@ -4061,19 +4031,11 @@
 <p class="admonition-title">不會被讀取的那一份</p>
 <p><code>autosdv_launch/config/planning/</code> 也有這七個檔案，內容是 Autoware 的數值。使用 <code>vehicle_model:=autosdv_vehicle</code> 時，編輯那幾份不會改變任何東西。</p>
 </div>
-<p><strong>控制沒有 RC 檔案。</strong><code>autosdv_launch/config/control/</code> 中的 MPC、緊急煞車、控制驗證器與車道偏離檔案，保有 Autoware 的數值。只有一個控制檔案有修改：<code>trajectory_follower/longitudinal/pid.param.yaml</code>，其中關閉了 <code>enable_keep_stopped_until_steer_convergence</code>，因為車上沒有可供收斂的轉向感測器。</p>
-<p>AutoSDV 的 <code>docs/guides/planning-rc-tuning.md</code> 列出在室內最常讓車停下或變慢的參數，以及每一個所在的檔案。</p>
+<p><strong>控制沒有 RC 檔案</strong>；<code>autosdv_launch/config/control/</code> 保有 Autoware 的數值，唯一的例外是 <code>trajectory_follower/longitudinal/pid.param.yaml</code>，其中關閉了 <code>enable_keep_stopped_until_steer_convergence</code>，因為車上沒有轉向感測器。</p>
+<p><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/planning-rc-tuning.md"><code>docs/guides/planning-rc-tuning.md</code></a> 列出在室內最常讓車停下或變慢的參數，以及它們所在的檔案。</p>
 <h2 id="追蹤範例ndt_param_file">追蹤範例：<code>ndt_param_file</code><a class="headerlink" href="#%E8%BF%BD%E8%B9%A4%E7%AF%84%E4%BE%8Bndt_param_file" title="Permanent link">#</a></h2>
-<p>使用 <code>localization_preset:=indoor pose_source:=ndt</code> 時，NDT 的參數檔經過以下路徑：</p>
-<ol>
-<li><code>config/localization/preset/indoor_preset.yaml</code> 把 <code>ndt_param_file</code> 設為 <code>config/localization/indoor/ndt_scan_matcher_builtin.param.yaml</code>。</li>
-<li><code>autosdv.launch.yaml</code> 把它轉送給 <code>autoware.launch.xml</code>。</li>
-<li><code>autoware.launch.xml</code> 把它轉送給 <code>components/tier4_localization_component.launch.xml</code>。</li>
-<li>該組件把它當作 <code>ndt_scan_matcher/ndt_scan_matcher_param_path</code>，傳給 <code>tier4_localization_launch</code>（AutoSDV 的 fork，位於 <code>src/localization/tier4_localization_launch/</code>）的 <code>localization.launch.xml</code>。</li>
-<li>其中的 <code>launch/pose_twist_estimator/ndt_scan_matcher.launch.xml</code> 把它以 <code>param_file</code> 交給 Autoware 的 <code>autoware_ndt_scan_matcher</code> 啟動檔。</li>
-<li>節點 <code>/localization/pose_estimator/ndt_scan_matcher</code> 載入它。</li>
-</ol>
-<p>室內預設組態還會設定 <code>ndt_voxel_grid_param_file</code> 與 <code>pointcloud_map_filter_param_path</code>，而 <code>autosdv.launch.yaml</code> 並不轉送它們。它們仍然有效：啟動參數對每一個宣告了同名參數的巢狀啟動檔都可見，除非中間的某個 include 明確設定了它。同一條規則有兩個後果：</p>
+<p><code>config/localization/preset/indoor_preset.yaml</code> 設定 <code>ndt_param_file</code>。它經由 <code>autosdv.launch.yaml</code>、<code>autoware.launch.xml</code> 與 <code>components/tier4_localization_component.launch.xml</code>（以 <code>ndt_scan_matcher/ndt_scan_matcher_param_path</code> 的名稱）轉送到 AutoSDV 的 <a href="https://github.com/NEWSLabNTU/tier4_localization_launch/tree/42317426ec2721235897c432ab92d5da8bda0de2"><code>tier4_localization_launch</code></a> fork，其中的 <code>ndt_scan_matcher.launch.xml</code> 再以 <code>param_file</code> 交給 Autoware 的 <code>autoware_ndt_scan_matcher</code> 啟動檔，由節點 <code>/localization/pose_estimator/ndt_scan_matcher</code> 載入。</p>
+<p>預設組態中的 <code>ndt_voxel_grid_param_file</code> 與 <code>pointcloud_map_filter_param_path</code> 不由 <code>autosdv.launch.yaml</code> 轉送，卻仍然有效：啟動參數對每一個宣告了同名參數的巢狀啟動檔都可見，除非中間的某個 include 設定了它。同一條規則有兩個後果：</p>
 <div class="admonition warning">
 <p class="admonition-title">參數默默失效的兩種情況</p>
 <ul>
@@ -4081,23 +4043,22 @@
 <li><strong>由 include 明確設定的參數，無法從命令列覆寫。</strong><code>tier4_planning_component.launch.xml</code> 在引入 <code>planning.launch.xml</code> 時設定了每個規劃模組的參數路徑，所以在命令列上加上 <code>behavior_path_planner_static_obstacle_avoidance_module_param_path:=...</code> 不會改變任何東西。</li>
 </ul>
 </div>
-<p>絕對不要假設參數已經生效。請檢查它。</p>
 <h2 id="已載入參數的檢視">已載入參數的檢視<a class="headerlink" href="#%E5%B7%B2%E8%BC%89%E5%85%A5%E5%8F%83%E6%95%B8%E7%9A%84%E6%AA%A2%E8%A6%96" title="Permanent link">#</a></h2>
-<p>**執行之前：<code>play_launch dump</code>。**它會解析整棵啟動樹而不啟動任何東西，並寫出每個節點與它的參數：</p>
+<p><strong>執行之前：<code>play_launch dump</code></strong> 會解析啟動樹而不啟動任何東西，並寫出每個節點與它的參數：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>play_launch<span class="w"> </span>dump<span class="w"> </span>-o<span class="w"> </span>tmp/dump.yaml<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>map_path:<span class="o">=</span><span class="nv">$PWD</span>/data/COSS-map-planning<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>map_path:<span class="o">=</span><span class="nv">$PWD</span>/data/COSS-map-planning<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>localization_preset:<span class="o">=</span>indoor<span class="w"> </span>pose_source:<span class="o">=</span>ndt<span class="w"> </span>use_ntrip:<span class="o">=</span><span class="nb">false</span><span class="w"> </span>rviz:<span class="o">=</span><span class="nb">false</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">node</span><span class="o">=</span>/localization/pose_estimator/ndt_scan_matcher
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">"\#^    </span><span class="nv">$node</span><span class="s2">:#,\#^    /#p"</span><span class="w"> </span>tmp/dump.yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>required_distance
 </span></code></pre></div>
-<p>請傳入你自己那次啟動的參數，並把 <code>node</code> 設為完整的節點名稱。<code>sed</code> 那一行只印出該節點的條目。不要搜尋整個檔案：它也會重複你輸入的每個啟動參數，包括拼錯而沒有到達任何節點的那些。在修改前後各做一次 dump，再對兩個檔案執行 <code>diff</code>，就能看出到底變了什麼。</p>
-<p><strong>執行期間。</strong><code>play_launch</code> 會為每次執行寫出一份日誌，最新的是 <code>play_log/latest/</code>。對每個節點，<code>play_log/latest/node/&lt;node_name&gt;/</code> 內有 <code>cmdline</code>（確切的指令，以及它的 <code>--params-file</code> 參數）、<code>params_files/</code>、<code>out</code> 與 <code>err</code>。或者直接詢問執行中的節點：</p>
+<p>請傳入你自己的啟動參數與完整的節點名稱。<code>sed</code> 那一行只印出該節點的條目；檔案其餘部分也會重複你輸入的每個參數，包括拼錯的。對修改前後的兩份 dump 執行 <code>diff</code>，就能看出變了什麼。</p>
+<p><strong>執行期間</strong>，<code>play_log/latest/node/&lt;node_name&gt;/</code> 內有每個節點的 <code>cmdline</code>（含它的 <code>--params-file</code> 參數）、<code>params_files/</code>、<code>out</code> 與 <code>err</code>。或者直接詢問執行中的節點：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/localization/pose_estimator/ndt_scan_matcher<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>score_estimation.converged_param_nearest_voxel_transformation_likelihood
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ros2<span class="w"> </span>param<span class="w"> </span>dump<span class="w"> </span>/localization/pose_estimator/ndt_scan_matcher<span class="w"> </span>&gt;<span class="w"> </span>tmp/ndt_params.yaml
 </span></code></pre></div>
-<p>參數在節點啟動時讀取：編輯參數檔之後，請重新啟動堆疊。唯一的例外是整體速限 <code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code>，它會在儲存後一秒內重新讀取。</p>
+<p>參數在節點啟動時讀取，所以編輯後請重新啟動堆疊。例外是整體速限 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_speed_limit/config/speed_limit.yaml"><code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code></a>，會在一秒內重新讀取。</p>
 <h2 id="參數檔編輯">參數檔編輯<a class="headerlink" href="#%E5%8F%83%E6%95%B8%E6%AA%94%E7%B7%A8%E8%BC%AF" title="Permanent link">#</a></h2>
 <h3 id="autosdv_launch-中的檔案"><code>autosdv_launch</code> 中的檔案<a class="headerlink" href="#autosdv_launch-%E4%B8%AD%E7%9A%84%E6%AA%94%E6%A1%88" title="Permanent link">#</a></h3>
 <p>例子：靜態避障模組，它是<a href="../planning-recipes/#%E9%81%BF%E9%9A%9C">避障</a>所需要的。</p>
@@ -4108,7 +4069,7 @@
 </span></code></pre></div>
 </li>
 <li>
-<p>如果該檔案到目前為止都沒有修改過，請以這種格式加上第一行，寫明檔案完整的子路徑，以及你改了什麼：</p>
+<p>如果該檔案到目前為止都沒有修改過，加上第一行，寫明它的子路徑與你的修改：</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># autoware_launch config/planning/&lt;sub-path&gt;/static_obstacle_avoidance.param.yaml (1.5.0), AutoSDV: margins for 1 m lanes</span>
 </span></code></pre></div>
 </li>
@@ -4118,21 +4079,21 @@
 </span></code></pre></div>
 </li>
 <li>
-<p>重新啟動堆疊。有了 <code>--symlink-install</code>，既有的檔案不需要重新建置。</p>
+<p>重新啟動堆疊；既有的檔案不需要重新建置。</p>
 </li>
 </ol>
 <p>這項編輯適用於每一種車輛模型。</p>
 <h3 id="車輛描述中的檔案">車輛描述中的檔案<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E6%8F%8F%E8%BF%B0%E4%B8%AD%E7%9A%84%E6%AA%94%E6%A1%88" title="Permanent link">#</a></h3>
-<p>直接編輯七個<a href="#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a>之一，並在該行標上 <code>AutoSDV rc:</code>。該資料夾屬於子模組 <code>src/vehicle/autosdv_vehicle_launch</code>，所以在記錄它的新釘選之前，先推送子模組：<a href="../#%E5%AD%90%E6%A8%A1%E7%B5%84%E6%8E%A8%E9%80%81%E9%A0%86%E5%BA%8F">子模組推送順序</a>。</p>
+<p>直接編輯七個<a href="#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a>之一，並在該行標上 <code>AutoSDV rc:</code>。該資料夾在子模組 <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a"><code>src/vehicle/autosdv_vehicle_launch</code></a> 中；<a href="../#%E5%AD%90%E6%A8%A1%E7%B5%84%E6%8E%A8%E9%80%81%E9%A0%86%E5%BA%8F">先推送它，再推送釘選</a>。</p>
 <p>若要讓另一個規劃檔成為車輛專屬：</p>
 <ol>
 <li>把它從 <code>autosdv_launch/config/planning/</code> 複製到 <code>autosdv_vehicle_description/config/planning/</code> 之下的相同子路徑，並編輯複本。</li>
-<li>在 <code>tier4_planning_component.launch.xml</code> 中，加入一個對 <code>launch/vehicle_param.launch.py</code> 的 include，帶上新的變數名稱與該檔案的子路徑，並把那個變數用作該模組的 <code>*_param_path</code> 值。組件檔案開頭的七個既有檔案就是範本。</li>
-<li>重新建置一次，因為複本是新檔案：<code>just build</code>。</li>
+<li>在 <code>tier4_planning_component.launch.xml</code> 中，加入一個對 <code>launch/vehicle_param.launch.py</code> 的 include，帶上新的變數名稱與該檔案的子路徑，並把變數用作該模組的 <code>*_param_path</code>，仿照開頭的七個。</li>
+<li>為了新檔案執行一次 <code>just build</code>。</li>
 <li>以 dump 確認節點載入的是複製過來的數值。</li>
 </ol>
 <h3 id="autoware-升級與這個-fork">Autoware 升級與這個 fork<a class="headerlink" href="#autoware-%E5%8D%87%E7%B4%9A%E8%88%87%E9%80%99%E5%80%8B-fork" title="Permanent link">#</a></h3>
-<p>Autoware 升級之後，請對新的安裝執行<a href="#autoware_launch-%E7%9A%84-fork"><code>autoware_launch</code> 的 fork</a>中的腳本。把新的上游檔案複製進來，並把每個修改過的檔案的修改重新套用到新的上游版本；它的第一行說明了修改是什麼。RC 規劃檔必須手動比對。</p></div>
+<p>Autoware 升級之後，請對新的安裝執行<a href="#autoware_launch-%E7%9A%84-fork"><code>autoware_launch</code> 的 fork</a>中的腳本，把新的上游檔案複製進來，並重新套用每個修改過的檔案的修改（由它的第一行說明）。RC 規劃檔請手動比對。</p></div>
 
 
 

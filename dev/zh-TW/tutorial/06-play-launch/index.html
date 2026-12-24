@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1771,6 +1773,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1792,10 +1822,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1813,8 +1843,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1831,14 +1861,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2468,8 +2498,6 @@
       
         
       
-        
-      
     
     
     
@@ -2670,34 +2698,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3259,8 +3259,6 @@
       
         
       
-        
-      
     
     
     
@@ -3583,34 +3581,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3842,75 +3812,58 @@
 
 
 <div><h1 id="6-play_launch">6. play_launch<a class="headerlink" href="#6-play_launch" title="Permanent link">#</a></h1>
-<p>本書中每一條啟動指令都是 <code>play_launch launch</code>。本頁說明它是什麼、為什麼這裡用它，
-以及（出問題時最重要的部分）<strong>它是我們自己的軟體，以及如何繞過它。</strong></p>
+<p>本書中每一條啟動指令都是 <code>play_launch launch</code>。本頁說明它是什麼、為什麼用它，以及因為<strong>它是我們自己的軟體</strong>，出問題時如何繞過它。</p>
 <h2 id="概觀">概觀<a class="headerlink" href="#%E6%A6%82%E8%A7%80" title="Permanent link">#</a></h2>
-<p>一個取代 <code>ros2 launch</code> 的啟動執行器：</p>
+<p>一個取代 <code>ros2 launch</code> 的啟動執行器，位置與參數都相同：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>&lt;package&gt;<span class="w"> </span>&lt;launch_file&gt;<span class="w"> </span><span class="o">[</span>name:<span class="o">=</span>value<span class="w"> </span>...<span class="o">]</span>
 </span></code></pre></div>
-<p>相同的三個位置、相同的參數。設定程式會安裝它，也可以從 PyPI 安裝：</p>
+<p>設定程式會安裝它；否則從 PyPI 安裝：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>play_launch
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>play_launch<span class="w"> </span>setcap<span class="w">      </span><span class="c1"># 選用：每行程 I/O 監控、非 root 的即時排程</span>
 </span></code></pre></div>
 <h2 id="使用理由">使用理由<a class="headerlink" href="#%E4%BD%BF%E7%94%A8%E7%90%86%E7%94%B1" title="Permanent link">#</a></h2>
-<p><strong>它能正確關閉系統。</strong> 這是主要理由。AutoSDV 把多數節點以可組合節點的形式跑在容器
-行程內。殺掉 <code>ros2 launch</code> 只會殺掉啟動器，留下那些容器繼續執行，仍在發佈、仍佔著
-記憶體與 GPU，並且比啟動它們的終端機活得更久。<code>play_launch</code> 會對整個行程群組逐級
-升高 SIGINT → SIGTERM → SIGKILL。</p>
-<p><strong>一個網頁介面</strong>，預設在 <code>http://127.0.0.1:8080</code>，列出每個節點的狀態並串流其紀錄。
-當 34 個節點同時啟動時，這比讀一份合併的主控台輸出快得多。</p>
-<p><strong>監控</strong>：每個行程的 CPU、記憶體、I/O 與 GPU，加上 <code>/diagnostics</code>。</p>
-<p><strong>一套解析／重放流程：</strong></p>
+<ul>
+<li><strong>它能正確關閉系統</strong>，這是主要理由。殺掉 <code>ros2 launch</code> 會留下容器行程繼續執行；<code>play_launch</code> 會對整個行程群組逐級升高 SIGINT → SIGTERM → SIGKILL。</li>
+<li><strong>一個網頁介面</strong>，預設在 <code>http://127.0.0.1:8080</code>，列出每個節點的狀態並串流其紀錄。</li>
+<li><strong>監控</strong>：每個行程的 CPU、記憶體、I/O 與 GPU，加上 <code>/diagnostics</code>。</li>
+<li><strong>一套解析／重放流程：</strong></li>
+</ul>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>play_launch<span class="w"> </span>resolve<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>args…<span class="w">        </span><span class="c1"># 會啟動什麼，但不啟動</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>play_launch<span class="w"> </span>dump<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>args…<span class="w">    </span><span class="c1"># 寫出已解析的系統模型</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>play_launch<span class="w"> </span>up<span class="w"> </span>system_model.yaml<span class="w">              </span><span class="c1"># 由該模型重複啟動</span>
 </span></code></pre></div>
-<p><code>resolve</code> 是你最常用的那一個。它在不啟動任何東西的情況下回答「我的參數有沒有生效」。</p>
+<p><code>resolve</code> 在不啟動任何東西的情況下回答「我的參數有沒有生效」。</p>
 <h2 id="與-ros2-launch-的關係">與 <code>ros2 launch</code> 的關係<a class="headerlink" href="#%E8%88%87-ros2-launch-%E7%9A%84%E9%97%9C%E4%BF%82" title="Permanent link">#</a></h2>
-<p><code>ros2 launch</code> 是 ROS 2 的一部分。生態系中每個啟動檔都是對著它撰寫與測試的。
-<code>play_launch</code> 由本專案維護，所以當某個啟動檔在它底下表現異常時，第一個該問的問題不是
-<em>這個啟動檔哪裡有問題</em>，而是<strong>是不是我們的問題？</strong></p>
-<p>這個工具自己的選項就告訴你它可能在哪裡不同。</p>
+<p>生態系中每個啟動檔都是對著 <code>ros2 launch</code> 撰寫與測試的。<code>play_launch</code> 由本專案維護，所以當某個啟動檔在它底下表現異常時，先問<strong>是不是我們的問題？</strong> 有兩個選項標示出它可能不同的地方。</p>
 <h3 id="解析器">解析器<a class="headerlink" href="#%E8%A7%A3%E6%9E%90%E5%99%A8" title="Permanent link">#</a></h3>
-<p><code>play_launch</code> 為了速度用 Rust 重新實作了啟動檔語言，並附上原本的 Python 實作作為
-備援：</p>
+<p><code>play_launch</code> 用 Rust 重新實作了啟動檔語言，並附上原本的 Python 實作作為備援：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>--parser<span class="w"> </span>python
 </span></code></pre></div>
-<p>這個旗標的文件寫的是「為求最大相容性」，那就是一個明白的承認：快速路徑是一個重新
-實作，在不尋常的檔案上可能與基準實作不一致。如果某個啟動檔解析失敗，或解析出你沒
-預期的結果，請在做其他事之前先試這個。</p>
+<p>重新實作的版本在不尋常的檔案上可能與基準實作不一致。如果某個啟動檔解析失敗，或解析出預期外的結果，先試這個。</p>
 <h3 id="容器模式">容器模式<a class="headerlink" href="#%E5%AE%B9%E5%99%A8%E6%A8%A1%E5%BC%8F" title="Permanent link">#</a></h3>
-<p><code>play_launch</code> 預設會覆寫可組合節點的容器化方式，以取得行程隔離：</p>
+<p><code>play_launch</code> 預設會覆寫可組合節點的容器化方式，以隔離行程：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>--container-mode<span class="w"> </span>isolated<span class="w">     </span><span class="c1"># 預設：每個節點 fork+exec</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>--container-mode<span class="w"> </span>observable<span class="w">   </span><span class="c1"># 共用行程，ComponentEvents</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>--container-mode<span class="w"> </span>stock<span class="w">        </span><span class="c1"># 完全不覆寫</span>
 </span></code></pre></div>
-<p><code>stock</code> 會使用啟動檔原本要求的容器，不做任何改變。如果可組合節點行為怪異（某個節點
-載入不了，或在 <code>ros2 launch</code> 下可以而在這裡不行），就該試這個設定。</p>
+<p><code>stock</code> 會使用啟動檔要求的容器。當某個可組合節點載入不了，或在 <code>ros2 launch</code> 下可以而在這裡不行時，就試它。</p>
 <h2 id="退回階梯">退回階梯<a class="headerlink" href="#%E9%80%80%E5%9B%9E%E9%9A%8E%E6%A2%AF" title="Permanent link">#</a></h2>
-<p>依序。每一步都放棄 <code>play_launch</code> 的一項行為：</p>
+<p>依序；每一步都放棄 <code>play_launch</code> 的一項行為：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>…<span class="w">                        </span><span class="c1"># 1. 預設</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>--parser<span class="w"> </span>python<span class="w">          </span><span class="c1"># 2. 若解析有誤</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>--container-mode<span class="w"> </span>stock<span class="w">    </span><span class="c1"># 3. 若可組合節點異常</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ros2<span class="w"> </span>launch<span class="w"> </span>&lt;pkg&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span>…<span class="w">                                </span><span class="c1"># 4. 基準；永遠可用</span>
 </span></code></pre></div>
-<p>如果你走到第 4 步，請記得你也放棄了關閉處理，所以要殺行程群組：</p>
+<p>走到第 4 步時你也放棄了關閉處理，所以要殺行程群組：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">kill</span><span class="w"> </span>--<span class="w"> </span>-<span class="k">$(</span>ps<span class="w"> </span>-o<span class="w"> </span><span class="nv">pgid</span><span class="o">=</span><span class="w"> </span>-p<span class="w"> </span>&lt;pid&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">' '</span><span class="k">)</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">    </span><span class="c1"># 確認為空</span>
 </span></code></pre></div>
 <h2 id="故障歸屬">故障歸屬<a class="headerlink" href="#%E6%95%85%E9%9A%9C%E6%AD%B8%E5%B1%AC" title="Permanent link">#</a></h2>
-<p>一條簡單的規則：</p>
 <blockquote>
-<p><strong>如果它在 <code>ros2 launch</code> 下可以、在 <code>play_launch</code> 下不行，那就是 <code>play_launch</code>
-的 bug。</strong></p>
+<p><strong>如果它在 <code>ros2 launch</code> 下可以、在 <code>play_launch</code> 下不行，那就是 <code>play_launch</code> 的 bug。</strong></p>
 </blockquote>
-<p>請回報到 <a href="https://github.com/NEWSLabNTU/play_launch">play_launch</a>，而不是開成
-AutoSDV 的 issue。附上啟動檔、參數，以及階梯上哪一階讓它能動；最後那個細節通常就
-指出了該負責的組件。</p>
-<p>反過來說，如果兩邊都失敗，那問題出在啟動檔或設定，而 <code>play_launch</code> 是無辜的。</p>
-<p>這個測試只花一個指令，卻能省下大量方向錯誤的除錯，這也是本頁存在的唯一理由。</p>
+<p>請回報到 <a href="https://github.com/NEWSLabNTU/play_launch">play_launch</a>，而不是開成 AutoSDV 的 issue，並附上啟動檔、參數，以及階梯上讓它能動的那一階。如果兩邊都失敗，問題出在啟動檔或設定。</p>
 <h2 id="網頁介面連接埠">網頁介面連接埠<a class="headerlink" href="#%E7%B6%B2%E9%A0%81%E4%BB%8B%E9%9D%A2%E9%80%A3%E6%8E%A5%E5%9F%A0" title="Permanent link">#</a></h2>
-<p>值得知道，因為它看起來像失敗：</p>
 <table>
 <thead>
 <tr>
@@ -3929,30 +3882,17 @@ AutoSDV 的 issue。附上啟動檔、參數，以及階梯上哪一階讓它能
 </tr>
 </tbody>
 </table>
-<p>那些 <code>just</code> recipe 會傳 <code>--web-addr 0.0.0.0:8081</code>。開錯連接埠會什麼都看不到，看起來
-就跟系統啟動失敗一模一樣。</p>
-<p><code>0.0.0.0</code> 也表示網路上的其他機器連得到這個介面，在車上很方便，而在共用機器上則值得
-知道。</p>
+<p>那些 <code>just</code> recipe 會傳 <code>--web-addr 0.0.0.0:8081</code>。開錯連接埠什麼都看不到，看起來就像系統啟動失敗。<code>0.0.0.0</code> 也讓網路上的其他機器連得到這個介面。</p>
 <h2 id="升級">升級<a class="headerlink" href="#%E5%8D%87%E7%B4%9A" title="Permanent link">#</a></h2>
-<p><code>play_launch</code> 有過破壞性變更（例如 0.9.0 把 <code>replay</code> 改成 <code>up</code>），而它的
-changelog 指出其中有些是改變行為而不是報錯。設定程式會安裝一個已知能與本儲存庫搭配
-的版本。如果你自行升級它，而啟動開始表現怪異，那是一個可能的原因。</p>
+<p><code>play_launch</code> 有過破壞性變更（例如 0.9.0 把 <code>replay</code> 改成 <code>up</code>），其中有些是改變行為而不是報錯。設定程式會安裝一個已知能與本儲存庫搭配的版本；如果你自行升級後啟動表現怪異，先懷疑升級。</p>
 <h2 id="下一步">下一步<a class="headerlink" href="#%E4%B8%8B%E4%B8%80%E6%AD%A5" title="Permanent link">#</a></h2>
-<p>你現在可以：</p>
-<ul>
-<li>用一條指令執行整個堆疊，並在不留下孤兒行程的情況下停止它</li>
-<li>駕駛路徑規劃模擬器，並讀懂狀態面板</li>
-<li>重播真實感測器資料，並判斷定位是否真的在運作</li>
-<li>傳入參數，並檢查它們是否生效</li>
-<li>在出問題時往下降一層</li>
-</ul>
-<p>接下來可以前往：</p>
 <ul>
 <li><strong><a href="../../guides/localization-methods/">定位方法</a></strong>：<code>pose_source</code> 還能是什麼</li>
 <li><strong><a href="../../guides/presets/">預設組態</a></strong>：設定感知與定位</li>
 <li><strong><a href="../../running/on-the-vehicle/">在車上執行</a></strong>：完整的參數參考</li>
 <li><strong><a href="../../guides/maps/">地圖</a></strong>：為你自己的場地建一張地圖</li>
-</ul></div>
+</ul>
+<p><strong>接下來：</strong> <a href="../07-ros2-instrumenting-a-drive/">7. ROS 2 節點、主題與啟動檔</a></p></div>
 
 
 

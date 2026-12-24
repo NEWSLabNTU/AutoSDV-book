@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -2793,28 +2793,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#supported-sensors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supported Sensors
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ring-measurement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ring Measurement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#map-and-diagnostics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2835,17 +2813,6 @@
     <span class="md-ellipsis">
       
         Mapless Mode
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#method-selection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method Selection
       
     </span>
   </a>
@@ -3300,8 +3267,6 @@
       
         
       
-        
-      
     
     
     
@@ -3624,34 +3589,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3753,28 +3690,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#supported-sensors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supported Sensors
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ring-measurement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ring Measurement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#map-and-diagnostics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,17 +3710,6 @@
     <span class="md-ellipsis">
       
         Mapless Mode
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#method-selection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method Selection
       
     </span>
   </a>
@@ -3931,9 +3835,7 @@
 
 
 <div><h1 id="localization-methods">Localization Methods<a class="headerlink" href="#localization-methods" title="Permanent link">#</a></h1>
-<p><code>pose_source</code> selects how AutoSDV estimates where it is. Three values, with
-genuinely different requirements: different sensors, different map artefacts,
-different hardware.</p>
+<p><code>pose_source</code> selects how AutoSDV estimates where it is.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>ndt
 </span></code></pre></div>
 <h2 id="method-comparison">Method Comparison<a class="headerlink" href="#method-comparison" title="Permanent link">#</a></h2>
@@ -3967,41 +3869,36 @@ different hardware.</p>
 </tr>
 </tbody>
 </table>
+<p>Use <code>cuda_ndt</code> on the vehicle with a 3-D LiDAR, <code>ndt</code> on a machine without CUDA, and <code>mcl</code>
+with a 2-D LiDAR, or with a spinning 3-D one and only a floor plan. Compare them in the
+<a href="../../tutorial/03-logging-simulation/">logging simulation</a>, where the input is identical
+every run.</p>
 <h2 id="cuda_ndt-default"><code>cuda_ndt</code>: Default<a class="headerlink" href="#cuda_ndt-default" title="Permanent link">#</a></h2>
-<p>CUDA-accelerated NDT scan matching. 1.3-1.6× faster than the CPU matcher and
-57 % less CPU on Jetson platforms, which is what makes it the default on a
-vehicle whose CPU is also running perception and control.</p>
-<p>The package is <code>cuda_ndt_matcher</code>, maintained by AutoSDV rather than upstream
-Autoware, and it presents the same input and output interfaces as the standard
-NDT.</p>
-<p>It is written in Rust. If the Rust toolchain or <code>colcon-cargo-ros2</code> was missing
-at build time, colcon skips the package <strong>silently</strong> and this pose source has
-nothing to launch; see
-<a href="../../getting-started/installation/recommended/#missing-cuda_ndt_matcher-after-a-successful-build">the installation troubleshooting</a>.</p>
-<p>It must also be built in release mode. <code>just build</code> passes <code>--cargo-args
---release</code> for exactly this reason; without it the matcher runs at roughly 80 ms
-per scan instead of 5.</p>
+<p>CUDA-accelerated NDT scan matching, maintained by AutoSDV with the standard NDT's
+interfaces: 1.3-1.6× faster than the CPU matcher and 57 % less CPU on Jetson, which leaves
+the CPU to perception and control.</p>
+<p>It is written in Rust. Without the Rust toolchain or <code>colcon-cargo-ros2</code> at build time,
+colcon skips it <strong>silently</strong>, leaving nothing to launch; see
+<a href="../../getting-started/installation/recommended/#missing-cuda_ndt_matcher-after-a-successful-build">the installation troubleshooting</a>.
+It also needs a release build, which <code>just build</code> gets with <code>--cargo-args --release</code>;
+without it a scan takes roughly 80 ms instead of 5.</p>
 <h2 id="ndt-cpu-fallback"><code>ndt</code>: CPU Fallback<a class="headerlink" href="#ndt-cpu-fallback" title="Permanent link">#</a></h2>
-<p>Autoware's built-in OpenMP NDT. Same algorithm, same map, no GPU. Use it on a
-machine without CUDA, or to isolate whether a problem belongs to the CUDA path.</p>
+<p>Autoware's built-in OpenMP NDT: same algorithm and map, no GPU. Use it without CUDA, or to
+tell whether a problem belongs to the CUDA path.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>pose_source_package</code> and the empty value</p>
-<p><code>pose_source_package</code> defaults to <code>auto</code>, which resolves to
-<code>cuda_ndt_matcher_launch</code> for <code>cuda_ndt</code> and to the built-in Autoware NDT
-otherwise. Set it explicitly only to plug in a third-party estimator. To
-get built-in NDT, pass <code>pose_source:=ndt</code>, not an empty
+<p><code>pose_source_package</code> defaults to <code>auto</code>, derived from <code>pose_source</code>; set it only for a
+third-party estimator. For built-in NDT pass <code>pose_source:=ndt</code>, not an empty
 <code>pose_source_package</code>, which <code>ros2 launch</code> rejects.</p>
 </div>
 <h2 id="mcl-2-d-monte-carlo-localization"><code>mcl</code>: 2-D Monte Carlo Localization<a class="headerlink" href="#mcl-2-d-monte-carlo-localization" title="Permanent link">#</a></h2>
-<p>Localizes a single-plane <code>LaserScan</code> against a 2-D occupancy grid, instead of a
-3-D cloud against a PCD. Measured on the Autoware sample site against NDT ground
-truth over five seeds: <strong>mean 0.789 m, p95 2.075 m, mean |yaw| 0.0159 rad</strong>
-with a 3-ring scan source.</p>
+<p>Localizes a single-plane <code>LaserScan</code> against a 2-D occupancy grid. On the Autoware sample
+site, against NDT as ground truth, it averaged 0.789 m position error and 0.0159 rad
+heading error with a three-ring scan.</p>
 <h3 id="scan-contract">Scan Contract<a class="headerlink" href="#scan-contract" title="Permanent link">#</a></h3>
-<p>MCL consumes <strong>one</strong> <code>sensor_msgs/LaserScan</code>, in any frame TF connects to
-<code>base_link</code>. It holds no scan geometry of its own. The sensor kit owns scan
-production, because which physical plane to use depends on the sensor and how it
-is mounted.</p>
+<p>MCL consumes <strong>one</strong> <code>sensor_msgs/LaserScan</code>, in any frame TF connects to <code>base_link</code>. The
+sensor kit produces the scan, since the right physical plane depends on the sensor and its
+mounting; <code>mcl_scan_normalizer</code> corrects for the laser's offset from <code>base_link</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># the kit publishes the scan (production)</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>map_path:<span class="o">=</span>data/my_site
@@ -4009,101 +3906,39 @@ is mounted.</p>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># MCL synthesises one from a 3-D cloud (test scaffolding only)</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>just<span class="w"> </span>coss<span class="w"> </span>logging-sim<span class="w">   </span><span class="c1"># then, for MCL: pass pose_source:=mcl scan_source:=test_pointcloud</span>
 </span></code></pre></div>
-<p><code>mcl_scan_normalizer</code> resolves the mounting offset itself. This is not a detail:
-the particle filter treats the scan as originating <em>at the particle pose</em>, so a
-laser frame mounted 0.5 m forward of <code>base_link</code> would otherwise bias every
-range by 0.5 m.</p>
 <h3 id="scan-production-from-a-3-d-lidar">Scan Production from a 3-D LiDAR<a class="headerlink" href="#scan-production-from-a-3-d-lidar" title="Permanent link">#</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>publish_scan:<span class="o">=</span><span class="nb">true</span><span class="w">   </span><span class="c1"># plus scan_ring, or ring_min / ring_max</span>
 </span></code></pre></div>
-<p><strong>Use a small ring group, not a single ring.</strong> Measured:</p>
-<table>
-<thead>
-<tr>
-<th>scan source</th>
-<th>mean</th>
-<th>seed spread</th>
-<th>gate</th>
-<th>mean |yaw|</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>slab, 0.30 m band</td>
-<td>0.821 m</td>
-<td>0.072</td>
-<td>5/5</td>
-<td>0.0339 rad</td>
-</tr>
-<tr>
-<td>1 ring</td>
-<td>0.992 m</td>
-<td>0.317</td>
-<td>⅗</td>
-<td>0.0321 rad</td>
-</tr>
-<tr>
-<td><strong>3 rings (70-72)</strong></td>
-<td><strong>0.789 m</strong></td>
-<td><strong>0.037</strong></td>
-<td><strong>5/5</strong></td>
-<td><strong>0.0159 rad</strong></td>
-</tr>
-</tbody>
-</table>
-<p>A single ring is geometrically a perfect plane but too sparse on a 128-ring
-spinner. Three adjacent VLS128 channels span 0.22° (0.23 m at 60 m), which is
-<em>tighter</em> than the slab they beat, so this is not a trade of fidelity for
-density.</p>
-<h3 id="supported-sensors">Supported Sensors<a class="headerlink" href="#supported-sensors" title="Permanent link">#</a></h3>
-<p><strong>Spinning LiDARs only.</strong> Ring extraction assumes constant-elevation rings, so
-it works for <code>vlp32c</code> and not for the kit's solid-state sensors. Robin-W and
-Cube1 have restricted fields of view and a channel index that is not a fixed
-elevation, so no ring of theirs is a horizontal plane, and a narrow field of
-view constrains MCL poorly against a 360° grid anyway. Use those sensors on the
-3-D NDT path, or with a native 2-D LiDAR alongside.</p>
-<h3 id="ring-measurement">Ring Measurement<a class="headerlink" href="#ring-measurement" title="Permanent link">#</a></h3>
-<p>0.11° channel spacing is a property of one particular VLS128, not a constant.
-Do not copy a ring number from this page:</p>
+<p><strong>Use a small group of adjacent rings, not a single ring.</strong> On the sample site three rings
+averaged 0.789 m and passed on all five seeds; a single ring, too sparse, averaged 0.992 m
+and passed on three. That was a 128-ring VLS128, whose three adjacent rings span 0.22°.
+On a 16-ring VLP-16 the rings are 1.33° (Hi-Res) or 2° apart, so a group is far from
+flat; the launch file accepts a VLP-16, but MCL has not been measured on one. Start with
+the single ring nearest horizontal that <code>inspect_rings.py</code> reports.</p>
+<p>Only spinning LiDARs have rings of constant elevation. The Robin-W's and Cube1's channel
+index is not an elevation, and their narrow view constrains MCL poorly; use them with NDT,
+or beside a native 2-D LiDAR.</p>
+<p>The right ring depends on the sensor and its mounting, so measure it rather than copying a
+number:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span>scripts/sensor/inspect_rings.py<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>--topic<span class="w"> </span>&lt;cloud&gt;<span class="w"> </span>--height<span class="w"> </span>&lt;mounting_h&gt;
 </span></code></pre></div>
-<p>It reports per-channel elevation, names the horizontal ring, and warns when a
-ring points too far up to meet the ground, which is how a low vehicle ends up
-configured with a ring aimed at the sky.</p>
+<p>It reports each channel's elevation, names the horizontal ring, and warns when a ring
+points too far up to meet the ground.</p>
 <h3 id="map-and-diagnostics">Map and Diagnostics<a class="headerlink" href="#map-and-diagnostics" title="Permanent link">#</a></h3>
-<p>MCL needs <code>occupancy_grid.yaml</code> plus its <code>.pgm</code>, not a PCD. Build one with
-<code>just map grid-from-pcd</code> or <code>just map grid-from-bag</code> and validate with <code>just map
-check</code>; see <a href="../maps/">Maps</a>.</p>
-<p>The scan normaliser reports a missing scan, a missing TF, an all-non-finite
-scan, and an out-of-plane mount. Every scan-side failure in this project's
-history was previously silent.</p>
+<p>MCL needs <code>occupancy_grid.yaml</code> plus its <code>.pgm</code>, not a PCD; see
+<a href="../maps/#occupancy-grid-generation">Maps</a>. The scan normaliser reports a missing scan, a
+missing TF, an all-non-finite scan and an out-of-plane mount.</p>
 <h2 id="mapless-mode">Mapless Mode<a class="headerlink" href="#mapless-mode" title="Permanent link">#</a></h2>
-<p>Not a <code>pose_source</code> but an escape hatch. For indoor operation where no map exists
-and no localization is possible:</p>
+<p>For indoor operation with no map and no localization:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>use_mapless_mode:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>use_gnss:<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
-<p>Mapless mode implies no point cloud map.</p>
-<h2 id="method-selection">Method Selection<a class="headerlink" href="#method-selection" title="Permanent link">#</a></h2>
-<ul>
-<li><strong>On the vehicle, outdoors, with a 3-D LiDAR</strong>: <code>cuda_ndt</code>.</li>
-<li><strong>On a laptop without CUDA</strong>: <code>ndt</code>.</li>
-<li><strong>With a 2-D LiDAR, or a spinning 3-D one and only a floor plan</strong>: <code>mcl</code>.</li>
-</ul>
-<p>The <a href="../../tutorial/03-logging-simulation/">logging simulation</a> is the right place
-to compare them, because the recorded input is identical every run.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../ndt-tuning/">NDT Tuning</a>: what to change when the pose is wrong, and
-  which of the two parameter files you are actually editing</li>
-<li><a href="../localization-diagnostics/">Localization Diagnostics</a>: the scripts that
-  answer "is it converged, and how well"</li>
-<li><a href="../../reference/hardware/sensor-capability-matrix/">Sensor Capability Matrix</a>:
-  which LiDAR can feed which method</li>
+<li><a href="../ndt-tuning/">NDT Tuning</a>: what to change when the pose is wrong</li>
+<li><a href="../localization-diagnostics/">Localization Diagnostics</a>: is it converged, and how well</li>
 <li><a href="../maps/">Maps</a>: what each method needs, and how to build it</li>
-<li><a href="../cuda-pipeline/">The CUDA point cloud pipeline</a></li>
-<li><a href="../../running/on-the-vehicle/">On the Vehicle</a></li>
 </ul></div>
 
 

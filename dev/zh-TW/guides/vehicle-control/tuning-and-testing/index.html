@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3235,17 +3235,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3306,8 +3295,6 @@
   
     
     
-      
-        
       
         
       
@@ -3641,34 +3628,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3846,17 +3805,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3965,7 +3913,7 @@
 
 
 <div><h1 id="調校與測試">調校與測試<a class="headerlink" href="#%E8%AA%BF%E6%A0%A1%E8%88%87%E6%B8%AC%E8%A9%A6" title="Permanent link">#</a></h1>
-<p>測試車輛介面的工具、該繪製哪些曲線，以及車子沒有回應時該檢查什麼。從第一次 PWM 量測到調校完成的速度控制器，操作程序請依照<a href="../../../tutorial/09-drive-the-vehicle/">車輛致動與速度控制</a>進行。</p>
+<p>測試車輛介面的工具、該繪製哪些曲線，以及車子沒有回應時該檢查什麼。從第一次 PWM 量測到調校完成的速度控制器，操作程序：<a href="../../../tutorial/09-drive-the-vehicle/">車輛致動與速度控制</a>。</p>
 <h2 id="測試工具">測試工具<a class="headerlink" href="#%E6%B8%AC%E8%A9%A6%E5%B7%A5%E5%85%B7" title="Permanent link">#</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">會驅動馬達的工具</p>
@@ -3981,7 +3929,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>just control basic vehicle_id:=car_b</code></td>
+<td><code>just control basic vehicle_id:=my_car</code></td>
 <td>收到命令時</td>
 <td>啟動車輛介面與 ZED 相機的 IMU，不含 Autoware</td>
 </tr>
@@ -4001,12 +3949,12 @@
 <td>以 0.6 m/s 與 15° 輪胎角度重播約一圈，然後停止</td>
 </tr>
 <tr>
-<td><code>scripts/control/keyboard_pwm_control.py</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/control/keyboard_pwm_control.py"><code>scripts/control/keyboard_pwm_control.py</code></a></td>
 <td>直接</td>
 <td>用鍵盤設定原始的馬達與轉向 PWM，不需要 ROS</td>
 </tr>
 <tr>
-<td><code>scripts/testing/speed_control/run_trial.sh</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/speed_control/run_trial.sh"><code>scripts/testing/speed_control/run_trial.sh</code></a></td>
 <td>直接</td>
 <td>執行有防護的速度步階測試並記錄</td>
 </tr>
@@ -4021,7 +3969,7 @@
 <td>由量測到的圓計算轉向比例</td>
 </tr>
 <tr>
-<td><code>just calibration vehicle car_b</code></td>
+<td><code>just calibration vehicle my_car</code></td>
 <td>收到命令時</td>
 <td>啟動不含規劃器的車輛堆疊，供速度步階使用</td>
 </tr>
@@ -4041,17 +3989,17 @@
 <td>由該錄製檔擬合馬達的死區、增益與時間常數</td>
 </tr>
 <tr>
-<td><code>scripts/testing/speed_control/hall_edges.py</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/speed_control/hall_edges.py"><code>scripts/testing/speed_control/hall_edges.py</code></a></td>
 <td>否</td>
 <td>計算霍爾感測器的邊緣數並量測其寬度</td>
 </tr>
 <tr>
-<td><code>scripts/control/gpio_read.py</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/control/gpio_read.py"><code>scripts/control/gpio_read.py</code></a></td>
 <td>否</td>
 <td>即時顯示霍爾感測器腳位的電位與邊緣</td>
 </tr>
 <tr>
-<td><code>scripts/control/gpio_speed.py</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/control/gpio_speed.py"><code>scripts/control/gpio_speed.py</code></a></td>
 <td>否</td>
 <td>不需要 ROS 即可顯示輪速</td>
 </tr>
@@ -4073,9 +4021,9 @@
 </tbody>
 </table>
 <h3 id="單獨執行車輛介面">單獨執行車輛介面<a class="headerlink" href="#%E5%96%AE%E7%8D%A8%E5%9F%B7%E8%A1%8C%E8%BB%8A%E8%BC%9B%E4%BB%8B%E9%9D%A2" title="Permanent link">#</a></h3>
-<p><code>just control basic</code> 載入的參數檔與完整堆疊相同，包括該車的 <code>speed_controller.param.yaml</code>。它沒有 <code>vehicle_cmd_gate</code>，也沒有規劃，所以<a href="../overview/#%E9%80%9F%E5%BA%A6%E9%99%90%E5%88%B6">速度限制</a>不適用。</p>
+<p><code>just control basic</code> 載入完整堆疊的參數檔（包括該車的 <code>speed_controller.param.yaml</code>），但沒有 <code>vehicle_cmd_gate</code> 與規劃，所以<a href="../overview/#%E9%80%9F%E5%BA%A6%E9%99%90%E5%88%B6">速度限制</a>不適用。</p>
 <h3 id="鍵盤視窗">鍵盤視窗<a class="headerlink" href="#%E9%8D%B5%E7%9B%A4%E8%A6%96%E7%AA%97" title="Permanent link">#</a></h3>
-<p><code>just tool controller</code> 需要顯示器。點一下視窗讓它取得焦點。</p>
+<p><code>just tool controller</code> 需要顯示器；點一下視窗讓它取得焦點。</p>
 <table>
 <thead>
 <tr>
@@ -4110,7 +4058,7 @@
 </tr>
 </tbody>
 </table>
-<p>步進量與上限位於 <code>src/vehicle/control_test/config/keyboard_control.yaml</code>。目標速度 <strong>在你放開按鍵後仍會保持</strong>：請按 Space 停止。這個視窗有兩種輸出預設：</p>
+<p>步進量與上限：<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/vehicle/control_test/config/keyboard_control.yaml"><code>src/vehicle/control_test/config/keyboard_control.yaml</code></a>。目標速度 <strong>在你放開按鍵後仍會保持</strong>：請按 Space 停止。兩種輸出預設：</p>
 <table>
 <thead>
 <tr>
@@ -4133,9 +4081,9 @@
 </tbody>
 </table>
 <h3 id="軌跡重播">軌跡重播<a class="headerlink" href="#%E8%BB%8C%E8%B7%A1%E9%87%8D%E6%92%AD" title="Permanent link">#</a></h3>
-<p><code>just control straight</code> 與 <code>just control circle</code> 會發佈 <code>src/vehicle/control_test/trajectories/</code> 中依時間排定的曲線。請先啟動 <code>just control basic</code>。重播沒有距離、超速或失速的防護，唯一的限制就是曲線自己的速度。結束時會印出速度誤差的均方值。</p>
+<p><code>just control straight</code> 與 <code>just control circle</code> 會發佈 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/vehicle/control_test/trajectories"><code>src/vehicle/control_test/trajectories/</code></a> 中依時間排定的曲線，需先啟動 <code>just control basic</code>。沒有距離、超速或失速的防護：曲線的速度是唯一的限制。結束時印出速度誤差的均方值。</p>
 <h3 id="原始-pwm-鍵盤工具">原始 PWM 鍵盤工具<a class="headerlink" href="#%E5%8E%9F%E5%A7%8B-pwm-%E9%8D%B5%E7%9B%A4%E5%B7%A5%E5%85%B7" title="Permanent link">#</a></h3>
-<p><code>keyboard_pwm_control.py --vehicle-id car_b</code> 會從該車的 <code>actuator.param.yaml</code> 讀取空檔、極限與中心。<code>--stop</code>、<code>--motor-max</code> 與 <code>--centre</code> 等選項可在單次執行中覆寫它們，<code>--motor-step</code> 則設定每次按鍵的計數。它不會套用致動器的任何安全停車。</p>
+<p><code>keyboard_pwm_control.py --vehicle-id my_car</code> 會從該車的 <code>actuator.param.yaml</code> 讀取空檔、極限與中心；<code>--stop</code>、<code>--motor-max</code>、<code>--centre</code> 等選項可在單次執行中覆寫它們，<code>--motor-step</code> 設定每次按鍵的計數。致動器的安全停車都不適用。</p>
 <h3 id="速度步階測試">速度步階測試<a class="headerlink" href="#%E9%80%9F%E5%BA%A6%E6%AD%A5%E9%9A%8E%E6%B8%AC%E8%A9%A6" title="Permanent link">#</a></h3>
 <p><code>run_trial.sh &lt;vehicle_id&gt; &lt;name&gt;</code> 只執行 <code>velocity_report</code> 與致動器，發佈一段速度曲線，並在超速、失速、超出距離、失去速度回報或超過執行時間時中止。它會寫入 <code>tmp/speed_control/&lt;vehicle_id&gt;/&lt;name&gt;.csv</code>，並印出每個步階的穩態誤差、標準差、上升時間與峰值。</p>
 <ul>
@@ -4143,7 +4091,7 @@
 <li><code>--</code> 之後的引數會交給 <code>step_test.py</code>，例如 <code>--profile 0:1,0.3:2,0:2</code>。</li>
 <li><code>-p dry_run:=true</code> 不會寫出 PWM。</li>
 </ul>
-<p>各項防護及其預設值在<a href="../../../tutorial/09-drive-the-vehicle/#%E6%AD%A5%E9%9A%8E%E6%B8%AC%E8%A9%A6">步階測試</a>。</p>
+<p>防護與預設值：<a href="../../../tutorial/09-drive-the-vehicle/#%E6%AD%A5%E9%9A%8E%E6%B8%AC%E8%A9%A6">步階測試</a>。</p>
 <h2 id="繪圖主題">繪圖主題<a class="headerlink" href="#%E7%B9%AA%E5%9C%96%E4%B8%BB%E9%A1%8C" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4175,15 +4123,14 @@
 </tr>
 </tbody>
 </table>
-<p>與 <code>pwm_values</code> 並列的 <code>mode</code> 和 <code>esc_state</code> 是文字：請用 <code>ros2 topic echo</code> 讀取。如何由曲線決定參數的調整，參閱<a href="../../../tutorial/09-drive-the-vehicle/#%E9%9F%BF%E6%87%89%E6%9B%B2%E7%B7%9A">響應曲線</a>。</p>
-<p>錄製相同的訊號：</p>
+<p>與 <code>pwm_values</code> 並列的 <code>mode</code> 和 <code>esc_state</code> 是文字，請用 <code>ros2 topic echo</code> 讀取。由曲線決定參數調整：<a href="../../../tutorial/09-drive-the-vehicle/#%E9%9F%BF%E6%87%89%E6%9B%B2%E7%B7%9A">響應曲線</a>。錄製相同的訊號：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>tmp/control_test<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>/control/command/control_cmd<span class="w"> </span>/vehicle/status/velocity_status<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>/autosdv/actuator_node/debug/pwm_values<span class="w"> </span>/autosdv/actuator_node/debug/pid_values<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>/autosdv/actuator_node/debug/mode<span class="w"> </span>/autosdv/actuator_node/debug/esc_state
 </span></code></pre></div>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
-<p>從致動器的模式開始，它說明馬達為什麼得到目前的 PWM：</p>
+<p>從致動器的模式開始，它說明馬達為什麼得到這個 PWM：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--qos-durability<span class="w"> </span>transient_local<span class="w"> </span>/autosdv/actuator_node/debug/mode
 </span></code></pre></div>
 <h3 id="馬達沒有回應">馬達沒有回應<a class="headerlink" href="#%E9%A6%AC%E9%81%94%E6%B2%92%E6%9C%89%E5%9B%9E%E6%87%89" title="Permanent link">#</a></h3>
@@ -4231,11 +4178,11 @@
 </table>
 <h3 id="輪速為零">輪速為零<a class="headerlink" href="#%E8%BC%AA%E9%80%9F%E7%82%BA%E9%9B%B6" title="Permanent link">#</a></h3>
 <ol>
-<li>在地面上推動車子，不要放在支架上，並觀察模組的 LED。如果它一直不亮，請檢查 5 V 供電與磁鐵的間隙。</li>
-<li>如果 LED 會閃爍，執行 <code>hall_edges.py</code>。如果它什麼都沒計到，表示訊號沒有到達腳位 16。</li>
-<li>如果它每公尺計到約 36 個上升緣，請檢查 <code>velocity_report_node</code> 是否在執行，以及 <code>velocity_report.yaml</code> 中的 <code>pin</code> 是否相符。</li>
+<li>在地面上（不是支架上）推動車子並觀察模組的 LED。不亮：檢查 5 V 供電與磁鐵的間隙。</li>
+<li>會閃爍：執行 <code>hall_edges.py</code>。什麼都沒計到表示訊號沒有到達腳位 16。</li>
+<li>每公尺約 36 個上升緣：檢查 <code>velocity_report_node</code> 是否在執行，以及 <code>velocity_report.yaml</code> 中的 <code>pin</code> 是否相符。</li>
 </ol>
-<p>執行 <code>hall_edges.py</code>、<code>gpio_read.py</code> 或 <code>gpio_speed.py</code> 之前，請先停止車輛介面：只有一支程式能佔用該腳位。</p>
+<p>執行 <code>hall_edges.py</code>、<code>gpio_read.py</code> 或 <code>gpio_speed.py</code> 之前請先停止車輛介面：只有一支程式能佔用該腳位。</p>
 <h3 id="速度振盪">速度振盪<a class="headerlink" href="#%E9%80%9F%E5%BA%A6%E6%8C%AF%E7%9B%AA" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4289,13 +4236,7 @@
 <td>來自 ESC 的伺服 6 V 供電，或連桿卡住</td>
 </tr>
 </tbody>
-</table>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../control-details/">控制細節</a>：每個參數與除錯主題</li>
-<li><a href="../hardware/">硬體細節</a>：各車的量測值</li>
-<li><a href="../../../reference/commands/">指令參考</a>：所有 recipe</li>
-</ul></div>
+</table></div>
 
 
 

@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2597,34 +2625,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3195,8 +3195,6 @@
       
         
       
-        
-      
     
     
     
@@ -3519,34 +3517,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3721,15 +3691,37 @@
 
 
 <div><h1 id="imu-sensors">IMU Sensors<a class="headerlink" href="#imu-sensors" title="Permanent link">#</a></h1>
-<p>The cars use the IMU built into the ZED X Mini (<code>imu_source:=zed</code>): accelerometer and
-gyroscope, published at 100 Hz.</p>
+<p>The cars use the ZED X Mini's built-in IMU (<code>imu_source:=zed</code>): accelerometer and
+gyroscope at 100 Hz.</p>
 <h2 id="data-flow">Data Flow<a class="headerlink" href="#data-flow" title="Permanent link">#</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ZED driver            /sensing/camera/zedxm/imu/data
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  -&gt; imu_corrector    /sensing/imu/imu_data
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  -&gt; gyro_odometer    twist for the EKF
-</span></code></pre></div>
-<p><code>imu_corrector</code> subtracts the car's gyro bias. The point cloud deskewing of
-<code>pointcloud_backend:=cuda</code> reads <code>/sensing/imu/imu_data</code> too.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Node</th>
+<th>Publishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ZED driver</td>
+<td><code>/sensing/camera/zedxm/imu/data</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>imu_corrector</code></td>
+<td><code>/sensing/imu/imu_data</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>gyro_odometer</code></td>
+<td>the twist the EKF fuses</td>
+</tr>
+</tbody>
+</table>
+<p><code>imu_corrector</code> subtracts the car's gyro bias. <code>pointcloud_backend:=cuda</code>'s deskewing also
+reads <code>/sensing/imu/imu_data</code>.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3758,15 +3750,14 @@ gyroscope, published at 100 Hz.</p>
 </tbody>
 </table>
 <p>The car's <code>imu_corrector.param.yaml</code> is in
-<code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>. Its header
-comment says whether the bias was measured on that car.</p>
+<code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code>; its header
+says whether the bias was measured on that car.</p>
 <h2 id="frame">Frame<a class="headerlink" href="#frame" title="Permanent link">#</a></h2>
-<p>The messages are in the frame <code>zedxm_imu_link</code>. The ZED driver publishes the transform to
-it (<code>sensors.publish_imu_tf</code>), on <code>/tf</code>, or on <code>/tf_static</code> when the camera runs for its IMU
-alone. It is not in <code>sensor_kit_calibration.yaml</code>. Without that transform <code>imu_corrector</code>
-drops every message.</p>
-<p><code>gyro_bias_estimator</code> also runs, and reports a gyro bias diagnostic.</p>
-<p>When the raw topic runs and <code>/sensing/imu/imu_data</code> does not, see
+<p>Messages are in <code>zedxm_imu_link</code>. The ZED driver publishes its transform
+(<code>sensors.publish_imu_tf</code>) on <code>/tf</code>, or on <code>/tf_static</code> when the camera runs for its IMU
+alone; it is not in <code>sensor_kit_calibration.yaml</code>. Without it <code>imu_corrector</code> drops every
+message. <code>gyro_bias_estimator</code> also runs and reports a gyro bias diagnostic.</p>
+<p>Raw topic running but <code>/sensing/imu/imu_data</code> not: see
 <a href="../troubleshooting/#imu">Sensor Troubleshooting</a>.</p></div>
 
 

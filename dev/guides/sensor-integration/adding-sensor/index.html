@@ -11,8 +11,6 @@
         <link rel="prev" href="../../customizing/extending/">
       
       
-        <link rel="next" href="../integration-walkthrough/">
-      
       
         
           <link rel="alternate" href="./" hreflang="en">
@@ -1132,6 +1130,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1603,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1688,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2297,8 +2325,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2525,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3090,8 +3088,6 @@
       
         
       
-        
-      
     
     
     
@@ -3459,17 +3455,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Requirements
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#integration-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3594,34 +3579,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3654,17 +3611,6 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Requirements
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#integration-checklist" class="md-nav__link">
@@ -3864,16 +3810,10 @@
 
 
 <div><h1 id="adding-a-new-sensor">Adding a New Sensor<a class="headerlink" href="#adding-a-new-sensor" title="Permanent link">#</a></h1>
-<p>A checklist for giving AutoSDV a sensor it does not support yet. The
-<a href="../integration-walkthrough/">Integration Walkthrough</a> follows one sensor, the Robin-W,
-through the same files; read it first.</p>
-<p>In the paths below, <code>&lt;kit&gt;</code> is <code>src/sensor_kit/autosdv_sensor_kit_launch</code> and <code>&lt;car&gt;</code> is
+<p>A checklist for giving AutoSDV a sensor it does not support yet. Each step shows, as an
+example, how the <strong>Seyond Robin-W</strong> LiDAR is wired through the same file.</p>
+<p>In the paths below, <code>&lt;kit&gt;</code> is <a href="https://github.com/NEWSLabNTU/autosdv_sensor_kit_launch/tree/d41deb3796e80378551e2373be1a58ec3ab40764"><code>src/sensor_kit/autosdv_sensor_kit_launch</code></a> and <code>&lt;car&gt;</code> is
 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;</code>.</p>
-<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">#</a></h2>
-<ul>
-<li>the sensor, with its power, interface and data format known</li>
-<li>a ROS 2 driver package, from the vendor or your own</li>
-</ul>
 <h2 id="integration-checklist">Integration Checklist<a class="headerlink" href="#integration-checklist" title="Permanent link">#</a></h2>
 <h3 id="1-driver">1. Driver<a class="headerlink" href="#1-driver" title="Permanent link">#</a></h3>
 <p>Add the driver as a submodule and run it alone before touching AutoSDV:</p>
@@ -3888,14 +3828,44 @@ through the same files; read it first.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/&lt;driver_topic&gt;
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/&lt;driver_topic&gt;<span class="w"> </span>--once
 </span></code></pre></div>
+<p>The Robin-W's driver is <a href="https://github.com/NEWSLabNTU/seyond_ros_driver/tree/80d56c3a0be0635c322b4f94928447969ca706ed"><code>src/sensor_component/external/seyond_ros_driver/</code></a>. It
+publishes <code>sensor_msgs/PointCloud2</code> in the <code>PointXYZIRCAEDT</code> layout, whose per-point time
+offset lets the CUDA pipeline correct for the car's motion during a scan. Its network
+settings are in <a href="../lidar/">LiDAR Sensors</a>.</p>
 <h3 id="2-mounting-position">2. Mounting Position<a class="headerlink" href="#2-mounting-position" title="Permanent link">#</a></h3>
 <p>Measure the sensor's position from <code>sensor_kit_base_link</code>: <code>x</code> forward, <code>y</code> left, <code>z</code> up,
-in metres. If its axes differ from x forward, y left, z up, work out the rotation too;
-see <a href="../integration-walkthrough/#mounting-rotation">Mounting Rotation</a>.</p>
+in metres. If the sensor's own axes differ, work out the rotation too. The Robin-W's do:</p>
+<table>
+<thead>
+<tr>
+<th>axis</th>
+<th>Robin-W</th>
+<th>ROS (REP-103)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>up</td>
+<td>forward</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>right</td>
+<td>left</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>forward</td>
+<td>up</td>
+</tr>
+</tbody>
+</table>
+<p>A roll of 180° and a pitch of -90° turn one into the other; without them the cloud stands
+on end in RViz.</p>
 <h3 id="3-calibration-entry">3. Calibration Entry<a class="headerlink" href="#3-calibration-entry" title="Permanent link">#</a></h3>
-<p>Each car has its own calibration file. Add the sensor to <strong>every</strong> car's file and to
-<code>config/default</code>: the robot description is shared, so a car without the entry fails to
-start.</p>
+<p>Add the sensor to <strong>every</strong> car's calibration file and to <code>config/default</code>: the robot
+description is shared, so a car without the entry fails to start.</p>
 <p><strong>File</strong>: <code>&lt;car&gt;/autosdv_sensor_kit/sensor_kit_calibration.yaml</code></p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">sensor_kit_base_link</span><span class="p">:</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">your_sensor</span><span class="p">:</span>
@@ -3906,8 +3876,11 @@ start.</p>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">pitch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">yaw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </span></code></pre></div>
+<p>The shipped Robin-W entry is <code>roll: 3.14159</code>, <code>pitch: -1.5708</code>, with the position still
+zero because it has not been measured.</p>
 <h3 id="4-robot-description">4. Robot Description<a class="headerlink" href="#4-robot-description" title="Permanent link">#</a></h3>
-<p><strong>File</strong>: <code>&lt;kit&gt;/autosdv_sensor_kit_description/urdf/sensor_kit.xacro</code></p>
+<p><strong>File</strong>: <code>&lt;kit&gt;/autosdv_sensor_kit_description/urdf/sensor_kit.xacro</code>, which creates the
+sensor's frame (<code>robin_w</code> for the Robin-W) from those six numbers:</p>
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"your_sensor_joint"</span><span class="w"> </span><span class="na">type=</span><span class="s">"fixed"</span><span class="nt">&gt;</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&lt;origin</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="na">xyz=</span><span class="s">"${calibration['sensor_kit_base_link']['your_sensor']['x']}</span>
@@ -3929,7 +3902,9 @@ ends up in a launch parameter, and the stack then never starts.</p>
 </div>
 <h3 id="5-launch-entry">5. Launch Entry<a class="headerlink" href="#5-launch-entry" title="Permanent link">#</a></h3>
 <p><strong>File</strong>: <code>&lt;kit&gt;/autosdv_sensor_kit_launch/launch/&lt;type&gt;.launch.xml</code>, where <code>&lt;type&gt;</code> is
-<code>lidar</code>, <code>camera</code>, <code>imu</code> or <code>gnss</code>. For a LiDAR:</p>
+<code>lidar</code>, <code>camera</code>, <code>imu</code> or <code>gnss</code>. It starts the driver of the selected model; for a
+LiDAR that is <code>lidar_model</code>, which comes from the car's <code>sensor_suite</code> (for example
+<code>robin_zed</code>):</p>
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">&lt;group</span><span class="w"> </span><span class="na">if=</span><span class="s">"$(eval &amp;quot;'$(var lidar_model)'=='your_sensor'&amp;quot;)"</span><span class="nt">&gt;</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">file=</span><span class="s">"$(find-pkg-share your_driver)/launch/your_sensor.launch.xml"</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">           </span><span class="na">if=</span><span class="s">"$(var launch_driver)"</span><span class="nt">&gt;</span>
@@ -3938,17 +3913,20 @@ ends up in a launch parameter, and the stack then never starts.</p>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">&lt;/group&gt;</span>
 </span></code></pre></div>
 <p>The driver's <code>frame_id</code> must be the link name from step 4. The file runs inside the
-<code>/sensing/lidar</code> namespace, so a driver that publishes a relative topic <code>points</code> ends up
-on <code>/sensing/lidar/points</code>. Put the driver's own parameters in
-<code>&lt;kit&gt;/autosdv_sensor_kit_launch/config/</code>.</p>
+<code>/sensing/lidar</code> namespace, so a relative topic <code>points</code> ends up on
+<code>/sensing/lidar/points</code>, and the Robin-W's <code>iv_points</code> on <code>/sensing/lidar/iv_points</code>. Put
+the driver's own parameters in <code>&lt;kit&gt;/autosdv_sensor_kit_launch/config/</code>.</p>
 <h3 id="6-point-cloud-preprocessor">6. Point Cloud Preprocessor<a class="headerlink" href="#6-point-cloud-preprocessor" title="Permanent link">#</a></h3>
 <p>LiDARs only. Autoware reads <code>/sensing/lidar/concatenated/pointcloud</code>, which the
-preprocessor makes from the raw topic, so it has to know that topic.</p>
+preprocessor publishes in <code>base_link</code> from the raw topic it looks up by model.</p>
 <p><strong>File</strong>: <code>&lt;kit&gt;/autosdv_sensor_kit_launch/launch/pointcloud_preprocessor.launch.py</code></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">LIDAR_TOPICS</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="o">...</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">"your_sensor"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/points"</span><span class="p">,</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">}</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">"vlp32c"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/velodyne_points"</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">"vlp16"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/velodyne_points"</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="s2">"cube1"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/bf_lidar/points_raw"</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="s2">"robin-w"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/iv_points"</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="s2">"your_sensor"</span><span class="p">:</span> <span class="s2">"/sensing/lidar/points"</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Add the model to <code>DESKEWABLE</code> as well only if its points carry a time offset
 (<code>PointXYZIRCAEDT</code>); <code>pointcloud_backend:=cuda</code> needs that.</p>
@@ -4050,22 +4028,6 @@ a person standing in front must appear in front.</p>
             </div>
           </a>
         
-        
-          
-          <a href="../integration-walkthrough/" class="md-footer__link md-footer__link--next" aria-label="Next: Integration Walkthrough">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Integration Walkthrough
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
-            </div>
-          </a>
         
       </nav>
     

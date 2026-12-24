@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2149,17 +2179,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resource-use" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Resource Use
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2425,8 +2444,6 @@
       
         
       
-        
-      
     
     
     
@@ -2630,34 +2647,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3228,8 +3217,6 @@
       
         
       
-        
-      
     
     
     
@@ -3552,34 +3539,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3651,17 +3610,6 @@
     <span class="md-ellipsis">
       
         Differences from the Car
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#resource-use" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Resource Use
       
     </span>
   </a>
@@ -3787,10 +3735,10 @@
 
 
 <div><h1 id="rc-simulator">RC Simulator<a class="headerlink" href="#rc-simulator" title="Permanent link">#</a></h1>
-<p><code>just sim rc</code> drives a simulated car with the car's own vehicle interface. Autoware
-plans and controls as on the car, the real actuator node turns its commands into PWM
-counts, and a model of the car (ESC, motor, battery, tyres, hall sensor) answers with
-wheel-sensor edges and a pose. No car, no sensors and no GPU are needed.</p>
+<p><code>just sim rc</code> drives a simulated car through the car's own vehicle interface: Autoware
+plans and controls as on the car, the real actuator node produces PWM counts, and a model
+of the car (ESC, motor, battery, tyres, hall sensor) answers with wheel-sensor edges and a
+pose. No car, sensors or GPU are needed.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/rc-sim.webp" data-desc-position="bottom"><img alt="What just sim rc runs" src="../../figures/diagrams/rc-sim.webp"></a></p>
 <h2 id="simulator-comparison">Simulator Comparison<a class="headerlink" href="#simulator-comparison" title="Permanent link">#</a></h2>
 <table>
@@ -3823,18 +3771,17 @@ wheel-sensor edges and a pose. No car, no sensors and no GPU are needed.</p>
 </tr>
 </tbody>
 </table>
-<p>Use the RC simulator for anything between Autoware's command and the wheels: the speed
-controller, the ESC's dead band, braking, stopping on a line, the actuator's safety
-behaviour.</p>
+<p>It covers everything between Autoware's command and the wheels: the speed controller, the
+ESC's dead band, braking, stopping on a line, the actuator's safety behaviour.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>sim<span class="w"> </span>rc
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>rviz:<span class="o">=</span><span class="nb">false</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>map:<span class="o">=</span>data/my_site<span class="w">      </span><span class="c1"># your own map directory</span>
 </span></code></pre></div>
 <p>In RViz, set a <strong>2D Goal Pose</strong> at the end of the track and engage. The initial pose is
-set for you: the track's start, or on a map of your own the origin, facing +x. On a closed
-loop, one goal about 1 m behind the start drives a whole lap. The <code>play_launch</code> web UI is on port 8081; set <code>RC_SIM_WEB_ADDR</code> (for example
-<code>127.0.0.1:8092</code>) when another stack on the computer already uses it.</p>
+set for you: the track's start, or on your own map the origin, facing +x. On a closed
+loop, a goal about 1 m behind the start drives a whole lap. The <code>play_launch</code> web UI is on
+port 8081; set <code>RC_SIM_WEB_ADDR</code> (e.g. <code>127.0.0.1:8092</code>) if another stack uses it.</p>
 <h2 id="launch-arguments">Launch Arguments<a class="headerlink" href="#launch-arguments" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3848,7 +3795,7 @@ loop, one goal about 1 m behind the start drives a whole lap. The <code>play_lau
 <tr>
 <td><code>map:=DIR</code> or <code>track:=DIR</code></td>
 <td>a 131 m straight</td>
-<td>the map directory to drive on; the two names are the same argument</td>
+<td>the map directory (two names, one argument)</td>
 </tr>
 <tr>
 <td><code>speed_controller_params:=</code></td>
@@ -3868,7 +3815,7 @@ loop, one goal about 1 m behind the start drives a whole lap. The <code>play_lau
 <tr>
 <td><code>lockstep:=</code></td>
 <td><code>true</code></td>
-<td>makes the clock wait for the speed loop, so a loaded computer slows the simulation instead of skipping control steps</td>
+<td>the clock waits for the speed loop, so load slows the simulation instead of skipping control steps</td>
 </tr>
 <tr>
 <td><code>rviz:=</code></td>
@@ -3877,22 +3824,20 @@ loop, one goal about 1 m behind the start drives a whole lap. The <code>play_lau
 </tr>
 </tbody>
 </table>
-<p>The simulated car is the <code>sim</code> instance of <code>individual_params</code>
-(<code>vehicle_id:=sim</code>), never a physical car. It cannot be changed from the command line.</p>
+<p>The simulated car is the <code>sim</code> instance of <code>individual_params</code> (<code>vehicle_id:=sim</code>), never
+a physical car, and cannot be changed from the command line.</p>
 <h2 id="differences-from-the-car">Differences from the Car<a class="headerlink" href="#differences-from-the-car" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>Speed limits are raised.</strong> This run plans up to 11.5 m/s and 2.5 m/s² (the car's
-  stack: 4.17 m/s and 1.0 m/s²), to exercise the speed controller over its whole range.</li>
-<li><strong>The motor is much stronger.</strong> The model tops out at about 12 m/s. Its motor values
-  are typical figures, not measurements of an AutoSDV car.</li>
-<li><strong>Tuning does not transfer.</strong> The simulator hands the speed controller the loop period
-  as its time step; the car's default launch uses the time since the last speed report,
-  which makes the same <code>ki_speed</code> act about three times stronger. Tune the car on the
-  car: <a href="../../tutorial/09-drive-the-vehicle/">Tutorial 9</a>.</li>
-<li><strong>The pose is exact.</strong> There is no localization to go wrong.</li>
+<li><strong>Speed limits are raised</strong> to 11.5 m/s and 2.5 m/s² (the car's stack: 4.17 m/s and
+  1.0 m/s²), to exercise the speed controller over its whole range.</li>
+<li><strong>The motor is much stronger</strong>, topping out at about 12 m/s; its values are typical
+  figures, not measurements of an AutoSDV car.</li>
+<li><strong>Tuning does not transfer.</strong> The simulator's controller time step is the loop period;
+  the car's default launch uses the time since the last speed report, which makes the
+  same <code>ki_speed</code> about three times stronger. Tune the car on the car:
+  <a href="../../tutorial/09-drive-the-vehicle/">Tutorial 9</a>.</li>
+<li><strong>The pose is exact</strong>: no localization can go wrong.</li>
 </ul>
-<h2 id="resource-use">Resource Use<a class="headerlink" href="#resource-use" title="Permanent link">#</a></h2>
-<p>Measured without RViz on four CPU cores: about 2.6 GiB of memory and 1.6 cores.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3909,14 +3854,6 @@ loop, one goal about 1 m behind the start drives a whole lap. The <code>play_lau
 <tr>
 <td>Timing is off after the computer was suspended or a node paused</td>
 <td>a pause longer than 2 s ends the clock handshake for the rest of the run; restart the simulator</td>
-</tr>
-<tr>
-<td>A dummy object is ignored</td>
-<td>add <code>enable_object_recognition:=true</code></td>
-</tr>
-<tr>
-<td>The web UI does not open</td>
-<td>port 8081 is taken; set <code>RC_SIM_WEB_ADDR</code></td>
 </tr>
 </tbody>
 </table></div>

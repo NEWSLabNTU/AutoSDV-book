@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1799,6 +1801,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1820,10 +1850,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1841,8 +1871,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1859,14 +1889,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2496,8 +2526,6 @@
       
         
       
-        
-      
     
     
     
@@ -2698,34 +2726,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3287,8 +3287,6 @@
       
         
       
-        
-      
     
     
     
@@ -3611,34 +3609,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3898,13 +3868,10 @@
 
 
 <div><h1 id="2-planning-simulation">2. Planning Simulation<a class="headerlink" href="#2-planning-simulation" title="Permanent link">#</a></h1>
-<p>The planning component, on its own.</p>
-<p>There are no sensors here, no localization and no perception. You tell the
-vehicle where it is and where to go; it works out a route, turns that into a
-trajectory, and follows it. Because the pose is <em>given</em>, nothing about position
-can be wrong, so anything that goes wrong is a planning decision, which is
-exactly what makes this the right place to learn planning.</p>
-<p>It needs no GPU, no rosbag and no sensors.</p>
+<p>The planning component, on its own. There are no sensors, no localization and no
+perception: you tell the vehicle where it is and where to go, and it plans a route,
+turns it into a trajectory, and follows it. Because the pose is <em>given</em>, anything that
+goes wrong is a planning decision. It needs no GPU, no rosbag and no sensors.</p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay="" loop="" muted="" playsinline="" controls="" style="width: 100%; border-radius: 8px;">
     <source src="../../figures/planning_sim_video/planning-sim.webm" type="video/webm">
@@ -3921,43 +3888,29 @@ exactly what makes this the right place to learn planning.</p>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>vehicle_model:<span class="o">=</span>autosdv_vehicle<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span>sensor_model:<span class="o">=</span>autosdv_sensor_kit
 </span></code></pre></div>
-<p>Read that command as four parts, because every launch in this book has the same
-shape:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>play_launch launch   &lt;package&gt;         &lt;launch file&gt;                  &lt;arg&gt;:=&lt;value&gt; ...
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>             ^                          ^                              ^
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>             the verb                   a file inside that package     launch arguments
-</span></code></pre></div>
-<p><code>play_launch launch</code> takes a package name and a launch file in it, then any
-number of <code>name:=value</code> arguments, the same grammar as <code>ros2 launch</code>, which you
-can substitute here if you prefer (<a href="../06-play-launch/">why this book uses
-<code>play_launch</code></a>).</p>
-<p>The three arguments are the whole configuration: which map, which vehicle
-description, which sensor kit description.</p>
-<p>The package is <code>autosdv_launch</code>, AutoSDV's copy of Autoware's <code>autoware_launch</code>.
-What makes this a simulation of the <em>AutoSDV car</em> is <code>vehicle_model:=autosdv_vehicle</code>,
-which supplies the real vehicle's dimensions, wheelbase, steering limits and
-planning settings, so the trajectories you see are ones this vehicle could
-actually follow.</p>
+<p>Every launch in this book has this shape: <code>play_launch launch</code>, a ROS 2 package, a
+launch file in it, then <code>name:=value</code> arguments. The grammar is that of <code>ros2 launch</code>,
+which you can substitute (<a href="../06-play-launch/">why this book uses <code>play_launch</code></a>).</p>
+<p>The three arguments are the whole configuration: the map, the vehicle description and
+the sensor kit description. The package <code>autosdv_launch</code> is AutoSDV's copy of
+Autoware's <code>autoware_launch</code>. <code>vehicle_model:=autosdv_vehicle</code> supplies the real car's
+dimensions, steering limits and planning settings, so the trajectories are ones this
+car could follow.</p>
 <details class="note">
 <summary>The <code>just</code> shortcut</summary>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>coss<span class="w"> </span>planning-sim
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>coss<span class="w"> </span>planning-sim
 </span></code></pre></div>
 <p>The same command with <code>--web-addr 0.0.0.0:8081</code> added. Once you are past
 this tutorial, use it.</p>
 </details>
-<p>On a desktop machine the launcher reports all nodes ready in a second or two
-(34 nodes, 15 containers, 70 composable nodes), and the RViz window is usable
-within about a minute.</p>
+<p>On a desktop machine the launcher reports all nodes ready in a second or two, and RViz
+is usable within about a minute.</p>
 <h2 id="rviz-layout">RViz Layout<a class="headerlink" href="#rviz-layout" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/simulation/planning-01-startup.png" data-desc-position="bottom"><img alt="RViz at startup, with the COSS Park map loaded and no vehicle placed" src="../../figures/simulation/planning-01-startup.png"></a></p>
-<p>Four regions matter.</p>
-<p><strong>The toolbar</strong>, along the top. <code>Interact</code>, <code>Move Camera</code>, <code>Select</code>,
-<code>Focus Camera</code>, <code>Measure</code>, then the ones you will use:
-<strong><code>2D Pose Estimate</code></strong>, <strong><code>2D Goal Pose</code></strong>, <code>2D Rough Goal Pose</code>,
-<code>2D Dummy Pedestrian</code>, <strong><code>2D Dummy Car</code></strong>, <code>2D Dummy Bus</code>, <code>2D Checkpoint Pose</code>.</p>
-<p><strong>The AutowareStatePanel</strong>, on the left. This is the thing to watch, and at
-startup it reads:</p>
-<table>
+<ul>
+<li><strong>The toolbar</strong>, along the top. You will use <strong><code>2D Pose Estimate</code></strong>,
+  <strong><code>2D Goal Pose</code></strong> and <strong><code>2D Dummy Car</code></strong>.</li>
+<li><strong>The AutowareStatePanel</strong>, on the left: the thing to watch. At startup it reads:<table>
 <thead>
 <tr>
 <th>Field</th>
@@ -3991,16 +3944,17 @@ startup it reads:</p>
 </tr>
 </tbody>
 </table>
-<p><strong>The 3-D view</strong>, in the middle, showing the COSS Park lanelet map from above.
-The white lines are lane boundaries. There is no vehicle yet, because
-localization is uninitialized.</p>
-<p><strong>The Displays panel</strong>, on the right, with one group per pipeline component:
-System, Map, Sensing, Localization, Perception, Planning, Control. Those are
-<a href="../../concepts/autoware-conventions/">the same component names the topics use</a>.</p>
+</li>
+</ul>
+<ul>
+<li><strong>The 3-D view</strong>, in the middle: the COSS Park lanelet map, white lines for lane
+  boundaries. There is no vehicle until localization is initialized.</li>
+<li><strong>The Displays panel</strong>, on the right: one group per pipeline component, named as
+  <a href="../../concepts/autoware-conventions/">the topics are</a>.</li>
+</ul>
 <h2 id="step-1-initial-pose">Step 1: Initial Pose<a class="headerlink" href="#step-1-initial-pose" title="Permanent link">#</a></h2>
-<p>Click <strong><code>2D Pose Estimate</code></strong> in the toolbar, then <strong>click and drag</strong> on the map:
-the click sets the position, and the direction you drag sets the heading. Release.</p>
-<p>The panel changes:</p>
+<p>Click <strong><code>2D Pose Estimate</code></strong>, then <strong>click and drag</strong> on the map: the click sets the
+position, the drag direction the heading. Release.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/simulation/planning-02-pose-set.png" data-desc-position="bottom"><img alt="After setting the initial pose: Localization Initialized, gear D" src="../../figures/simulation/planning-02-pose-set.png"></a></p>
 <table>
 <thead>
@@ -4033,44 +3987,35 @@ the click sets the position, and the direction you drag sets the heading. Releas
 </tr>
 </tbody>
 </table>
-<p>The vehicle now exists, is stationary, is in drive, and has nowhere to go.</p>
-<p>Watch that panel rather than the map. Every step in this tutorial shows up there
-first, and when something does not work it is nearly always because a field you
-expected to change did not.</p>
+<p>Watch the panel rather than the map: every step shows up there first, and when
+something fails it is nearly always a field that did not change.</p>
 <div class="admonition note">
 <p class="admonition-title">There is also an <code>Initialize with GNSS</code> button</p>
-<p>Next to the Localization row. It is for a real vehicle outdoors with a fix.
-In simulation there is no GNSS, so place the pose by hand.</p>
+<p>It is for a real vehicle outdoors with a fix. In simulation there is no GNSS, so
+place the pose by hand.</p>
 </div>
 <h2 id="step-2-goal-pose">Step 2: Goal Pose<a class="headerlink" href="#step-2-goal-pose" title="Permanent link">#</a></h2>
-<p>Click <strong><code>2D Goal Pose</code></strong>, then click and drag somewhere else on the road. Again,
-drag sets which way the vehicle should be facing when it arrives.</p>
-<p>Two things appear, and the difference between them is the heart of planning:</p>
+<p>Click <strong><code>2D Goal Pose</code></strong>, then click and drag elsewhere on the road; the drag sets the
+heading on arrival. Two things appear:</p>
 <ul>
-<li><strong>The route</strong>: the sequence of lanes from here to there, computed once from
-  the lanelet map. It does not change unless you change the goal.</li>
-<li><strong>The trajectory</strong>: the actual path with speeds along it, recomputed
-  continuously. This is what the controller follows.</li>
+<li><strong>The route</strong>: the sequence of lanes to the goal, computed once from the lanelet map.</li>
+<li><strong>The trajectory</strong>: the path with speeds along it, recomputed continuously. The
+  controller follows this.</li>
 </ul>
-<p><code>Routing</code> in the panel becomes <strong>Set</strong>.</p>
+<p><code>Routing</code> becomes <strong>Set</strong>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/simulation/planning-03-goal-set.webp" data-desc-position="bottom"><img alt="A goal set: the route drawn along the lanes, Routing Set" src="../../figures/simulation/planning-03-goal-set.webp"></a></p>
 <h3 id="missing-route">Missing Route<a class="headerlink" href="#missing-route" title="Permanent link">#</a></h3>
-<p>A goal that is refused says nothing at all: no message, no marker, and <code>Routing</code>
-simply stays <code>Unset</code>. There are two reasons, and they need different responses.</p>
-<p><strong>The goal was not inside a lanelet.</strong> Being on something that looks like road
-is not enough: the goal has to fall within a lane the map defines, and on this
-map that is a narrower target than it appears. Heading is forgiving (roughly
-±45° of the lane direction is accepted), so it is nearly always position that
-failed. Click closer to the middle of a lane, not on the line that bounds it.</p>
-<p><strong>The stack was not ready yet.</strong> The mission planner needs about a minute after
-launch before it will accept anything, and until then a goal is refused exactly
-as if it were off-road. Wait and click again; the same goal that failed will
-take.</p>
+<p>A refused goal says nothing: <code>Routing</code> simply stays <code>Unset</code>. Two causes:</p>
+<ul>
+<li><strong>The goal was not inside a lanelet.</strong> It must fall within a lane the map defines,
+  a narrower target than it looks. Heading is forgiving (about ±45°), so click closer
+  to the middle of a lane, not on its boundary.</li>
+<li><strong>The stack was not ready.</strong> The mission planner refuses goals for about a minute
+  after launch. Wait and click again.</li>
+</ul>
 <div class="admonition tip">
 <p class="admonition-title">A goal that is known to work</p>
-<p>If you would rather see the rest of the tutorial before hunting for a
-routable spot, use this pair. It was driven end to end while writing this
-page: 28.4 m, up to 3.12 m/s, arriving within 0.1 m.</p>
+<p>This pair gives a 28.4 m drive at up to 3.12 m/s, arriving within 0.1 m.</p>
 <table>
 <thead>
 <tr>
@@ -4095,60 +4040,47 @@ page: 28.4 m, up to 3.12 m/s, arriving within 0.1 m.</p>
 </tr>
 </tbody>
 </table>
-<p>The coordinates are metres in the <code>map</code> frame, whose origin is fixed by
-<code>map_projector_info.yaml</code>; see <a href="../05-map-and-rosbag/">The Map and the
-Rosbag</a>. You are placing these by eye in RViz, so
-getting within a metre or so is enough.</p>
+<p>The coordinates are metres in the <code>map</code> frame (see <a href="../05-map-and-rosbag/">Map and Rosbag
+Data</a>). Placing them by eye within a metre is enough.</p>
 </div>
 <h2 id="step-3-autonomous-driving">Step 3: Autonomous Driving<a class="headerlink" href="#step-3-autonomous-driving" title="Permanent link">#</a></h2>
-<p>Click <strong><code>Auto</code></strong> in the AutowareStatePanel.</p>
-<p>The vehicle follows the trajectory. Watch the speedometer at the top of the view
-and the <code>Motion</code> field, which becomes <code>Moving</code>.</p>
+<p>Click <strong><code>Auto</code></strong> in the AutowareStatePanel. The vehicle follows the trajectory, the
+speedometer rises, and <code>Motion</code> becomes <code>Moving</code>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/simulation/planning-04-driving.webp" data-desc-position="bottom"><img alt="Driving in Auto: Motion Moving, the speedometer reading 13 km/h" src="../../figures/simulation/planning-04-driving.webp"></a></p>
-<p><strong>If the first click does nothing, click it again.</strong> Engaging is refused while
-the operation mode is still changing (which it is for a second or two after the
-route is set), and the refusal is silent. A second click a moment later takes.</p>
-<p>If it still will not move, the answer is in the panel. <code>Routing | Unset</code> means no
-goal took. <code>Localization | Uninitialized</code> means step 1 did not take. Both are
-more common than a real planning failure.</p>
+<p><strong>If the first click does nothing, click again.</strong> Engaging is silently refused for a
+second or two after the route is set, while the operation mode changes. If it still
+will not move, read the panel: <code>Routing | Unset</code> means no goal took,
+<code>Localization | Uninitialized</code> means step 1 did not.</p>
 <h2 id="experiments">Experiments<a class="headerlink" href="#experiments" title="Permanent link">#</a></h2>
-<p>This is the part worth your time. The planner is the only thing running, so
-everything you see is the planner.</p>
 <h3 id="dummy-obstacles">Dummy Obstacles<a class="headerlink" href="#dummy-obstacles" title="Permanent link">#</a></h3>
-<p>Select <strong><code>2D Dummy Car</code></strong> and click on the road ahead of the vehicle.</p>
-<p>Watch what happens: the <strong>route does not change</strong> (the lanes are still the
-lanes), but the <strong>trajectory</strong> does. Depending on how much room there is, the
-vehicle slows, stops, or steers around it. That is the distinction from step 2,
-made visible.</p>
-<p><code>2D Dummy Pedestrian</code> and <code>2D Dummy Bus</code> do the same with different footprints
-and different behaviour rules.</p>
+<p>Select <strong><code>2D Dummy Car</code></strong> and click on the road ahead of the vehicle. The <strong>route does
+not change</strong>, but the <strong>trajectory</strong> does: the vehicle slows, stops or steers around
+it. <code>2D Dummy Pedestrian</code> and <code>2D Dummy Bus</code> work the same way with other footprints
+and rules.</p>
 <h3 id="goal-changes-while-driving">Goal Changes While Driving<a class="headerlink" href="#goal-changes-while-driving" title="Permanent link">#</a></h3>
 <p>Set a new <code>2D Goal Pose</code> mid-drive. The route replans from the current position.</p>
 <h3 id="pipeline-topics">Pipeline Topics<a class="headerlink" href="#pipeline-topics" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">source</span><span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/planning/scenario_planning/trajectory<span class="w"> </span>--once
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--once
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/control/command/control_cmd
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/planning/scenario_planning/trajectory<span class="w"> </span>--once
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--once
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/control/command/control_cmd
 </span></code></pre></div>
-<p>The trajectory is the planner's output; the control command is what the
-controller derived from it. In a real vehicle that command reaches the actuators.</p>
-<p>This is also the moment the naming convention pays off: <code>/planning/…</code> and
-<code>/control/…</code> tell you which component produced what, without knowing anything
-else. See <a href="../../concepts/autoware-conventions/">Autoware Pipeline and Topic Names</a>.</p>
+<p>The trajectory is the planner's output; the control command is what the controller
+derived from it, and on a real car it reaches the actuators. The topic prefix names
+the producing component; see
+<a href="../../concepts/autoware-conventions/">Autoware Pipeline and Topic Names</a>.</p>
 <h2 id="stopping">Stopping<a class="headerlink" href="#stopping" title="Permanent link">#</a></h2>
 <p><code>Ctrl-C</code> in the <code>play_launch</code> terminal, then confirm nothing is left:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">    </span><span class="c1"># should be empty</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w">    </span><span class="c1"># should be empty</span>
 </span></code></pre></div>
 <h2 id="limits-of-the-planning-simulation">Limits of the Planning Simulation<a class="headerlink" href="#limits-of-the-planning-simulation" title="Permanent link">#</a></h2>
-<p>Everything to do with the real world:</p>
 <ul>
 <li><strong>Localization</strong>: you asserted the pose; no sensor had to find it</li>
 <li><strong>Perception</strong>: obstacles appeared because you clicked, perfectly known</li>
 <li><strong>Sensing</strong>: no driver ran, no point cloud existed</li>
 </ul>
-<p>Which is the point of the next page: the same stack, with those three put back,
-and a recording of a real drive to feed them.</p>
+<p>The next page puts those three back, fed by a recording of a real drive.</p>
 <p><strong>Next:</strong> <a href="../03-logging-simulation/">3. Logging Simulation</a></p></div>
 
 

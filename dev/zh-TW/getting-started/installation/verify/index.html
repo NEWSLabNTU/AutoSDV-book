@@ -784,17 +784,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#疑難排解" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        疑難排解
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1220,6 +1209,8 @@
   
     
     
+      
+        
       
         
       
@@ -1726,6 +1717,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1744,10 +1763,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1765,8 +1784,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1783,14 +1802,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2420,8 +2439,6 @@
       
         
       
-        
-      
     
     
     
@@ -2622,34 +2639,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3211,8 +3200,6 @@
       
         
       
-        
-      
     
     
     
@@ -3535,34 +3522,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3645,17 +3604,6 @@
     <span class="md-ellipsis">
       
         示範檢查
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#疑難排解" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        疑難排解
       
     </span>
   </a>
@@ -3762,24 +3710,21 @@
 
 
 <div><h1 id="驗證安裝">驗證安裝<a class="headerlink" href="#%E9%A9%97%E8%AD%89%E5%AE%89%E8%A3%9D" title="Permanent link">#</a></h1>
-<p>四個快速檢查，確認軟體確實在磁碟上，而且 ROS 看得見。這些檢查都不會啟動車輛
-堆疊；那是<a href="../../../tutorial/00-what-you-will-build/">教學</a>的工作，也才是真正的
-證明。</p>
+<p>四個快速檢查，確認軟體確實在磁碟上，而且 ROS 看得見。它們都不會啟動車輛堆疊；
+那由<a href="../../../tutorial/00-what-you-will-build/">教學</a>來做。</p>
 <h2 id="1-設定狀態">1. 設定狀態<a class="headerlink" href="#1-%E8%A8%AD%E5%AE%9A%E7%8B%80%E6%85%8B" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>./setup.sh<span class="w"> </span>--status
 </span></code></pre></div>
-<p>你選取過的步驟都不應該顯示為缺少。刻意跳過的步驟（例如沒有 ZED 相機時的
-<code>zed-sdk</code>），顯示為未安裝才是正確結果。</p>
-<p>這道指令會盡可能直接讀取機器狀態，所以它的答案可能和你記得執行過的內容不同。
-兩者不一致時，通常是它對。</p>
+<p>你選取過的步驟都不應該顯示為缺少；刻意跳過的步驟（沒有 ZED 相機時的 <code>zed-sdk</code>）
+顯示為未安裝才是正確的。它會盡可能讀取機器狀態，所以和你的記憶不一致時，通常是
+它對。</p>
 <h2 id="2-autoware-位置">2. Autoware 位置<a class="headerlink" href="#2-autoware-%E4%BD%8D%E7%BD%AE" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ls<span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w">      </span><span class="c1"># 環境腳本</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ls<span class="w"> </span>data/autoware_data<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w">           </span><span class="c1"># 可寫入的模型樹</span>
 </span></code></pre></div>
-<p>兩者都必須存在。第二個是設定程式建立的一整批符號連結；缺少它，感知模組會在每次
-啟動時重新建置模型。</p>
+<p>兩者都必須存在。缺少第二個（設定程式建立的符號連結樹），感知模組會在每次啟動時
+重新建置模型。</p>
 <h2 id="3-ros-套件可見性">3. ROS 套件可見性<a class="headerlink" href="#3-ros-%E5%A5%97%E4%BB%B6%E5%8F%AF%E8%A6%8B%E6%80%A7" title="Permanent link">#</a></h2>
-<p>先 source 環境，再問 ROS 手上有什麼：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w">  </span><span class="c1"># 包含 ROS 2</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash<span class="w">              </span><span class="c1"># 你剛建置好的工作空間</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -3788,26 +3733,19 @@
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>autoware_launch<span class="w">        </span><span class="c1"># Autoware，來自 Debian 安裝</span>
 </span></code></pre></div>
 <p><code>grep autosdv</code> 應該列出啟動器、感測器套件與車輛套件。如果連 <code>ros2</code> 都找不到，
-就是環境沒有 source，那正是<a href="../../../concepts/environment/">環境設定</a>整頁在講
-的事。</p>
+就是環境沒有 source；見<a href="../../../concepts/environment/">環境設定</a>。</p>
 <h2 id="4-rust-套件建置">4. Rust 套件建置<a class="headerlink" href="#4-rust-%E5%A5%97%E4%BB%B6%E5%BB%BA%E7%BD%AE" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ls<span class="w"> </span>install/cuda_ndt_matcher
 </span></code></pre></div>
-<p>它值得單獨檢查，因為它是會安靜失敗的那一個：少了 Rust 工具鏈或 colcon 外掛，
-colcon 會跳過它，而建置仍然回報成功。見
-<a href="../recommended/#%E5%BB%BA%E7%BD%AE%E6%88%90%E5%8A%9F%E5%BE%8C%E7%BC%BA%E5%B0%91-cuda_ndt_matcher">疑難排解的對應小節</a>。</p>
+<p>這一項會安靜地失敗：少了 Rust 工具鏈或 colcon 外掛，colcon 會跳過它，仍然回報
+成功（<a href="../recommended/#%E5%BB%BA%E7%BD%AE%E6%88%90%E5%8A%9F%E5%BE%8C%E7%BC%BA%E5%B0%91-cuda_ndt_matcher">修正方式</a>）。</p>
 <h2 id="示範檢查">示範檢查<a class="headerlink" href="#%E7%A4%BA%E7%AF%84%E6%AA%A2%E6%9F%A5" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check
 </span></code></pre></div>
 <p>會回報 rosbag、地圖、建置結果、<code>play_launch</code>、CUDA 工具鏈與你的 GPU 是否相容，
-以及是否有可用的顯示器。</p>
-<p>接著就去看<a href="../../../tutorial/00-what-you-will-build/">教學</a>。它會啟動路徑規劃
-模擬（不需要感測器、不需要 GPU、不需要下載），只要車輛能開到目標點，底下每一層
-就都是好的。</p>
-<h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
-<p>安裝頁面的<a href="../recommended/#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3">疑難排解</a>涵蓋了那些成因值得一提的失敗：
-被安靜跳過的 Rust 套件、小到沒有任何節點能啟動的核心 socket 緩衝區、重開機後
-失去 multicast 的 loopback 介面，以及每次啟動都重新編譯的模型。</p></div>
+以及是否有可用的顯示器。失敗時見<a href="../recommended/#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3">疑難排解</a>。</p>
+<p>接著去看<a href="../../../tutorial/00-what-you-will-build/">教學</a>：只要它的路徑規劃模擬
+（不需要感測器、GPU 或下載）能開到目標點，底下每一層就都是好的。</p></div>
 
 
 

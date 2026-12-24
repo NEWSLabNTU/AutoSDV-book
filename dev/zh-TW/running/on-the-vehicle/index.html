@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -1945,22 +1975,16 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="啟動指令">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#play_launch-與-ros2-launch-的比較" class="md-nav__link">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#車輛實例" class="md-nav__link">
     <span class="md-ellipsis">
       
-        play_launch 與 ros2 launch 的比較
+        車輛實例
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2096,17 +2120,6 @@
     <span class="md-ellipsis">
       
         系統停止
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
       
     </span>
   </a>
@@ -2536,8 +2549,6 @@
       
         
       
-        
-      
     
     
     
@@ -2741,34 +2752,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3339,8 +3322,6 @@
       
         
       
-        
-      
     
     
     
@@ -3663,34 +3644,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3733,22 +3686,16 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="啟動指令">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#play_launch-與-ros2-launch-的比較" class="md-nav__link">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#車輛實例" class="md-nav__link">
     <span class="md-ellipsis">
       
-        play_launch 與 ros2 launch 的比較
+        車輛實例
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -3890,17 +3837,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4009,32 +3945,65 @@
 
 
 <div><h1 id="在車上執行">在車上執行<a class="headerlink" href="#%E5%9C%A8%E8%BB%8A%E4%B8%8A%E5%9F%B7%E8%A1%8C" title="Permanent link">#</a></h1>
-<p>在車上啟動 AutoSDV 的指令，以及它接受的每一個參數。若要在引導下第一次啟動車輛，請依照<a href="../../tutorial/08-bring-up-sensors/">感測器啟動</a>與<a href="../../tutorial/09-drive-the-vehicle/">車輛致動與速度控制</a>進行。</p>
+<p>在車上啟動 AutoSDV 的指令及其參數。引導式的第一次啟動請依照<a href="../../tutorial/08-bring-up-sensors/">感測器啟動</a>與<a href="../../tutorial/09-drive-the-vehicle/">車輛致動與速度控制</a>進行。</p>
 <h2 id="啟動指令">啟動指令<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E6%8C%87%E4%BB%A4" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b pose_source:=ndt launch_perception:=false"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car pose_source:=ndt launch_perception:=false"</span>
 </span></code></pre></div>
-<p><code>vehicle_id</code> 是必填的，沒有預設值：它指名是哪一台車，而各車的停止 PWM 不同。多個參數要放進 <strong>單一個加引號的字串</strong> 裡，不加 <code>ARGS=</code> 前綴；這個 recipe 會拒絕那種寫法。</p>
-<p>這個 recipe 會載入環境並執行：</p>
+<p><code>vehicle_id</code> 是必填的且沒有預設值，因為各車的停止 PWM 不同。多個參數要放進 <strong>單一個加引號的字串</strong>；recipe 會拒絕 <code>ARGS=</code> 前綴。它會載入環境並執行：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>--web-addr<span class="w"> </span><span class="m">0</span>.0.0.0:8081<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>
 </span></code></pre></div>
-<p>當 <code>$DISPLAY</code> 未設定時，它會加上 <code>rviz:=false</code>。網頁介面位於連接埠 8081，網路上的其他機器也連得到。</p>
-<h3 id="play_launch-與-ros2-launch-的比較"><code>play_launch</code> 與 <code>ros2 launch</code> 的比較<a class="headerlink" href="#play_launch-%E8%88%87-ros2-launch-%E7%9A%84%E6%AF%94%E8%BC%83" title="Permanent link">#</a></h3>
-<p><code>play_launch</code> 接受與 <code>ros2 launch</code> 相同的套件、檔案與參數，並在按下 Ctrl-C 時停止整個行程群組。它額外提供什麼、有哪些選項，以及如何退回 <code>ros2 launch</code>，都在 <a href="../../tutorial/06-play-launch/">play_launch</a> 中。</p>
+<p>當 <code>$DISPLAY</code> 未設定時，它會加上 <code>rviz:=false</code>。網頁介面位於連接埠 8081，可從網路上連線。<code>play_launch</code> 接受與 <code>ros2 launch</code> 相同的參數；參閱 <a href="../../tutorial/06-play-launch/">play_launch</a>。</p>
+<h2 id="車輛實例">車輛實例<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E5%AF%A6%E4%BE%8B" title="Permanent link">#</a></h2>
+<p><code>vehicle_id</code> 指的是 <code>individual_params</code> 套件（<a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config"><code>src/param/autoware_individual_params</code></a>）中的一個資料夾 <code>individual_params/config/&lt;vehicle_id&gt;/</code>。這個資料夾存放在某一台實體車上量測到的數值：</p>
+<table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autosdv_vehicle/actuator.param.yaml</code></td>
+<td>ESC 空檔（停止）與煞車 PWM、伺服的中心與兩端、轉向比</td>
+</tr>
+<tr>
+<td><code>autosdv_vehicle/speed_controller.param.yaml</code></td>
+<td>該車對速度控制器的調校；調校前是空的</td>
+</tr>
+<tr>
+<td><code>autosdv_sensor_kit/</code></td>
+<td>感測器校正（<code>sensor_kit_calibration.yaml</code>）與 IMU 偏差（<code>imu_corrector.param.yaml</code>）</td>
+</tr>
+<tr>
+<td><code>autosdv.preset.yaml</code></td>
+<td><code>sensor_model</code>、<code>vehicle_model</code>、<code>sensor_suite</code> 與 <code>use_gnss</code> 的預設值</td>
+</tr>
+</tbody>
+</table>
+<p>儲存庫附有我們自己車輛的範例實例，以及 <code>sim</code>，也就是模擬的標稱車（<code>actuator.yaml</code> 的標稱值，絕不是實體車）。要加入你的車，把 <code>sim</code> 複製成新的名稱、編輯其中的檔案，再重新建置這個套件：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>src/param/autoware_individual_params/individual_params/config
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cp<span class="w"> </span>-r<span class="w"> </span>sim<span class="w"> </span>my_car
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># 編輯 my_car/autosdv.preset.yaml、my_car/autosdv_vehicle/actuator.param.yaml 等</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">cd</span><span class="w"> </span>-
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--symlink-install<span class="w"> </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span>--packages-select<span class="w"> </span>individual_params<span class="w">     </span><span class="c1"># 或：just build</span>
+</span></code></pre></div>
+<p>接受 <code>--vehicle-id</code> 的工具讀取同樣的資料夾，所以新的實例不需要另外登記；PWM 與校正工具（<code>keyboard_pwm_control.py</code>、轉向與馬達的擬合）會在 <code>--help</code> 中列出這些資料夾，並拒絕未知的名稱。其他車隊把自己的車放在自己的 <code>individual_params</code> 套件中（同樣的套件名稱、自己的儲存庫），而不是放進我們的。</p>
 <h2 id="參數語法">參數語法<a class="headerlink" href="#%E5%8F%83%E6%95%B8%E8%AA%9E%E6%B3%95" title="Permanent link">#</a></h2>
 <ul>
-<li>參數寫成 <code>name:=value</code>，順序不拘。</li>
-<li>布林值是小寫的 <code>true</code> 與 <code>false</code>。</li>
+<li><code>name:=value</code>，順序不拘；布林值是小寫的 <code>true</code> 與 <code>false</code>。</li>
 <li>空的預設值（<code>""</code>）表示「使用感測器組合的值」。</li>
 <li>拼錯的參數會被默默接受，並採用預設值。</li>
 </ul>
-<p>若要查看一組參數解析後的結果，而不啟動任何節點：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>play_launch<span class="w"> </span>resolve<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>-o<span class="w"> </span>./tmp/resolved.yaml
+<p>在不啟動任何節點的情況下解析一組參數：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>play_launch<span class="w"> </span>resolve<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>-o<span class="w"> </span>./tmp/resolved.yaml
 </span></code></pre></div>
-<p>當多個檔案都定義了同一項設定時，它的值從哪裡來，說明在<a href="../../guides/customizing/settings/">設定的解析順序</a>中。</p>
+<p>多個檔案定義同一項設定時以哪個為準：<a href="../../guides/customizing/settings/">設定的解析順序</a>。</p>
 <h2 id="啟動參數">啟動參數<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8" title="Permanent link">#</a></h2>
-<p>預設值取自 <code>src/launcher/autosdv_launch/launch/autosdv.launch.yaml</code>。</p>
+<p>預設值取自 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/launch/autosdv.launch.yaml"><code>src/launcher/autosdv_launch/launch/autosdv.launch.yaml</code></a>。</p>
 <h3 id="選擇車輛">選擇車輛<a class="headerlink" href="#%E9%81%B8%E6%93%87%E8%BB%8A%E8%BC%9B" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4048,12 +4017,12 @@
 <tr>
 <td><code>vehicle_id</code></td>
 <td><em>（必填）</em></td>
-<td>車輛：<code>car_a</code>、<code>car_b</code> 或 <code>car_c</code>，是 <code>src/param/autoware_individual_params/individual_params/config/</code> 中的一個資料夾，內含該車的校正、致動器數值與預設組態</td>
+<td>該車在 <a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config"><code>individual_params/config/</code></a> 中的資料夾；參閱<a href="#%E8%BB%8A%E8%BC%9B%E5%AF%A6%E4%BE%8B">車輛實例</a></td>
 </tr>
 <tr>
 <td><code>vehicle_model</code></td>
 <td><code>autosdv_vehicle</code></td>
-<td>車輛描述套件的前綴。它也決定規劃的數值：<code>autosdv_vehicle</code> 帶有適合小型車的數值</td>
+<td>車輛描述套件的前綴；也決定規劃的數值（<code>autosdv_vehicle</code> 帶有小型車的數值）</td>
 </tr>
 <tr>
 <td><code>sensor_model</code></td>
@@ -4062,7 +4031,7 @@
 </tr>
 </tbody>
 </table>
-<p>該車的 <code>autosdv.preset.yaml</code> 會設定 <code>sensor_model</code>、<code>vehicle_model</code>、<code>sensor_suite</code> 與 <code>use_gnss</code> 的預設值。命令列會覆寫預設組態。</p>
+<p>該車的 <code>autosdv.preset.yaml</code> 設定 <code>sensor_model</code>、<code>vehicle_model</code>、<code>sensor_suite</code> 與 <code>use_gnss</code> 的預設值；命令列會覆寫它。</p>
 <h3 id="選擇感測器">選擇感測器<a class="headerlink" href="#%E9%81%B8%E6%93%87%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4100,7 +4069,7 @@
 </tr>
 <tr>
 <td><code>use_gnss</code></td>
-<td>該車的預設組態（三台車都是 <code>false</code>）</td>
+<td>該車的預設組態（所附的每個實例都是 <code>false</code>）</td>
 <td><code>true</code>、<code>false</code></td>
 </tr>
 <tr>
@@ -4133,7 +4102,7 @@
 <tr>
 <td><code>pose_source_package</code></td>
 <td><code>auto</code></td>
-<td>由 <code>pose_source</code> 推導而來。只有在接入第三方估測器時才設定它</td>
+<td>由 <code>pose_source</code> 推導；只在接入第三方估測器時設定</td>
 </tr>
 <tr>
 <td><code>ndt_param_file</code></td>
@@ -4157,7 +4126,7 @@
 </tr>
 <tr>
 <td><code>map_path</code></td>
-<td><code>./data/COSS-map-planning</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>./data/COSS-map-planning</code></a></td>
 <td>地圖目錄</td>
 </tr>
 <tr>
@@ -4178,7 +4147,7 @@
 <tr>
 <td><code>adapi_initialize_by_board</code></td>
 <td><code>false</code></td>
-<td>RViz 的 <em>Initialize with GNSS</em> 按鈕會執行標記板姿態初始化器，該初始化器需由你另外啟動</td>
+<td>RViz 的 <em>Initialize with GNSS</em> 按鈕會執行標記板姿態初始化器（需另外啟動）</td>
 </tr>
 </tbody>
 </table>
@@ -4210,7 +4179,7 @@
 <tr>
 <td><code>data_path</code></td>
 <td><code>$AUTOSDV_DATA_PATH</code>，否則為 <code>./data/autoware_data</code></td>
-<td>Autoware 的模型目錄。必須可寫入，否則 TensorRT 無法快取它的引擎</td>
+<td>Autoware 的模型目錄；必須可寫入，TensorRT 才能快取它的引擎</td>
 </tr>
 </tbody>
 </table>
@@ -4232,37 +4201,15 @@
 <tr>
 <td><code>speed_limit_config</code></td>
 <td><code>autosdv_speed_limit</code> 的 <code>config/speed_limit.yaml</code></td>
-<td>含有 <code>max_speed_kmh</code> 的 YAML：出廠設定為 3 km/h，最高 10。存檔後一秒內會重新讀取</td>
+<td>含有 <code>max_speed_kmh</code> 的 YAML：出廠設定為 3 km/h，最高 10；存檔後一秒內會重新讀取</td>
 </tr>
 </tbody>
 </table>
-<p><code>use_speed_limit:=false</code> 之後，只剩下地圖本身的 lanelet 速限。</p>
-<p>沒有任何參數用來選擇規劃與控制的數值。規劃檔案來自 <code>autosdv_vehicle_description/config/planning/</code>，其餘來自 <code>autosdv_launch/config/</code>；參閱<a href="../../concepts/launch-files/">啟動檔與設定</a>。</p>
+<p><code>use_speed_limit:=false</code> 之後只剩地圖的 lanelet 速限。沒有任何參數用來選擇規劃與控制的數值：規劃檔案來自 <code>autosdv_vehicle_description/config/planning/</code>，其餘來自 <code>autosdv_launch/config/</code>；參閱<a href="../../concepts/launch-files/">啟動檔與設定</a>。</p>
 <h3 id="點雲後端">點雲後端<a class="headerlink" href="#%E9%BB%9E%E9%9B%B2%E5%BE%8C%E7%AB%AF" title="Permanent link">#</a></h3>
-<table>
-<thead>
-<tr>
-<th>參數</th>
-<th>預設值</th>
-<th>意義</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>pointcloud_backend</code></td>
-<td><code>cpu</code></td>
-<td><code>cpu</code> 或 <code>cuda</code>：感測前處理</td>
-</tr>
-<tr>
-<td><code>localization_pointcloud_backend</code></td>
-<td><code>cpu</code></td>
-<td><code>cpu</code> 或 <code>cuda</code>：NDT 輸入鏈</td>
-</tr>
-</tbody>
-</table>
-<p>參閱 <a href="../../guides/cuda-pipeline/">CUDA 點雲管線</a>。</p>
+<p><code>pointcloud_backend</code>（感測）與 <code>localization_pointcloud_backend</code>（NDT 輸入鏈）預設皆為 <code>cpu</code>，可設為 <code>cuda</code>；參閱<a href="../../guides/sensor-integration/lidar/#%E5%89%8D%E8%99%95%E7%90%86%E9%8F%88">前處理鏈</a>。</p>
 <h3 id="模組開關">模組開關<a class="headerlink" href="#%E6%A8%A1%E7%B5%84%E9%96%8B%E9%97%9C" title="Permanent link">#</a></h3>
-<p>每一項都預設為 <code>true</code>；<code>false</code> 會關閉該模組。</p>
+<p>每一項都預設為 <code>true</code>。</p>
 <table>
 <thead>
 <tr>
@@ -4355,16 +4302,6 @@
 <td>AutoSDV 的 <code>rviz/autosdv.rviz</code></td>
 <td>要載入的 RViz 版面配置</td>
 </tr>
-<tr>
-<td><code>diagnostic_graph_aggregator_graph_path</code></td>
-<td><code>""</code>（由 <code>pose_source</code> 決定）</td>
-<td>決定能否進入自動駕駛模式的診斷圖</td>
-</tr>
-<tr>
-<td><code>component_state_monitor_topic_path</code></td>
-<td><code>""</code>（由 <code>pose_source</code> 決定）</td>
-<td>組件狀態監控器的主題清單</td>
-</tr>
 </tbody>
 </table>
 <h2 id="啟動範例">啟動範例<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E7%AF%84%E4%BE%8B" title="Permanent link">#</a></h2>
@@ -4372,7 +4309,7 @@
 <thead>
 <tr>
 <th>用途</th>
-<th>接在 <code>vehicle_id:=car_b</code> 之後的參數</th>
+<th>接在 <code>vehicle_id:=my_car</code> 之後的參數</th>
 </tr>
 </thead>
 <tbody>
@@ -4403,13 +4340,8 @@
 </tbody>
 </table>
 <h2 id="系統停止">系統停止<a class="headerlink" href="#%E7%B3%BB%E7%B5%B1%E5%81%9C%E6%AD%A2" title="Permanent link">#</a></h2>
-<p>在啟動的終端機中按 Ctrl-C。之後 <code>ros2 node list</code> 應該什麼都不印出。如果仍有節點殘留，停止行程群組的方法參閱<a href="../../tutorial/06-play-launch/#%E9%80%80%E5%9B%9E%E9%9A%8E%E6%A2%AF">退回階梯</a>。紀錄在 <code>play_log/latest/</code> 中。</p>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../../reference/commands/">指令參考</a>：每一個 <code>just</code> recipe</li>
-<li><a href="../../guides/sensor-integration/using-sensors/">使用感測器</a>：感測器組合、主題與座標系</li>
-<li><a href="../../guides/customizing/debugging/">啟動與行駛除錯</a>：當車輛無法進入自動駕駛或不移動時</li>
-</ul></div>
+<p>在啟動的終端機中按 Ctrl-C；之後 <code>ros2 node list</code> 應該什麼都不印出。如果仍有節點殘留，參閱<a href="../../tutorial/06-play-launch/#%E9%80%80%E5%9B%9E%E9%9A%8E%E6%A2%AF">退回階梯</a>。紀錄在 <code>play_log/latest/</code> 中。
+車輛無法進入自動駕駛或不移動時，參閱<a href="../../guides/customizing/debugging/">啟動與行駛除錯</a>。</p></div>
 
 
 

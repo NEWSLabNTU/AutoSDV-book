@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3179,17 +3179,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3278,8 +3267,6 @@
   
     
     
-      
-        
       
         
       
@@ -3613,34 +3600,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3790,17 +3749,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3909,15 +3857,14 @@
 
 
 <div><h1 id="control-details">Control Details<a class="headerlink" href="#control-details" title="Permanent link">#</a></h1>
-<p>The algorithms and parameters of the vehicle interface. It converts a target speed and a
-tire angle to PWM; following the trajectory is the job of Autoware's trajectory follower.</p>
-<p>Defaults are in
-<code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml</code>. A
-car's own files override them; see <a href="../overview/#per-car-files">Per-Car Files</a>.</p>
+<p>The vehicle interface's algorithms and parameters. It converts a target speed and tire
+angle to PWM; Autoware's trajectory follower follows the trajectory. Defaults are in
+<a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml</code></a>,
+overridden by the car's own files (<a href="../overview/#per-car-files">Per-Car Files</a>).</p>
 <h2 id="longitudinal-control">Longitudinal Control<a class="headerlink" href="#longitudinal-control" title="Permanent link">#</a></h2>
 <h3 id="modes">Modes<a class="headerlink" href="#modes" title="Permanent link">#</a></h3>
-<p>At every tick (100 Hz) the actuator picks one mode, from the top of this table down. With
-<span class="arithmatex">\(v^*\)</span> the target speed and <span class="arithmatex">\(v\)</span> the measured speed:</p>
+<p>Each tick (100 Hz) the actuator picks the first matching mode, top down, with <span class="arithmatex">\(v^*\)</span> the
+target and <span class="arithmatex">\(v\)</span> the measured speed:</p>
 <table>
 <thead>
 <tr>
@@ -4012,7 +3959,7 @@ its integral cannot drive the car on a stop command.</p>
 </tr>
 </tbody>
 </table>
-<p>The parameters of the safety stops:</p>
+<p>Safety stop parameters:</p>
 <table>
 <thead>
 <tr>
@@ -4071,7 +4018,7 @@ its integral cannot drive the car on a stop command.</p>
 </tr>
 </tbody>
 </table>
-<p><code>wheel_speed_check_enabled</code> is the only one that also takes effect while the node runs.</p>
+<p>Only <code>wheel_speed_check_enabled</code> also takes effect while the node runs.</p>
 <h3 id="speed-controller">Speed Controller<a class="headerlink" href="#speed-controller" title="Permanent link">#</a></h3>
 <p>The default controller, <code>AckermannSpeedPID</code>, is a PID around neutral. With
 <span class="arithmatex">\(e = v^* - v\)</span>, neutral <span class="arithmatex">\(n\)</span> = <code>init_pwm</code>, and <span class="arithmatex">\(m\)</span> half the clamp's range (55 counts):</p>
@@ -4079,13 +4026,13 @@ its integral cannot drive the car on a stop command.</p>
 \mathrm{PWM} = n + \mathrm{clip}_{\pm m}\left(K_p e + K_i \int e\,dt - K_d \dot v\right)
 \]</div>
 <ul>
-<li><span class="arithmatex">\(v\)</span> passes a low-pass filter first (factor 0.3, fixed in the code).</li>
-<li>The derivative acts on the measured speed, not on the error, and is low-pass filtered.</li>
-<li>The integral is limited to <code>integral_limit</code>, and stops while the output is saturated.</li>
-<li>The output is at most <span class="arithmatex">\(n\)</span> + 55, so it does not reach <code>max_pwm</code>. The plug-in parameter
+<li><span class="arithmatex">\(v\)</span> is low-pass filtered first (factor 0.3, fixed in the code).</li>
+<li>The derivative acts on the measured speed, not the error, and is low-pass filtered.</li>
+<li>The integral is limited to <code>integral_limit</code> and stops while the output saturates.</li>
+<li>The output is at most <span class="arithmatex">\(n\)</span> + 55, short of <code>max_pwm</code>; the plug-in parameter
   <code>max_pwm_offset</code> raises that limit.</li>
-<li>There is no feed-forward: without the compensation below, the integral carries the command
-  from neutral through the ESC's dead band.</li>
+<li>No feed-forward: without the compensation below, the integral carries the command from
+  neutral through the ESC's dead band.</li>
 <li>A safety stop resets the controller.</li>
 </ul>
 <table>
@@ -4139,41 +4086,34 @@ its integral cannot drive the car on a stop command.</p>
 </tr>
 </tbody>
 </table>
-<p>Car C sets <code>ki_speed</code> 6.0, <code>esc_deadzone_compensation</code> <code>true</code> and <code>drive_floor_pwm</code> 397.
-Cars A and B run the defaults.</p>
+<p>A car's own values go in its <code>speed_controller.param.yaml</code>. For example, one of our Robin-W
+builds sets <code>ki_speed</code> 6.0, <code>esc_deadzone_compensation</code> <code>true</code> and <code>drive_floor_pwm</code> 397;
+the others run the defaults.</p>
 <p><strong>Time step.</strong> With <code>speed_controller_dt_source</code> at its default, <code>velocity_report</code>, the
-controller receives the time since the last speed report instead of the loop period. Speed
-reports arrive at 20 Hz and the loop runs at 100 Hz, so the integral grows about three times
-faster than <code>ki_speed</code> suggests. <code>loop</code> passes the loop period.</p>
+controller gets the time since the last speed report instead of the loop period. Reports
+arrive at 20 Hz and the loop runs at 100 Hz, so the integral grows about three times faster
+than <code>ki_speed</code> suggests; <code>loop</code> passes the loop period.</p>
 <h3 id="esc-dead-band-compensation">ESC Dead-Band Compensation<a class="headerlink" href="#esc-dead-band-compensation" title="Permanent link">#</a></h3>
-<p>Between <code>forward_hold_pwm</code> and <code>forward_start_pwm</code> a stopped car stays stopped and a
-moving car keeps moving. A PID that crosses this band lurches, backs off, coasts, and
-repeats. <code>esc_deadzone_compensation</code> avoids the cycle for a positive target:</p>
-<ul>
-<li>From rest, the command starts at <code>forward_start_pwm</code>.</li>
-<li>Once moving, the PID works upward from <code>drive_floor_pwm</code> and never goes below it.</li>
-</ul>
-<p>It needs both thresholds measured, and <code>drive_floor_pwm</code> strictly between them. Otherwise
-the actuator refuses to start.</p>
+<p>Between <code>forward_hold_pwm</code> and <code>forward_start_pwm</code> a stopped car stays stopped and a moving
+one keeps moving, so a PID crossing this band lurches, backs off, coasts and repeats.
+<code>esc_deadzone_compensation</code> avoids that for a positive target: from rest the command starts
+at <code>forward_start_pwm</code>; once moving, the PID works upward from <code>drive_floor_pwm</code>, never
+below. It needs both thresholds measured and <code>drive_floor_pwm</code> strictly between them, or the
+actuator refuses to start.</p>
 <h3 id="esc-state-and-reverse">ESC State and Reverse<a class="headerlink" href="#esc-state-and-reverse" title="Permanent link">#</a></h3>
-<p>The actuator tracks the <a href="../hardware/#motor-esc">ESC's state</a> from the commands it
-sends, and publishes it on <code>/autosdv/actuator_node/debug/esc_state</code>: <code>locked</code>,
-<code>forward</code>, <code>arming</code>, <code>armed</code>, or <code>unmodelled</code> when the car's thresholds are not set.</p>
+<p>The actuator tracks the <a href="../hardware/#motor-esc">ESC's state</a> from its own commands and
+publishes it on <code>/autosdv/actuator_node/debug/esc_state</code>: <code>locked</code>, <code>forward</code>, <code>arming</code>,
+<code>armed</code>, or <code>unmodelled</code> without the car's thresholds.</p>
 <ul>
-<li>It starts as <code>armed</code>, because an earlier manual test may have left the ESC so. The first
+<li>It starts <code>armed</code>, since an earlier manual test may have left the ESC so; the first
   forward drive clears it.</li>
-<li>While <code>armed</code>, a command below <code>reverse_stop_pwm</code> is replaced by neutral unless the target
-  speed is negative.</li>
-<li>It never runs the arming sequence, so the stack does not drive backward on purpose.</li>
+<li>While <code>armed</code>, a command below <code>reverse_stop_pwm</code> becomes neutral unless the target speed
+  is negative.</li>
+<li>It never runs the arming sequence, so the stack never drives backward on purpose.</li>
 </ul>
-<p>At startup it refuses a car file in which:</p>
-<ul>
-<li><code>brake_pwm</code> or <code>min_pwm</code> is at or below <code>reverse_arm_pwm</code>.</li>
-<li><code>init_pwm</code> is not between <code>reverse_stop_pwm</code> and <code>forward_start_pwm</code> - 1.</li>
-<li><code>forward_hold_pwm</code> is not between <code>init_pwm</code> and <code>forward_start_pwm</code> - 1.</li>
-<li><code>reverse_start_pwm</code> is not below <code>reverse_stop_pwm</code>.</li>
-</ul>
-<p>A threshold of 0 means not measured, and skips its checks.</p>
+<p>At startup it refuses a car file whose thresholds contradict this model, for instance a
+<code>brake_pwm</code> at or below <code>reverse_arm_pwm</code>, and names the parameter. A threshold of 0 means
+not measured, and skips its checks.</p>
 <h3 id="speed-controller-plug-in">Speed Controller Plug-In<a class="headerlink" href="#speed-controller-plug-in" title="Permanent link">#</a></h3>
 <p><code>speed_controller_class</code> names a Python class as <code>package.module:Class</code>. The class needs:</p>
 <table>
@@ -4198,14 +4138,14 @@ sends, and publishes it on <code>/autosdv/actuator_node/debug/esc_state</code>: 
 </tr>
 </tbody>
 </table>
-<p>The actuator clamps the output and applies every safety stop around it. It refuses to start
-when the class cannot be loaded. <code>speed_controller_params</code> reaches the vehicle interface
-from <code>just sim rc</code> and the waypoint follower's launch files, not from <code>just launch</code>. On a
-car, edit <code>speed_controller.param.yaml</code> instead. To try a controller without a car, use the
+<p>The actuator clamps the output and applies every safety stop around it, and refuses to
+start if the class cannot load. <code>speed_controller_params</code> reaches the vehicle interface from
+<code>just sim rc</code> and the waypoint follower's launch files, not <code>just launch</code>; on a car, edit
+<code>speed_controller.param.yaml</code>. Try a controller without a car in the
 <a href="../../rc-simulator/">RC Simulator</a>.</p>
 <h2 id="lateral-control">Lateral Control<a class="headerlink" href="#lateral-control" title="Permanent link">#</a></h2>
-<p>Steering is open loop: the car has no steering angle sensor, and the actuator does not read
-the IMU. Each tick:</p>
+<p>Steering is open loop: no steering angle sensor, and the actuator does not read the IMU.
+Each tick:</p>
 <ol>
 <li>The commanded tire angle is clamped to <code>max_steer_angle</code>.</li>
 <li>It passes a low-pass filter (factor 0.3, fixed in the code).</li>
@@ -4224,9 +4164,8 @@ the IMU. Each tick:</p>
 </span></code></pre></div>
 </li>
 </ol>
-<p>With <code>steer_deadband</code> set, an angle below <code>steer_deadband_min_angle</code> stays centred, and a
-larger one starts at the edge of the dead band. When control commands stop, the steering
-returns to the centre.</p>
+<p>With <code>steer_deadband</code> set, an angle below <code>steer_deadband_min_angle</code> stays centred and a
+larger one starts at the dead band's edge. When commands stop, the steering recentres.</p>
 <table>
 <thead>
 <tr>
@@ -4280,20 +4219,20 @@ returns to the centre.</p>
 </table>
 <h2 id="parameters-without-effect">Parameters Without Effect<a class="headerlink" href="#parameters-without-effect" title="Permanent link">#</a></h2>
 <p><code>actuator.yaml</code> also sets <code>velocity_measurement_filter_alpha</code>,
-<code>velocity_command_filter_alpha</code>, <code>pwm_output_alpha</code> and <code>steering_speed</code>. The node loads
-them, but no output depends on them. Changing them does nothing.</p>
+<code>velocity_command_filter_alpha</code>, <code>pwm_output_alpha</code> and <code>steering_speed</code>; the node loads
+them, but no output depends on them.</p>
 <h2 id="velocity-estimation">Velocity Estimation<a class="headerlink" href="#velocity-estimation" title="Permanent link">#</a></h2>
-<p><code>velocity_report_node</code> times the magnets on a rear wheel. The speed is the distance covered
-by the magnets of the last <code>speed_window</code> seconds, divided by the time they span:</p>
+<p><code>velocity_report_node</code> times the magnets on a rear wheel: the distance covered by the last
+<code>speed_window</code> seconds' magnets, divided by the time they span:</p>
 <div class="arithmatex">\[
 v = \frac{(N - 1)\,\pi d / M}{t_N - t_1}
 \]</div>
 <p>with <span class="arithmatex">\(d\)</span> the wheel diameter, <span class="arithmatex">\(M\)</span> the magnets per turn, and <span class="arithmatex">\(N\)</span> the magnets counted, at
 least <code>min_edges</code>.</p>
 <ul>
-<li>After a stop, the speed reads 0 until <code>min_edges</code> magnets have passed.</li>
+<li>After a stop it reads 0 until <code>min_edges</code> magnets have passed.</li>
 <li>It rises at most <code>max_accel</code>, so a wheel rocking on a magnet does not read as speed.</li>
-<li>When magnets come later than expected, the reported speed drops at once.</li>
+<li>Magnets arriving later than expected drop the reported speed at once.</li>
 <li>After 0.5 s without a magnet it reads 0.</li>
 </ul>
 <table>
@@ -4358,7 +4297,7 @@ least <code>min_edges</code>.</p>
 </tbody>
 </table>
 <h2 id="debug-topics">Debug Topics<a class="headerlink" href="#debug-topics" title="Permanent link">#</a></h2>
-<p>All are under <code>/autosdv/actuator_node/debug/</code>. <code>enable_debug_publishing</code> (default <code>true</code>)
+<p>All under <code>/autosdv/actuator_node/debug/</code>; <code>enable_debug_publishing</code> (default <code>true</code>)
 controls the first three.</p>
 <table>
 <thead>
@@ -4390,17 +4329,10 @@ controls the first three.</p>
 </tr>
 </tbody>
 </table>
-<p>The reasons are <code>emergency</code>, <code>command_timeout</code>, <code>velocity_timeout</code>, <code>controller_fault</code> and
-<code>wheel_speed</code>. <code>gear_manager_node</code> reads <code>pwm_values</code>, so the gear status needs debug
-publishing on. <code>mode</code> and <code>esc_state</code> are published on change and kept for late
-subscribers; add <code>--qos-durability transient_local</code> to <code>ros2 topic echo</code> to see the
-current value.</p>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../overview/">Overview</a>: nodes, topics and safety stops</li>
-<li><a href="../hardware/">Hardware</a>: the measured values of each car</li>
-<li><a href="../tuning-and-testing/">Tuning &amp; Testing</a>: tools and troubleshooting</li>
-</ul></div>
+<p>Reasons: <code>emergency</code>, <code>command_timeout</code>, <code>velocity_timeout</code>, <code>controller_fault</code>,
+<code>wheel_speed</code>. <code>gear_manager_node</code> reads <code>pwm_values</code>, so gear status needs debug publishing.
+<code>mode</code> and <code>esc_state</code> are published on change and latched; add
+<code>--qos-durability transient_local</code> to <code>ros2 topic echo</code> for the current value.</p></div>
 
 
 

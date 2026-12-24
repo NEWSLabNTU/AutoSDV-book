@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2037,17 +2067,6 @@
     <span class="md-ellipsis">
       
         just build
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-launch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just launch
       
     </span>
   </a>
@@ -2558,8 +2577,6 @@
       
         
       
-        
-      
     
     
     
@@ -2763,34 +2780,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3361,8 +3350,6 @@
       
         
       
-        
-      
     
     
     
@@ -3685,34 +3672,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3763,17 +3722,6 @@
     <span class="md-ellipsis">
       
         just build
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-launch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just launch
       
     </span>
   </a>
@@ -4053,70 +4001,12 @@
 
 
 <div><h1 id="指令參考">指令參考<a class="headerlink" href="#%E6%8C%87%E4%BB%A4%E5%8F%83%E8%80%83" title="Permanent link">#</a></h1>
-<p>AutoSDV 儲存庫的每一個 <code>just</code> recipe。請從儲存庫根目錄執行它們。</p>
+<p>AutoSDV 儲存庫的 <code>just</code> recipe，從儲存庫根目錄執行。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w">              </span><span class="c1"># 每個 recipe，模組會展開</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>bag<span class="w">          </span><span class="c1"># 單一模組的 recipe</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>bag<span class="w"> </span>play<span class="w">     </span><span class="c1"># 模組中的 recipe；`just bag::play` 相同</span>
 </span></code></pre></div>
-<p>大多數 recipe 會載入環境並包裝一道指令。它們位於 <code>justfile</code>、<code>just/*.just</code> 與 <code>demo/justfile</code>。寫成 <code>KEY:=VALUE</code> 的參數會傳給啟動檔。如何新增模組，見 <code>justfile</code> 開頭的註解。</p>
-<table>
-<thead>
-<tr>
-<th>模組</th>
-<th>涵蓋</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#arbiterrc-%E8%A6%86%E5%AF%AB%E9%9F%8C%E9%AB%94"><code>arbiter</code></a></td>
-<td>RC 覆寫仲裁板的韌體</td>
-</tr>
-<tr>
-<td><a href="#aruco-map%E6%A8%99%E8%A8%98%E5%9C%B0%E5%9C%96"><code>aruco-map</code></a></td>
-<td>把 ArUco 板測繪成地圖</td>
-</tr>
-<tr>
-<td><a href="#bag%E9%8C%84%E8%A3%BD%E8%88%87%E6%92%AD%E6%94%BE"><code>bag</code></a></td>
-<td>rosbag 錄製、播放與建圖</td>
-</tr>
-<tr>
-<td><a href="#calibration%E7%8F%BE%E5%A0%B4%E6%A0%A1%E6%AD%A3"><code>calibration</code></a></td>
-<td>速度階梯、馬達擬合、煞車與偵測器報告</td>
-</tr>
-<tr>
-<td><a href="#control%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%E6%B8%AC%E8%A9%A6"><code>control</code></a></td>
-<td>控制測試啟動與預錄軌跡</td>
-</tr>
-<tr>
-<td><a href="#cosscoss-park-%E5%A0%B4%E6%99%AF"><code>coss</code></a></td>
-<td>COSS Park 錄製資料與它的兩種模擬</td>
-</tr>
-<tr>
-<td><a href="#demo%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%9F%B7%E8%A1%8C%E7%9A%84%E5%A0%B4%E6%99%AF"><code>demo</code></a></td>
-<td>端到端重播、報告、定位基準測試</td>
-</tr>
-<tr>
-<td><a href="#map%E5%9C%B0%E5%9C%96%E5%BB%BA%E7%AB%8B%E8%88%87%E9%A9%97%E8%AD%89"><code>map</code></a></td>
-<td>建圖行駛、點雲、lanelet 與網格地圖、對地圖重播</td>
-</tr>
-<tr>
-<td><a href="#sim%E6%A8%A1%E6%93%AC"><code>sim</code></a></td>
-<td>路徑規劃模擬器與 RC 模擬器</td>
-</tr>
-<tr>
-<td><a href="#tool%E9%96%8B%E7%99%BC%E8%88%87%E7%9B%A3%E6%8E%A7"><code>tool</code></a></td>
-<td>RViz、PlotJuggler、行駛監控器、手動控制</td>
-</tr>
-<tr>
-<td><a href="#twinisaac-sim-%E6%95%B8%E4%BD%8D%E5%88%86%E8%BA%AB"><code>twin</code></a></td>
-<td>車 A 在 Isaac Sim 中的數位分身</td>
-</tr>
-<tr>
-<td><a href="#waypoint%E8%B7%AF%E5%BE%91%E9%BB%9E%E8%BF%BD%E8%B9%A4"><code>waypoint</code></a></td>
-<td>以 ArUco 定位跟隨路線</td>
-</tr>
-</tbody>
-</table>
+<p>它們位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/justfile"><code>justfile</code></a>、<code>just/*.just</code> 與 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/demo/justfile"><code>demo/justfile</code></a>。<code>KEY:=VALUE</code> 參數會傳給啟動檔。</p>
 <h2 id="根層級-recipe">根層級 recipe<a class="headerlink" href="#%E6%A0%B9%E5%B1%A4%E7%B4%9A-recipe" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4144,11 +4034,11 @@
 </tr>
 <tr>
 <td><code>just checkout</code></td>
-<td>把每個子模組設為它記錄的提交，並移動不相符的那些</td>
+<td>把每個子模組移到它記錄的提交</td>
 </tr>
 <tr>
 <td><code>just setup</code></td>
-<td>執行互動式安裝程式 <code>./setup.sh</code></td>
+<td>執行互動式安裝程式 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/setup.sh"><code>./setup.sh</code></a></td>
 </tr>
 <tr>
 <td><code>just setup-autoware-data</code></td>
@@ -4173,20 +4063,13 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--symlink-install<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span>--cargo-args<span class="w"> </span>--release
 </span></code></pre></div>
-<p>在那之前，這個 recipe 會檢查 Python 環境、選擇驅動程式能執行且認得這顆 GPU 的 CUDA 工具鏈（<code>CUDA_HOME</code> 可覆寫這項選擇），並清除以另一套工具鏈設定的套件的建置結果。</p>
-<p>若要手動建置單一套件，請保留所有這些旗標，並加上 <code>--packages-select &lt;package&gt;</code>。少了 <code>--cargo-args --release</code>，CUDA NDT 匹配器會以未最佳化的方式建置，每次掃描約需 80 ms，而不是 5 ms。</p>
-<h3 id="just-launch"><code>just launch</code><a class="headerlink" href="#just-launch" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b use_gnss:=true"</span>
-</span></code></pre></div>
-<p>它執行的指令與所有參數，見<a href="../../running/on-the-vehicle/#%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8">在車上執行</a>。</p>
+<p>這個 recipe 也會選擇驅動程式能執行的 CUDA 工具鏈（<code>CUDA_HOME</code> 可覆寫）。手動建置單一套件時，請保留這些旗標並加上 <code>--packages-select &lt;package&gt;</code>。少了 <code>--cargo-args --release</code>，CUDA NDT 匹配器每次掃描約需 80 ms 而不是 5 ms。<code>just launch</code> 的參數：<a href="../../running/on-the-vehicle/#%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8">在車上執行</a>。</p>
 <h3 id="tensorrt-引擎">TensorRT 引擎<a class="headerlink" href="#tensorrt-%E5%BC%95%E6%93%8E" title="Permanent link">#</a></h3>
-<p>感知節點第一次啟動時，會把它的 ONNX 模型編譯成 TensorRT 引擎，每個模型需要數分鐘。引擎相關的 recipe 會在第一次啟動之前先完成這件事。</p>
-<p><code>just build-engines</code> 會建置五個模型：CenterPoint tiny、YOLOX 相機偵測器，以及三個號誌燈模型。<code>just engines</code> 由安裝程式執行，它會先尋找與這塊板子相符的已發佈引擎。</p>
+<p>感知節點第一次啟動時會把 ONNX 模型編譯成 TensorRT 引擎，每個模型需數分鐘；這些 recipe 在第一次啟動前先完成這件事。<code>just engines</code>（由安裝程式執行）會先尋找與這塊板子相符的已發佈引擎。</p>
 <ul>
-<li>引擎專屬於特定的 GPU 與 TensorRT 版本。請在目標板子上執行這個 recipe，並在 Autoware 或 JetPack 升級之後再執行一次。</li>
-<li>Autoware 把引擎存放在模型旁邊。如果該目錄不可寫入，每次啟動都會重新編譯。</li>
-<li>在 amd64 上，Autoware 會丟棄以不同修補版本的 TensorRT 建置的引擎。<code>just build-engines</code> 會比較兩個版本並提出警告；安裝步驟 <code>tensorrt-runtime</code> 會安裝相符的版本。</li>
+<li>引擎專屬於 GPU 與 TensorRT 版本：請在目標板子上建置，並在 Autoware 或 JetPack 升級後再建置一次。</li>
+<li>Autoware 把引擎存放在模型旁邊；如果該目錄不可寫入，每次啟動都會重新編譯。</li>
+<li>在 amd64 上，Autoware 會丟棄以不同 TensorRT 修補版本建置的引擎。<code>just build-engines</code> 會提出警告；安裝步驟 <code>tensorrt-runtime</code> 會安裝相符的版本。</li>
 </ul>
 <h2 id="arbiterrc-覆寫韌體"><code>arbiter</code>：RC 覆寫韌體<a class="headerlink" href="#arbiterrc-%E8%A6%86%E5%AF%AB%E9%9F%8C%E9%AB%94" title="Permanent link">#</a></h2>
 <p>需要 PlatformIO（<code>./setup.sh --run --only platformio</code>）。</p>
@@ -4208,7 +4091,7 @@
 </tr>
 <tr>
 <td><code>just arbiter flash</code></td>
-<td>透過 USB 燒錄。第一次請在插上板子時按住 BOOT</td>
+<td>透過 USB 燒錄；第一次請在插上時按住 BOOT</td>
 </tr>
 <tr>
 <td><code>just arbiter monitor</code></td>
@@ -4220,9 +4103,9 @@
 </tr>
 </tbody>
 </table>
-<p>同一套邏輯的第二種建置，使用 Zephyr 與 nano-ros，其 recipe 有 <code>nros-setup</code>（約 1 GB，一次即可）、<code>nros-build</code>、<code>nros-flash</code>、<code>nros-clean</code>、<code>nros-sim</code>（Wokwi）與 <code>nros-qemu</code>。</p>
+<p>同一套邏輯在 Zephyr 與 nano-ros 上的版本使用 <code>nros-*</code> recipe；<code>just arbiter</code> 會列出它們。</p>
 <h2 id="aruco-map標記地圖"><code>aruco-map</code>：標記地圖<a class="headerlink" href="#aruco-map%E6%A8%99%E8%A8%98%E5%9C%B0%E5%9C%96" title="Permanent link">#</a></h2>
-<p>以車上的 ZED 測繪 ArUco 板。這裡沒有任何東西會駕駛車輛。</p>
+<p>以車上的 ZED 測繪 ArUco 板；這裡沒有任何東西會駕駛車輛。</p>
 <table>
 <thead>
 <tr>
@@ -4257,7 +4140,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>DIR</code> 在測繪時是新的 <code>surveys/&lt;date&gt;_&lt;time&gt;</code>，在其他 recipe 中是 <code>surveys/latest</code>。請傳入 <code>vehicle_id:=&lt;car&gt;</code> 以使用該車的校正。</p>
+<p><code>DIR</code> 在測繪時是新的 <code>surveys/&lt;date&gt;_&lt;time&gt;</code>，其他情況是 <code>surveys/latest</code>。傳入 <code>vehicle_id:=&lt;car&gt;</code> 以使用該車的校正。</p>
 <h2 id="bag錄製與播放"><code>bag</code>：錄製與播放<a class="headerlink" href="#bag%E9%8C%84%E8%A3%BD%E8%88%87%E6%92%AD%E6%94%BE" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4269,7 +4152,7 @@
 <tbody>
 <tr>
 <td><code>just bag record</code></td>
-<td>把 <code>scripts/rosbag/outdoor_topics.txt</code> 中的主題錄到 <code>rosbags/outdoor_&lt;date&gt;_&lt;time&gt;</code></td>
+<td>把 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/rosbag/outdoor_topics.txt"><code>scripts/rosbag/outdoor_topics.txt</code></a> 中的主題錄到 <code>rosbags/outdoor_&lt;date&gt;_&lt;time&gt;</code></td>
 </tr>
 <tr>
 <td><code>just bag record-proof [OUT]</code></td>
@@ -4285,9 +4168,9 @@
 </tr>
 </tbody>
 </table>
-<p>錄製的內容見<a href="../../running/datasets/#%E4%BD%A0%E7%9A%84%E9%8C%84%E8%A3%BD">資料集與 Rosbag</a>。<code>bag map</code> 適用於搭載 VLP-16 或 Robin-W 的車，並寫出 <code>&lt;BAG&gt;_glim/raw_map.pcd</code>。</p>
+<p>內容：<a href="../../running/datasets/#%E4%BD%A0%E7%9A%84%E9%8C%84%E8%A3%BD">資料集與 Rosbag</a>。<code>bag map</code> 適用於 VLP-16 或 Robin-W，並寫出 <code>&lt;BAG&gt;_glim/raw_map.pcd</code>。</p>
 <h2 id="calibration現場校正"><code>calibration</code>：現場校正<a class="headerlink" href="#calibration%E7%8F%BE%E5%A0%B4%E6%A0%A1%E6%AD%A3" title="Permanent link">#</a></h2>
-<p>以沒有規劃器的腳本化行駛，量測車輛的馬達與煞車。使用三個終端機，順序是：<code>vehicle</code>、<code>record</code>、<code>speed-steps</code>。當你執行 <code>just waypoint engage</code> 時，車輛就會起步。</p>
+<p>以腳本化行駛（無規劃器）量測馬達與煞車。三個終端機，依序為：<code>vehicle</code>、<code>record</code>、<code>speed-steps</code>；車輛在 <code>just waypoint engage</code> 時起步。</p>
 <table>
 <thead>
 <tr>
@@ -4332,7 +4215,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>just control basic vehicle_id:=car_b</code></td>
+<td><code>just control basic vehicle_id:=my_car</code></td>
 <td>只有車輛介面，使用該車的調校</td>
 </tr>
 <tr>
@@ -4345,7 +4228,7 @@
 </tr>
 </tbody>
 </table>
-<p>請先啟動 <code>basic</code>。這兩條軌跡會直接送到車輛介面：沒有規劃器，也沒有速限會作用於它們。第一次嘗試時請把車輪架空。見<a href="../../guides/vehicle-control/tuning-and-testing/">調校與測試</a>。</p>
+<p>請先啟動 <code>basic</code>。軌跡直接送到車輛介面，沒有規劃器也沒有速限；第一次嘗試時請把車輪架空。見<a href="../../guides/vehicle-control/tuning-and-testing/">調校與測試</a>。</p>
 <h2 id="cosscoss-park-場景"><code>coss</code>：COSS Park 場景<a class="headerlink" href="#cosscoss-park-%E5%A0%B4%E6%99%AF" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4377,9 +4260,8 @@
 </tr>
 </tbody>
 </table>
-<p>預設的 <code>logging-sim cpu</code> 會傳入 <code>pose_source:=ndt launch_perception:=false</code>；<code>gpu</code> 則傳入 <code>pose_source:=cuda_ndt</code> 並執行感知。每個啟動 recipe 都會印出它執行的 <code>play_launch</code> 指令。見<a href="../../tutorial/02-planning-simulation/">路徑規劃模擬</a>與<a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>。</p>
+<p><code>logging-sim cpu</code>（預設）傳入 <code>pose_source:=ndt launch_perception:=false</code>；<code>gpu</code> 傳入 <code>pose_source:=cuda_ndt</code> 並執行感知。每個啟動 recipe 都會印出它的 <code>play_launch</code> 指令。見<a href="../../tutorial/02-planning-simulation/">路徑規劃模擬</a>與<a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>。</p>
 <h2 id="demo端到端執行的場景"><code>demo</code>：端到端執行的場景<a class="headerlink" href="#demo%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%9F%B7%E8%A1%8C%E7%9A%84%E5%A0%B4%E6%99%AF" title="Permanent link">#</a></h2>
-<p>這次執行、它的變體與它的報告做了什麼，見<a href="../../running/coss-park-scenario/">COSS Park 場景</a>。</p>
 <table>
 <thead>
 <tr>
@@ -4390,53 +4272,29 @@
 <tbody>
 <tr>
 <td><code>just demo check</code></td>
-<td>檢查 rosbag、地圖、建置、<code>play_launch</code> 與 CUDA 工具鏈；若缺少任何東西就以非零值結束</td>
-</tr>
-<tr>
-<td><code>just demo fetch-data</code></td>
-<td>若缺少 rosbag 就下載</td>
-</tr>
-<tr>
-<td><code>just demo prepare</code></td>
-<td><code>fetch-data</code>，然後 <code>just build</code></td>
+<td>檢查先決條件；若缺少任何東西就以非零值結束</td>
 </tr>
 <tr>
 <td><code>just demo run [LABEL]</code></td>
 <td>COSS 重播，從頭到尾</td>
 </tr>
 <tr>
-<td><code>just demo run-headless</code>、<code>run-manual-init</code>、<code>run-raw-speed</code></td>
-<td>它的變體</td>
-</tr>
-<tr>
 <td><code>just demo stop</code></td>
 <td>停止某次執行留下的堆疊</td>
 </tr>
 <tr>
-<td><code>just demo list-runs</code>、<code>clean</code></td>
-<td>列出或刪除已錄製的執行</td>
-</tr>
-<tr>
-<td><code>just demo report</code>、<code>yaw-bias</code>、<code>map-quality [RUN_DIR]</code></td>
-<td>某次執行的報告，預設是最新的</td>
-</tr>
-<tr>
-<td><code>just demo compare a=DIR b=DIR</code></td>
-<td>並排比較多次執行</td>
-</tr>
-<tr>
-<td><code>just demo bench</code>、<code>bench-offline</code>、<code>bench-nvtl-probe</code>、<code>bench-report</code></td>
-<td>匹配器基準測試</td>
+<td><code>just demo report [RUN_DIR]</code></td>
+<td>某次執行的指標，預設是最新的</td>
 </tr>
 <tr>
 <td><code>just demo exhibition VEHICLE_ID [MODEL]</code></td>
-<td>車上的即時感知，沒有地圖、定位、規劃或控制</td>
+<td>車上的即時感知，顯示在 RViz 中，沒有地圖、定位、規劃或控制；<code>MODEL</code> 預設為 <code>centerpoint</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>exhibition</code> 會在 RViz 中顯示偵測結果。<code>MODEL</code> 預設是 <code>centerpoint</code>；<code>centerpoint_tiny</code> 需要的 GPU 較少。</p>
+<p>變體、報告與基準測試：<a href="../../running/coss-park-scenario/">COSS Park 場景</a>。</p>
 <h2 id="map地圖建立與驗證"><code>map</code>：地圖建立與驗證<a class="headerlink" href="#map%E5%9C%B0%E5%9C%96%E5%BB%BA%E7%AB%8B%E8%88%87%E9%A9%97%E8%AD%89" title="Permanent link">#</a></h2>
-<p>依序從建圖行駛到地圖目錄。<code>BAG</code> 與 <code>MAP_DIR</code> 都是目錄。</p>
+<p>依序從建圖行駛到地圖目錄；<code>BAG</code> 與 <code>MAP_DIR</code> 都是目錄。</p>
 <table>
 <thead>
 <tr>
@@ -4491,12 +4349,7 @@
 </tr>
 </tbody>
 </table>
-<ul>
-<li><code>record --kind run --map MAP_DIR</code> 改為錄製在地圖上的行駛，包含定位、規劃與控制的主題。</li>
-<li><code>check-lanelet</code> 接受 <code>--direction cw|ccw</code> 與 <code>--start-boundary [MIN,MAX]</code>，以要求更多條件。</li>
-<li><code>check</code> 也會確認網格與 lanelet2 地圖位於同一個座標系。不帶 z 限制時，<code>grid-from-pcd</code> 會印出高度分佈與建議的高度帶。其他旗標：<code>--resolution</code>、<code>--min-points</code>（PCD）與 <code>--min-hits</code>（bag）。</li>
-</ul>
-<p>每一步需要什麼、寫出什麼，見<a href="../../guides/maps/">地圖</a>。</p>
+<p><code>record --kind run --map MAP_DIR</code> 錄製在地圖上的行駛，包含定位、規劃與控制主題。每一步需要與寫出什麼：<a href="../../guides/maps/">地圖</a>。</p>
 <h2 id="sim模擬"><code>sim</code>：模擬<a class="headerlink" href="#sim%E6%A8%A1%E6%93%AC" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4524,41 +4377,9 @@
 </tr>
 </tbody>
 </table>
-<p><code>just sim rc</code> 的參數：</p>
-<table>
-<thead>
-<tr>
-<th>參數</th>
-<th>預設值</th>
-<th>意義</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>map</code> 或 <code>track</code></td>
-<td>一段直線</td>
-<td>地圖目錄</td>
-</tr>
-<tr>
-<td><code>variant</code></td>
-<td><code>nominal</code></td>
-<td>車輛模型的變體</td>
-</tr>
-<tr>
-<td><code>rviz</code></td>
-<td>有顯示器時為 <code>true</code></td>
-<td>啟動 RViz</td>
-</tr>
-<tr>
-<td><code>enable_object_recognition</code></td>
-<td><code>false</code></td>
-<td><code>true</code> 會把在 RViz 中放置的虛擬物件傳給規劃</td>
-</tr>
-</tbody>
-</table>
-<p>其餘的見 <a href="../../guides/rc-simulator/#%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8">RC 模擬器</a>。</p>
+<p><code>just sim rc</code> 的參數：<a href="../../guides/rc-simulator/#%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8">RC 模擬器</a>。</p>
 <h3 id="已棄用的名稱">已棄用的名稱<a class="headerlink" href="#%E5%B7%B2%E6%A3%84%E7%94%A8%E7%9A%84%E5%90%8D%E7%A8%B1" title="Permanent link">#</a></h3>
-<p>它們仍可使用，並會印出新的名稱。</p>
+<p>它們仍可使用並會印出新名稱。</p>
 <table>
 <thead>
 <tr>
@@ -4612,10 +4433,9 @@
 </tr>
 </tbody>
 </table>
-<p><strong><code>tui</code></strong> 也能從鍵盤操作系統：它以具名的姿態設定初始姿態與路線、啟用自動駕駛、停車並限制速度，所以不用 RViz 也能透過 SSH 使用。這些姿態位於 <code>scripts/testing/drive/poses.json</code>，是 COSS Park 的。</p>
-<p><strong><code>controller</code></strong> 不經規劃器就移動車輛。它的速度與轉向限制位於 <code>src/vehicle/control_test/config/keyboard_control.yaml</code>（隨附值為 1 m/s）。</p>
+<p><code>tui</code> 也能以具名姿態（<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/drive/poses.json"><code>poses.json</code></a>）設定初始姿態與路線、啟用與停車，所以不用 RViz 也能透過 SSH 使用。<code>controller</code> 不經規劃器就移動車輛；它的限制位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/vehicle/control_test/config/keyboard_control.yaml"><code>keyboard_control.yaml</code></a>（隨附值為 1 m/s）。</p>
 <h2 id="twinisaac-sim-數位分身"><code>twin</code>：Isaac Sim 數位分身<a class="headerlink" href="#twinisaac-sim-%E6%95%B8%E4%BD%8D%E5%88%86%E8%BA%AB" title="Permanent link">#</a></h2>
-<p>Isaac Sim 6.1 中的車 A，由 AutoSDV 的 Autoware 駕駛。需要 Isaac Sim（<code>ISAAC_ROOT</code>）與一份 scenario-world-bridge 的取出（<code>SWB_ROOT</code>）。說明見 AutoSDV 儲存庫中的 <code>docs/guides/isaac-twin.md</code>。</p>
+<p>Isaac Sim 6.1 中的 VLP-16 車，作為獨立的實例 <code>vehicle_id:=twin</code>。需要 Isaac Sim（<code>ISAAC_ROOT</code>）與一份 scenario-world-bridge 的取出（<code>SWB_ROOT</code>）。說明：<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/isaac-twin.md"><code>docs/guides/isaac-twin.md</code></a>。</p>
 <table>
 <thead>
 <tr>
@@ -4644,18 +4464,10 @@
 <td><code>just twin down</code></td>
 <td>停止 <code>up</code> 所啟動的東西</td>
 </tr>
-<tr>
-<td><code>just twin generate</code>、<code>check</code></td>
-<td>寫出由車輛規格產生的檔案，或檢查它們是否為最新</td>
-</tr>
-<tr>
-<td><code>just twin vehicle-check</code></td>
-<td>在平坦的平面上單獨測試模擬車</td>
-</tr>
 </tbody>
 </table>
 <h2 id="waypoint路徑點追蹤"><code>waypoint</code>：路徑點追蹤<a class="headerlink" href="#waypoint%E8%B7%AF%E5%BE%91%E9%BB%9E%E8%BF%BD%E8%B9%A4" title="Permanent link">#</a></h2>
-<p>以路徑追蹤器（預設為 pure pursuit）與 ArUco 定位跟隨路線，取代 Autoware 的規劃器。路線是一個含有 <code>route.yaml</code>、<code>path.csv</code> 與其標記地圖的目錄；以 <code>route:=NAME</code> 或 <code>route_dir:=DIR</code> 選定。</p>
+<p>以路徑追蹤器（預設為 pure pursuit）與 ArUco 定位跟隨路線，取代 Autoware 的規劃器。路線是含有 <code>route.yaml</code>、<code>path.csv</code> 與其標記地圖的目錄，以 <code>route:=NAME</code> 或 <code>route_dir:=DIR</code> 選定。</p>
 <table>
 <thead>
 <tr>
@@ -4687,10 +4499,6 @@
 <tr>
 <td><code>just waypoint reinit</code></td>
 <td>車輛放回起點框後重新定位</td>
-</tr>
-<tr>
-<td><code>just waypoint health</code></td>
-<td>執行中堆疊的頻率、CPU、記憶體、GPU 與溫度</td>
 </tr>
 <tr>
 <td><code>just waypoint camera-check [ROUTE_DIR] [SECONDS]</code></td>

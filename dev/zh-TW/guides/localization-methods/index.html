@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -2793,28 +2793,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#支援的感測器" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        支援的感測器
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#環的實測" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        環的實測
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#地圖與診斷" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2835,17 +2813,6 @@
     <span class="md-ellipsis">
       
         無地圖模式
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#方法選擇" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        方法選擇
       
     </span>
   </a>
@@ -3300,8 +3267,6 @@
       
         
       
-        
-      
     
     
     
@@ -3624,34 +3589,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3753,28 +3690,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#支援的感測器" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        支援的感測器
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#環的實測" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        環的實測
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#地圖與診斷" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3795,17 +3710,6 @@
     <span class="md-ellipsis">
       
         無地圖模式
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#方法選擇" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        方法選擇
       
     </span>
   </a>
@@ -3931,8 +3835,7 @@
 
 
 <div><h1 id="定位方法">定位方法<a class="headerlink" href="#%E5%AE%9A%E4%BD%8D%E6%96%B9%E6%B3%95" title="Permanent link">#</a></h1>
-<p><code>pose_source</code> 決定 AutoSDV 如何估測自己的位置。共有三個選項，需求差異很大：
-不同的感測器、不同的地圖產物、不同的硬體。</p>
+<p><code>pose_source</code> 決定 AutoSDV 如何估測自己的位置。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>ndt
 </span></code></pre></div>
 <h2 id="方法比較">方法比較<a class="headerlink" href="#%E6%96%B9%E6%B3%95%E6%AF%94%E8%BC%83" title="Permanent link">#</a></h2>
@@ -3966,35 +3869,20 @@
 </tr>
 </tbody>
 </table>
+<p>在有 3D LiDAR 的車上使用 <code>cuda_ndt</code>，在沒有 CUDA 的機器上使用 <code>ndt</code>；有 2D LiDAR，或有旋轉式 3D LiDAR 但只有平面圖時，使用 <code>mcl</code>。請在<a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>中比較它們，因為每次執行的輸入都完全相同。</p>
 <h2 id="cuda_ndt預設"><code>cuda_ndt</code>：預設<a class="headerlink" href="#cuda_ndt%E9%A0%90%E8%A8%AD" title="Permanent link">#</a></h2>
-<p>CUDA 加速的 NDT 掃描匹配。比 CPU 匹配器快 1.3-1.6 倍，在 Jetson 平台上少用
-57% 的 CPU，這正是它在一台同時要跑感知與控制的車輛上成為預設值的原因。</p>
-<p>套件是 <code>cuda_ndt_matcher</code>，由 AutoSDV 維護而非上游 Autoware，並提供與標準 NDT
-相同的輸入與輸出介面。</p>
-<p>它以 Rust 撰寫。若建置時缺少 Rust 工具鏈或 <code>colcon-cargo-ros2</code>，colcon 會
-<strong>靜默地</strong>略過該套件，這個姿態來源便無物可啟動；參閱
-<a href="../../getting-started/installation/recommended/#%E5%BB%BA%E7%BD%AE%E6%88%90%E5%8A%9F%E5%BE%8C%E7%BC%BA%E5%B0%91-cuda_ndt_matcher">安裝疑難排解</a>。</p>
-<p>它也必須以 release 模式建置。<code>just build</code> 之所以傳入 <code>--cargo-args --release</code>
-正是為此；少了它，匹配器每個掃描約需 80 毫秒而非 5 毫秒。</p>
+<p>CUDA 加速的 NDT 掃描匹配，由 AutoSDV 維護，具有標準 NDT 的介面：比 CPU 匹配器快 1.3-1.6 倍，在 Jetson 上少用 57% 的 CPU，把 CPU 留給感知與控制。</p>
+<p>它以 Rust 撰寫。建置時若缺少 Rust 工具鏈或 <code>colcon-cargo-ros2</code>，colcon 會<strong>靜默地</strong>略過它，便無物可啟動；參閱<a href="../../getting-started/installation/recommended/#%E5%BB%BA%E7%BD%AE%E6%88%90%E5%8A%9F%E5%BE%8C%E7%BC%BA%E5%B0%91-cuda_ndt_matcher">安裝疑難排解</a>。它也需要 release 建置，<code>just build</code> 以 <code>--cargo-args --release</code> 達成；少了它，每個掃描約需 80 毫秒而非 5 毫秒。</p>
 <h2 id="ndtcpu-備援"><code>ndt</code>：CPU 備援<a class="headerlink" href="#ndtcpu-%E5%82%99%E6%8F%B4" title="Permanent link">#</a></h2>
-<p>Autoware 內建的 OpenMP NDT。相同演算法、相同地圖，不需 GPU。在沒有 CUDA 的
-機器上使用，或用來釐清某個問題是否屬於 CUDA 路徑。</p>
+<p>Autoware 內建的 OpenMP NDT：相同演算法與地圖，不需 GPU。在沒有 CUDA 時使用，或用來判斷問題是否屬於 CUDA 路徑。</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>pose_source_package</code> 與空值</p>
-<p><code>pose_source_package</code> 預設為 <code>auto</code>：對 <code>cuda_ndt</code> 解析為
-<code>cuda_ndt_matcher_launch</code>，其餘情況解析為內建的 Autoware NDT。只有在要接入
-第三方估測器時才明確設定它。若要使用內建 NDT，請傳
-<code>pose_source:=ndt</code>，而不是把 <code>pose_source_package</code> 設為空值，那會被
-<code>ros2 launch</code> 拒絕。</p>
+<p><code>pose_source_package</code> 預設為 <code>auto</code>，由 <code>pose_source</code> 推導；只在接入第三方估測器時設定它。若要內建 NDT，請傳 <code>pose_source:=ndt</code>，而不是空的 <code>pose_source_package</code>，後者會被 <code>ros2 launch</code> 拒絕。</p>
 </div>
 <h2 id="mcl2d-蒙地卡羅定位"><code>mcl</code>：2D 蒙地卡羅定位<a class="headerlink" href="#mcl2d-%E8%92%99%E5%9C%B0%E5%8D%A1%E7%BE%85%E5%AE%9A%E4%BD%8D" title="Permanent link">#</a></h2>
-<p>以單一平面的 <code>LaserScan</code> 對 2D 佔據網格做定位，而非以 3D 點雲對 PCD。在 Autoware
-範例場地上以 NDT 作為基準、跑五個亂數種子的量測結果：<strong>平均 0.789 公尺、
-p95 2.075 公尺、平均 |yaw| 0.0159 弧度</strong>，使用三環的掃描來源。</p>
+<p>以單一平面的 <code>LaserScan</code> 對 2D 佔據網格定位。在 Autoware 範例場地上以 NDT 為基準，使用三環掃描時，平均位置誤差為 0.789 公尺，航向誤差為 0.0159 弧度。</p>
 <h3 id="掃描介面約定">掃描介面約定<a class="headerlink" href="#%E6%8E%83%E6%8F%8F%E4%BB%8B%E9%9D%A2%E7%B4%84%E5%AE%9A" title="Permanent link">#</a></h3>
-<p>MCL 只消費<strong>一個</strong> <code>sensor_msgs/LaserScan</code>，其座標系只要 TF 能連到 <code>base_link</code>
-即可。它本身不持有任何掃描幾何資訊。掃描的產生由感測器套件負責，因為要使用哪個
-實體平面取決於感測器本身與它的安裝方式。</p>
+<p>MCL 只消費<strong>一個</strong> <code>sensor_msgs/LaserScan</code>，座標系只要 TF 能連到 <code>base_link</code> 即可。掃描由感測器套件產生，因為合適的實體平面取決於感測器與其安裝方式；<code>mcl_scan_normalizer</code> 會修正雷射相對於 <code>base_link</code> 的位移。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 由感測器套件發佈掃描（正式運作）</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>map_path:<span class="o">=</span>data/my_site
@@ -4002,91 +3890,28 @@ p95 2.075 公尺、平均 |yaw| 0.0159 弧度</strong>，使用三環的掃描�
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># 由 MCL 從 3D 點雲合成一份（僅供測試）</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>just<span class="w"> </span>coss<span class="w"> </span>logging-sim<span class="w">   </span><span class="c1"># 接著針對 MCL 傳入 pose_source:=mcl scan_source:=test_pointcloud</span>
 </span></code></pre></div>
-<p><code>mcl_scan_normalizer</code> 會自行處理安裝位移。這不是細節：粒子濾波器把掃描視為
-<em>源自粒子姿態</em>，因此一個安裝在 <code>base_link</code> 前方 0.5 公尺的雷射座標系，會讓每一
-筆距離都偏差 0.5 公尺。</p>
 <h3 id="由-3d-lidar-產生掃描資料">由 3D LiDAR 產生掃描資料<a class="headerlink" href="#%E7%94%B1-3d-lidar-%E7%94%A2%E7%94%9F%E6%8E%83%E6%8F%8F%E8%B3%87%E6%96%99" title="Permanent link">#</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>publish_scan:<span class="o">=</span><span class="nb">true</span><span class="w">   </span><span class="c1"># 另外加上 scan_ring，或 ring_min / ring_max</span>
 </span></code></pre></div>
-<p><strong>使用少數幾環，而不是單一環。</strong> 量測結果：</p>
-<table>
-<thead>
-<tr>
-<th>掃描來源</th>
-<th>平均</th>
-<th>種子間離散</th>
-<th>通過率</th>
-<th>平均 |yaw|</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>厚片，0.30 公尺帶</td>
-<td>0.821 m</td>
-<td>0.072</td>
-<td>5/5</td>
-<td>0.0339 rad</td>
-</tr>
-<tr>
-<td>單環</td>
-<td>0.992 m</td>
-<td>0.317</td>
-<td>⅗</td>
-<td>0.0321 rad</td>
-</tr>
-<tr>
-<td><strong>三環（70-72）</strong></td>
-<td><strong>0.789 m</strong></td>
-<td><strong>0.037</strong></td>
-<td><strong>5/5</strong></td>
-<td><strong>0.0159 rad</strong></td>
-</tr>
-</tbody>
-</table>
-<p>單環在幾何上是完美的平面，但在 128 環的旋轉式 LiDAR 上太稀疏。三個相鄰的 VLS128
-通道跨越 0.22 度（在 60 公尺處為 0.23 公尺），這比它們勝過的厚片<em>更緊</em>，所以這
-並不是拿精確度換密度。</p>
-<h3 id="支援的感測器">支援的感測器<a class="headerlink" href="#%E6%94%AF%E6%8F%B4%E7%9A%84%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h3>
-<p><strong>僅限旋轉式 LiDAR。</strong> 環的抽取假設各環具有固定仰角，因此它適用於 <code>vlp32c</code>，
-而不適用於套件中的固態 LiDAR。Robin-W 與 Cube1 的視野受限，且通道索引並不對應
-固定仰角，所以它們沒有任何一環是水平面，而且狹窄的視野本來就難以對著 360 度
-的網格做良好約束。這些感測器請走 3D NDT 路徑，或另外搭配原生的 2D LiDAR。</p>
-<h3 id="環的實測">環的實測<a class="headerlink" href="#%E7%92%B0%E7%9A%84%E5%AF%A6%E6%B8%AC" title="Permanent link">#</a></h3>
-<p>0.11 度的通道間距是某一顆特定 VLS128 的性質，不是常數。請不要照抄本頁的環號：</p>
+<p><strong>使用少數幾個相鄰的環，而不是單一環。</strong> 在範例場地上，三環的平均誤差為 0.789 公尺，五個種子全數通過；單環太稀疏，平均 0.992 公尺，只有三個通過。那是 128 環的 VLS128，相鄰三環只跨 0.22°。16 環的 VLP-16 環與環相隔 1.33°（Hi-Res）或 2°，一組環就遠非平面；啟動檔接受 VLP-16，但 MCL 尚未在 VLP-16 上量測過。請從 <code>inspect_rings.py</code> 回報最接近水平的那一環開始。</p>
+<p>只有旋轉式 LiDAR 的環具有固定仰角。Robin-W 與 Cube1 的通道索引並不對應仰角，而且它們狹窄的視野難以約束 MCL；這些感測器請搭配 NDT，或搭配原生的 2D LiDAR。</p>
+<p>合適的環取決於感測器與其安裝方式，因此請實測，而不要照抄某個環號：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span>scripts/sensor/inspect_rings.py<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>--topic<span class="w"> </span>&lt;cloud&gt;<span class="w"> </span>--height<span class="w"> </span>&lt;mounting_h&gt;
 </span></code></pre></div>
-<p>它會回報每個通道的仰角、指出水平的那一環，並在某一環朝上太多、打不到地面時
-提出警告；低底盤車輛就是這樣被設定成把某一環對準天空的。</p>
+<p>它會回報每個通道的仰角、指出水平的那一環，並在某一環朝上太多、打不到地面時提出警告。</p>
 <h3 id="地圖與診斷">地圖與診斷<a class="headerlink" href="#%E5%9C%B0%E5%9C%96%E8%88%87%E8%A8%BA%E6%96%B7" title="Permanent link">#</a></h3>
-<p>MCL 需要 <code>occupancy_grid.yaml</code> 與其 <code>.pgm</code>，而不是 PCD。請以
-<code>just map grid-from-pcd</code> 或 <code>just map grid-from-bag</code> 建立，並以 <code>just map check</code>
-驗證；參閱<a href="../maps/">地圖</a>。</p>
-<p>正規化節點會回報：掃描缺失、TF 缺失、整份掃描皆為非有限值，以及安裝偏離平面。
-在本專案的歷史中，每一個掃描端的失敗過去都是靜默的。</p>
+<p>MCL 需要 <code>occupancy_grid.yaml</code> 與其 <code>.pgm</code>，而不是 PCD；參閱<a href="../maps/#%E4%BD%94%E6%93%9A%E7%B6%B2%E6%A0%BC%E7%94%A2%E7%94%9F">地圖</a>。正規化節點會回報掃描缺失、TF 缺失、整份掃描皆為非有限值，以及安裝偏離平面。</p>
 <h2 id="無地圖模式">無地圖模式<a class="headerlink" href="#%E7%84%A1%E5%9C%B0%E5%9C%96%E6%A8%A1%E5%BC%8F" title="Permanent link">#</a></h2>
-<p>這不是一種 <code>pose_source</code>，而是一個逃生出口。用於沒有地圖、也無法定位的室內場合：</p>
+<p>用於沒有地圖、也無法定位的室內場合：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>use_mapless_mode:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>use_gnss:<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
-<p>無地圖模式意味著不使用點雲地圖。</p>
-<h2 id="方法選擇">方法選擇<a class="headerlink" href="#%E6%96%B9%E6%B3%95%E9%81%B8%E6%93%87" title="Permanent link">#</a></h2>
-<ul>
-<li><strong>在車上、戶外、有 3D LiDAR</strong>：<code>cuda_ndt</code>。</li>
-<li><strong>在沒有 CUDA 的筆電上</strong>：<code>ndt</code>。</li>
-<li><strong>有 2D LiDAR，或有旋轉式 3D LiDAR 但只有平面圖</strong>：<code>mcl</code>。</li>
-</ul>
-<p><a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>是比較它們的正確場合，因為
-每次執行的錄製輸入都完全相同。</p>
 <h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../ndt-tuning/">NDT 調校</a>：姿態不對時該改什麼，以及你實際在編輯的是兩份
-  參數檔中的哪一份</li>
-<li><a href="../localization-diagnostics/">定位診斷</a>：回答「收斂了嗎、品質如何」的那些腳本</li>
-<li><a href="../../reference/hardware/sensor-capability-matrix/">感測器能力對照表</a>：哪一顆 LiDAR 餵得了哪一種方法</li>
+<li><a href="../ndt-tuning/">NDT 調校</a>：姿態不對時該改什麼</li>
+<li><a href="../localization-diagnostics/">定位診斷</a>：收斂了嗎、品質如何</li>
 <li><a href="../maps/">地圖</a>：每種方法需要什麼，以及如何建立</li>
-<li><a href="../cuda-pipeline/">CUDA 點雲管線</a></li>
-<li><a href="../../running/on-the-vehicle/">在車上執行</a></li>
 </ul></div>
 
 

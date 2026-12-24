@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1732,6 +1734,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1753,10 +1783,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1774,8 +1804,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1792,14 +1822,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2429,8 +2459,6 @@
       
         
       
-        
-      
     
     
     
@@ -2631,34 +2659,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3220,8 +3220,6 @@
       
         
       
-        
-      
     
     
     
@@ -3544,34 +3542,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3764,8 +3734,7 @@
 
 
 <div><h1 id="13-路線規劃與自動駕駛">13. 路線規劃與自動駕駛<a class="headerlink" href="#13-%E8%B7%AF%E7%B7%9A%E8%A6%8F%E5%8A%83%E8%88%87%E8%87%AA%E5%8B%95%E9%A7%95%E9%A7%9B" title="Permanent link">#</a></h1>
-<p>把車放在起始標記上，告訴 Autoware 它在哪裡，給它一個目標，然後按下 <strong>Auto</strong>：它會用 NDT 對照<a href="../11-build-the-map/">第 11 章</a>的地圖定位、規劃繞行迴路，並自己開完一圈。</p>
-<p>這就是在全尺寸車輛上操作 Autoware 的方式（同樣的啟動、同樣的 RViz 工具、同樣的面板），只是換成走廊裡的一台 1:10 小車。</p>
+<p>把車放在起始標記上，告訴 Autoware 它在哪裡，給它一個目標，然後按下 <strong>Auto</strong>：它會用 NDT 對照<a href="../11-build-the-map/">第 11 章</a>的地圖定位、規劃繞行迴路，並自己開完一圈，操作方式與全尺寸車輛上的 Autoware 完全相同。</p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay="" loop="" muted="" playsinline="" controls="" poster="../../../figures/labs/lab3/auto-lap-phone.poster.webp" style="width: 100%; border-radius: 8px;">
     <source src="../../../figures/labs/lab3/auto-lap-phone.webm" type="video/webm">
@@ -3781,10 +3750,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>你將會</strong></td>
-<td>在 RC 模擬器中預演這一圈、在你的地圖上啟動 Autoware、初始化定位、設定一個目標、行駛並錄製一圈，再回頭閱讀過程</td>
-</tr>
 <tr>
 <td><strong>你需要</strong></td>
 <td>第 11 章的地圖資料夾（檢查已通過）與第 12 章良好的定位報告；車子；<strong>第二個人拿著遙控器</strong>，隨時準備接手</td>
@@ -3804,7 +3769,7 @@
 <p>每次自動行駛都要有人拿著遙控器，一有任何不對勁就立刻切換到手動。絕對不要伸手到迴路上去抓移動中的車。</p>
 </div>
 <h2 id="模擬器預演">模擬器預演<a class="headerlink" href="#%E6%A8%A1%E6%93%AC%E5%99%A8%E9%A0%90%E6%BC%94" title="Permanent link">#</a></h2>
-<p>在實體車靠近迴路之前，先在 <a href="../../guides/rc-simulator/">RC 模擬器</a>中行駛它：相同的規劃設定，以及車子自己的車輛介面，沒有感測器，也沒有定位會出錯。這就是下面那套流程的預演：</p>
+<p>先在 <a href="../../guides/rc-simulator/">RC 模擬器</a>中行駛這個迴路：相同的規劃設定與車子自己的車輛介面，沒有會出錯的感測器或定位。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>map:<span class="o">=</span><span class="nv">$HOME</span>/maps/corridor
 </span></code></pre></div>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
@@ -3815,7 +3780,7 @@
 </figure>
 
 <ol>
-<li><strong>初始姿態。</strong> 模擬器會把車放在地圖原點，朝向 +x。如果你的迴路以另一個方向離開起始標記，請使用 <strong>2D Pose Estimate</strong>：在原點按下，並朝起始方向拖曳。AutowareStatePanel 會顯示 <strong>Localization | Initialized</strong>。</li>
+<li><strong>初始姿態。</strong> 模擬器會把車放在地圖原點，朝向 +x。如果你的迴路以另一個方向離開起始標記，請使用 <strong>2D Pose Estimate</strong>：在原點按下，並朝起始方向拖曳。面板會顯示 <strong>Localization | Initialized</strong>。</li>
 <li><strong>2D Goal Pose</strong>：在迴路上 <strong>車子後方約 1.0 m</strong> 處、起點之前的那個 lanelet 中按下，並朝行駛方向拖曳。路線會繞行整個迴路；面板顯示 <strong>Routing | Set</strong>。</li>
 <li><strong>Auto</strong>。車子會繞行迴路並停在目標處。如果它不動，請把目標再往後設約 0.3 m，然後再按一次 Auto。</li>
 </ol>
@@ -3834,40 +3799,41 @@
 </div>
 <div class="admonition note">
 <p class="admonition-title">預演看不出來的事</p>
-<p>模擬器沒有感知，所以對你的牆壁一無所知：畫得太靠近牆的車道，在這裡仍會行駛得很完美。它也沒有整體速限；車子會以你的 lanelet 的速限行駛。</p>
+<p>模擬器沒有感知，所以畫得太靠近牆的車道在這裡仍會行駛得很完美。它也沒有整體速限；車子會以 lanelet 的速限行駛。</p>
 </div>
 <h2 id="在車上繞圈的流程">在車上繞圈的流程<a class="headerlink" href="#%E5%9C%A8%E8%BB%8A%E4%B8%8A%E7%B9%9E%E5%9C%88%E7%9A%84%E6%B5%81%E7%A8%8B" title="Permanent link">#</a></h2>
 <ol>
 <li><strong>檢查兩顆電池</strong>，把車放在起始標記上並保持靜止。</li>
 <li>
 <p><strong>終端機 1：在你的地圖上啟動 Autoware。</strong> 請保留引號：<code>just launch</code> 把所有啟動參數當作一個參數。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b map_path:=</span><span class="nv">$HOME</span><span class="s2">/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car map_path:=</span><span class="nv">$HOME</span><span class="s2">/maps/corridor localization_preset:=indoor pose_source:=ndt use_ntrip:=false"</span>
 </span></code></pre></div>
+<p><code>my_car</code> 是你這台車的實例資料夾；請見<a href="../08-bring-up-sensors/">感測器啟動</a>或<a href="../../running/on-the-vehicle/">在車上執行</a>。</p>
 <p>終端機有顯示器時，RViz 會隨之開啟。</p>
 </li>
 <li>
 <p><strong>終端機 2：開始錄製這一圈</strong>，要在設定初始姿態之前。bag 會寫到 <code>rosbags/run_&lt;date&gt;_&lt;time&gt;</code>。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>car_b<span class="w"> </span>--kind<span class="w"> </span>run<span class="w"> </span>--map<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>record<span class="w"> </span>--vehicle-id<span class="w"> </span>my_car<span class="w"> </span>--kind<span class="w"> </span>run<span class="w"> </span>--map<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor
 </span></code></pre></div>
 </li>
 <li>
-<p><strong>2D Pose Estimate</strong>：在起始標記上車子的位置按下，並朝起始方向拖曳，也就是迴路檢查的 hint 所指的軸。等到面板顯示 <strong>Localization | Initialized</strong>，且 LiDAR 掃描落在地圖的牆上。</p>
+<p><strong>2D Pose Estimate</strong>：在車子的位置按下，並朝迴路檢查所指的起始方向拖曳。等到 <strong>Localization | Initialized</strong>，且 LiDAR 掃描落在地圖的牆上。</p>
 </li>
 <li>
 <p><strong>2D Goal Pose</strong>：設在 <strong>車子後方約 1.0 m</strong>、起點之前的那個 lanelet 中，朝行駛方向拖曳。面板顯示 <strong>Routing | Set</strong>，路線繞行整個迴路。按下 <strong>Auto</strong>。車子會繞行迴路並停在目標處。</p>
-<p>如果按下 Auto 後車子不動，請把目標再往後設約 0.3 m，然後再按一次 Auto。如果 <strong>Auto</strong> 是灰色的，在另一個終端機執行 <code>just tool preflight</code>，它會逐步檢查執行中的堆疊，並指出是什麼擋住了它。</p>
+<p>如果按下 Auto 後車子不動，請把目標再往後設約 0.3 m，然後再按一次 Auto。如果 <strong>Auto</strong> 是灰色的，在另一個終端機執行 <code>just tool preflight</code>，它會指出是什麼擋住了它。</p>
 </li>
 <li>
-<p><strong>先停止錄製。</strong> 車子停下之後，在終端機 2 按 Ctrl-C，並等待錄製程式結束；之後才在終端機 1 按 Ctrl-C。如果先停止 Autoware，這一圈的主題會在 bag 關閉之前就結束，最後一段便會遺失。</p>
+<p><strong>先停止錄製。</strong> 車子停下之後，在終端機 2 按 Ctrl-C，並等待錄製程式結束；之後才在終端機 1 按 Ctrl-C。先停止 Autoware 會遺失這一圈的結尾。</p>
 </li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab3/rviz-corridor.webp" data-desc-position="bottom"><img alt="自動行駛一圈時的 RViz：繞行迴路的路線，以及落在牆上的 LiDAR 掃描" src="../../../figures/labs/lab3/rviz-corridor.webp"></a></p>
 <div class="admonition warning">
 <p class="admonition-title">只能有一個錄製程式</p>
-<p>在 ROS 2 Humble 上，每個 <code>ros2 bag record</code> 都是節點 <code>/rosbag2_recorder</code>。如果啟動第二個（另一個 <code>just map record</code>、<code>just bag record</code>，或任何其他的），Autoware 的重複節點檢查就會回報 ERROR，讓 <strong>Auto</strong> 一直無法使用。</p>
+<p>在 ROS 2 Humble 上，每個 <code>ros2 bag record</code> 都是節點 <code>/rosbag2_recorder</code>。任何第二個錄製程式都會讓 Autoware 的重複節點檢查回報 ERROR，使 <strong>Auto</strong> 一直無法使用。</p>
 </div>
 <h2 id="室內啟動設定">室內啟動設定<a class="headerlink" href="#%E5%AE%A4%E5%85%A7%E5%95%9F%E5%8B%95%E8%A8%AD%E5%AE%9A" title="Permanent link">#</a></h2>
-<p>這就是 AutoSDV 平常的啟動，除了車輛之外多了四個參數：</p>
+<p>除了車輛之外，啟動還需要四個參數：</p>
 <table>
 <thead>
 <tr>
@@ -3894,7 +3860,7 @@
 </tr>
 </tbody>
 </table>
-<p>之所以有 <strong>室內預設組態</strong>，是因為原廠設定在走廊中會失敗：</p>
+<p><strong>室內預設組態</strong>（<code>autosdv_launch</code> 的 <code>config/localization/indoor/</code>）修正了在走廊中會失敗的原廠設定：</p>
 <table>
 <thead>
 <tr>
@@ -3905,35 +3871,33 @@
 <tbody>
 <tr>
 <td>NDT 的 <code>required_distance</code>，由 10 m 改為 3 m</td>
-<td>最遠的點比這個距離還近的掃描會被略過。走廊在裁切之後最遠的點約為 5 m，所以 <em>每一次</em> 掃描都被略過</td>
+<td>最遠的點比這個距離還近的掃描會被略過；裁切後的走廊掃描約只到 5 m，所以 <em>每一次</em> 掃描都被略過</td>
 </tr>
 <tr>
 <td>NDT 的輸入：0.2 m 體素與 3000 個點</td>
-<td>使用原廠的 0.5 m 體素時，在 2 m 寬的走廊中，120° 的 Robin-W 掃描只留給 NDT 約 180 個點</td>
+<td>原廠的 0.5 m 體素讓 2 m 寬走廊中的 Robin-W 掃描只留給 NDT 約 180 個點</td>
 </tr>
 <tr>
 <td>地圖濾波器會載入整張地圖</td>
-<td>原廠的動態載入器是為城市地圖設計的，遇到小地圖會當掉，並連帶讓點雲容器停擺</td>
+<td>原廠的動態載入器遇到小地圖會當掉，並連帶讓點雲容器停擺</td>
 </tr>
 </tbody>
 </table>
-<p>這些檔案位於 <code>autosdv_launch</code> 的 <code>config/localization/indoor/</code>。</p>
-<p><strong>規劃設定不需要任何參數。</strong> 它們跟隨車輛型號：使用 <code>vehicle_model:=autosdv_vehicle</code> 時（每台 AutoSDV 車輛都使用它），啟動會從車輛套件載入小車用的檔案。若使用 Autoware 的原廠檔案，剛好位於起點後方的目標會在你按下 Auto 的瞬間就算作 <em>已抵達</em>。模擬器載入的是相同的檔案，預演因此才有意義。</p>
+<p><strong>規劃設定不需要任何參數。</strong> 使用 <code>vehicle_model:=autosdv_vehicle</code> 時（每台 AutoSDV 車輛都使用它），啟動會從車輛套件載入小車用的規劃檔案；若使用 Autoware 的原廠檔案，剛好位於起點後方的目標會在你按下 Auto 的瞬間就算作 <em>已抵達</em>。模擬器載入的是相同的檔案。</p>
 <div class="admonition note">
 <p class="admonition-title">堆疊需要感知</p>
 <p>行為規劃會等待佔據網格，緊急煞車則會等待障礙物點雲，所以 <code>launch_perception:=false</code> 哪裡也去不了。</p>
 </div>
 <h2 id="速限">速限<a class="headerlink" href="#%E9%80%9F%E9%99%90" title="Permanent link">#</a></h2>
-<p>在每個 lanelet 上，車子以兩個限制中較低的那個行駛：lanelet 自己在 Vector Map Builder 中設定的 <code>speed_limit</code>，以及從 <code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code> 讀取的 <strong>整體速限</strong>：</p>
+<p>在每個 lanelet 上，車子以 lanelet 自己的 <code>speed_limit</code> 與從 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_speed_limit/config/speed_limit.yaml"><code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code></a> 讀取的 <strong>整體速限</strong> 兩者中較低的那個行駛：</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">max_speed_kmh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
 </span></code></pre></div>
-<p>它一開始是 3 km/h。在車子能可靠地繞圈之前請維持這個值，之後再提高：編輯、存檔，堆疊就會 <strong>在一秒內套用，不需重新啟動</strong>。高於 10 km/h 或不是正數的值會被拒絕，並保留先前的速限；play_launch 網頁介面中 <code>autosdv_speed_limit</code> 節點的紀錄會說明是哪一種情況。</p>
-<p>請逐步提高。NDT 的誤差會隨速度增加，而且先出現在轉角：每次掃描是車子轉彎時掃過 0.1 s 所得，卻以單一姿態放置。相對地，lanelet 的速限是在堆疊啟動時讀取的；重新匯出地圖或執行 <code>just map lanelet-speed</code> 之後，請重新啟動。</p>
+<p>在車子能可靠地繞圈之前維持 3 km/h，之後再逐步提高：編輯並存檔，堆疊就會 <strong>在一秒內套用，不需重新啟動</strong>。高於 10 km/h 或不是正數的值會被拒絕，並保留先前的速限；play_launch 網頁介面中 <code>autosdv_speed_limit</code> 節點的紀錄會說明是哪一種情況。NDT 的誤差會隨速度增加，而且先出現在轉角，因為每次掃描是車子轉彎時掃過 0.1 s 所得，卻以單一姿態放置。lanelet 的速限在啟動時讀取；變更地圖之後，請重新啟動。</p>
 <h2 id="繞圈檢討">繞圈檢討<a class="headerlink" href="#%E7%B9%9E%E5%9C%88%E6%AA%A2%E8%A8%8E" title="Permanent link">#</a></h2>
 <p>這份行駛 bag 含有定位輸出與地圖，所以<a href="../12-localize-on-the-map/#%E6%AD%A5%E9%A9%9F-4%E5%AE%9A%E4%BD%8D%E5%A0%B1%E5%91%8A">第 12 章</a>的報告可以直接用在它上面：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ros2<span class="w"> </span>run<span class="w"> </span>autosdv_map_tools<span class="w"> </span>localization_report<span class="w"> </span>rosbags/run_20261127_101500
 </span></code></pre></div>
-<p>至於駕駛本身，請在 PlotJuggler（<code>just tool plotjuggler</code>）中開啟 bag，並查看：</p>
+<p>至於駕駛，請在 PlotJuggler（<code>just tool plotjuggler</code>）中開啟 bag：</p>
 <table>
 <thead>
 <tr>
@@ -3960,12 +3924,11 @@
 </tr>
 </tbody>
 </table>
-<p>有兩件事是 bag <strong>看不出來</strong> 的：碰撞，以及用遙控器接手；此時操作模式仍會是自動駕駛。拿著遙控器的人要把這些記下來。</p>
-<p>請保留每一份 bag，練習的圈數也一樣：評斷調校成效的方法，就是比較以不同設定行駛的各圈。從起始標記開始的一圈，也能和建圖 bag 完全一樣地對照地圖重播：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>rosbags/run_20261127_101500
+<p>bag <strong>看不出</strong> 碰撞或用遙控器接手（操作模式仍會是自動駕駛）；拿著遙控器的人要把這些記下來。請保留每一份 bag：評斷調校的方法就是比較各圈。從起始標記開始的一圈，也能像建圖 bag 一樣對照地圖重播：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span><span class="nv">$HOME</span>/maps/corridor<span class="w"> </span>rosbags/run_20261127_101500
 </span></code></pre></div>
 <h2 id="行駛調校">行駛調校<a class="headerlink" href="#%E8%A1%8C%E9%A7%9B%E8%AA%BF%E6%A0%A1" title="Permanent link">#</a></h2>
-<p>Autoware 的規劃與控制參數是為道路車輛設定的；用在走廊中的 1:10 小車上會處處卡住。更動任何參數之前，請先檢查迴路的設計（<a href="../11-build-the-map/#%E8%BF%B4%E8%B7%AF%E8%A8%AD%E8%A8%88">第 11 章</a>）與地圖：地圖中沒有的牆會被看成障礙物。然後：</p>
+<p>Autoware 的規劃與控制參數是為道路車輛設定的。更動任何參數之前，請先檢查迴路的設計（<a href="../11-build-the-map/#%E8%BF%B4%E8%B7%AF%E8%A8%AD%E8%A8%88">第 11 章</a>）與地圖：地圖中沒有的牆會被看成障礙物。然後：</p>
 <table>
 <thead>
 <tr>
@@ -4010,10 +3973,10 @@
 </table>
 <p>這些檔案位於兩個地方：</p>
 <ul>
-<li><strong>小車用檔案</strong>，七個與 Autoware 不同的規劃檔案：<code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code>。它的 README 說明每一個為何變更。<code>src/launcher/autosdv_launch/config/planning/</code> 中的同名檔案不會在車上被讀取；</li>
-<li><strong>其他所有檔案</strong>：<code>src/launcher/autosdv_launch/config/</code>，配置與 Autoware 自己的 <code>autoware_launch/config/</code> 完全相同。</li>
+<li><strong>小車用檔案</strong>，七個與 Autoware 不同的規劃檔案：<a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code></a>，它的 README 說明每一個為何變更。<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/planning"><code>src/launcher/autosdv_launch/config/planning/</code></a> 中的同名檔案不會在車上被讀取；</li>
+<li><strong>其他所有檔案</strong>：<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config"><code>src/launcher/autosdv_launch/config/</code></a>，配置與 Autoware 的 <code>autoware_launch/config/</code> 相同。</li>
 </ul>
-<p>一次只改一個值，並以錄製下來的一圈來評斷。參數檔在啟動時讀取，所以編輯之後請重新啟動堆疊。AutoSDV 的 <code>docs/guides/planning-rc-tuning.md</code> 列出每一種停車背後的參數與其數值。</p>
+<p>一次只改一個值，重新啟動堆疊（檔案在啟動時讀取），並以錄製下來的一圈來評斷。AutoSDV 的 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/planning-rc-tuning.md"><code>docs/guides/planning-rc-tuning.md</code></a> 列出每一種停車背後的參數。</p>
 <div class="admonition warning">
 <p class="admonition-title">這不算調校</p>
 <p>緊急檢查保護著車子與走廊。如果一個值實際上等於停用某項檢查，那就不是調校。</p>

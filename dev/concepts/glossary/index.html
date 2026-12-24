@@ -1202,17 +1202,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#next" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1237,6 +1226,8 @@
   
     
     
+      
+        
       
         
       
@@ -1743,6 +1734,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1761,10 +1780,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1782,8 +1801,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1800,14 +1819,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2437,8 +2456,6 @@
       
         
       
-        
-      
     
     
     
@@ -2639,34 +2656,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3228,8 +3217,6 @@
       
         
       
-        
-      
     
     
     
@@ -3552,34 +3539,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3690,17 +3649,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#next" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3783,115 +3731,101 @@
 
 
 <div><h1 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Permanent link">#</a></h1>
-<p>Terms used throughout this book, in the sense AutoSDV uses them.</p>
+<p>Terms as this book uses them.</p>
 <h2 id="software-and-environment">Software and Environment<a class="headerlink" href="#software-and-environment" title="Permanent link">#</a></h2>
-<p><strong>Workspace</strong>: a directory whose <code>src/</code> holds ROS 2 packages, built with colcon
-into <code>build/</code> and <code>install/</code>. AutoSDV's repository root is one.</p>
-<p><strong>Package</strong>: the unit ROS 2 installs and finds things by. A launch file is
+<p><strong>Workspace</strong>: a directory whose <code>src/</code> holds ROS 2 packages, built by colcon into
+<code>build/</code> and <code>install/</code>, such as AutoSDV's repository root.</p>
+<p><strong>Package</strong>: the unit ROS 2 installs and finds things by; a launch file is
 addressed as <code>&lt;package&gt; &lt;file&gt;</code>.</p>
-<p><strong>Overlay / underlay</strong>: sourced environments stack. Each <code>source …/setup.bash</code>
-adds an overlay over what came before; the layers beneath are the underlay.
-AutoSDV's workspace is an overlay over Autoware, which is an overlay over ROS 2.
-See <a href="../environment/">Environment Setup</a>.</p>
-<p><strong>colcon</strong>: the build tool. <code>just build</code> wraps it with the flags this project
-needs.</p>
-<p><strong>rosdep</strong>: resolves the system and ROS dependencies that packages declare,
-which is why AutoSDV has no per-driver <code>apt install</code> steps.</p>
-<p><strong>direnv</strong>: the tool that reads <code>.envrc</code> and sources the environment when you
-enter the directory. A convenience over the two <code>source</code> lines, not a
-replacement for understanding them.</p>
+<p><strong>Overlay / underlay</strong>: each <code>source …/setup.bash</code> adds an overlay over the
+environments already sourced, its underlay. AutoSDV overlays Autoware, which
+overlays ROS 2 (<a href="../environment/">Environment Setup</a>).</p>
+<p><strong>colcon</strong>: the build tool, wrapped by <code>just build</code>.</p>
+<p><strong>rosdep</strong>: installs the system and ROS dependencies packages declare, so
+AutoSDV has no per-driver <code>apt install</code> steps.</p>
+<p><strong>direnv</strong>: sources the environment from <code>.envrc</code> when you enter the directory;
+a convenience over the two <code>source</code> lines.</p>
 <h2 id="launch">Launch<a class="headerlink" href="#launch" title="Permanent link">#</a></h2>
-<p><strong>Launch file</strong>: a file that starts nodes with parameters and remappings, and
-includes other launch files. Written in YAML, XML or Python.</p>
-<p><strong>Launch argument</strong>: an input to a launch file, passed as <code>name:=value</code>. Exists
-only while the launch file is evaluated. Always a string.</p>
-<p><strong>Parameter</strong>: a named value belonging to a running node, readable with
-<code>ros2 param get</code>.</p>
+<p><strong>Launch file</strong>: a YAML, XML or Python file that starts nodes with parameters and
+remappings, and includes other launch files.</p>
+<p><strong>Launch argument</strong>: a launch file's input, <code>name:=value</code>; always a string, and
+gone once the launch file is evaluated.</p>
+<p><strong>Parameter</strong>: a named value of a running node, read with <code>ros2 param get</code>.</p>
 <p><strong>Substitution</strong>: a value computed during launch evaluation: <code>$(var x)</code>,
 <code>$(find-pkg-share pkg)</code>, <code>$(env NAME default)</code>, <code>$(eval "...")</code>.</p>
-<p><strong>Preset</strong>: a launch file that declares only argument defaults, selected by
-name. AutoSDV has perception and localization presets.</p>
-<p><strong>Composable node</strong>: a node that loads into a shared process rather than
-running as its own, so messages pass in-process.</p>
-<p><strong>Component container</strong>: the process that hosts composable nodes. Killing a
-launcher by PID rather than by process group leaves these running as orphans.</p>
-<p><strong><code>play_launch</code></strong>: AutoSDV's launch runner, a drop-in for <code>ros2 launch</code> that
-adds process-group shutdown, a web UI and monitoring. Our own software; see
-<a href="../../tutorial/06-play-launch/">play_launch</a> for when to fall back.</p>
+<p><strong>Preset</strong>: a launch file of argument defaults only, selected by name (perception
+and localization).</p>
+<p><strong>Composable node</strong>: a node loaded into a shared process, so messages pass
+in-process.</p>
+<p><strong>Component container</strong>: the process hosting composable nodes; killing a launcher
+by PID instead of process group leaves them as orphans.</p>
+<p><strong><code>play_launch</code></strong>: AutoSDV's own launch runner, a drop-in for <code>ros2 launch</code> with
+process-group shutdown, a web UI and monitoring
+(<a href="../../tutorial/06-play-launch/">when to fall back</a>).</p>
 <h2 id="messaging">Messaging<a class="headerlink" href="#messaging" title="Permanent link">#</a></h2>
-<p><strong>Node</strong>: a process (or composable node) that participates in the ROS graph.</p>
-<p><strong>Topic</strong>: a named channel. Publishers write, subscribers read.</p>
+<p><strong>Node</strong>: a process (or composable node) in the ROS graph.</p>
+<p><strong>Topic</strong>: a named channel; publishers write, subscribers read.</p>
 <p><strong>QoS</strong>: Quality of Service, the per-endpoint policy that decides whether a
-publisher and subscriber connect at all. A <code>RELIABLE</code> subscriber will not
-receive from a <code>BEST_EFFORT</code> publisher. See
-<a href="../inspecting/">Runtime Inspection</a>.</p>
-<p><strong>TF</strong>: the transform system, that is, the tree of coordinate frames and the
-relationships between them. <code>/tf</code> carries changing transforms, <code>/tf_static</code> the
-fixed ones.</p>
-<p><strong>rosbag</strong>: a recording of topic traffic, replayed with <code>ros2 bag play</code>.
-<code>--clock</code> is required when the stack runs on simulated time.</p>
+publisher and subscriber connect; a <code>RELIABLE</code> subscriber gets nothing from a
+<code>BEST_EFFORT</code> publisher (<a href="../inspecting/">Runtime Inspection</a>).</p>
+<p><strong>TF</strong>: the tree of coordinate frames; <code>/tf</code> carries changing transforms,
+<code>/tf_static</code> fixed ones.</p>
+<p><strong>rosbag</strong>: a recording of topic traffic, replayed with <code>ros2 bag play</code>, plus
+<code>--clock</code> when the stack runs on simulated time.</p>
 <h2 id="vehicle-state">Vehicle State<a class="headerlink" href="#vehicle-state" title="Permanent link">#</a></h2>
-<p><strong>Pose</strong>: position and orientation. In this book, usually the vehicle's pose in
-the <code>map</code> frame.</p>
-<p><strong>Twist</strong>: linear and angular velocity. Estimated separately from pose;
-<code>localization_preset</code> selects the twist source.</p>
-<p><strong>Odometry</strong>: motion estimated by integrating wheel rotation and IMU. Smooth
-and locally accurate, drifts without bound.</p>
-<p><strong><code>base_link</code></strong>: the vehicle body frame, at the centre of the rear axle. Sensor
-frames are defined relative to it.</p>
+<p><strong>Pose</strong>: position and orientation, usually the vehicle's in the <code>map</code> frame.</p>
+<p><strong>Twist</strong>: linear and angular velocity, estimated separately from pose;
+<code>localization_preset</code> selects its source.</p>
+<p><strong>Odometry</strong>: motion integrated from wheel rotation and IMU; smooth and locally
+accurate, but drifts without bound.</p>
+<p><strong><code>base_link</code></strong>: the vehicle body frame, at the centre of the rear axle; sensor
+frames are relative to it.</p>
 <h2 id="localization">Localization<a class="headerlink" href="#localization" title="Permanent link">#</a></h2>
-<p><strong>NDT</strong>: Normal Distributions Transform. Matches a 3-D scan against a point
-cloud map by representing the map as a grid of Gaussians. AutoSDV's default
-(<code>cuda_ndt</code>, GPU) with a CPU fallback (<code>ndt</code>).</p>
-<p><strong>MCL</strong>: Monte Carlo Localization. A particle filter matching a 2-D <code>LaserScan</code>
+<p><strong>NDT</strong>: Normal Distributions Transform; matches a 3-D scan against a point cloud
+map held as a grid of Gaussians. AutoSDV's default is <code>cuda_ndt</code> (GPU), with <code>ndt</code>
+(CPU) as fallback.</p>
+<p><strong>MCL</strong>: Monte Carlo Localization; a particle filter matching a 2-D <code>LaserScan</code>
 against an occupancy grid.</p>
-<p><strong>PCD</strong>: Point Cloud Data, the file format of the 3-D map NDT matches against.</p>
-<p><strong>Occupancy grid</strong>: a 2-D map of free, occupied and unknown cells, as a <code>.pgm</code>
-image plus a <code>.yaml</code> describing its resolution and origin. What MCL needs
-instead of a PCD.</p>
-<p><strong>lanelet2</strong>: the road-network map format: lanes, stop lines, traffic rules.
-Used by planning, and by perception for filtering. Stored as <code>lanelet2_map.osm</code>.</p>
-<p><strong>NVTL</strong>: Nearest Voxel Transformation Likelihood, a score NDT reports for how
-well a scan matched the map. Low values mean a poor match.</p>
-<p><strong>TP</strong>: Transformation Probability, the other NDT match score.</p>
-<p><strong>Convergence gate</strong>: the NVTL threshold below which the matcher reports a scan
-as not converged and discards the result. A frame that hits <code>max_iterations</code>
-counts as not converged too, so the pose is simply never published.</p>
-<p><strong>GLIM</strong>: the LiDAR-inertial SLAM package used to build the point cloud map.
-Keeps an editable dump (factor graph, submaps, trajectories), not just a cloud.</p>
-<p><strong>Loop closure</strong>: recognising a previously visited place and correcting the
-accumulated drift between the two visits. What a restricted field of view makes
-hard, and a mapping concern rather than a localization one.</p>
+<p><strong>PCD</strong>: Point Cloud Data, the file format of NDT's 3-D map.</p>
+<p><strong>Occupancy grid</strong>: MCL's 2-D map of free, occupied and unknown cells: a <code>.pgm</code>
+image plus a <code>.yaml</code> with its resolution and origin.</p>
+<p><strong>lanelet2</strong>: the road-network map format (lanes, stop lines, traffic rules),
+used by planning and by perception for filtering; stored as <code>lanelet2_map.osm</code>.</p>
+<p><strong>NVTL</strong>: Nearest Voxel Transformation Likelihood, NDT's score for how well a scan
+matched the map; low means poor.</p>
+<p><strong>TP</strong>: Transformation Probability, NDT's other match score.</p>
+<p><strong>Convergence gate</strong>: the NVTL threshold below which the matcher discards a scan
+as not converged, as it also does for a frame that hits <code>max_iterations</code>; no pose
+is published for it.</p>
+<p><strong>GLIM</strong>: the LiDAR-inertial SLAM package that builds the point cloud map, keeping
+an editable dump (factor graph, submaps, trajectories), not just a cloud.</p>
+<p><strong>Loop closure</strong>: recognising a revisited place and correcting the drift
+accumulated in between; a mapping concern, made hard by a restricted field of
+view.</p>
 <h2 id="sensing-and-perception">Sensing and Perception<a class="headerlink" href="#sensing-and-perception" title="Permanent link">#</a></h2>
-<p><strong>Deskew</strong>: correcting a scan for the vehicle's motion during the sweep.
-Requires a per-point time offset, which not every LiDAR driver provides.</p>
-<p><strong>Ring</strong>: one constant-elevation scan line of a spinning LiDAR. Ring extraction
-is how a 2-D <code>LaserScan</code> is produced from a 3-D sensor.</p>
+<p><strong>Deskew</strong>: correcting a scan for the vehicle's motion during the sweep; needs a
+per-point time offset, which not every LiDAR driver provides.</p>
+<p><strong>Ring</strong>: one constant-elevation scan line of a spinning LiDAR, extracted to make
+a 2-D <code>LaserScan</code> from a 3-D sensor.</p>
 <p><strong>Voxel grid</strong>: downsampling by keeping one point per cell of a 3-D grid.</p>
 <p><strong>CenterPoint</strong>: the LiDAR 3-D object detection model AutoSDV runs.</p>
-<p><strong>TensorRT</strong>: NVIDIA's inference runtime. It compiles an <code>.onnx</code> model into an
-<code>.engine</code> tied to both the TensorRT version and the specific GPU, which is why
-engines cannot be built elsewhere and shipped.</p>
-<p><strong><code>cuda_blackboard</code></strong>: the mechanism CUDA pipeline stages use to pass GPU
-pointers. Process-local, which is why all CUDA stages must share one container.</p>
+<p><strong>TensorRT</strong>: NVIDIA's inference runtime; it compiles an <code>.onnx</code> model into an
+<code>.engine</code> tied to the TensorRT version and the GPU, so engines cannot be shipped
+prebuilt.</p>
+<p><strong><code>cuda_blackboard</code></strong>: how CUDA pipeline stages pass GPU pointers; process-local,
+so all CUDA stages must share one container.</p>
 <h2 id="operation">Operation<a class="headerlink" href="#operation" title="Permanent link">#</a></h2>
-<p><strong>MRM</strong>: Minimum Risk Manoeuvre. What the system does when it must stop safely.</p>
-<p><strong>Comfortable stop</strong>: the gentler of the two MRM behaviours, a controlled
-deceleration, as against the emergency stop's hardest available braking.</p>
+<p><strong>MRM</strong>: Minimum Risk Manoeuvre, how the system stops safely.</p>
+<p><strong>Comfortable stop</strong>: the gentler MRM, a controlled deceleration, against the
+emergency stop's hardest braking.</p>
 <p><strong>Diagnostic graph</strong>: the tree of health checks Autoware aggregates into one
-system verdict, and the thing that decides an MRM is needed.</p>
-<p><strong>ODD</strong>: Operational Design Domain, the conditions a system is designed to
-operate in.</p>
-<p><strong>Planning simulator</strong>: simulation with a kinematic vehicle model and no
-sensors. Exercises planning and control.</p>
-<p><strong>Logging simulation</strong>: replay of recorded sensor data through the real stack.
-Exercises localization and perception as well.</p>
-<p><strong>Mapless mode</strong>: operating with no map and no localization, for indoor use.</p>
-<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../environment/">Environment Setup</a></li>
-<li><a href="../autoware-conventions/">Autoware Pipeline and Topic Names</a></li>
-</ul></div>
+verdict, which decides when an MRM is needed.</p>
+<p><strong>ODD</strong>: Operational Design Domain, the conditions a system is designed for.</p>
+<p><strong>Planning simulator</strong>: a kinematic vehicle model and no sensors; exercises
+planning and control.</p>
+<p><strong>Logging simulation</strong>: recorded sensor data replayed through the real stack;
+exercises localization and perception too.</p>
+<p><strong>Mapless mode</strong>: indoor operation with no map and no localization.</p></div>
 
 
 

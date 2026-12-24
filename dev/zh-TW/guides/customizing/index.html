@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3422,34 +3420,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3694,8 +3664,7 @@
 
 
 <div><h1 id="客製化-autosdv">客製化 AutoSDV<a class="headerlink" href="#%E5%AE%A2%E8%A3%BD%E5%8C%96-autosdv" title="Permanent link">#</a></h1>
-<p>如何為你自己的專案修改 AutoSDV：堆疊的哪些部分可以由你編輯、啟動檔如何組合它、每項設定從哪裡來、如何為不肯行駛的車除錯、新的感知與定位要接在哪裡，以及如何把一個想法變成別人也能重現的結果。</p>
-<p>這些頁面不解決某個特定的問題；它們告訴你可以調整的地方在哪裡，並假設你已經走過<a href="../../tutorial/00-what-you-will-build/">教學</a>。</p>
+<p>為你自己的專案修改 AutoSDV 時該改哪裡，以及如何把一個想法變成別人也能重現的結果。這些頁面假設你已經走過<a href="../../tutorial/00-what-you-will-build/">教學</a>。</p>
 <table>
 <thead>
 <tr>
@@ -3706,19 +3675,19 @@
 <tbody>
 <tr>
 <td><a href="settings/">設定的解析順序</a></td>
-<td>啟動樹、參數抵達的各個層級、以哪個檔案為準、證明節點載入了什麼、編輯參數檔</td>
+<td>參數來自哪個檔案，以及如何修改它</td>
 </tr>
 <tr>
 <td><a href="debugging/">啟動與行駛除錯</a></td>
-<td>先模擬器、再 bag、最後才是車；工具；「無法進入自動駕駛」的檢查階梯；症狀表</td>
+<td>車為什麼無法進入自動駕駛或不肯行駛</td>
 </tr>
 <tr>
 <td><a href="extending/">擴充感知與定位</a></td>
-<td>感知的三個接入點、搭配你自己的 YOLO 模型的 ZED 偵測器、你自己的節點、你自己的姿態估測器</td>
+<td>你自己的偵測器、模型或姿態估測器接在哪裡</td>
 </tr>
 <tr>
 <td><a href="planning-recipes/">窄車道規劃秘訣</a></td>
-<td>1 m 車道中的速度層級、迴轉、路邊停車與避障，附上測試過的參數值</td>
+<td>適用 1 m 車道、測試過的規劃數值</td>
 </tr>
 </tbody>
 </table>
@@ -3754,7 +3723,7 @@
 </tr>
 </tbody>
 </table>
-<p>AutoSDV 對 Autoware 行為的每一項修改都位於 <code>src/</code> 之下。啟動檔與參數檔在 <code>src/launcher/autosdv_launch/</code>，它是<a href="settings/#autoware_launch-%E7%9A%84-fork"><code>autoware_launch</code> 的 fork</a>，配置方式相同；打過補丁的套件則是子模組。因此，如果你能在 <code>/opt/autoware/1.5.0</code> 上重現某個錯誤，它就是上游的錯誤，值得回報給上游。</p>
+<p>AutoSDV 對 Autoware 行為的每一項修改都位於 <code>src/</code> 之下：啟動檔與參數檔在 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch/</code></a>，即<a href="settings/#autoware_launch-%E7%9A%84-fork"><code>autoware_launch</code> 的 fork</a>；打過補丁的套件則是子模組。在 <code>/opt/autoware/1.5.0</code> 上重現的錯誤就是上游的錯誤。</p>
 <h2 id="fork-工作流程">Fork 工作流程<a class="headerlink" href="#fork-%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B" title="Permanent link">#</a></h2>
 <p>在 AutoSDV 的 fork 中工作，使用從 <code>develop</code> 開出的分支：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV<span class="w">                 </span><span class="c1"># 進入複製目錄，讓 direnv 載入它的環境</span>
@@ -3765,29 +3734,29 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>direnv<span class="w"> </span>reload
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-project
 </span></code></pre></div>
-<p>接著在更改任何東西之前，先執行一次模擬器：在你的地圖上啟動路徑規劃模擬器（<code>just sim planning map_path:=MAP_DIR</code>），在 RViz 中設定初始姿態與目標，然後在第二個終端機執行 <code>just tool preflight</code>。車輛開始行駛後，每一步都應該顯示 PASS；若有一步不是，<a href="debugging/">除錯</a>會告訴你該看哪裡。</p>
-<p>**每個供堆疊使用的終端機，都要用 <code>cd</code> 進入這份複製來開啟。**direnv 也會選定 DDS 中介軟體，而使用不同中介軟體的兩個終端機看不到彼此的主題。</p>
+<p>更改任何東西之前，先執行 <code>just sim planning map_path:=MAP_DIR</code>，在 RViz 中設定初始姿態與目標，並在第二個終端機執行 <code>just tool preflight</code>。車輛行駛後每一步都應該顯示 PASS；若否，參閱<a href="debugging/">除錯</a>。</p>
+<p>**每個供堆疊使用的終端機，都要用 <code>cd</code> 進入這份複製來開啟。**direnv 也會選定 DDS 中介軟體，而使用不同中介軟體的終端機看不到彼此的主題。</p>
 <h3 id="子模組推送順序">子模組推送順序<a class="headerlink" href="#%E5%AD%90%E6%A8%A1%E7%B5%84%E6%8E%A8%E9%80%81%E9%A0%86%E5%BA%8F" title="Permanent link">#</a></h3>
-<p>母儲存庫以提交雜湊值記錄每個子模組。只存在於你筆電上的雜湊值，是其他人（包括車輛）都無法取出的釘選。這些子模組指向你無法推送的 <code>NEWSLabNTU</code> 儲存庫，所以請 fork 你要修改的那一個，並讓你的 AutoSDV fork 指向它：</p>
+<p>先推送子模組，再推送它的釘選（<a href="../version-control/#%E5%AD%90%E6%A8%A1%E7%B5%84%E6%8F%90%E4%BA%A4">版本控制</a>）。這些子模組指向你無法推送的 <code>NEWSLabNTU</code> 儲存庫，所以請 fork 你要修改的那一個，並讓你的 AutoSDV fork 指向它：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>set-url<span class="w"> </span>src/param/autoware_individual_params<span class="w"> </span>https://github.com/&lt;you&gt;/autoware_individual_params.git
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>-C<span class="w"> </span>src/param/autoware_individual_params<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>origin<span class="w"> </span>https://github.com/&lt;you&gt;/autoware_individual_params.git
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 1. 在子模組內的分支上提交並推送（絕不在 detached HEAD 上）</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">cd</span><span class="w"> </span>src/param/autoware_individual_params
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>my-project
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"car_b: ..."</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"my_car: ..."</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-project
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">cd</span><span class="w"> </span>-
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># 2. 之後才在母儲存庫記錄新的釘選（與新的 URL）</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>git<span class="w"> </span>add<span class="w"> </span>.gitmodules<span class="w"> </span>src/param/autoware_individual_params
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Point individual_params at our fork; car_b: ..."</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Point individual_params at our fork; my_car: ..."</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>git<span class="w"> </span>push
 </span></code></pre></div>
-<p>提交釘選之前，先檢查底下沒有尚未提交的東西；<code>+</code> 表示某個子模組取出的內容與記錄的釘選不同：</p>
+<p>提交釘選之前，檢查有沒有 <code>+</code>，它標出取出內容與釘選不同的子模組：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>status<span class="w"> </span>--recursive<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'^+'</span>
 </span></code></pre></div>
-<p>大多數專案工作不需要修改子模組：啟動檔與 Autoware 的參數檔都在儲存庫內的 <code>src/launcher/</code> 之下。例外是位於 <code>src/vehicle/autosdv_vehicle_launch</code> 的七個<a href="settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a>，以及位於 <code>src/param/autoware_individual_params</code> 的各車數值。更多關於子模組的說明：<a href="../version-control/">版本控制</a>。</p>
+<p>大多數專案工作不需要修改子模組：啟動檔與參數檔都在儲存庫內的 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher"><code>src/launcher/</code></a> 之下。例外是位於 <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a"><code>src/vehicle/autosdv_vehicle_launch</code></a> 的七個<a href="settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a>，以及位於 <a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d"><code>src/param/autoware_individual_params</code></a> 的各車數值。</p>
 <h3 id="自訂套件">自訂套件<a class="headerlink" href="#%E8%87%AA%E8%A8%82%E5%A5%97%E4%BB%B6" title="Permanent link">#</a></h3>
 <p>把它放在 <code>src/</code> 之下，並以 <code>just build</code> 所用的旗標只建置那個套件：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>src/project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>src/project
@@ -3797,7 +3766,7 @@
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span>--packages-select<span class="w"> </span>my_pkg
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>direnv<span class="w"> </span>reload
 </span></code></pre></div>
-<p>有了 <code>--symlink-install</code>，之後對 YAML、XML 與 Python 檔的編輯會在下次啟動時生效，不需重新建置。<em>新</em>檔案仍需要重新建置它的套件：通往 <code>install/</code> 的符號連結還不存在。</p>
+<p>有了 <code>--symlink-install</code>，對 YAML、XML 與 Python 檔的編輯會在下次啟動時生效；<em>新</em>檔案需要重新建置它的套件。</p>
 <h2 id="專案規劃">專案規劃<a class="headerlink" href="#%E5%B0%88%E6%A1%88%E8%A6%8F%E5%8A%83" title="Permanent link">#</a></h2>
 <h3 id="專案類型">專案類型<a class="headerlink" href="#%E5%B0%88%E6%A1%88%E9%A1%9E%E5%9E%8B" title="Permanent link">#</a></h3>
 <table>
@@ -3826,7 +3795,7 @@
 </tr>
 </tbody>
 </table>
-<p>進行評估時，請固定輸入：bag 只錄一次，然後在每種設定下重播相同的 bag。除非你設定 MCL 的種子（<code>mcl_random_seed:=1</code>），否則它不是確定性的；沒有種子時，同一份 bag 的兩次執行會不同。</p>
+<p>進行評估時，bag 只錄一次，然後在每種設定下重播相同的 bag。請設定 MCL 的種子（<code>mcl_random_seed:=1</code>），否則同一份 bag 的兩次執行會不同。</p>
 <h3 id="量測">量測<a class="headerlink" href="#%E9%87%8F%E6%B8%AC" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -3837,46 +3806,38 @@
 </thead>
 <tbody>
 <tr>
-<td>重播時姿態有多好？</td>
-<td><code>just map replay car_b MAP_DIR BAG</code> 結束時會給出定位報告；即時：<code>python3 scripts/testing/localization/ndt_quality_report.py --seconds 120</code></td>
-</tr>
-<tr>
-<td>失效時最先變動的是哪個 NDT 訊號？</td>
-<td><code>python3 scripts/testing/localization/ndt_timeseries.py --seconds 300 -o tmp/ndt</code></td>
-</tr>
-<tr>
-<td>多次執行相比如何？</td>
-<td><code>python3 scripts/testing/localization/compare_ndt_runs.py a=&lt;bag_dir&gt; b=&lt;bag_dir&gt;</code>；這些 bag 必須含有 <code>/localization/pose_estimator/pose</code>，而 <code>just map</code> 的主題清單並未包含它</td>
+<td>姿態有多好，多次執行相比如何？</td>
+<td><code>just map replay my_car MAP_DIR BAG</code> 結束時會給出定位報告；其他腳本見<a href="../localization-diagnostics/">定位診斷</a>。<code>compare_ndt_runs.py</code> 需要 bag 中含有 <code>/localization/pose_estimator/pose</code>，而 <code>just map</code> 的主題清單並未包含它</td>
 </tr>
 <tr>
 <td>它在 Jetson 上花了多少資源？</td>
-<td><code>scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv</code>；<code>scripts/profiling/host_resource_sampler.py</code>；<code>scripts/profiling/README.md</code></td>
+<td><code>scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv</code>；<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/profiling/host_resource_sampler.py"><code>scripts/profiling/host_resource_sampler.py</code></a>；<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/profiling/README.md"><code>scripts/profiling/README.md</code></a></td>
 </tr>
 <tr>
 <td>車輛做了什麼？</td>
-<td>該次執行的 bag：<code>just map record --vehicle-id car_b --kind run --map MAP_DIR</code>；它的主題清單是 <code>src/map/autosdv_map_tools/config/record/run_topics.txt</code></td>
+<td>該次執行的 bag：<code>just map record --vehicle-id my_car --kind run --map MAP_DIR</code>；它的主題清單是 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/map/autosdv_map_tools/config/record/run_topics.txt"><code>src/map/autosdv_map_tools/config/record/run_topics.txt</code></a></td>
 </tr>
 </tbody>
 </table>
-<p>**為每一次量測的執行，記下提交雜湊值與確切的命令列。**無法由這兩者重現的結果，不算是結果。</p>
+<p><strong>為每一次量測的執行，記下提交雜湊值與確切的命令列。</strong></p>
 <h3 id="專案計畫內容">專案計畫內容<a class="headerlink" href="#%E5%B0%88%E6%A1%88%E8%A8%88%E7%95%AB%E5%85%A7%E5%AE%B9" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>問題</strong>：用一句話說明，並附上能回答它的量。</li>
-<li><strong>基準</strong>：今天的堆疊（提交、啟動參數），以和你的修改相同的方式量測。</li>
-<li><strong>切入點</strong>：你要修改哪個檔案、啟動參數或接入點，以及為什麼選它。若計畫要修改 Autoware 自己的程式碼，就需要說明這項修改如何保存在你的 fork 中。</li>
+<li><strong>問題</strong>，以及能回答它的量。</li>
+<li><strong>基準</strong>：今天的提交與啟動參數，以和你的修改相同的方式量測。</li>
+<li><strong>切入點</strong>：你要修改的地方；修改 Autoware 自己的程式碼，需要說明如何在你的 fork 中保存。</li>
 <li><strong>資料</strong>：哪些 bag、地圖與執行，有多少，在什麼條件下錄製。</li>
-<li><strong>指標與它的工具</strong>：在你看到結果之前就決定。</li>
-<li><strong>運算預算</strong>：車上是一塊已經在執行整個堆疊的 Jetson Orin；請說明你加入的東西要花多少資源，以及你打算如何量測。</li>
-<li><strong>備案</strong>：如果主要的想法行不通，你會回報什麼。</li>
+<li><strong>指標與它的工具</strong>，在看到結果之前就決定。</li>
+<li><strong>運算代價</strong>：在已經執行整個堆疊的 Jetson Orin 上要花多少資源，以及如何量測。</li>
+<li><strong>備案</strong>：主要想法行不通時怎麼辦。</li>
 </ul>
 <h3 id="autoware-升級">Autoware 升級<a class="headerlink" href="#autoware-%E5%8D%87%E7%B4%9A" title="Permanent link">#</a></h3>
-<p><code>develop</code> 維持在 Autoware 1.5.0。分支 <code>feature/autoware-2.1.0</code> 上有一份可選用的 Autoware 2.1.0 移植，只在工作站上驗證過，從未在車上驗證。它與 1.5.0 並存安裝，並建置到自己的目錄（<code>build-2.1.0/</code>、<code>install-2.1.0/</code>）；設定方式見該分支自己的文件。它能為專案提供：</p>
+<p><code>develop</code> 維持在 Autoware 1.5.0。分支 <code>feature/autoware-2.1.0</code> 上可選用的 Autoware 2.1.0 移植只在工作站上驗證過，從未在車上驗證；它與 1.5.0 並存安裝，並建置到自己的目錄（<code>build-2.1.0/</code>、<code>install-2.1.0/</code>），設定方式見該分支的文件。它提供：</p>
 <ul>
-<li><strong>Diffusion Planner</strong>：一個學習式的軌跡產生器（Zheng et al., ICLR 2025, arXiv:2501.15564）。它的模型是以公共道路上的全尺寸車輛訓練的，所以 1 m 車道遠遠超出它的訓練資料。**安全：**使用它時，以規則為基礎的規劃管線（包括速度平滑器與障礙物停車）不會啟動，因此沒有任何東西在聽 AutoSDV 的整體速限。在任何實車執行之前，請自行建立速度上限，並在模擬中檢查它。</li>
-<li><strong>方向切換</strong>（在 lanelet 的尖點處倒車），讓三點迴轉成為可能；它在路徑規劃模擬器與 RC 模擬器中通過，未在車上測試。</li>
-<li>一個由產生器與選擇器組成的規劃框架，可以把你自己的軌跡產生器接進去。</li>
+<li><strong>Diffusion Planner</strong>：學習式的軌跡產生器（Zheng et al., ICLR 2025, arXiv:2501.15564），以公共道路上的全尺寸車輛訓練，與 1 m 車道相去甚遠。**安全：**使用它時，以規則為基礎的規劃管線（包括速度平滑器與障礙物停車）不會啟動，因此沒有任何東西執行 AutoSDV 的整體速限。在任何實車執行之前，請自行設定速度上限，並在模擬中檢查它。</li>
+<li><strong>方向切換</strong>（在 lanelet 的尖點處倒車），用於三點迴轉；在路徑規劃模擬器與 RC 模擬器中通過，未在車上測試。</li>
+<li>一個由產生器與選擇器組成的規劃框架，可以接上你自己的軌跡產生器。</li>
 </ul>
-<p>許多學習式感知模型（例如 BEVFusion、TransFusion、StreamPETR、FRNet）已隨 1.5.0 安裝：評估其中任何一個都不需要 2.1.0。</p></div>
+<p>BEVFusion、TransFusion、StreamPETR、FRNet 等學習式感知模型已隨 1.5.0 安裝。</p></div>
 
 
 

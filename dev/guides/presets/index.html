@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2392,8 +2422,6 @@
       
         
       
-        
-      
     
     
     
@@ -2597,34 +2625,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3195,8 +3195,6 @@
       
         
       
-        
-      
     
     
     
@@ -3519,34 +3517,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3721,10 +3691,10 @@
 
 
 <div><h1 id="presets">Presets<a class="headerlink" href="#presets" title="Permanent link">#</a></h1>
-<p>A preset is a launch file that sets the defaults of several arguments at once. Select one
-by name; an argument on the command line still overrides it.</p>
+<p>A preset is a launch file that sets the defaults of several arguments at once; the
+command line still overrides it.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># the fusion preset, but without traffic lights</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3752,7 +3722,7 @@ by name; an argument on the command line still overrides it.</p>
 </tr>
 </tbody>
 </table>
-<p><code>config/</code> is in <code>src/launcher/autosdv_launch/</code>.</p>
+<p><code>config/</code> is in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch/</code></a>.</p>
 <h2 id="perception-presets">Perception Presets<a class="headerlink" href="#perception-presets" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3803,13 +3773,13 @@ by name; an argument on the command line still overrides it.</p>
 </tbody>
 </table>
 <ul>
-<li><strong><code>lidar_only</code></strong> sends clustered LiDAR points to the tracker as <code>UNKNOWN</code> objects. That
-  is what <code>use_multi_channel_tracker_merger: false</code> does, and only this preset sets it.</li>
+<li><strong><code>lidar_only</code></strong> sends clustered LiDAR points to the tracker as <code>UNKNOWN</code> objects
+  (<code>use_multi_channel_tracker_merger: false</code>, set only here).</li>
 <li><strong><code>camera_lidar_fusion</code></strong> needs a working camera.</li>
 <li><strong><code>minimal</code></strong> is for development and debugging.</li>
 <li><code>use_pointcloud_map</code> is forced to <code>false</code> with <code>pose_source:=mcl</code> and in mapless mode.</li>
 </ul>
-<p>To turn perception off entirely, use <code>launch_perception:=false</code>, not a preset.</p>
+<p>To turn perception off, use <code>launch_perception:=false</code>, not a preset.</p>
 <h2 id="localization-presets">Localization Presets<a class="headerlink" href="#localization-presets" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3828,7 +3798,7 @@ by name; an argument on the command line still overrides it.</p>
 <tr>
 <td><code>eagleye</code></td>
 <td><code>eagleye</code></td>
-<td>GNSS with a usable fix, so also <code>use_gnss:=true</code> on the cars</td>
+<td>a usable GNSS fix, so <code>use_gnss:=true</code> on the cars</td>
 </tr>
 <tr>
 <td><code>indoor</code></td>
@@ -3837,18 +3807,17 @@ by name; an argument on the command line still overrides it.</p>
 </tr>
 </tbody>
 </table>
-<p>These select the <strong>twist</strong> (velocity) estimator. <code>indoor</code> also loads NDT and input filter
-settings for small sites, from <code>config/localization/indoor/</code>. The pose estimator is <code>pose_source</code>; see
-<a href="../localization-methods/">Localization Methods</a>.</p>
+<p>These select the <strong>twist</strong> (velocity) estimator; <code>indoor</code> also loads small-site NDT and
+input filter settings from <code>config/localization/indoor/</code>. The pose estimator is
+<code>pose_source</code>; see <a href="../localization-methods/">Localization Methods</a>.</p>
 <h2 id="custom-presets">Custom Presets<a class="headerlink" href="#custom-presets" title="Permanent link">#</a></h2>
 <ol>
-<li>Copy a preset in the same directory, for example to <code>custom_preset.yaml</code>. The
-   <code>_preset.yaml</code> suffix is part of the lookup.</li>
-<li>Change the defaults in the copy.</li>
-<li>Run <code>just build</code> once, which installs the new file. Later edits need no build.</li>
+<li>Copy a preset in the same directory, e.g. to <code>custom_preset.yaml</code> (the <code>_preset.yaml</code>
+   suffix is part of the lookup), and change its defaults.</li>
+<li>Run <code>just build</code> once to install the new file; later edits need no build.</li>
 <li>Select it with <code>perception_preset:=custom</code>.</li>
 </ol>
-<p>To check what a preset resolves to, use <code>play_launch resolve</code>, as in
+<p>Check what it resolves to with <code>play_launch resolve</code>, as in
 <a href="../../running/on-the-vehicle/#argument-syntax">Argument Syntax</a>.</p></div>
 
 

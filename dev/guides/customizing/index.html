@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3422,34 +3420,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3694,12 +3664,9 @@
 
 
 <div><h1 id="customizing-autosdv">Customizing AutoSDV<a class="headerlink" href="#customizing-autosdv" title="Permanent link">#</a></h1>
-<p>How to change AutoSDV for a project of your own: which parts of the stack are yours to
-edit, how the launch files assemble it, where every setting comes from, how to debug a
-car that will not drive, where new perception and localization plug in, and how to turn
-an idea into a result someone else can reproduce.</p>
-<p>These pages do not solve a particular problem; they show where the levers are, and assume
-you have worked through the <a href="../../tutorial/00-what-you-will-build/">Tutorial</a>.</p>
+<p>Where to change AutoSDV for a project of your own, and how to turn an idea into a result
+someone else can reproduce. These pages assume you have worked through the
+<a href="../../tutorial/00-what-you-will-build/">Tutorial</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3710,19 +3677,19 @@ you have worked through the <a href="../../tutorial/00-what-you-will-build/">Tut
 <tbody>
 <tr>
 <td><a href="settings/">Setting Resolution</a></td>
-<td>the launch tree, the layers a parameter arrives through, which file wins, proving what a node loaded, editing a parameter file</td>
+<td>which file a parameter comes from, and how to change it</td>
 </tr>
 <tr>
 <td><a href="debugging/">Engage and Drive Debugging</a></td>
-<td>simulator, bag, then car; the tools; the "won't engage" ladder; symptom tables</td>
+<td>why the car will not engage or drive</td>
 </tr>
 <tr>
 <td><a href="extending/">Extending Perception and Localization</a></td>
-<td>the three perception plug-in points, the ZED detector with your own YOLO model, your own node, your own pose estimator</td>
+<td>where your own detector, model or pose estimator plugs in</td>
 </tr>
 <tr>
 <td><a href="planning-recipes/">Planning Recipes for Small Lanes</a></td>
-<td>speed layers, U-turns, road-side parking and obstacle avoidance in 1 m lanes, with tested parameter values</td>
+<td>tested planning values for 1 m lanes</td>
 </tr>
 </tbody>
 </table>
@@ -3758,11 +3725,10 @@ you have worked through the <a href="../../tutorial/00-what-you-will-build/">Tut
 </tr>
 </tbody>
 </table>
-<p>Every AutoSDV change to Autoware's behaviour lives under <code>src/</code>. Launch and parameter files
-are in <code>src/launcher/autosdv_launch/</code>,
-<a href="settings/#the-autoware_launch-fork">a fork of <code>autoware_launch</code></a> with the same layout;
-patched packages are submodules. A bug you reproduce against
-<code>/opt/autoware/1.5.0</code> is therefore an upstream bug, and worth reporting upstream.</p>
+<p>Every AutoSDV change to Autoware's behaviour lives under <code>src/</code>: launch and parameter files
+in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch/</code></a>,
+<a href="settings/#the-autoware_launch-fork">a fork of <code>autoware_launch</code></a>, and patched packages
+as submodules. A bug you reproduce against <code>/opt/autoware/1.5.0</code> is an upstream bug.</p>
 <h2 id="fork-workflow">Fork Workflow<a class="headerlink" href="#fork-workflow" title="Permanent link">#</a></h2>
 <p>Work in a fork of AutoSDV, on a branch from <code>develop</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV<span class="w">                 </span><span class="c1"># enter the clone so direnv loads its environment</span>
@@ -3773,42 +3739,39 @@ patched packages are submodules. A bug you reproduce against
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>direnv<span class="w"> </span>reload
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-project
 </span></code></pre></div>
-<p>Then make one simulator run before changing anything: start the planning simulator on
-your map (<code>just sim planning map_path:=MAP_DIR</code>), set the initial pose and a goal in RViz,
-and in a second terminal run
-<code>just tool preflight</code>. Every step should PASS once the car is driving; if one does not,
-<a href="debugging/">Debugging</a> says where to look.</p>
+<p>Before changing anything, run <code>just sim planning map_path:=MAP_DIR</code>, set the initial pose
+and a goal in RViz, and run <code>just tool preflight</code> in a second terminal. Every step should
+PASS once the car drives; if not, see <a href="debugging/">Debugging</a>.</p>
 <p><strong>Open every terminal for the stack by <code>cd</code>-ing into the clone.</strong> direnv also selects
-the DDS middleware, and two terminals with different middleware cannot see each other's
+the DDS middleware, and terminals with different middleware cannot see each other's
 topics.</p>
 <h3 id="submodule-push-order">Submodule Push Order<a class="headerlink" href="#submodule-push-order" title="Permanent link">#</a></h3>
-<p>The superproject records each submodule as a commit hash. A hash that exists only on
-your laptop is a pin nobody else (including the car) can check out. The submodules
-point at <code>NEWSLabNTU</code> repositories you cannot push to, so fork the one you change and
-point your fork of AutoSDV at it:</p>
+<p>Push a submodule before its pin (<a href="../version-control/#submodule-commits">Version Control</a>).
+The submodules point at <code>NEWSLabNTU</code> repositories you cannot push to, so fork the one you
+change and point your fork of AutoSDV at it:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>set-url<span class="w"> </span>src/param/autoware_individual_params<span class="w"> </span>https://github.com/&lt;you&gt;/autoware_individual_params.git
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>-C<span class="w"> </span>src/param/autoware_individual_params<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>origin<span class="w"> </span>https://github.com/&lt;you&gt;/autoware_individual_params.git
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 1. commit and push inside the submodule, on a branch (never on a detached HEAD)</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">cd</span><span class="w"> </span>src/param/autoware_individual_params
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>my-project
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"car_b: ..."</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"my_car: ..."</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-project
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">cd</span><span class="w"> </span>-
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># 2. only then record the new pin (and the new URL) in the superproject</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>git<span class="w"> </span>add<span class="w"> </span>.gitmodules<span class="w"> </span>src/param/autoware_individual_params
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Point individual_params at our fork; car_b: ..."</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Point individual_params at our fork; my_car: ..."</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>git<span class="w"> </span>push
 </span></code></pre></div>
-<p>Before committing a pin, check that nothing is uncommitted underneath; a <code>+</code> means a
-submodule's checkout differs from its recorded pin:</p>
+<p>Before committing a pin, check for a <code>+</code>, which marks a submodule whose checkout differs
+from its pin:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>status<span class="w"> </span>--recursive<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'^+'</span>
 </span></code></pre></div>
-<p>Most project work needs no submodule change: launch files and Autoware's parameter files
-are in-tree under <code>src/launcher/</code>. The exceptions are the seven
-<a href="settings/#rc-planning-files">RC planning files</a>, in <code>src/vehicle/autosdv_vehicle_launch</code>,
-and the per-car values, in <code>src/param/autoware_individual_params</code>. More on submodules: <a href="../version-control/">Version Control</a>.</p>
+<p>Most project work needs no submodule change: launch and parameter files are in-tree under
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher"><code>src/launcher/</code></a>. The exceptions are the seven
+<a href="settings/#rc-planning-files">RC planning files</a>, in <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a"><code>src/vehicle/autosdv_vehicle_launch</code></a>,
+and the per-car values, in <a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d"><code>src/param/autoware_individual_params</code></a>.</p>
 <h3 id="custom-packages">Custom Packages<a class="headerlink" href="#custom-packages" title="Permanent link">#</a></h3>
 <p>Put it under <code>src/</code> and build just that package with the flags <code>just build</code> uses:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>src/project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>src/project
@@ -3818,9 +3781,8 @@ and the per-car values, in <code>src/param/autoware_individual_params</code>. Mo
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span>--packages-select<span class="w"> </span>my_pkg
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>direnv<span class="w"> </span>reload
 </span></code></pre></div>
-<p>With <code>--symlink-install</code>, later edits to YAML, XML and Python files apply on the next
-launch without a rebuild. A <em>new</em> file still needs a rebuild of its package: the symlink
-into <code>install/</code> does not exist yet.</p>
+<p>With <code>--symlink-install</code>, edits to YAML, XML and Python files apply on the next launch;
+a <em>new</em> file needs a rebuild of its package.</p>
 <h2 id="project-planning">Project Planning<a class="headerlink" href="#project-planning" title="Permanent link">#</a></h2>
 <h3 id="project-types">Project Types<a class="headerlink" href="#project-types" title="Permanent link">#</a></h3>
 <table>
@@ -3849,9 +3811,8 @@ into <code>install/</code> does not exist yet.</p>
 </tr>
 </tbody>
 </table>
-<p>For an evaluation, fix the input: record bags once, then replay the same bags under each
-configuration. MCL is not deterministic unless you set its seed (<code>mcl_random_seed:=1</code>);
-without it two runs of the same bag differ.</p>
+<p>For an evaluation, record bags once and replay the same bags under each configuration.
+Set MCL's seed (<code>mcl_random_seed:=1</code>), or two runs of the same bag differ.</p>
 <h3 id="measurement">Measurement<a class="headerlink" href="#measurement" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -3862,62 +3823,48 @@ without it two runs of the same bag differ.</p>
 </thead>
 <tbody>
 <tr>
-<td>how good is the pose on a replay?</td>
-<td><code>just map replay car_b MAP_DIR BAG</code> ends with a localization report; live: <code>python3 scripts/testing/localization/ndt_quality_report.py --seconds 120</code></td>
-</tr>
-<tr>
-<td>which NDT signal moved first when it failed?</td>
-<td><code>python3 scripts/testing/localization/ndt_timeseries.py --seconds 300 -o tmp/ndt</code></td>
-</tr>
-<tr>
-<td>how do several runs compare?</td>
-<td><code>python3 scripts/testing/localization/compare_ndt_runs.py a=&lt;bag_dir&gt; b=&lt;bag_dir&gt;</code>; the bags must contain <code>/localization/pose_estimator/pose</code>, which the topic lists of <code>just map</code> do not include</td>
+<td>how good is the pose, and how do runs compare?</td>
+<td><code>just map replay my_car MAP_DIR BAG</code> ends with a localization report; other scripts: <a href="../localization-diagnostics/">Localization Diagnostics</a>. <code>compare_ndt_runs.py</code> needs <code>/localization/pose_estimator/pose</code> in the bags, which <code>just map</code>'s topic lists omit</td>
 </tr>
 <tr>
 <td>what did it cost on the Jetson?</td>
-<td><code>scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv</code>; <code>scripts/profiling/host_resource_sampler.py</code>; <code>scripts/profiling/README.md</code></td>
+<td><code>scripts/profiling/jetson_gpu_sampler.py -o tmp/gpu.csv</code>; <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/profiling/host_resource_sampler.py"><code>scripts/profiling/host_resource_sampler.py</code></a>; <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/profiling/README.md"><code>scripts/profiling/README.md</code></a></td>
 </tr>
 <tr>
 <td>what did the car do?</td>
-<td>a bag of the run: <code>just map record --vehicle-id car_b --kind run --map MAP_DIR</code>; its topic list is <code>src/map/autosdv_map_tools/config/record/run_topics.txt</code></td>
+<td>a bag of the run: <code>just map record --vehicle-id my_car --kind run --map MAP_DIR</code>; its topic list is <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/map/autosdv_map_tools/config/record/run_topics.txt"><code>src/map/autosdv_map_tools/config/record/run_topics.txt</code></a></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Write down the commit hash and the exact command line of every measured run.</strong> A
-result you cannot reproduce from those two is not a result.</p>
+<p><strong>Write down the commit hash and the exact command line of every measured run.</strong></p>
 <h3 id="project-plan-contents">Project Plan Contents<a class="headerlink" href="#project-plan-contents" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>The question</strong>, in one sentence, with the quantity that answers it.</li>
-<li><strong>The baseline</strong>: the stack as it is today (commit, launch arguments), measured the
-  same way as your change.</li>
-<li><strong>The hook</strong>: which file, launch argument or plug-in point you change, and why that
-  one. A plan that changes Autoware's own code needs a plan for how the change is carried
-  in your fork.</li>
-<li><strong>The data</strong>: which bags, maps and runs, how many, recorded under what conditions.</li>
-<li><strong>The metric and its tool</strong>, decided before you look at the results.</li>
-<li><strong>The compute budget</strong>: the car is a Jetson Orin that already runs the whole stack;
-  say what your addition costs and how you will measure it.</li>
-<li><strong>The fallback</strong>: what you will report if the main idea does not work.</li>
+<li><strong>The question</strong>, and the quantity that answers it.</li>
+<li><strong>The baseline</strong>: today's commit and launch arguments, measured like your change.</li>
+<li><strong>The hook</strong> you change; a change to Autoware's own code needs a plan for carrying it in
+  your fork.</li>
+<li><strong>The data</strong>: bags, maps and runs, how many, under what conditions.</li>
+<li><strong>The metric and its tool</strong>, chosen before you see results.</li>
+<li><strong>The compute cost</strong> on a Jetson Orin already running the stack, and how you measure it.</li>
+<li><strong>The fallback</strong> if the idea does not work.</li>
 </ul>
 <h3 id="autoware-upgrades">Autoware Upgrades<a class="headerlink" href="#autoware-upgrades" title="Permanent link">#</a></h3>
-<p><code>develop</code> stays on Autoware 1.5.0. An opt-in port to Autoware 2.1.0 lives on the branch
-<code>feature/autoware-2.1.0</code>, verified on a workstation only, never on a car. It installs
-beside 1.5.0 and builds into its own trees (<code>build-2.1.0/</code>, <code>install-2.1.0/</code>); the
-branch's own documentation has the setup. What it offers a project:</p>
+<p><code>develop</code> stays on Autoware 1.5.0. An opt-in Autoware 2.1.0 port on the branch
+<code>feature/autoware-2.1.0</code>, verified on a workstation only, never on a car, installs beside
+1.5.0 and builds into its own trees (<code>build-2.1.0/</code>, <code>install-2.1.0/</code>); its setup is in
+the branch's documentation. It offers:</p>
 <ul>
 <li><strong>Diffusion Planner</strong>, a learned trajectory generator (Zheng et al., ICLR 2025,
-  arXiv:2501.15564). Its models were trained on full-size cars on public roads, so 1 m
-  lanes are far outside their training data. <strong>Safety:</strong> with it, the rule-based planning
-  pipeline (velocity smoother and obstacle stop included) is not launched, so nothing
-  listens to AutoSDV's overall speed limit. Establish a speed cap of your own and check it
-  in simulation before any car run.</li>
-<li><strong>Direction change</strong> (reversing at cusps in the lanelet), which makes three-point
-  turns possible; it passes in the planning and RC simulators, untested on a car.</li>
-<li>A generator/selector planning framework into which your own trajectory generator can
-  be plugged.</li>
+  arXiv:2501.15564), trained on full-size cars on public roads, far from 1 m lanes.
+  <strong>Safety:</strong> with it, the rule-based planning pipeline (velocity smoother and obstacle
+  stop included) is not launched, so nothing enforces AutoSDV's overall speed limit.
+  Set a speed cap of your own and check it in simulation before any car run.</li>
+<li><strong>Direction change</strong> (reversing at lanelet cusps) for three-point turns; passes in the
+  planning and RC simulators, untested on a car.</li>
+<li>A generator/selector planning framework that takes your own trajectory generator.</li>
 </ul>
-<p>Many learned perception models (BEVFusion, TransFusion, StreamPETR, FRNet, among others)
-are already installed with 1.5.0: evaluating one of them does not need 2.1.0.</p></div>
+<p>Learned perception models such as BEVFusion, TransFusion, StreamPETR and FRNet already
+ship with 1.5.0.</p></div>
 
 
 

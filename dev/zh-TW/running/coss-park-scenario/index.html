@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2092,17 +2122,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2414,8 +2433,6 @@
       
         
       
-        
-      
     
     
     
@@ -2619,34 +2636,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3217,8 +3206,6 @@
       
         
       
-        
-      
     
     
     
@@ -3541,34 +3528,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3640,17 +3599,6 @@
     <span class="md-ellipsis">
       
         匹配器基準測試
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#相關頁面" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        相關頁面
       
     </span>
   </a>
@@ -3765,27 +3713,16 @@
 
 
 <div><h1 id="coss-公園場景">COSS 公園場景<a class="headerlink" href="#coss-%E5%85%AC%E5%9C%92%E5%A0%B4%E6%99%AF" title="Permanent link">#</a></h1>
-<p>以一道指令，讓定位堆疊對著錄製的行駛資料重播，並在最後產生指標報告。它不需要車輛。錄製資料是 <a href="../datasets/#coss-park-%E6%B8%AC%E8%A9%A6-bag">COSS Park 測試 bag</a>；地圖是儲存庫中的 <code>data/COSS-map-planning</code>。</p>
-<p>若要親手執行同樣的重播，並了解它呈現什麼，請依照<a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>進行。</p>
+<p>以一道指令讓定位堆疊對著錄製的行駛資料重播，產生指標報告，不需要車輛。錄製資料是 <a href="../datasets/#coss-park-%E6%B8%AC%E8%A9%A6-bag">COSS Park 測試 bag</a>；地圖是 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>。若要親手重播，請依照<a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>。</p>
 <h2 id="用法">用法<a class="headerlink" href="#%E7%94%A8%E6%B3%95" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check<span class="w">        </span><span class="c1"># 先決條件是否齊備？</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>demo<span class="w"> </span>run<span class="w">          </span><span class="c1"># 全部</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>demo<span class="w"> </span>stop<span class="w">         </span><span class="c1"># 停止它留下來繼續執行的堆疊</span>
 </span></code></pre></div>
-<p><code>just demo run</code> 會依序做以下事情：</p>
-<ol>
-<li>如果 rosbag 不存在，就取得它</li>
-<li>停止先前執行所留下的任何記錄重播模擬</li>
-<li>以 <code>pose_source:=cuda_ndt</code>、<code>use_gnss:=false</code> 啟動 <code>logging_simulator.launch.yaml</code>，並在 <code>$DISPLAY</code> 已設定時啟動 RViz</li>
-<li>等待匹配器載入 490 萬點的地圖，最多 240 s</li>
-<li>啟動輪速縮放器（係數 0.5），並把 bag 的速度主題重新對應，使其經過它</li>
-<li>把定位、車輛狀態、診斷與 TF 主題錄製到 <code>tmp/demo-runs/&lt;label&gt;_&lt;stamp&gt;/bag</code></li>
-<li>重播 bag，並在播放到 8 s 時發佈初始姿態</li>
-<li>印出指標，並 <strong>讓堆疊繼續執行</strong> 以供檢視</li>
-</ol>
+<p><code>just demo run</code> 在 rosbag 不存在時取得它，以 <code>pose_source:=cuda_ndt</code> 與 <code>use_gnss:=false</code> 啟動 <code>logging_simulator.launch.yaml</code>，等待地圖載入，把錄製的輪速乘上 0.5，然後重播 bag，並在播放到 8 s 時發佈初始姿態。它把定位主題錄製到 <code>tmp/demo-runs/&lt;label&gt;_&lt;stamp&gt;/bag</code>，印出指標，並 <strong>讓堆疊繼續執行</strong> 以供檢視。</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>just demo run</code> 與 <code>just demo stop</code> 停止的不只是這個示範</p>
-<p>兩者都會殺掉機器上的每一個 <code>component_container</code> 與 <code>rviz2</code> 行程，而不只是屬於這個示範的那些。不要在另一個 ROS 2 系統旁邊執行它們。</p>
+<p>兩者都會殺掉機器上的每一個 <code>component_container</code> 與 <code>rviz2</code> 行程。不要在另一個 ROS 2 系統旁邊執行它們。</p>
 </div>
 <h2 id="變體">變體<a class="headerlink" href="#%E8%AE%8A%E9%AB%94" title="Permanent link">#</a></h2>
 <table>
@@ -3810,7 +3747,7 @@
 </tr>
 </tbody>
 </table>
-<p>每一個都接受一個選用的標籤，作為其執行目錄的名稱。以下環境變數會改變 <code>just demo run</code>：</p>
+<p><code>just demo run</code> 的環境變數：</p>
 <table>
 <thead>
 <tr>
@@ -3851,20 +3788,14 @@
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>just<span class="w"> </span>demo<span class="w"> </span>yaw-bias<span class="w">                    </span><span class="c1"># 車頭朝向與行進方向的比較</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>just<span class="w"> </span>demo<span class="w"> </span>clean<span class="w">                       </span><span class="c1"># 刪除各次執行（每次數 GB）</span>
 </span></code></pre></div>
-<p>輸入是固定的錄製資料，所以對更動前後的兩次執行使用 <code>compare</code>，就能看出該更動的影響。每項指標的意義說明在<a href="../../tutorial/03-logging-simulation/#%E8%AE%80%E6%87%82%E7%B5%90%E6%9E%9C">記錄重播模擬</a>中。</p>
+<p>輸入是固定的，所以對更動前後的執行使用 <code>compare</code> 就能看出其影響。指標：<a href="../../tutorial/03-logging-simulation/#%E8%AE%80%E6%87%82%E7%B5%90%E6%9E%9C">記錄重播模擬</a>。如何解讀：<a href="../../guides/localization-diagnostics/">定位診斷</a>。</p>
 <h2 id="匹配器基準測試">匹配器基準測試<a class="headerlink" href="#%E5%8C%B9%E9%85%8D%E5%99%A8%E5%9F%BA%E6%BA%96%E6%B8%AC%E8%A9%A6" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>demo<span class="w"> </span>bench<span class="w">                 </span><span class="c1"># GPU 上的 cuda_ndt、同一份程式碼在 CPU 上，以及 Autoware 的</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-offline<span class="w">         </span><span class="c1"># 以完全相同的錄製輸入比較 GPU 與 CPU</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-nvtl-probe<span class="w">      </span><span class="c1"># 在相同姿態下，兩者的 NVTL 評分是否一致</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>just<span class="w"> </span>demo<span class="w"> </span>bench-report<span class="w"> </span>&lt;tsv&gt;<span class="w">    </span><span class="c1"># 由已錄製的執行重新產生報告</span>
 </span></code></pre></div>
-<p>比較速度時請使用 <code>bench-offline</code>：兩邊得到完全相同的輸入，而即時執行看到的掃描則各不相同。</p>
-<h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../datasets/">資料集與 Rosbag</a></li>
-<li><a href="../../guides/localization-diagnostics/">定位診斷</a></li>
-<li><a href="../../reference/commands/#demo%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%9F%B7%E8%A1%8C%E7%9A%84%E5%A0%B4%E6%99%AF">指令參考</a></li>
-</ul></div>
+<p>比較速度請用 <code>bench-offline</code>：即時執行看到的掃描各不相同。</p></div>
 
 
 

@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2088,6 +2118,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#indoor-course-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indoor Course Run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#leo-drive-bus-odd-dataset" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2409,8 +2450,6 @@
       
         
       
-        
-      
     
     
     
@@ -2614,34 +2653,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3212,8 +3223,6 @@
       
         
       
-        
-      
     
     
     
@@ -3536,34 +3545,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3602,6 +3583,17 @@
     <span class="md-ellipsis">
       
         COSS Park Test Bag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indoor-course-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indoor Course Run
       
     </span>
   </a>
@@ -3755,7 +3747,7 @@
 
 
 <div><h1 id="datasets-and-rosbags">Datasets and Rosbags<a class="headerlink" href="#datasets-and-rosbags" title="Permanent link">#</a></h1>
-<p>The recordings you can replay, how to get them, and what your own recordings contain.</p>
+<p>Recordings to replay, how to get them, and what your own recordings contain.</p>
 <h2 id="coss-park-test-bag">COSS Park Test Bag<a class="headerlink" href="#coss-park-test-bag" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3779,61 +3771,60 @@
 </tr>
 <tr>
 <td>Map</td>
-<td><code>data/COSS-map-planning</code>, in the repository</td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>, in the repository</td>
 </tr>
 </tbody>
 </table>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>coss<span class="w"> </span>download-rosbag
 </span></code></pre></div>
-<p>The recipe verifies the recording's SHA-256. When the recording is already there it checks
-it and exits. It installs <code>synology-dl</code> with <code>cargo</code> if that is missing, so Rust must be
-present. <code>just demo run</code> fetches the recording by itself.</p>
-<h2 id="leo-drive-bus-odd-dataset">Leo Drive Bus-ODD Dataset<a class="headerlink" href="#leo-drive-bus-odd-dataset" title="Permanent link">#</a></h2>
-<p>An Autoware Foundation dataset with camera streams. The tools are in the
-<code>scripts/leodrive-bus-launch</code> submodule.</p>
+<p>The recipe verifies the SHA-256, and only checks an existing recording. It installs a
+missing <code>synology-dl</code> with <code>cargo</code>, so Rust must be present. <code>just demo run</code> fetches the
+recording itself.</p>
+<h2 id="indoor-course-run">Indoor Course Run<a class="headerlink" href="#indoor-course-run" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Sensor</th>
-<th>Model</th>
-<th>Count</th>
+<th></th>
+<th></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>LiDAR</td>
-<td>Velodyne VLP16</td>
-<td>1 (front)</td>
+<td>Path</td>
+<td><code>data/indoor-course-run/{bag,map}</code> once unpacked</td>
 </tr>
 <tr>
-<td>LiDAR</td>
-<td>Velodyne VLP32C</td>
-<td>2 (left, right)</td>
+<td>Content</td>
+<td>175 s on a Robin-W car indoors: one autonomous lap, Robin-W LiDAR, NDT on a point cloud map</td>
 </tr>
 <tr>
-<td>Camera</td>
-<td>Lucid Vision Triton 5.4 MP</td>
-<td>3</td>
+<td>Size</td>
+<td><a href="https://newslabn.csie.ntu.edu.tw/drive/d/s/1BDtpPxXF1ip7p5nZlx6GtjzycYBrDFW/_-fuQFgrZUE1Leodd-a6N5X6SWo-X0eA-jbFAIkSawQ0">2.2 GB to download</a>, 2.9 GB unpacked</td>
 </tr>
 <tr>
-<td>GNSS/INS</td>
-<td>Applanix POS LV 120</td>
-<td>1</td>
+<td>Map</td>
+<td>in the archive: point cloud and lanelet2</td>
 </tr>
 </tbody>
 </table>
+<p>Checksum, simulator course and replay command:
+<a href="../../tutorial/15-integration-test/">15. Integration Test: The Full Course</a>.</p>
+<h2 id="leo-drive-bus-odd-dataset">Leo Drive Bus-ODD Dataset<a class="headerlink" href="#leo-drive-bus-odd-dataset" title="Permanent link">#</a></h2>
+<p>An Autoware Foundation dataset from a bus with three Velodyne LiDARs, three cameras and a
+GNSS/INS; tools are in the
+<a href="https://github.com/jerry73204/leodrive-bus-launch/tree/02f76abfbf6f1ae698ebe4c47c06f6d0a63aa671"><code>scripts/leodrive-bus-launch</code></a> submodule.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>scripts/leodrive-bus-launch
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>just<span class="w"> </span>setup<span class="w">          </span><span class="c1"># Python tools, message packages, download (~10.9 GB), migration</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>just<span class="w"> </span>play<span class="w"> </span>data/all-sensors-bag1_migrated
 </span></code></pre></div>
-<p>The migration rewrites the bags from the <code>autoware_auto_*</code> message types to the
-<code>autoware_*</code> types of Autoware 1.5.0. Play the <code>_migrated</code> bags.</p>
+<p>The migration rewrites <code>autoware_auto_*</code> messages to Autoware 1.5.0's <code>autoware_*</code> types;
+play the <code>_migrated</code> bags.</p>
 <h2 id="your-recordings">Your Recordings<a class="headerlink" href="#your-recordings" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>bag<span class="w"> </span>record<span class="w">                 </span><span class="c1"># to rosbags/outdoor_&lt;date&gt;_&lt;time&gt;</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>bag<span class="w"> </span>play<span class="w">                   </span><span class="c1"># the newest rosbags/outdoor_*, with --clock</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>just<span class="w"> </span>bag<span class="w"> </span>map<span class="w"> </span>car_b<span class="w">              </span><span class="c1"># a GLIM point cloud map from the newest recording</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>just<span class="w"> </span>bag<span class="w"> </span>map<span class="w"> </span>my_car<span class="w">             </span><span class="c1"># a GLIM point cloud map from the newest recording</span>
 </span></code></pre></div>
-<p><code>just bag record</code> records the topics in <code>scripts/rosbag/outdoor_topics.txt</code>, plus <code>/clock</code>:</p>
+<p><code>just bag record</code> records the topics in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/rosbag/outdoor_topics.txt"><code>scripts/rosbag/outdoor_topics.txt</code></a>, plus <code>/clock</code>:</p>
 <table>
 <thead>
 <tr>
@@ -3864,30 +3855,26 @@ present. <code>just demo run</code> fetches the recording by itself.</p>
 </tr>
 </tbody>
 </table>
-<p>A topic nobody publishes is absent from the bag. Camera images and
-<code>/sensing/lidar/concatenated/pointcloud</code> are not recorded: the logging simulation computes
-the concatenated cloud from the raw one.</p>
+<p>Unpublished topics are absent. Camera images and <code>/sensing/lidar/concatenated/pointcloud</code>
+are not recorded; the logging simulation computes the concatenated cloud from the raw one.</p>
 <h3 id="replay-in-the-logging-simulation">Replay in the Logging Simulation<a class="headerlink" href="#replay-in-the-logging-simulation" title="Permanent link">#</a></h3>
 <p>A recording needs the raw LiDAR cloud, the IMU, <code>/vehicle/status/velocity_status</code> and
-<code>/tf_static</code>. Name the car that made it, its sensor suite, and your map:</p>
+<code>/tf_static</code>. Name the instance it was recorded on, its sensor suite and the map:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>/path/to/your/map<span class="w"> </span>cuda_ndt
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>sensor_suite:<span class="o">=</span>robin_zed<span class="w"> </span>map_path:<span class="o">=</span>/path/to/your/map
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>sensor_suite:<span class="o">=</span>robin_zed<span class="w"> </span>map_path:<span class="o">=</span>/path/to/your/map
 </span></code></pre></div>
 <ul>
-<li>Play with <code>--clock</code>. The simulation runs on simulated time, and without a clock nothing
-  happens and no error appears.</li>
-<li>Leave <code>/tf</code> out, with <code>ros2 bag play &lt;bag&gt; --clock --topics &lt;topic&gt; ...</code>: it also holds
-  the recorded stack's own <code>map</code> to <code>base_link</code> transforms. <code>just bag play</code> does not leave
-  it out.</li>
+<li>Play with <code>--clock</code>: on simulated time, without a clock nothing happens and no error
+  appears.</li>
+<li>Leave <code>/tf</code> out (<code>ros2 bag play &lt;bag&gt; --clock --topics &lt;topic&gt; ...</code>): it holds the
+  recorded stack's own <code>map</code> to <code>base_link</code> transforms. <code>just bag play</code> keeps it.</li>
 <li>Check <code>ros2 bag info &lt;bag&gt;</code> when a replay does nothing.</li>
 </ul>
-<p>For an indoor map made with GLIM, <code>just map replay car_b &lt;map_dir&gt; &lt;bag&gt;</code> does all of this:
-it starts the stack with the indoor preset, leaves <code>/tf</code> out, sets the initial pose, records
-the localization output and prints a report. See
-<a href="../../guides/maps/#recording-replay">Recording Replay</a>.</p>
-<p><a href="../../tutorial/05-map-and-rosbag/">Map and Rosbag Data</a> covers bags in general, and
-<a href="../../guides/maps/">Maps</a> covers making a map.</p></div>
+<p>For an indoor GLIM map, <code>just map replay my_car &lt;map_dir&gt; &lt;bag&gt;</code> does all this: indoor
+preset, no <code>/tf</code>, initial pose, recorded localization output and a report. See
+<a href="../../guides/maps/#recording-replay">Recording Replay</a>. Bags in general:
+<a href="../../tutorial/05-map-and-rosbag/">Map and Rosbag Data</a>; making a map: <a href="../../guides/maps/">Maps</a>.</p></div>
 
 
 

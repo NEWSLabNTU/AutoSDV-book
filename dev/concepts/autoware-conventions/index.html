@@ -1278,6 +1278,8 @@
       
         
       
+        
+      
     
     
     
@@ -1749,6 +1751,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1767,10 +1797,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1788,8 +1818,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1806,14 +1836,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2443,8 +2473,6 @@
       
         
       
-        
-      
     
     
     
@@ -2645,34 +2673,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3234,8 +3234,6 @@
       
         
       
-        
-      
     
     
     
@@ -3558,34 +3556,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3795,11 +3765,9 @@
 
 
 <div><h1 id="autoware-pipeline-and-topic-names">Autoware Pipeline and Topic Names<a class="headerlink" href="#autoware-pipeline-and-topic-names" title="Permanent link">#</a></h1>
-<p>Autoware is organised as a pipeline of components, and <strong>its topic names follow
-that organisation</strong>. Once you see that, the output of <code>ros2 topic list</code> stops
-being a wall of strings and becomes a map of the system.</p>
-<p><strong>Have a system running while you read.</strong> The planning simulation from the
-tutorial is enough, and it costs one command:</p>
+<p>Autoware is a pipeline of components, and <strong>its topic names follow that pipeline</strong>,
+so <code>ros2 topic list</code> reads as a map of the system. Have one running while you read;
+the planning simulation is enough:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>coss<span class="w"> </span>planning-sim<span class="w">     </span><span class="c1"># then, in a second terminal with the environment sourced:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w">     </span><span class="c1"># the pipeline below, as names</span>
 </span></code></pre></div>
@@ -3853,14 +3821,11 @@ tutorial is enough, and it costs one command:</p>
 </tr>
 </tbody>
 </table>
-<p>Two things are worth noticing in that diagram.</p>
-<p><strong>The map feeds three components, not one.</strong> Localization matches against it,
-perception uses it to filter, and planning routes on it. This is why a single
-map directory contains several different artefacts; see
-<a href="../../guides/maps/">Maps</a>.</p>
-<p><strong>The vehicle interface closes the loop.</strong> It does not only receive commands; it
-reports status back, and localization and control both consume that. When
-velocity reporting is wrong, the symptom appears in localization.</p>
+<p><strong>The map feeds three components</strong>: localization matches against it, perception
+filters with it, planning routes on it; hence the several artefacts in one map
+directory (<a href="../../guides/maps/">Maps</a>). <strong>The vehicle interface closes the loop</strong>:
+localization and control consume the status it reports, so wrong velocity reporting
+shows up in localization.</p>
 <h2 id="topic-namespaces">Topic Namespaces<a class="headerlink" href="#topic-namespaces" title="Permanent link">#</a></h2>
 <p>The first segment of a topic name is the component that owns it:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/sensing/lidar/concatenated/pointcloud
@@ -3870,57 +3835,14 @@ velocity reporting is wrong, the symptom appears in localization.</p>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>/control/command/control_cmd
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>/vehicle/status/velocity_status
 </span></code></pre></div>
-<p>So a topic name tells you which component to look at before you know anything
-else about the problem. <code>ros2 topic list | grep ^/localization</code> shows you the
-localization component's entire interface.</p>
+<p>So a topic name tells you which component to look at, and
+<code>ros2 topic list | grep ^/localization</code> shows localization's entire interface.</p>
 <h3 id="common-namespaces">Common Namespaces<a class="headerlink" href="#common-namespaces" title="Permanent link">#</a></h3>
-<table>
-<thead>
-<tr>
-<th>Prefix</th>
-<th>Contains</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>/sensing/</code></td>
-<td>sensor drivers and preprocessing: <code>/sensing/lidar/</code>, <code>/sensing/imu/</code>, <code>/sensing/gnss/</code>, <code>/sensing/camera/</code></td>
-</tr>
-<tr>
-<td><code>/localization/</code></td>
-<td>pose estimation and fusion</td>
-</tr>
-<tr>
-<td><code>/perception/</code></td>
-<td>detection, tracking, prediction</td>
-</tr>
-<tr>
-<td><code>/planning/</code></td>
-<td>mission, behavior and motion planning</td>
-</tr>
-<tr>
-<td><code>/control/</code></td>
-<td>trajectory following and command output</td>
-</tr>
-<tr>
-<td><code>/vehicle/</code></td>
-<td>the vehicle interface; <code>/vehicle/status/</code> is what the vehicle reports</td>
-</tr>
-<tr>
-<td><code>/map/</code></td>
-<td>loaded map data</td>
-</tr>
-<tr>
-<td><code>/system/</code></td>
-<td>monitoring, diagnostics, emergency handling</td>
-</tr>
-<tr>
-<td><code>/api/</code></td>
-<td>the external interface: operation mode, routing, engage</td>
-</tr>
-</tbody>
-</table>
-<p>And outside Autoware's own tree, the ROS 2 standards:</p>
+<p>Besides the component prefixes (<code>/sensing/</code> splits into <code>lidar/</code>, <code>imu/</code>, <code>gnss/</code>,
+<code>camera/</code>; <code>/vehicle/status/</code> is what the vehicle reports), <code>/map/</code> holds the loaded
+map, <code>/system/</code> monitoring, diagnostics and emergency handling, and <code>/api/</code> the
+external interface (operation mode, routing, engage). Outside Autoware's tree are the
+ROS 2 standards:</p>
 <table>
 <thead>
 <tr>
@@ -3944,17 +3866,36 @@ localization component's entire interface.</p>
 </tbody>
 </table>
 <h3 id="full-topic-names">Full Topic Names<a class="headerlink" href="#full-topic-names" title="Permanent link">#</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/localization/pose_estimator/pose_with_covariance
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a> └─ component    └─ role        └─ what it carries
-</span></code></pre></div>
-<p>The middle segment is the <em>role</em> rather than the implementation. This matters:
-<code>pose_estimator</code> is whichever estimator you selected with <code>pose_source</code>, so NDT,
-CUDA NDT and MCL all publish to the same topic. That is what makes them
-interchangeable, and it is the reason switching localization methods does not
-require changing anything downstream.</p>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>component</td>
+<td><code>localization</code></td>
+<td>which Autoware component publishes it</td>
+</tr>
+<tr>
+<td>role</td>
+<td><code>pose_estimator</code></td>
+<td>the job inside that component</td>
+</tr>
+<tr>
+<td>what it carries</td>
+<td><code>pose_with_covariance</code></td>
+<td>the data</td>
+</tr>
+</tbody>
+</table>
+<p>The middle segment names the <em>role</em>, not the implementation: <code>pose_estimator</code> is
+whichever estimator <code>pose_source</code> selected, so NDT, CUDA NDT and MCL publish to the
+same topic, and switching methods changes nothing downstream.</p>
 <h2 id="frames">Frames<a class="headerlink" href="#frames" title="Permanent link">#</a></h2>
-<p>Autoware uses a standard frame tree, and the names are as conventional as the
-topics:</p>
 <table>
 <thead>
 <tr>
@@ -3981,17 +3922,13 @@ topics:</p>
 </tr>
 </tbody>
 </table>
-<p>The chain is <code>map → odom → base_link → sensor</code>. Localization provides
-<code>map → odom</code>; wheel and IMU odometry provide <code>odom → base_link</code>; the sensor kit's
-calibration provides the rest, and that last part is static.</p>
-<p>A useful consequence: if a sensor is mounted 0.5 m forward of <code>base_link</code>, that
-offset lives in TF, and anything that reasons about the vehicle's position must
-account for it. Components that quietly assume the sensor <em>is</em> the vehicle
-produce a constant offset, which is exactly the failure mode the MCL scan
-normalizer exists to prevent.</p>
+<p>The chain is <code>map → odom → base_link → sensor</code>: localization provides <code>map → odom</code>,
+wheel and IMU odometry <code>odom → base_link</code>, and the sensor kit's calibration the
+static rest. A sensor's mounting offset lives in TF; a component that assumes the
+sensor <em>is</em> the vehicle is off by that offset, which the MCL scan normalizer exists
+to prevent.</p>
 <h2 id="message-types">Message Types<a class="headerlink" href="#message-types" title="Permanent link">#</a></h2>
-<p>The types follow the same pattern: <code>autoware_*</code> for Autoware's own, standard
-ROS types elsewhere:</p>
+<p><code>autoware_*</code> types are Autoware's own; the rest are standard ROS types:</p>
 <table>
 <thead>
 <tr>
@@ -4028,26 +3965,24 @@ ROS types elsewhere:</p>
 </table>
 <div class="admonition warning">
 <p class="admonition-title"><code>autoware_auto_*</code> is the old naming</p>
-<p>Older Autoware used <code>autoware_auto_msgs</code>. Autoware 1.5.0 does not define
-those types at all, so a rosbag recorded against them will replay without
-error and satisfy no subscriber. The Leo Drive dataset needs migrating for
-exactly this reason; see <a href="../../running/datasets/">Datasets</a>.</p>
+<p>Autoware 1.5.0 does not define the older <code>autoware_auto_msgs</code> types, so a
+rosbag recorded with them replays without error and satisfies no subscriber.
+That is why the Leo Drive dataset needs migrating; see
+<a href="../../running/datasets/">Datasets</a>.</p>
 </div>
 <h2 id="debugging-by-namespace">Debugging by Namespace<a class="headerlink" href="#debugging-by-namespace" title="Permanent link">#</a></h2>
-<p>The naming turns a vague failure into a bisection. Work along the pipeline and
-find the first component whose output is missing or wrong:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w">            </span><span class="c1"># is sensing alive?</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/pose_estimator/pose_with_covariance<span class="w"> </span><span class="c1"># is a pose coming out?</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/planning/scenario_planning/trajectory<span class="w"> </span>--once<span class="w">   </span><span class="c1"># is there a plan?</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--once<span class="w">             </span><span class="c1"># is a command issued?</span>
+<p>Work along the pipeline to the first component whose output is missing or wrong:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/lidar/concatenated/pointcloud<span class="w">            </span><span class="c1"># is sensing alive?</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/pose_estimator/pose_with_covariance<span class="w"> </span><span class="c1"># is a pose coming out?</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/planning/scenario_planning/trajectory<span class="w"> </span>--once<span class="w">   </span><span class="c1"># is there a plan?</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/control/command/control_cmd<span class="w"> </span>--once<span class="w">             </span><span class="c1"># is a command issued?</span>
 </span></code></pre></div>
-<p>The first one that is silent is where the fault is, and everything downstream of
-it is a symptom rather than a cause. "The vehicle will not move" is a control
-question only if planning is producing a trajectory.</p>
+<p>The first silent one is the fault; everything downstream is a symptom. "The vehicle
+will not move" is a control question only if planning produces a trajectory.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../inspecting/">Runtime Inspection</a>: the commands above, in detail</li>
-<li><a href="../../guides/localization-methods/">Localization Methods</a>: what plugs into the
+<li><a href="../inspecting/">Runtime Inspection</a></li>
+<li><a href="../../guides/localization-methods/">Localization Methods</a>: what fills the
   <code>pose_estimator</code> role</li>
 <li><a href="../glossary/">Glossary</a></li>
 </ul></div>

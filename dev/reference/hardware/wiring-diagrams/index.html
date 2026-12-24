@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2424,17 +2454,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2488,8 +2507,6 @@
   
     
     
-      
-        
       
         
       
@@ -2708,34 +2725,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3306,8 +3295,6 @@
       
         
       
-        
-      
     
     
     
@@ -3630,34 +3617,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3824,17 +3783,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3943,9 +3891,9 @@
 
 
 <div><h1 id="wiring-diagrams">Wiring Diagrams<a class="headerlink" href="#wiring-diagrams" title="Permanent link">#</a></h1>
-<p>Every electrical connection on the vehicle: signals, power, and the Jetson's 40-pin header.
-The parts are listed in <a href="../core-components/">Core Components</a>. The figures are generated
-from source in the book repository (<code>just diagrams</code>).</p>
+<p>Every electrical connection on the vehicle: signals, power and the Jetson's 40-pin header.
+Parts: <a href="../core-components/">Core Components</a>. The figures are generated in the book
+repository (<code>just diagrams</code>).</p>
 <div class="admonition warning">
 <p class="admonition-title">Disconnect both batteries before you change any wiring</p>
 </div>
@@ -3966,7 +3914,7 @@ from source in the book repository (<code>just diagrams</code>).</p>
 <td>GMSL2</td>
 <td>ZED X Mini</td>
 <td>ZED Link capture card</td>
-<td>stereo video, the camera's IMU data, and the camera's power</td>
+<td>stereo video, the camera's IMU data and power</td>
 </tr>
 <tr>
 <td>Samtec CSI</td>
@@ -3990,7 +3938,7 @@ from source in the book repository (<code>just diagrams</code>).</p>
 <td>USB</td>
 <td>GNSS receiver (optional)</td>
 <td>Jetson</td>
-<td>position fixes, and the receiver's power; its PPS output is not wired</td>
+<td>position fixes and the receiver's power; PPS not wired</td>
 </tr>
 <tr>
 <td>GPIO</td>
@@ -4020,7 +3968,7 @@ from source in the book repository (<code>just diagrams</code>).</p>
 <td>PWM</td>
 <td>selector switch</td>
 <td>motor ESC, steering servo</td>
-<td>the source that the switch selects</td>
+<td>the selected source</td>
 </tr>
 <tr>
 <td>3 phases</td>
@@ -4030,13 +3978,13 @@ from source in the book repository (<code>just diagrams</code>).</p>
 </tr>
 </tbody>
 </table>
-<p>The selector switch decides who drives: the Orin through the PCA9685, or the transmitter
-through the receiver. The Orin is not told which.</p>
+<p>The selector switch decides who drives, the Orin (through the PCA9685) or the transmitter
+(through the receiver); the Orin is not told which.</p>
 <h2 id="power">Power<a class="headerlink" href="#power" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/wiring/power-drive.svg" data-desc-position="bottom"><img alt="Power: the drive battery" src="../../../figures/wiring/power-drive.svg"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/wiring/power-computer.svg" data-desc-position="bottom"><img alt="Power: the computer and sensor battery" src="../../../figures/wiring/power-computer.svg"></a></p>
-<p>Two batteries feed two separate sides. Only the signal ground connects them, and neither
-battery charges or feeds the other.</p>
+<p>Two batteries feed two separate sides, joined only by the signal ground; neither charges or
+feeds the other.</p>
 <table>
 <thead>
 <tr>
@@ -4073,195 +4021,22 @@ battery charges or feeds the other.</p>
 </tr>
 </tbody>
 </table>
-<p>Each battery has an XT60 power plug and a JST-XH balance plug. A cell monitor on the balance
-plug sounds an alarm when the voltage is low.</p>
+<p>Each battery has an XT60 power plug and a JST-XH balance plug, where a cell monitor sounds a
+low-voltage alarm.</p>
 <h2 id="jetson-agx-orin-40-pin-header">Jetson AGX Orin 40-Pin Header<a class="headerlink" href="#jetson-agx-orin-40-pin-header" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/wiring/orin-header.svg" data-desc-position="bottom"><img alt="40-pin header" src="../../../figures/wiring/orin-header.svg"></a></p>
-<p>Pin numbers are BOARD numbers, the ones <code>velocity_report.yaml</code> and Jetson.GPIO use. Pin 1
-is at the top right when you face the header, marked by a white triangle on the carrier
-board. Odd pins run along the top row. Pin names are NVIDIA's, from the carrier board
-specification.</p>
-<table>
-<thead>
-<tr>
-<th>Device</th>
-<th>Label</th>
-<th>Pin</th>
-<th>Pin</th>
-<th>Label</th>
-<th>Device</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td>3.3V</td>
-<td>1</td>
-<td>2</td>
-<td>5.0V</td>
-<td>KY-003</td>
-</tr>
-<tr>
-<td>PCA9685</td>
-<td>I2C5_DAT (I2C bus 7)</td>
-<td>3</td>
-<td>4</td>
-<td>5.0V</td>
-<td>PCA9685</td>
-</tr>
-<tr>
-<td>PCA9685</td>
-<td>I2C5_CLK (I2C bus 7)</td>
-<td>5</td>
-<td>6</td>
-<td>GND</td>
-<td>PCA9685</td>
-</tr>
-<tr>
-<td></td>
-<td>MCLK05</td>
-<td>7</td>
-<td>8</td>
-<td>UART1_TX</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>GND</td>
-<td>9</td>
-<td>10</td>
-<td>UART1_RX</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>UART1_RTS</td>
-<td>11</td>
-<td>12</td>
-<td>I2S2_CLK</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>GPIO32</td>
-<td>13</td>
-<td>14</td>
-<td>GND</td>
-<td>KY-003</td>
-</tr>
-<tr>
-<td></td>
-<td>GPIO27 (PWM)</td>
-<td>15</td>
-<td>16</td>
-<td>GPIO08</td>
-<td>KY-003</td>
-</tr>
-<tr>
-<td></td>
-<td>3.3V</td>
-<td>17</td>
-<td>18</td>
-<td>GPIO35 (PWM)</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>SPI1_MOSI</td>
-<td>19</td>
-<td>20</td>
-<td>GND</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>SPI1_MISO</td>
-<td>21</td>
-<td>22</td>
-<td>GPIO17</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>SPI1_SCK</td>
-<td>23</td>
-<td>24</td>
-<td>SPI1_CS0_N</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>GND</td>
-<td>25</td>
-<td>26</td>
-<td>SPI1_CS1_N</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>I2C2_DAT (I2C bus 1)</td>
-<td>27</td>
-<td>28</td>
-<td>I2C2_CLK (I2C bus 1)</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>CAN0_DIN</td>
-<td>29</td>
-<td>30</td>
-<td>GND</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>CAN0_DOUT</td>
-<td>31</td>
-<td>32</td>
-<td>GPIO09</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>CAN1_DOUT</td>
-<td>33</td>
-<td>34</td>
-<td>GND</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>I2S_FS</td>
-<td>35</td>
-<td>36</td>
-<td>UART1_CTS</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>CAN1_DIN</td>
-<td>37</td>
-<td>38</td>
-<td>I2S_SDIN</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>GND</td>
-<td>39</td>
-<td>40</td>
-<td>I2S_SDOUT</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>The full pinout is on NVIDIA's
+<p>Pin numbers are BOARD numbers, as in <code>velocity_report.yaml</code> and Jetson.GPIO. Facing the
+header, pin 1 is top right, marked by a white triangle on the carrier board; odd pins run
+along the top row. Pin names are NVIDIA's carrier board specification's.</p>
+<p>Seven pins are used: the PCA9685 on pins 3 to 6 and the KY-003 on pins 2, 14 and 16; see
+<a href="#hall-sensor">Hall Sensor</a> and <a href="#pca9685-pwm-driver">PCA9685 PWM Driver</a>.</p>
+<p>Full pinout: NVIDIA's
 <a href="https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/hardware_layout.html">hardware layout page</a>.</p>
 <h2 id="sensor-connections">Sensor Connections<a class="headerlink" href="#sensor-connections" title="Permanent link">#</a></h2>
 <h3 id="lidar">LiDAR<a class="headerlink" href="#lidar" title="Permanent link">#</a></h3>
-<p>One LiDAR at a time, on the Jetson's Ethernet port, powered from the 12 V rail. Addresses
-are in the <a href="../sensor-capability-matrix/#lidar-hardware">Sensor Capability Matrix</a>. The
-UDP ports the shipped configuration expects:</p>
+<p>One LiDAR at a time, on the Jetson's Ethernet port, powered from the 12 V rail. Addresses:
+<a href="../sensor-capability-matrix/#lidar-hardware">Sensor Capability Matrix</a>. UDP ports of the
+shipped configuration:</p>
 <table>
 <thead>
 <tr>
@@ -4306,8 +4081,8 @@ UDP ports the shipped configuration expects:</p>
 </tr>
 </tbody>
 </table>
-<p>At 5 V, the module's pull-up puts 5 V on the signal pin, which is a 3.3 V input. Add a
-10 kΩ / 20 kΩ divider, or move the pull-up to 3.3 V.</p>
+<p>At 5 V, the module's pull-up puts 5 V on a 3.3 V input pin. Add a 10 kΩ / 20 kΩ divider,
+or move the pull-up to 3.3 V.</p>
 <h2 id="motor-and-steering-connections">Motor and Steering Connections<a class="headerlink" href="#motor-and-steering-connections" title="Permanent link">#</a></h2>
 <h3 id="pca9685-pwm-driver">PCA9685 PWM Driver<a class="headerlink" href="#pca9685-pwm-driver" title="Permanent link">#</a></h3>
 <table>
@@ -4352,7 +4127,7 @@ UDP ports the shipped configuration expects:</p>
 </tr>
 </tbody>
 </table>
-<p>The electrical characteristics of the board, the ESC and the servo are in
+<p>Electrical characteristics of the board, ESC and servo:
 <a href="../../../guides/vehicle-control/hardware/">Hardware Details</a>.</p>
 <h3 id="esc-and-servo">ESC and Servo<a class="headerlink" href="#esc-and-servo" title="Permanent link">#</a></h3>
 <table>
@@ -4394,24 +4169,19 @@ UDP ports the shipped configuration expects:</p>
 </tbody>
 </table>
 <h2 id="5g-router-connections">5G Router Connections<a class="headerlink" href="#5g-router-connections" title="Permanent link">#</a></h2>
-<p>The optional 5G router takes 12 V, at up to 2 A, from the DC-DC converter. Its Ethernet port
-reaches the Jetson through a USB-to-Ethernet adapter. See
+<p>The optional 5G router takes 12 V, up to 2 A, from the DC-DC converter, and reaches the
+Jetson through a USB-to-Ethernet adapter. See
 <a href="../../networking/5g-deployment/">5G/LTE Deployment</a>.</p>
 <h2 id="wiring-practice">Wiring Practice<a class="headerlink" href="#wiring-practice" title="Permanent link">#</a></h2>
 <ul>
 <li>Connect the drive battery last, and disconnect it first.</li>
-<li>Check the polarity before you switch on.</li>
-<li>Use wire rated for the current on both battery leads and the motor phases. The drive side
-  carries roughly 10 A to 30 A, and the servo up to 1.5 A.</li>
-<li>Fit a fuse on the battery lead, rated about 10% above the largest expected current.</li>
-<li>Route the hall sensor's cable and other signal wires away from the motor and ESC leads.
-  Use shielded cable for a signal run longer than 30 cm.</li>
+<li>Check the polarity before switching on.</li>
+<li>Rate the battery leads and motor phases for the current: roughly 10 A to 30 A on the drive
+  side, up to 1.5 A for the servo.</li>
+<li>Fuse the battery lead about 10% above the largest expected current.</li>
+<li>Route signal wires, the hall sensor's included, away from the motor and ESC leads; shield
+  runs longer than 30 cm.</li>
 <li>Use proper connectors, and insulate every joint with heat shrink.</li>
-</ul>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../../../getting-started/hardware-assembly/">Vehicle Assembly</a>: the mechanical build</li>
-<li><a href="../core-components/">Core Components</a>: the parts list</li>
 </ul></div>
 
 

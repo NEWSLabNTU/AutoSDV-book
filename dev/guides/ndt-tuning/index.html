@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -2920,17 +2920,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#max_iterations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_iterations
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2952,17 +2941,6 @@
     <span class="md-ellipsis">
       
         Common Traps
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#checklist" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checklist
       
     </span>
   </a>
@@ -3361,8 +3339,6 @@
       
         
       
-        
-      
     
     
     
@@ -3685,34 +3661,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3885,17 +3833,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#max_iterations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_iterations
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -3917,17 +3854,6 @@
     <span class="md-ellipsis">
       
         Common Traps
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#checklist" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Checklist
       
     </span>
   </a>
@@ -4053,31 +3979,19 @@
 
 
 <div><h1 id="ndt-tuning">NDT Tuning<a class="headerlink" href="#ndt-tuning" title="Permanent link">#</a></h1>
-<p>NDT is the scan matcher behind <code>pose_source:=ndt</code> and <code>pose_source:=cuda_ndt</code>.
-It takes a pose prior, a LiDAR scan and a point cloud map, and returns a
-corrected pose. This page is about what to change when that pose is wrong, in
-what order to look, and (more often) how to find out that nothing in NDT
-needs changing at all.</p>
+<p>NDT, the scan matcher behind <code>pose_source:=ndt</code> and <code>pose_source:=cuda_ndt</code>, turns a pose
+prior, a LiDAR scan and a point cloud map into a corrected pose. When that pose is wrong,
+this page says where to look, in order; usually nothing in NDT needs changing.</p>
 <h2 id="upstream-failures">Upstream Failures<a class="headerlink" href="#upstream-failures" title="Permanent link">#</a></h2>
-<p>The matcher sits at the end of a chain: TF, IMU, twist, EKF, point cloud
-preprocessing, map. It fails <em>loudly</em> when something earlier in the chain fails
-<em>quietly</em>, which is why it collects the blame.</p>
-<p>The failure that prompted this page looked exactly like a tuning problem. NDT
-scored badly, rejected most frames and eventually stopped publishing. The cause
-was a missing TF: nothing published the IMU transform in logging simulation, so
-the EKF never propagated and NDT was handed the same stale prior on every scan.
-Every parameter a person reaches for first (resolution, the convergence
-threshold, the crop box) would have been tuned to compensate for that, and each
-would have made the stack worse once the TF was fixed.</p>
-<p>So the rule is: <strong>prove the chain, then tune the matcher.</strong> The sections below
-are in that order deliberately.</p>
+<p>The matcher ends a chain (TF, IMU, twist, EKF, point cloud preprocessing, map), and fails
+<em>loudly</em> when an earlier link fails <em>quietly</em>: a missing IMU transform, for instance, stops
+the EKF, and NDT then scores badly on a stale prior. A parameter tuned to compensate is
+wrong once the real fault is fixed. Hence: <strong>prove the chain, then tune the matcher</strong>, the
+order below.</p>
 <h2 id="repeatable-replay">Repeatable Replay<a class="headerlink" href="#repeatable-replay" title="Permanent link">#</a></h2>
-<p>A parameter study is worthless if the runs are not comparable. Fix the
-recording, the map, the initial pose and the set of nodes, then change exactly
-one thing per run.</p>
-<p>The COSS recording is the fixture this project tunes against. It needs two
-terminals, which is the point: the stack runs on simulated time and does
-nothing until a bag drives its clock.</p>
+<p>Fix the recording, map, initial pose and set of nodes, then change one thing per run. The
+COSS recording is the fixture; the stack runs on simulated time and waits for a bag to
+drive its clock, hence two terminals.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># terminal 1: the stack, waiting on a clock</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>--web-addr<span class="w"> </span><span class="m">0</span>.0.0.0:8081<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span><span class="se">\</span>
@@ -4087,34 +4001,23 @@ nothing until a bag drives its clock.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># terminal 2: the recording, driving that clock</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>data/rosbags/outdoor_20251226_153115<span class="w"> </span>--clock
 </span></code></pre></div>
-<p>Shortcuts for the same two commands:</p>
+<p>Shortcuts:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>coss<span class="w"> </span>logging-sim<span class="w">        </span><span class="c1"># cpu path (pose_source:=ndt); `gpu` for cuda_ndt</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>coss<span class="w"> </span>play-rosbag<span class="w">        </span><span class="c1"># --clock is not optional, and the recipe knows it</span>
 </span></code></pre></div>
-<p>If the recording is not there yet, <code>just coss download-rosbag</code> fetches it
-(about 1.6 GB downloaded, 2.8 GB unpacked).</p>
-<p>Three things make successive runs comparable, and all three are easy to skip:</p>
+<p>To make runs comparable:</p>
 <ul>
-<li><strong>Seed the initial pose deliberately.</strong> Do not let GNSS do it. On this
-  recording, GNSS auto-init lands about 5 m apart from run to run, and that
-  scatter shows up in the results looking like a parameter difference. Capture a
-  pose once and replay it; see
+<li><strong>Seed the initial pose deliberately</strong>, not with GNSS, whose auto-initialization lands
+  about 5 m apart between runs; see
   <a href="../localization-diagnostics/#automated-pose-seeding">Localization Diagnostics</a>.</li>
-<li><strong>Turn off what you are not studying.</strong> <code>launch_perception:=false</code> removes the
-  TensorRT engine build and the GPU contention along with it.</li>
-<li><strong>Build in release.</strong> <code>-DCMAKE_BUILD_TYPE=Release</code> does not reach Rust
-  packages, and <code>cuda_ndt_matcher</code> is Rust. <code>just build</code> passes <code>--cargo-args
-  --release</code> for exactly this reason; a debug matcher runs roughly an order of
-  magnitude slower and drops scans, which looks like a tuning problem and is not.</li>
+<li><strong>Turn off what you are not studying</strong>: <code>launch_perception:=false</code> removes the TensorRT
+  engine build and its GPU contention.</li>
+<li><strong>Build in release</strong> with <code>just build</code>: a debug <code>cuda_ndt_matcher</code> is about ten times
+  slower and drops scans, which looks like a tuning problem.</li>
 </ul>
-<div class="admonition note">
-<p class="admonition-title">These commands need a built workspace and the recording</p>
-<p>They were not run while this page was written. The parameter names, defaults
-and file paths below <em>were</em> read out of the tree.</p>
-</div>
 <h2 id="parameter-files">Parameter Files<a class="headerlink" href="#parameter-files" title="Permanent link">#</a></h2>
-<p>The two pose sources do not share a parameter file, and the values differ.
-Editing the wrong one is the most common way to change nothing at all.</p>
+<p>The two pose sources have separate parameter files with different values; editing the
+wrong one is the commonest way to change nothing.</p>
 <table>
 <thead>
 <tr>
@@ -4125,64 +4028,49 @@ Editing the wrong one is the most common way to change nothing at all.</p>
 <tbody>
 <tr>
 <td><code>ndt</code></td>
-<td><code>src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml"><code>src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml</code></a></td>
 </tr>
 <tr>
 <td><code>cuda_ndt</code></td>
-<td><code>src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml</code></td>
+<td><a href="https://github.com/NEWSLabNTU/cuda_ndt_matcher/blob/6cd9cca6927c58c5c86f8879f775779c830fbff0/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml"><code>src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml</code></a></td>
 </tr>
 <tr>
 <td>either, with <code>localization_preset:=indoor</code></td>
-<td><code>src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml"><code>src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml</code></a></td>
 </tr>
 </tbody>
 </table>
-<p>The input preprocessing chain (crop box, voxel grid, random downsample) is
-split the same way, under a <code>pointcloud_preprocessor/</code> directory beside each of
-the first two files. The indoor preset replaces the voxel grid and random downsample
-files with its own, in the same <code>indoor/</code> folder. <code>ndt_param_file:=</code> and
-<code>cuda_ndt_param_file:=</code> name another file for one run.</p>
-<p>With <code>--symlink-install</code>, editing one of these YAML files takes effect on the
-next launch with no rebuild. That also means the file you edited <em>is</em> the file
-that loads, which is worth confirming rather than assuming, because several
-files with the same basename exist in this repository:</p>
+<p>The input chain (crop box, voxel grid, random downsample) is split the same way, under a
+<code>pointcloud_preprocessor/</code> directory beside each of the first two files; the indoor preset
+replaces the voxel grid and random downsample files with its own in <code>indoor/</code>.
+<code>ndt_param_file:=</code> and <code>cuda_ndt_param_file:=</code> name another file for one run.</p>
+<p>With <code>--symlink-install</code>, an edit applies at the next launch without a rebuild. Several
+files share a basename, so ask the running node what loaded:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/localization/pose_estimator/ndt_scan_matcher<span class="w"> </span>ndt.resolution
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/localization/util/crop_box_filter_measurement_range<span class="w"> </span>max_x
 </span></code></pre></div>
-<p>Ask the running node. It is the only answer that is about the stack you are
-looking at.</p>
 <h2 id="diagnosis-order">Diagnosis Order<a class="headerlink" href="#diagnosis-order" title="Permanent link">#</a></h2>
 <h3 id="1-matcher-activation">1. Matcher Activation<a class="headerlink" href="#1-matcher-activation" title="Permanent link">#</a></h3>
-<p>Activated, not merely "is the process alive". <code>ndt_scan_matcher</code> has an
-<code>is_activated_</code> latch that only the trigger service sets, and if initialization
-throws before that service is reached, NDT stays off permanently. Nothing
-retries it. Meanwhile the EKF keeps dead-reckoning on IMU and wheel speed, so
-<code>/localization/kinematic_state</code> runs at 40 Hz and the vehicle still moves across
-the map. Nothing in that picture says "broken".</p>
+<p>If initialization fails, NDT stays off with no retry, while the EKF keeps dead-reckoning and
+the vehicle still moves on the map, so nothing looks broken. Check that the matcher is
+activated, not merely alive:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_ndt_activated.py
 </span></code></pre></div>
-<p>Exit 0 means activated. If it is not, stop here: no parameter changes anything.</p>
+<p>Exit 0 means activated. Otherwise stop here: no parameter changes anything.</p>
 <h3 id="2-prior-chain-health">2. Prior Chain Health<a class="headerlink" href="#2-prior-chain-health" title="Permanent link">#</a></h3>
-<p>NDT does not estimate a pose from nothing; it refines the prior the EKF hands
-it. A stale prior degrades the match no matter what the matcher does.</p>
+<p>NDT refines the prior the EKF hands it, and a stale prior degrades the match whatever the
+matcher does.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/imu/imu_data
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/twist_estimator/twist_with_covariance
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/kinematic_state
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>&lt;sensor_frame&gt;
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>python3<span class="w"> </span>scripts/testing/localization/check_imu_velocity.py<span class="w">   </span><span class="c1"># axes, signs, scale, gaps</span>
 </span></code></pre></div>
-<p>A zero-rate topic here is the bug. So is a TF that does not resolve.</p>
-<p>Read the <em>other</em> nodes' logs, not just the matcher's: <code>play_log/latest/node/*/err</code>.
-The COSS failure announced itself as thousands of copies of
-<code>Please publish TF base_link to zedxm_imu_link</code> from <code>imu_corrector</code>, a node
-nobody was watching, while <code>ndt_scan_matcher</code> merely reported low scores.</p>
-<p>The two signals the prior is actually built from have their own check:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_imu_velocity.py
-</span></code></pre></div>
-<p>It tests them for the three ways they go wrong: wrong axes or signs, a scale
-error, and gaps or a sagging publication rate.</p>
+<p>A zero-rate topic or an unresolved TF here is the bug. Read the <em>other</em> nodes' logs too
+(<code>play_log/latest/node/*/err</code>): a missing IMU transform shows only in <code>imu_corrector</code>'s
+log, while <code>ndt_scan_matcher</code> merely reports low scores.</p>
 <h3 id="3-independent-pose-quality">3. Independent Pose Quality<a class="headerlink" href="#3-independent-pose-quality" title="Permanent link">#</a></h3>
-<p>NDT's own scores cannot tell you whether NDT is right. Use references it does
-not depend on:</p>
+<p>NDT's own scores cannot tell whether NDT is right. Use references independent of it:</p>
 <table>
 <thead>
 <tr>
@@ -4213,14 +4101,13 @@ not depend on:</p>
 </tr>
 </tbody>
 </table>
-<p>Two of those are scripted:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py<span class="w">    </span><span class="c1"># scatter, yaw step, init-to-result</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_alignment_report.py<span class="w">  </span><span class="c1"># scan-to-map residual</span>
+<p>Two are scripted:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py<span class="w">    </span><span class="c1"># scatter, yaw step, init-to-result</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_alignment_report.py<span class="w">  </span><span class="c1"># scan-to-map residual</span>
 </span></code></pre></div>
 <h3 id="4-parameters">4. Parameters<a class="headerlink" href="#4-parameters" title="Permanent link">#</a></h3>
-<p>Change one variable per run. When two candidate causes are confounded, a 2x2
-costs two extra runs and settles it: on this map, crossing resolution against
-crop range reversed the conclusion that either one alone supported.</p>
+<p>Change one variable per run. For two confounded causes, cross them in a 2x2: on the COSS
+map, crossing resolution against crop range reversed the conclusion either alone supported.</p>
 <h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4273,40 +4160,26 @@ crop range reversed the conclusion that either one alone supported.</p>
 </tr>
 </tbody>
 </table>
-<p><code>initial_to_result_distance</code> is the most informative single number, and it must
-be split by motion. Near zero parked and much larger while moving means the
-problem is in the prediction path (twist scale, IMU, or an extrinsic), not in
-the matcher. On the COSS recording that split ran 0.819 m moving against
-0.024 m parked; correcting the wheel-speed scale and the LiDAR mounting yaw took
-the moving figure to 0.049 m without touching a single NDT parameter.</p>
+<p><code>initial_to_result_distance</code> is the most informative single number. Near zero parked but
+much larger moving puts the problem in the prediction path (twist scale, IMU or an
+extrinsic), not the matcher: on the COSS recording, correcting the wheel-speed scale and
+the LiDAR mounting yaw brought it from 0.819 m to 0.049 m moving without touching an NDT
+parameter.</p>
 <h2 id="nvtl-as-a-convergence-gate">NVTL as a Convergence Gate<a class="headerlink" href="#nvtl-as-a-convergence-gate" title="Permanent link">#</a></h2>
-<p><code>nearest_voxel_transformation_likelihood</code> is compared against
-<code>converged_param_nearest_voxel_transformation_likelihood</code> to decide whether to
-publish a frame. It is a <em>gate</em>. It is not an accuracy metric, and tuning to
-maximise it inverts the answer:</p>
+<p>A frame is published when <code>nearest_voxel_transformation_likelihood</code> passes
+<code>converged_param_nearest_voxel_transformation_likelihood</code>. It is a <em>gate</em>, not an accuracy
+metric, and maximising it inverts the answer:</p>
 <ul>
-<li><strong>It scales with <code>ndt.resolution</code>.</strong> Coarser voxels raise NVTL while lowering
-  accuracy. On this map, resolution 4.0 scored substantially higher than 2.0 and
-  had five times the per-frame position scatter.</li>
-<li><strong>Honest but imperfect far returns lower the mean while improving the pose.</strong>
-  Widening the crop box dropped NVTL and halved the yaw error.</li>
+<li><strong>It rises with <code>ndt.resolution</code></strong> while accuracy falls: on the COSS map, resolution 4.0
+  scored higher than 2.0 with five times the position scatter.</li>
+<li><strong>Wider crop boxes lower it</strong> while improving the pose: widening the crop box halved the
+  yaw error.</li>
 </ul>
-<p>So maximising NVTL selects for coarse voxels and narrow crop boxes whether or
-not the pose gets better. Rank on position scatter, yaw step,
-<code>initial_to_result_distance</code> and publish continuity instead.</p>
-<p>Two further things about it:</p>
-<p><strong>A low NVTL means a bad prior at least as often as a bad matcher.</strong> If it sits
-near its threshold, look upstream before touching the matcher, and note that
-the failure is self-reinforcing. Rejected frames stop publishing, the prior gets
-staler, the score falls further. A cliff in the published-pose rate is the
-signature.</p>
-<p><strong>An absolute score is only comparable within one build.</strong> NVTL is not a
-physical quantity: it depends on the resolution, on the point count, and on the
-scoring code being right. Two defects in this project's CUDA matcher inflated it
-by about 1.45x until they were fixed in August 2026, so any threshold recorded
-before then is calibrated against a different scale. <strong>Re-derive a threshold
-from the distribution of the build you are running</strong>; never carry one across a
-version, a map, a resolution or a downsample count.</p>
+<p>Rank instead on position scatter, yaw step, <code>initial_to_result_distance</code> and publish
+continuity. <strong>A low NVTL means a bad prior at least as often as a bad matcher</strong>, so look
+upstream first. An absolute score is comparable only within one build: <strong>re-derive a
+threshold from the build you are running</strong>, and never carry one across a version, map,
+resolution or downsample count.</p>
 <h2 id="tuning-parameters">Tuning Parameters<a class="headerlink" href="#tuning-parameters" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4349,10 +4222,16 @@ version, a map, a resolution or a downsample count.</p>
 </tr>
 </tbody>
 </table>
+<p>Keep <code>ndt.max_iterations</code> at 30, Autoware's value. Autoware discards a frame that reaches
+the cap as not converged, so a low cap (AutoSDV once shipped 15) publishes no pose at all
+while the EKF keeps the stack looking localized; the log then says
+<code>The number of iterations has reached its upper limit.</code></p>
 <h3 id="default-values">Default Values<a class="headerlink" href="#default-values" title="Permanent link">#</a></h3>
-<p>Read from the two parameter files, 2026-09-21. Where they differ, they differ on
-purpose, and the CUDA file carries the measurements in comments beside each
-value.</p>
+<p>From the two parameter files; the CUDA file comments each value with its measurements. Both
+matchers take their input from the same crop box, voxel grid and random downsample, whose
+files are AutoSDV's (<code>config/localization/ndt_scan_matcher/pointcloud_preprocessor/</code>); the
+files of the same names in <code>cuda_ndt_matcher_launch</code> apply only to that package's
+standalone launches.</p>
 <table>
 <thead>
 <tr>
@@ -4364,7 +4243,7 @@ value.</p>
 <tbody>
 <tr>
 <td><code>ndt.resolution</code></td>
-<td>4.0</td>
+<td>2.0</td>
 <td>2.0</td>
 </tr>
 <tr>
@@ -4389,8 +4268,8 @@ value.</p>
 </tr>
 <tr>
 <td><code>converged_param_nearest_voxel_transformation_likelihood</code></td>
-<td>2.2</td>
 <td>2.0</td>
+<td>2.3</td>
 </tr>
 <tr>
 <td><code>validation.skipping_publish_num</code></td>
@@ -4415,7 +4294,7 @@ value.</p>
 <tr>
 <td>crop box <code>min/max_x</code>, <code>min/max_y</code></td>
 <td>±40.0</td>
-<td>±60.0</td>
+<td>±40.0</td>
 </tr>
 <tr>
 <td>voxel grid <code>voxel_size_*</code></td>
@@ -4425,56 +4304,29 @@ value.</p>
 <tr>
 <td><code>random_downsample_filter.sample_num</code></td>
 <td>2000</td>
-<td>5000</td>
+<td>2000</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition warning">
-<p class="admonition-title">The two resolutions disagree, and the measurement favours 2.0</p>
-<p>The repository's own measurement on the COSS map says resolution 2.0 beats
-4.0 on every pose-quality metric while scoring <em>lower</em> NVTL. <code>cuda_ndt</code> ships
-2.0. The built-in <code>ndt</code> path still ships 4.0, and its crop box comment
-records measurements taken at 2.0. If you are tuning on the <code>ndt</code> path, that
-is the first thing to try, and the difference is not a deliberate CPU-versus-
-GPU trade as far as anything in the tree says.</p>
+<div class="admonition note">
+<p class="admonition-title">Resolution 2.0 is the measured choice</p>
+<p>On the COSS map, resolution 2.0 beat 4.0 on every pose-quality metric, and both matchers
+ship 2.0. Keep it unless a new measurement says otherwise.</p>
 </div>
-<p><code>cuda_ndt</code> has four parameters the CPU path does not:</p>
+<p><code>cuda_ndt</code> has four parameters the CPU path lacks:</p>
 <ul>
-<li><code>ndt.use_line_search</code> (<code>true</code>): batched parallel line search, which can cut
-  iterations by about a quarter.</li>
-<li><code>score_estimation.compute_before_scores</code> (<code>false</code>): scores the scan at the
-  initial pose as well, to fill two diagnostic fields nothing else consumes. On
-  an AGX Orin the pair costs about 28 ms against a 32 ms alignment. Turn it on
-  while tuning to see how far NDT moved the pose, and off again afterwards.
-  While off, both fields report NaN rather than 0.0, so a disabled score cannot
-  be misread as a genuinely zero one.</li>
+<li><code>ndt.use_line_search</code> (<code>false</code>, as in Autoware's NDT): <code>true</code> runs a batched parallel
+  line search, which changes the iteration path and can cut iterations by about a quarter.</li>
+<li><code>score_estimation.compute_before_scores</code> (<code>false</code>): also scores the scan at the initial
+  pose, showing how far NDT moved it, at nearly the cost of a second alignment. Turn it on
+  while tuning, then off; while off, both fields report NaN.</li>
 <li><code>initial_pose_estimation.yaw_weight_sigma</code> (<code>30.0</code>, degrees): how strongly
-  initialization is biased toward the initial heading.</li>
+  initialization favours the initial heading.</li>
 <li><code>batch.*</code> (<code>enabled: false</code>): queue several scans for GPU-parallel alignment.</li>
 </ul>
-<h3 id="max_iterations"><code>max_iterations</code><a class="headerlink" href="#max_iterations" title="Permanent link">#</a></h3>
-<p>Worth keeping because the failure looks like success. AutoSDV once shipped
-<code>max_iterations: 15</code> against Autoware's 30, and <code>pose_source:=ndt</code> published no
-pose at all on the COSS recording.</p>
-<p>Autoware's matcher treats a frame that reaches the cap as <strong>not converged</strong> and
-discards the result, so nothing reaches
-<code>/localization/pose_estimator/pose_with_covariance</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>The number of iterations has reached its upper limit.
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>The number of iterations: 15, Limit: 15.
-</span></code></pre></div>
-<p>The stack still <em>looks</em> localized, because the EKF keeps publishing
-<code>/localization/kinematic_state</code> from wheel odometry and IMU. The telling pair is
-that topic carrying thousands of messages while the pose estimator's carries
-zero.</p>
-<p>Restoring 30 was both correct and <em>faster</em>. The matcher converges in about four
-iterations and needs more only on the first few frames, so the low cap kept it
-grinding through all 15 forever instead of accepting the one frame that would
-have made the rest easy. Both values are now 30; the measured comparison is in
-<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/guides/ndt-tuning.md#incident-a-max_iterations-cap-that-published-nothing">the repository's tuning guide</a>.</p>
 <h2 id="non-tunable-settings">Non-Tunable Settings<a class="headerlink" href="#non-tunable-settings" title="Permanent link">#</a></h2>
-<p>These are measurements. Get them right rather than searching over them, because
-a parameter tuned to compensate for one of them is a parameter that will be
-wrong everywhere else:</p>
+<p>Measure these rather than search over them; a parameter tuned to compensate for one is
+wrong everywhere else.</p>
 <ul>
 <li>sensor extrinsics, in <code>sensor_kit_calibration.yaml</code></li>
 <li>wheel diameter and encoder counts</li>
@@ -4482,94 +4334,31 @@ wrong everywhere else:</p>
 <li>the map itself</li>
 </ul>
 <h2 id="common-traps">Common Traps<a class="headerlink" href="#common-traps" title="Permanent link">#</a></h2>
-<p><strong>An uncalibrated mounting rotation.</strong> If the LiDAR is yawed relative to
-<code>base_link</code> and the calibration says 0, NDT places the <em>sensor</em> correctly and the
-trajectory looks right, but the reported heading is off by the mounting error,
-constantly. It survives every score check, because the match itself is good. The
-symptoms are: heading differs from course over ground by a constant on straight
-segments, yaw <em>changes</em> still agree with the gyro, and
-<code>initial_to_result_distance</code> is elevated while moving but fine at rest. Check
-<code>sensor_kit_calibration.yaml</code> early, and be suspicious of a file full of zeros.</p>
-<p><strong>Frame-to-frame statistics hiding slow drift.</strong> A yaw error that accumulates
-30 degrees over 10 seconds is only 0.3 degrees per frame, and looks healthy in
-any p95-of-step metric. Plot the absolute quantity against time, alongside an
-independent reference.</p>
-<p><strong>Course over ground through a turn.</strong> Comparing heading with the direction of
-travel is the way to catch a yaw offset, but a finite chord lags the
-instantaneous heading through a curve and manufactures a bias that is not there.
-Restrict the comparison to roughly |yaw rate| &lt; 2 deg/s. On the COSS recording
-that changed the estimate from a confounded -11.5 degrees to a clean -12.66.</p>
-<p><strong>A shared GPU.</strong> CUDA NDT measured 67-83 ms per scan through an entire
-investigation, against the few milliseconds it should take. The matcher was
-fine; another process held 26 GB of the 32 GB card. The tell is that <em>only</em> the
-wall clock moves: iterations and NVTL were identical, because contention costs
-time, not convergence. A timing regression with unchanged iteration counts
-points outside the algorithm.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nvidia-smi<span class="w"> </span>--query-compute-apps<span class="o">=</span>pid,process_name,used_memory<span class="w"> </span>--format<span class="o">=</span>csv
-</span></code></pre></div>
-<p><strong>Consumer GNSS treated as ground truth.</strong> Before trusting <code>/sensing/gnss/pose</code>,
-check <code>nav_sat_fix.status</code> and whether RTCM is flowing. The COSS recording's fix
-is <code>status: 0</code> with no NTRIP: about 20 m of horizontal scatter, altitude wrong by
-tens of metres, and it disagrees with the actual direction of travel. Fine as a
-rough initialization seed, useless as a reference.</p>
-<p><strong>A recording bakes in sensor errors.</strong> No parameter change can undo a
-wheel-speed scale error that is already in
-<code>/vehicle/status/velocity_status</code>. You can republish a rescaled copy to test the
-hypothesis, but the fix is on the vehicle. Watch for dead signals too: COSS
-recordings carry <code>steering_status</code> identically zero, because this vehicle has no
-steering angle sensor.</p>
-<p><strong>The map's far field is not as good as its near field.</strong> Scan-to-map residual
-grows with range, and past some distance the map simply ends: on the COSS map,
-around 60 m, beyond which very few returns land on any mapped cell. Before
-widening the crop box, measure whether the map deserves it:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python3<span class="w"> </span>scripts/testing/localization/mapcheck/map_coverage.py<span class="w"> </span>--run<span class="w"> </span>&lt;run_dir&gt;
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>python3<span class="w"> </span>scripts/testing/localization/mapcheck/map_agreement.py<span class="w"> </span>--run<span class="w"> </span>&lt;run_dir&gt;
-</span></code></pre></div>
-<p>To tell a warped map from moving vegetation: compare the residual for the same
-map cell seen from several vehicle poses. Coherent across observers means the
-map is displaced there; random means foliage.</p>
-<h2 id="checklist">Checklist<a class="headerlink" href="#checklist" title="Permanent link">#</a></h2>
-<p>Before tuning anything:</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> The replay runs end to end and records diagnostics</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Initial pose seeded deliberately, identical across runs</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Release build: <code>just build</code>, not a hand-rolled colcon without <code>--cargo-args --release</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <code>check_ndt_activated.py</code> exits 0</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> IMU topic publishing, and <code>imu_corrector</code>'s log is clean</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Twist publishing, and EKF displacement matches reality over a drive</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Every sensor TF resolves from <code>base_link</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Parameters read back from the running node, not from the file you edited</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> GNSS quality established before using GNSS for anything</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> GPU not shared with another process, if any timing is to be believed</li>
-</ul>
-<p>Per run, record:</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> published poses, aligned frames, and the worst publish gap</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <code>initial_to_result_distance</code>, split parked versus moving</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> per-frame position scatter and yaw step</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> NVTL as a gate check only, with its margin over the threshold</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> iterations and <code>exe_time_ms</code> against the scan period</li>
-</ul>
-<p>Validate before believing:</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> yaw change against integrated gyro, bucketed over time</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> heading against course over ground, on straight segments only</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> travelled distance against wheel odometry and against the map</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> one changed variable per run, or a full cross of the confounded pair</li>
+<ul>
+<li><strong>An uncalibrated mounting rotation.</strong> NDT places the sensor correctly, but the heading
+  is off by the mounting error on every frame, and the match passes every score check. On
+  straights the heading then differs from the course over ground by a constant, and
+  <code>initial_to_result_distance</code> is elevated only while moving. Distrust a
+  <code>sensor_kit_calibration.yaml</code> full of zeros.</li>
+<li><strong>A shared GPU</strong> slowed CUDA NDT from a few milliseconds to 67-83 ms per scan, with
+  unchanged iterations and NVTL; a timing regression with unchanged iteration counts
+  points outside the algorithm. Check with
+  <code>nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv</code>.</li>
+<li><strong>Consumer GNSS is not ground truth.</strong> Without RTK the COSS fix scatters about 20 m:
+  check <code>nav_sat_fix.status</code> and the RTCM flow before trusting <code>/sensing/gnss/pose</code>.</li>
+<li><strong>The map's far field is worse than its near field</strong>, and eventually the map ends (on the
+  COSS map around 60 m). Before widening the crop box, measure whether the map deserves it
+  with <code>mapcheck/map_coverage.py</code> and <code>map_agreement.py</code>; see
+  <a href="../localization-diagnostics/">Localization Diagnostics</a>.</li>
 </ul>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../localization-diagnostics/">Localization Diagnostics</a>: every script named
-  on this page, and the question each one answers</li>
-<li><a href="../localization-methods/">Localization Methods</a>: choosing between <code>ndt</code>,
-  <code>cuda_ndt</code> and <code>mcl</code></li>
-<li><a href="../maps/">Maps</a>: what each method needs, and how to build it</li>
-<li><a href="../../tutorial/03-logging-simulation/">Logging Simulation</a>: the replay this
-  page tunes against, from the beginning</li>
-<li>The measured results behind this page live in the repository:
-  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/cuda-ndt-coss-replay.md"><code>docs/reports/cuda-ndt-coss-replay.md</code></a>
+<li><a href="../localization-diagnostics/">Localization Diagnostics</a>: every script named here</li>
+<li><a href="../../tutorial/03-logging-simulation/">Logging Simulation</a>: the replay tuned against here</li>
+<li>Measured results behind this page:
+  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/reports/cuda-ndt-coss-replay.md"><code>docs/reports/cuda-ndt-coss-replay.md</code></a>
   and
-  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/localization-open-questions.md"><code>docs/reports/localization-open-questions.md</code></a></li>
+  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/reports/localization-open-questions.md"><code>docs/reports/localization-open-questions.md</code></a></li>
 </ul></div>
 
 

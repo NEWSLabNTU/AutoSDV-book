@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1804,6 +1806,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1825,10 +1855,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1846,8 +1876,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1864,14 +1894,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2501,8 +2531,6 @@
       
         
       
-        
-      
     
     
     
@@ -2703,34 +2731,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3292,8 +3292,6 @@
       
         
       
-        
-      
     
     
     
@@ -3616,34 +3614,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3908,7 +3878,7 @@
 
 
 <div><h1 id="9-車輛致動與速度控制">9. 車輛致動與速度控制<a class="headerlink" href="#9-%E8%BB%8A%E8%BC%9B%E8%87%B4%E5%8B%95%E8%88%87%E9%80%9F%E5%BA%A6%E6%8E%A7%E5%88%B6" title="Permanent link">#</a></h1>
-<p>在任何東西自行駕駛這台車之前，先讓它變得可以駕駛。你會檢查輪速感測器、量測馬達的 PWM 點與轉向伺服的中心和兩端、把它們寫入該車自己的參數檔、透過車輛介面手動駕駛，並調校後續每一章都仰賴的速度控制器。</p>
+<p>在任何東西自行駕駛這台車之前，先讓它變得可以駕駛：檢查輪速感測器、量測馬達的 PWM 點與轉向伺服、把它們寫入該車的參數檔、透過車輛介面手動駕駛，並調校後續每一章都仰賴的速度控制器。</p>
 <table>
 <thead>
 <tr>
@@ -3917,10 +3887,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>你將會</strong></td>
-<td>檢查霍爾感測器、量測 ESC 的 PWM 點與死區、校正轉向、填寫該車的 <code>individual_params</code> 檔案、用鍵盤手動駕駛、對 <code>AckermannSpeedPID</code> 做步階測試並調校</td>
-</tr>
 <tr>
 <td><strong>你需要</strong></td>
 <td>一台感測器已能啟動的 AutoSDV 車輛；一個能抬起後輪的支架；約 5 m 淨空的平坦地面；捲尺與粉筆；一支遙控器與一個拿著它的人</td>
@@ -3936,14 +3902,14 @@
 </tbody>
 </table>
 <h2 id="命令路徑">命令路徑<a class="headerlink" href="#%E5%91%BD%E4%BB%A4%E8%B7%AF%E5%BE%91" title="Permanent link">#</a></h2>
-<p>Autoware 的控制器終止於一個主題 <code>/control/command/control_cmd</code>：一個目標速度與一個輪胎角度。在它之下的一切都是 AutoSDV 的車輛介面，位於 <code>autosdv_vehicle_interface</code>，而這正是本章要校正的對象。</p>
+<p>Autoware 的控制器終止於 <code>/control/command/control_cmd</code>：一個目標速度與一個輪胎角度。在它之下的一切都是 AutoSDV 的車輛介面 <code>autosdv_vehicle_interface</code>，也就是本章要校正的對象。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/command-path.webp" data-desc-position="bottom"><img alt="命令如何到達車輪：control_cmd 到 actuator_node，經由 I2C 到 PCA9685，通道 0 接 ESC 與馬達，通道 1 接轉向伺服；KY-003 霍爾感測器供應 velocity_report_node，其速度送往致動器與 Autoware；steering_status_node 則回傳命令值" src="../../../figures/diagrams/command-path.webp"></a></p>
 <ul>
-<li><strong>馬達是開迴路硬體。</strong> ESC 接受的是 PWM 計數，而不是速度。迴路由致動器自己閉合：它的速度控制器每秒 100 次，把目標速度與霍爾感測器的速度轉換成一個計數。</li>
-<li><strong>轉向是完全的開迴路。</strong> 車上沒有轉向角感測器。致動器把輪胎角度換算成伺服計數，<code>pwm = init_steer + int(average_angle * tire_angle_to_steer_ratio)</code>，並限制在 <code>min_steer..max_steer</code> 之內，而 <code>steering_status</code> 會把 <strong>命令</strong> 當作量測值重新發佈。因此不論對錯，Autoware 的控制器看到的永遠正是它所要求的角度。</li>
-<li><strong>致動器會自行停車</strong>：當命令中斷 0.3 s（<code>control_cmd_timeout</code>）或速度回報中斷 0.5 s（<code>velocity_timeout</code>）時，它會先煞車，再回到空檔，轉向置中。</li>
+<li><strong>馬達是開迴路硬體。</strong> ESC 接受的是 PWM 計數，而不是速度；致動器的速度控制器每秒 100 次，把目標速度與霍爾感測器的速度轉換成一個計數。</li>
+<li><strong>轉向是完全的開迴路。</strong> 車上沒有轉向角感測器。致動器設定 <code>pwm = init_steer + int(average_angle * tire_angle_to_steer_ratio)</code>，並限制在 <code>min_steer..max_steer</code> 之內，而 <code>steering_status</code> 會把 <strong>命令</strong> 當作量測值重新發佈，所以不論對錯，Autoware 看到的都是它所要求的角度。</li>
+<li><strong>致動器會自行停車</strong>：當命令中斷 0.3 s（<code>control_cmd_timeout</code>）或速度回報中斷 0.5 s（<code>velocity_timeout</code>）時，先煞車，再回到空檔，轉向置中。</li>
 </ul>
-<p>預設值位於 <code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml</code>。各實體車之間的差異則存放在 Autoware 的實例層 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/autosdv_vehicle/</code>，它在預設值之後載入，所以以該車的值為準：</p>
+<p>預設值位於 <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_interface/params/actuator.yaml"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_interface/params/actuator.yaml</code></a>。各車的值存放在 Autoware 的實例層 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/autosdv_vehicle/</code>，在預設值之後載入，所以以該車的值為準：</p>
 <table>
 <thead>
 <tr>
@@ -3962,7 +3928,7 @@
 </tr>
 </tbody>
 </table>
-<p>隨附的實例有 <code>car_a</code>、<code>car_b</code>、<code>car_c</code> 與 <code>sim</code>（模擬的標稱車，絕不是實體車）。每個會駕駛車輛的啟動都要帶 <code>vehicle_id:=&lt;car&gt;</code>，而且沒有預設值：各車停止的計數不同（A 380、B 390、C 385），用錯檔案會讓車子開動而不是停下。</p>
+<p>你的車的資料夾，就是你在<a href="../08-bring-up-sensors/#%E6%AD%A5%E9%A9%9F-2%E5%90%84%E8%BB%8A%E7%9A%84%E6%84%9F%E6%B8%AC%E5%99%A8%E8%A8%AD%E5%AE%9A">教學 8</a>建立的實例，本章稱為 <code>my_car</code>；<code>sim</code> 是它複製來源的模擬標稱車。每個會駕駛車輛的啟動都要帶 <code>vehicle_id:=my_car</code>，沒有預設值：各車停止的計數不同（量測過的空檔從 380 到 390 都有），用錯檔案會讓車子開動而不是停下。</p>
 <div class="admonition danger">
 <p class="admonition-title">馬達轉動之前</p>
 <ul>
@@ -3973,31 +3939,31 @@
 </ul>
 </div>
 <h2 id="步驟-1輪速感測器檢查">步驟 1：輪速感測器檢查<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-1%E8%BC%AA%E9%80%9F%E6%84%9F%E6%B8%AC%E5%99%A8%E6%AA%A2%E6%9F%A5" title="Permanent link">#</a></h2>
-<p>速度控制器的表現不可能好過 <code>/vehicle/status/velocity_status</code>。KY-003 對直徑 10.5 cm 的後輪上的 12 顆磁鐵計時（<code>params/velocity_report.yaml</code>），大約是每公尺 36 個脈衝。先在沒有任何東西驅動馬達的情況下單獨檢查它：</p>
+<p>速度控制器的表現不可能好過 <code>/vehicle/status/velocity_status</code>。KY-003 對直徑 10.5 cm 的後輪上的 12 顆磁鐵計時（<code>params/velocity_report.yaml</code>），大約是每公尺 36 個脈衝。在沒有任何東西驅動馬達的情況下檢查它：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/AutoSDV
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3<span class="w"> </span>scripts/testing/speed_control/hall_edges.py<span class="w"> </span><span class="m">45</span><span class="w">    </span><span class="c1"># 然後在地面上推動車子</span>
 </span></code></pre></div>
-<p>預期上升緣與下降緣的計數相符，每推動一公尺大約有 36 個上升緣。請 <strong>在地面上</strong> 進行：在支架上，懸吊會讓車輪下垂而遠離感測器，於是它什麼都讀不到。如果模組的 LED 會閃爍，但腳位一直停在 LOW，表示訊號沒有到達 Jetson；請檢查到 BOARD 腳位 16 的配線。</p>
+<p>預期上升緣與下降緣的計數相符，每公尺約 36 個上升緣。請 <strong>在地面上</strong> 進行；在支架上車輪會下垂而遠離感測器。如果模組的 LED 會閃爍，但腳位一直停在 LOW，表示訊號沒有到達 BOARD 腳位 16。</p>
 <h2 id="步驟-2esc-的-pwm-點">步驟 2：ESC 的 PWM 點<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-2esc-%E7%9A%84-pwm-%E9%BB%9E" title="Permanent link">#</a></h2>
-<p>ESC 不是線性放大器。從靜止開始，在命令到達 <strong>前進啟動</strong> 點之前，它什麼都不做；一旦開始移動，它會持續驅動，直到降至較低的 <strong>前進維持</strong> 點；低於空檔附近的靜止區間時，它會 <strong>煞車</strong>；而只有在遠低於空檔處先做一次備妥動作之後，它才會倒車。停止就是讓計數落在什麼都不會動的那個區間內。</p>
+<p>ESC 不是線性的。從靜止開始，在命令到達 <strong>前進啟動</strong> 之前它什麼都不做；一旦移動，它會持續驅動到較低的 <strong>前進維持</strong>；低於空檔附近的靜止區間時它會 <strong>煞車</strong>；只有在遠低於空檔處先做一次備妥動作之後才會倒車。停止就是讓計數落在靜止區間內。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab2/pwm-line.webp" data-desc-position="bottom"><img alt="模擬車的 PWM 數線" src="../../../figures/labs/lab2/pwm-line.webp"></a></p>
-<p><em>模擬車（<code>sim</code>）的 PWM 數線：空檔 370，靜止區間 365-375，從靜止開始的前進啟動 376，移動中的前進維持 375，更低則煞車。真實車輛有相同的標記，但位於它自己的計數：car C 在 380 到 390 之間靜止，在 400 啟動，並在高於 390 時維持。</em></p>
+<p><em>模擬車（<code>sim</code>）的 PWM 數線：空檔 370，靜止區間 365-375，從靜止開始的前進啟動 376，移動中的前進維持 375，更低則煞車。真實車輛有相同的標記，但位於它自己的計數：本章的範例車在 380 到 390 之間靜止，在 400 啟動，並在高於 390 時維持。</em></p>
 <p>把車放在支架上，停止堆疊，直接驅動 PCA9685：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>scripts/control/keyboard_pwm_control.py<span class="w"> </span>--vehicle-id<span class="w"> </span>car_c<span class="w"> </span>--motor-step<span class="w"> </span><span class="m">1</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>scripts/control/keyboard_pwm_control.py<span class="w"> </span>--vehicle-id<span class="w"> </span>my_car<span class="w"> </span>--motor-step<span class="w"> </span><span class="m">1</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">#   w / s：馬達加 / 減一個計數            q：停止（先煞車，再空檔）</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">#   a / d：轉向加 / 減                    e：轉向置中       h：說明</span>
 </span></code></pre></div>
-<p>它會從該車的 <code>individual_params</code> 讀取空檔與極限並印出來。記下它起始的空檔 <span class="arithmatex">\(n\)</span>，然後：</p>
+<p>它會印出該車 <code>individual_params</code> 中的空檔與極限。記下空檔 <span class="arithmatex">\(n\)</span>，然後：</p>
 <ol>
 <li>每次按 <code>w</code> 增加一個計數，間隔約 2 s，直到車輪開始轉動：這是 <strong>前進啟動</strong>（<code>forward_start_pwm</code>）。</li>
-<li>再增加約 10 個計數，然後每次按 <code>s</code> 減少一個計數，直到車輪不再受驅動而開始滑行：這是 <strong>前進維持</strong>（<code>forward_hold_pwm</code>），也就是移動中的車子會滑行的最高計數。</li>
-<li>車輪在約 <span class="arithmatex">\(n + 15\)</span> 轉動時，降到 <span class="arithmatex">\(n - 3\)</span>，再來是 <span class="arithmatex">\(n - 5\)</span>，再來是 <span class="arithmatex">\(n - 8\)</span>，每次嘗試之間都回到 <span class="arithmatex">\(n + 15\)</span>。低於煞車點時車輪會急停；在煞車點及以上則會滑行。請保持在空檔的 10 個計數以內。</li>
-<li>檢查空檔本身：從靜止開始，在 <span class="arithmatex">\(n\)</span> 時沒有東西會動。如果車輪緩慢轉動，表示 <span class="arithmatex">\(n\)</span> 在靜止區間之外；請用 <code>--stop</code> 嘗試另一個值，它只在這次執行中覆寫檔案的空檔值。</li>
+<li>再增加約 10 個計數，然後每次按 <code>s</code> 減少一個計數，直到車輪開始滑行：這是 <strong>前進維持</strong>（<code>forward_hold_pwm</code>），也就是移動中的車子會滑行的最高計數。</li>
+<li>車輪在約 <span class="arithmatex">\(n + 15\)</span> 轉動時，依序降到 <span class="arithmatex">\(n - 3\)</span>、<span class="arithmatex">\(n - 5\)</span>、<span class="arithmatex">\(n - 8\)</span>，每次嘗試之間都回到 <span class="arithmatex">\(n + 15\)</span>。低於煞車點時車輪會急停；在煞車點及以上則會滑行。請保持在空檔的 10 個計數以內。</li>
+<li>從靜止開始，在 <span class="arithmatex">\(n\)</span> 時不應有東西會動。如果車輪緩慢轉動，請用 <code>--stop</code> 嘗試另一個空檔值，它只在這次執行中覆寫檔案。</li>
 </ol>
-<p>死區是從前進維持到前進啟動之間的間隔：在這些計數下，停著的車保持停止，移動中的車保持移動。在 car C 上是 391-399。在地面上，車子需要的計數比在支架上多幾個，這就是步驟 6 要在地面上調校的原因。</p>
-<p>倒車門檻（<code>reverse_stop_pwm</code>、<code>reverse_start_pwm</code>、<code>reverse_arm_pwm</code>）需要用到本章禁止的備妥動作；car A、B 與 C 已經有這些值。對新車請讓它們保持為 0（未量測）。設定之後，致動器會拒絕 <code>brake_pwm</code> 可能備妥倒車的設定，而且絕不會在未被要求時讓車子倒退。</p>
+<p>死區是從前進維持到前進啟動（範例車為 391-399）。在地面上車子需要的計數比在支架上多幾個，所以步驟 6 在地面上調校。</p>
+<p>倒車門檻（<code>reverse_stop_pwm</code>、<code>reverse_start_pwm</code>、<code>reverse_arm_pwm</code>）需要用到本章禁止的備妥動作。從 <code>sim</code> 複製來的實例帶有模擬 ESC 的數值，並不適用於真實的 ESC：在量測之前請設為 0（未量測）。設定之後，致動器會拒絕可能備妥倒車的 <code>brake_pwm</code>，而且絕不會在未被要求時讓車子倒退。</p>
 <h2 id="步驟-3轉向校正">步驟 3：轉向校正<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-3%E8%BD%89%E5%90%91%E6%A0%A1%E6%AD%A3" title="Permanent link">#</a></h2>
-<p>車子仍在支架上，用 <code>keyboard_pwm_control.py</code> 逐車量測伺服。以下是各車之間不同的值，也是你唯一要設定的值：</p>
+<p>車子仍在支架上，用 <code>keyboard_pwm_control.py</code> 量測伺服：</p>
 <table>
 <thead>
 <tr>
@@ -4024,16 +3990,16 @@
 </tr>
 <tr>
 <td>死區</td>
-<td>中心附近車輪不會動的計數範圍（如果有的話；car C 約 13）</td>
+<td>中心附近車輪不會動的計數範圍（如果有的話；範例車約 13）</td>
 <td><code>steer_deadband</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>各車的方向不同</strong>，而已知的「轉向相反」問題就是這個正負號。Autoware 的輪胎角度以 <strong>左</strong> 為正。在 car A 與 B 上，較高的計數會右轉，所以它們的比例為負；在 car C 上，較高的計數會左轉，所以它的比例為正。工具自己的 <code>a</code>/<code>d</code> 標示假設了某一個方向，所以請相信車輪，而不是標示。</p>
-<p><strong>比例需要在地面上繞圈來量測。</strong> <code>actuator.yaml</code> 的預設值 -1000 計數/rad 疑似大了好幾倍：在 50 個計數的範圍下，它在 0.05 rad（約 3°）就到達極限位置，所以每個更大的命令都是打到底。請改用量測的：</p>
+<p><strong>各車的方向不同</strong>；已知的「轉向相反」問題就是這個正負號。Autoware 的輪胎角度以 <strong>左</strong> 為正。較高的計數若是右轉，比例為負；若是左轉，比例為正。兩種情況都有。請相信車輪，而不是工具的 <code>a</code>/<code>d</code> 標示。</p>
+<p><strong>比例需要在地面上繞圈來量測。</strong> 預設值 -1000 計數/rad 在 50 個計數的範圍下，於 0.05 rad（約 3°）就到達極限位置，所以每個更大的命令都是打到底。請量測它：</p>
 <ol>
-<li>在地面上，把轉向保持在偏離中心 <span class="arithmatex">\(k\)</span> 個計數的位置（<code>a</code>/<code>d</code>），緩慢開完一整圈（<code>w</code> 剛超過前進啟動），並在每四分之一圈用粉筆標記後軸的中心。</li>
-<li>量測後軸處的圓半徑 <span class="arithmatex">\(R\)</span>，並在另一側重複一次。</li>
+<li>在地面上，把轉向保持在偏離中心 <span class="arithmatex">\(k\)</span> 個計數的位置（<code>a</code>/<code>d</code>），緩慢開完一整圈（<code>w</code> 剛超過前進啟動），並每四分之一圈用粉筆標記後軸的中心。</li>
+<li>量測後軸處的半徑 <span class="arithmatex">\(R\)</span>；在另一側重複一次。</li>
 <li>致動器是把比例乘上 Ackermann 的 <strong>平均</strong> 車輪角度。以軸距 <span class="arithmatex">\(L = 0.319\)</span> m、輪距 <span class="arithmatex">\(T = 0.263\)</span> m：</li>
 </ol>
 <div class="arithmatex">\[
@@ -4041,11 +4007,11 @@
 \qquad
 \text{ratio} = \pm\frac{k}{\bar\delta}
 \]</div>
-<p>正負號取自上表的方向一列。以 car A 為例，它在 95 個計數時繞出 <span class="arithmatex">\(R = 0.815\)</span> m：<span class="arithmatex">\(\bar\delta = 0.381\)</span> rad，比例為 <span class="arithmatex">\(-249\)</span>。</p>
-<p><strong>不要更動</strong> <code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml</code> 中的幾何：<code>wheel_base</code>、<code>wheel_tread</code> 與 <code>max_steer_angle</code>（0.349 rad）由所有車輛共用，也是規劃器決定每條軌跡尺寸時的依據。致動器會從那裡讀取它們；不要把它們複製到各車的檔案中。</p>
+<p>正負號取自方向一列。一台 VLP-16 車在 95 個計數時繞出 <span class="arithmatex">\(R = 0.815\)</span> m：<span class="arithmatex">\(\bar\delta = 0.381\)</span> rad，比例為 <span class="arithmatex">\(-249\)</span>。</p>
+<p><strong>不要更動</strong> <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/blob/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/vehicle_info.param.yaml"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/vehicle_info.param.yaml</code></a> 中的 <code>wheel_base</code>、<code>wheel_tread</code> 與 <code>max_steer_angle</code>（0.349 rad）：它們由所有車輛共用，規劃器依它們決定軌跡尺寸，致動器也從那裡讀取。不要把它們複製到各車的檔案中。</p>
 <h2 id="步驟-4各車參數檔">步驟 4：各車參數檔<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-4%E5%90%84%E8%BB%8A%E5%8F%83%E6%95%B8%E6%AA%94" title="Permanent link">#</a></h2>
-<p>把你量測到的值放進該車的 <code>actuator.param.yaml</code>。以下是 car C 的，經過節錄：</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># individual_params/config/car_c/autosdv_vehicle/actuator.param.yaml</span>
+<p>把你量測到的值放進該車的 <code>actuator.param.yaml</code>。以下是範例車的，經過節錄：</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># individual_params/config/my_car/autosdv_vehicle/actuator.param.yaml</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">/**</span><span class="p">:</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">init_pwm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">385</span><span class="w">            </span><span class="c1"># 空檔，靜止區間 380..390 的中間</span>
@@ -4059,16 +4025,16 @@
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nt">min_steer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">320</span>
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="nt">max_steer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">480</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">steer_deadband</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">13</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="nt">tire_angle_to_steer_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">132.0</span><span class="w">   </span><span class="c1"># 暫定：尚未在 car C 上量測</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="nt">tire_angle_to_steer_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">132.0</span><span class="w">   </span><span class="c1"># 暫定：尚未量測</span>
 </span></code></pre></div>
-<p>在每個值旁邊寫上註解，說明它是何時、如何量測的；隨附的檔案就是這樣做的，而下一個人也是靠這個知道哪些數字可以信任。沒有量測的值不要寫進檔案（ESC 門檻則保持為 0），這樣就會套用預設值，也不會有人誤以為它是量測值。</p>
-<p>若是 <strong>新車</strong>，請複製一個既有的實例目錄，例如從 <code>config/car_c</code> 複製到 <code>config/car_d</code>，替換其中的值，並執行 <code>just build</code>，讓新檔案被安裝。編輯既有檔案不需要重新建置（工作空間是以 <code>--symlink-install</code> 建置的），只需重新啟動讀取它的程式。</p>
+<p>在每個值旁邊註明它是何時、如何量測的，讓下一個人知道哪些數字可以信任。沒有量測的值不要寫進檔案（ESC 門檻則保持為 0），這樣就會套用預設值。</p>
+<p><strong>新的實例</strong>（如<a href="../08-bring-up-sensors/#%E6%AD%A5%E9%A9%9F-2%E5%90%84%E8%BB%8A%E7%9A%84%E6%84%9F%E6%B8%AC%E5%99%A8%E8%A8%AD%E5%AE%9A">教學 8</a>那樣從 <code>sim</code> 複製）需要執行 <code>just build</code> 安裝它的檔案。編輯既有檔案只需重新啟動讀取它的程式（工作空間使用 <code>--symlink-install</code>）。</p>
 <h2 id="步驟-5手動駕駛">步驟 5：手動駕駛<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-5%E6%89%8B%E5%8B%95%E9%A7%95%E9%A7%9B" title="Permanent link">#</a></h2>
-<p>現在改為透過車輛介面駕駛，而不是繞過它。把車放在前方有空間的地面上，手持遙控器，並單獨啟動車輛介面，不啟動 Autoware：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>control<span class="w"> </span>basic<span class="w"> </span>vehicle_id:<span class="o">=</span>car_c<span class="w">     </span><span class="c1"># 終端機 1：致動器、velocity_report、檔位管理器、提供 IMU 的 ZED</span>
+<p>現在透過車輛介面駕駛。把車放在前方有空間的地面上，手持遙控器，並在不啟動 Autoware 的情況下啟動車輛介面：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>control<span class="w"> </span>basic<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car<span class="w">    </span><span class="c1"># 終端機 1：致動器、velocity_report、檔位管理器、提供 IMU 的 ZED</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>just<span class="w"> </span>tool<span class="w"> </span>controller<span class="w">                     </span><span class="c1"># 終端機 2：鍵盤視窗（需要顯示器）</span>
 </span></code></pre></div>
-<p>在控制器視窗中，選擇 <strong>Direct (Bypass)</strong> 輸出預設，它會自行發佈到 <code>/control/command/control_cmd</code>；點一下視窗讓它取得焦點，按 <code>x</code> 進入 DRIVE，然後駕駛：</p>
+<p>在控制器視窗中選擇 <strong>Direct (Bypass)</strong> 輸出預設（它會發佈到 <code>/control/command/control_cmd</code>），點一下視窗讓它取得焦點，按 <code>x</code> 進入 DRIVE，然後駕駛：</p>
 <table>
 <thead>
 <tr>
@@ -4095,30 +4061,30 @@
 </tr>
 </tbody>
 </table>
-<p>步進量與上限來自 <code>src/vehicle/control_test/config/keyboard_control.yaml</code>。檢查三件事：</p>
+<p>步進量與上限來自 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/vehicle/control_test/config/keyboard_control.yaml"><code>src/vehicle/control_test/config/keyboard_control.yaml</code></a>。檢查三件事：</p>
 <ul>
-<li><strong>Left 會左轉。</strong> 如果 Left 讓車子右轉，表示 <code>tire_angle_to_steer_ratio</code> 的正負號錯了（步驟 3）。</li>
+<li><strong>Left 會左轉。</strong> 如果不會，表示 <code>tire_angle_to_steer_ratio</code> 的正負號錯了（步驟 3）。</li>
 <li><strong>Enter 會直行。</strong> 如果不會，表示 <code>init_steer</code> 偏離了中心。</li>
-<li><strong>Space 會停下車子</strong>，而且不會向後滑：速度高於 <code>brake_threshold</code>（0.2 m/s）時煞車，之後回到空檔。</li>
+<li><strong>Space 會停下車子</strong>，而且不會向後滑：高於 <code>brake_threshold</code>（0.2 m/s）時煞車，之後回到空檔。</li>
 </ul>
-<p><code>just control basic</code> 載入的檔案與完整堆疊相同：<code>actuator.yaml</code>、該車的 <code>actuator.param.yaml</code>，然後是它的 <code>speed_controller.param.yaml</code>。調校檔仍是空白的車會以預設增益執行，沒有死區補償，在 0.1-0.3 m/s 時可能會突然前衝再滑行；那是步驟 6 要修正的，不是這一步的錯誤。</p>
+<p><code>just control basic</code> 載入的檔案與完整堆疊相同。調校檔是空白的車會以預設增益執行、沒有死區補償，在 0.1-0.3 m/s 時可能會前衝再滑行；步驟 6 會修正它。</p>
 <details class="note">
 <summary><code>just control straight</code> 指令</summary>
 <p>在 <code>just control basic</code> 執行時，它會以開迴路重播 <code>straight_10m.yaml</code>：在 2 s 內加速到 0.8 m/s，全程約 10 m，最後保持停止。它沒有距離、超速或失速的防護，所以請手持遙控器，並留出超過 10 m 的淨空。步驟 6 改用有防護的步階測試。</p>
 </details>
 <h2 id="步驟-6速度控制器調校">步驟 6：速度控制器調校<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-6%E9%80%9F%E5%BA%A6%E6%8E%A7%E5%88%B6%E5%99%A8%E8%AA%BF%E6%A0%A1" title="Permanent link">#</a></h2>
-<p>車輛的預設速度控制器是 <code>AckermannSpeedPID</code>。在它的主動模式下，令 <span class="arithmatex">\(e = v^* - v\)</span>：</p>
+<p>預設的速度控制器是 <code>AckermannSpeedPID</code>。在它的主動模式下，令 <span class="arithmatex">\(e = v^* - v\)</span>：</p>
 <div class="arithmatex">\[
 \mathrm{PWM} = n + \mathrm{clip}_{\pm m}\left(K_p e + K_i \int e\,dt - K_d \dot v\right)
 \]</div>
-<p>其中 <span class="arithmatex">\(n\)</span> 是該車的空檔，<span class="arithmatex">\(m\)</span> 是其 PWM 範圍的一半。它沒有前饋：命令從空檔開始，必須由積分項帶著它穿過死區。包在它外面的外殼負責停車：目標接近零時，只要速度高於 <code>brake_threshold</code> 就煞車（<code>brake_pwm</code>），一旦速度低於 <code>full_stop_threshold</code>（0.1 m/s）就保持空檔。</p>
-<p><strong>死區的補償。</strong> 若沒有輔助，PID 會靠積分器爬過死區，車子在越過前進啟動時突然前衝，PID 退回到前進維持或更低，ESC 放開，車子滑行，然後不斷重複：這是一種黏滑循環，重新調校只會讓它變得更快。<code>esc_deadzone_compensation</code> 能打破它。對於正的目標，PID 的零點會移到剛好高於前進維持的位置，讓 ESC 持續驅動，而從靜止開始時，命令會從前進啟動開始。當滾動摩擦需要更多時，<code>drive_floor_pwm</code> 會提高這個下限；它必須介於 <code>forward_hold_pwm</code> 與 <code>forward_start_pwm</code> 之間。這項補償 <strong>需要兩者都已量測</strong>（步驟 2）：如果開啟它而缺少 <code>forward_hold_pwm</code>，致動器會拒絕啟動。</p>
+<p>其中 <span class="arithmatex">\(n\)</span> 是該車的空檔，<span class="arithmatex">\(m\)</span> 是其 PWM 範圍的一半。它沒有前饋：必須由積分項帶著命令穿過死區。目標接近零時，速度高於 <code>brake_threshold</code> 就煞車（<code>brake_pwm</code>），低於 <code>full_stop_threshold</code>（0.1 m/s）就保持空檔。</p>
+<p><strong>死區的補償。</strong> 若沒有輔助，PID 會靠積分器爬過死區，車子在前進啟動時前衝，PID 退回到前進維持以下，車子滑行，循環不斷重複；重新調校只會讓它更快。<code>esc_deadzone_compensation</code> 在目標為正時把 PID 的零點移到剛好高於前進維持，並在靜止時從前進啟動開始。當滾動摩擦需要更多時，<code>drive_floor_pwm</code> 會提高這個下限；它必須介於 <code>forward_hold_pwm</code> 與 <code>forward_start_pwm</code> 之間。除非兩者都已量測（步驟 2），致動器會拒絕開啟補償。</p>
 <h3 id="步階測試">步階測試<a class="headerlink" href="#%E6%AD%A5%E9%9A%8E%E6%B8%AC%E8%A9%A6" title="Permanent link">#</a></h3>
-<p>這項測試只執行 <code>velocity_report</code> 與致動器，載入方式與堆疊相同（<code>actuator.yaml</code>、車輛幾何、該車的 <code>actuator.param.yaml</code>，然後是它的 <code>speed_controller.param.yaml</code>），並代替 Autoware 把一段速度曲線發佈到 <code>/control/command/control_cmd</code>。先停止堆疊，把車放在前方有 3 m 淨空的地面上，手持遙控器：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>car_c<span class="w"> </span>base<span class="w">                     </span><span class="c1"># 該車目前的調校</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>car_c<span class="w"> </span>kp8<span class="w"> </span>-p<span class="w"> </span>kp_speed:<span class="o">=</span><span class="m">8</span>.0<span class="w"> </span>-p<span class="w"> </span>ki_speed:<span class="o">=</span><span class="m">4</span>.0
+<p>這項測試只執行 <code>velocity_report</code> 與致動器，載入方式與堆疊相同，並代替 Autoware 把一段速度曲線發佈到 <code>/control/command/control_cmd</code>。停止堆疊，把車放在前方有 3 m 淨空的地面上，手持遙控器：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>my_car<span class="w"> </span>base<span class="w">                    </span><span class="c1"># 該車目前的調校</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>my_car<span class="w"> </span>kp8<span class="w"> </span>-p<span class="w"> </span>kp_speed:<span class="o">=</span><span class="m">8</span>.0<span class="w"> </span>-p<span class="w"> </span>ki_speed:<span class="o">=</span><span class="m">4</span>.0
 </span></code></pre></div>
-<p><code>--</code> 之前的引數是致動器參數的覆寫，所以你不必編輯檔案就能嘗試某個設定；<code>--</code> 之後的則交給 <code>step_test.py</code>（<code>--help</code> 會列出它們）。預設的速度曲線是停止 2 s、以 0.3 m/s 行駛 3 s、以 0.5 m/s 行駛 3 s、停止 3 s。它的防護如下：</p>
+<p><code>--</code> 之前的引數會覆寫致動器參數，不必編輯檔案；<code>--</code> 之後的則交給 <code>step_test.py</code>（<code>--help</code> 會列出它們）。預設的速度曲線是停止 2 s、以 0.3 m/s 行駛 3 s、以 0.5 m/s 行駛 3 s、停止 3 s。它的防護如下：</p>
 <table>
 <thead>
 <tr>
@@ -4153,12 +4119,12 @@
 </tr>
 </tbody>
 </table>
-<p>它會拒絕沒有量測 <code>forward_start_pwm</code> 的車。若要以更接近後續章節行駛速度的條件測試，請像規劃器那樣以斜坡加速，並允許更多的空間與 PWM（以下為 car C 的數值）：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">MAX_PWM</span><span class="o">=</span><span class="m">415</span><span class="w"> </span>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>car_c<span class="w"> </span>ramp08<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+<p>它會拒絕沒有量測 <code>forward_start_pwm</code> 的車。若要以更接近後續章節的速度測試，請像規劃器那樣以斜坡加速，並給予更多空間與 PWM（以下為範例車的數值）：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">MAX_PWM</span><span class="o">=</span><span class="m">415</span><span class="w"> </span>scripts/testing/speed_control/run_trial.sh<span class="w"> </span>my_car<span class="w"> </span>ramp08<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--profile<span class="w"> </span><span class="m">0</span>:1,0.8:4,0:3<span class="w"> </span>--ramp<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--max-distance<span class="w"> </span><span class="m">5</span>.0
 </span></code></pre></div>
 <h3 id="響應曲線">響應曲線<a class="headerlink" href="#%E9%9F%BF%E6%87%89%E6%9B%B2%E7%B7%9A" title="Permanent link">#</a></h3>
-<p><code>step_test.py</code> 會為每個步階印出一行：穩態平均值與誤差、標準差、上升時間、峰值，以及該步階最後兩秒的 PWM 範圍。每 20 ms 的取樣都會寫入 <code>tmp/speed_control/&lt;car&gt;/&lt;name&gt;.csv</code>：目標、速度、PWM、P、I 與 D 項、致動器的模式與 ESC 狀態。用 <code>just tool plotjuggler</code> 開啟它（載入 CSV，以 <code>t</code> 作為時間軸），或用 PlotJuggler 的 ROS 2 主題訂閱功能即時觀察：</p>
+<p><code>step_test.py</code> 會為每個步階印出一行：穩態平均值與誤差、標準差、上升時間、峰值，以及最後兩秒的 PWM 範圍。每 20 ms 的取樣（目標、速度、PWM、P、I 與 D 項、模式、ESC 狀態）會寫入 <code>tmp/speed_control/&lt;car&gt;/&lt;name&gt;.csv</code>。用 <code>just tool plotjuggler</code> 開啟它（以 <code>t</code> 作為時間軸），或用 PlotJuggler 的 ROS 2 訂閱功能即時觀察：</p>
 <table>
 <thead>
 <tr>
@@ -4224,10 +4190,10 @@
 </tr>
 </tbody>
 </table>
-<p>隨著電池放電，同一速度所需的 PWM 會漂移，所以固定的對應表無法取代積分器；在宣告完成之前，請分別以剛充飽與電量偏低的電池重新執行 <code>base</code>。</p>
+<p>隨著電池放電，同一速度所需的 PWM 會漂移，所以在宣告完成之前，請分別以剛充飽與電量偏低的電池重新執行 <code>base</code>。</p>
 <h3 id="調校結果儲存">調校結果儲存<a class="headerlink" href="#%E8%AA%BF%E6%A0%A1%E7%B5%90%E6%9E%9C%E5%84%B2%E5%AD%98" title="Permanent link">#</a></h3>
-<p>把調校結果寫入該車自己的檔案。以下是 car C 的，以這些測試量測得出：</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># individual_params/config/car_c/autosdv_vehicle/speed_controller.param.yaml</span>
+<p>把調校結果寫入該車的檔案。以下是範例車的：</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># individual_params/config/my_car/autosdv_vehicle/speed_controller.param.yaml</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">/**</span><span class="p">:</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">kp_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12.0</span>
@@ -4235,14 +4201,14 @@
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">esc_deadzone_compensation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">drive_floor_pwm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">397</span><span class="w">      </span><span class="c1"># 介於 forward_hold_pwm (390) .. forward_start_pwm (400) 之間</span>
 </span></code></pre></div>
-<p>空的檔案（<code>ros__parameters: {}</code>，car A 與 B 隨附的就是如此）表示採用 <code>actuator.yaml</code> 中的預設值：<code>kp_speed</code> 12.0、<code>ki_speed</code> 10.0、<code>kd_speed</code> 0.001、<code>integral_limit</code> 50、<code>enable_conditional_integration</code> true、<code>derivative_filter_alpha</code> 0.15，沒有補償。</p>
+<p>空的檔案（<code>ros__parameters: {}</code>，<code>sim</code> 隨附的就是如此）表示採用 <code>actuator.yaml</code> 中的預設值：<code>kp_speed</code> 12.0、<code>ki_speed</code> 10.0、<code>kd_speed</code> 0.001、<code>integral_limit</code> 50、<code>enable_conditional_integration</code> true、<code>derivative_filter_alpha</code> 0.15，沒有補償。</p>
 <h2 id="步驟-7完整堆疊驗證">步驟 7：完整堆疊驗證<a class="headerlink" href="#%E6%AD%A5%E9%A9%9F-7%E5%AE%8C%E6%95%B4%E5%A0%86%E7%96%8A%E9%A9%97%E8%AD%89" title="Permanent link">#</a></h2>
-<p><code>just launch</code> 透過 <code>autosdv_vehicle_launch/launch/vehicle_interface.launch.xml</code> 啟動車輛介面，它會以和步階測試相同的順序載入該車的兩個檔案。在執行中的堆疊上確認：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_c<span class="w">                              </span><span class="c1"># 終端機 1</span>
+<p><code>just launch</code> 透過 <code>autosdv_vehicle_launch/launch/vehicle_interface.launch.xml</code>，以和步階測試相同的順序載入該車的兩個檔案。確認一下：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car<span class="w">                             </span><span class="c1"># 終端機 1</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/autosdv/actuator_node<span class="w"> </span>kp_speed<span class="w">             </span><span class="c1"># 終端機 2：你的值</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/autosdv/actuator_node<span class="w"> </span>esc_deadzone_compensation
 </span></code></pre></div>
-<p>從這裡開始，堆疊的速限也會生效：<code>autosdv_speed_limit</code> 會發佈 3 km/h（0.83 m/s）的預設速限。請用 <code>run_trial.sh</code> 的 <code>-p</code> 覆寫來嘗試設定；<code>just launch</code> 只會讀取該車的檔案，並忽略 <code>speed_controller_params:=</code>。</p>
+<p>從這裡開始，<code>autosdv_speed_limit</code> 也會套用 3 km/h（0.83 m/s）的預設速限。請用 <code>run_trial.sh</code> 的 <code>-p</code> 覆寫來嘗試設定；<code>just launch</code> 只會讀取該車的檔案，並忽略 <code>speed_controller_params:=</code>。</p>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4258,7 +4224,7 @@
 </tr>
 <tr>
 <td>致動器拒絕啟動，並提到 <code>vehicle_id</code></td>
-<td>在車上的每次啟動都需要 <code>vehicle_id:=car_x</code>；沒有預設值</td>
+<td>在車上的每次啟動都需要 <code>vehicle_id:=my_car</code>（你的實例）；沒有預設值</td>
 </tr>
 <tr>
 <td>致動器拒絕該組設定，並提到 <code>brake_pwm</code> 或 <code>init_pwm</code></td>
@@ -4307,7 +4273,7 @@
 </tbody>
 </table>
 <h2 id="成果">成果<a class="headerlink" href="#%E6%88%90%E6%9E%9C" title="Permanent link">#</a></h2>
-<p>一台馬達、轉向與輪速感測器都已量測的車，量測值連同日期記錄在它自己的 <code>individual_params</code> 檔案中；它已透過 Autoware 所使用的同一個車輛介面手動駕駛過；還有一個在地面上調校好的速度控制器，並有曲線說明理由。之後每一章都透過它駕駛。接下來，<a href="../10-lidar-camera-calibration/">10. LiDAR 與相機校正</a>會為這台車上的感測器定出姿態。</p></div>
+<p>一台馬達、轉向與輪速感測器都已量測並記錄在它自己 <code>individual_params</code> 檔案中的車，已透過 Autoware 所使用的車輛介面手動駕駛過，並有一個在地面上調校好的速度控制器。接下來，<a href="../10-lidar-camera-calibration/">10. LiDAR 與相機校正</a>會為這台車上的感測器定出姿態。</p></div>
 
 
 

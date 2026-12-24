@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1754,6 +1756,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1775,10 +1805,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1796,8 +1826,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1814,14 +1844,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2451,8 +2481,6 @@
       
         
       
-        
-      
     
     
     
@@ -2653,34 +2681,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3242,8 +3242,6 @@
       
         
       
-        
-      
     
     
     
@@ -3566,34 +3564,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3808,12 +3778,7 @@
 
 
 <div><h1 id="3-記錄重播模擬">3. 記錄重播模擬<a class="headerlink" href="#3-%E8%A8%98%E9%8C%84%E9%87%8D%E6%92%AD%E6%A8%A1%E6%93%AC" title="Permanent link">#</a></h1>
-<p>與上一頁相同的堆疊，但把感測、定位與感知放了回去，並由一段真實行駛的錄製供應，而不是
-硬體。</p>
-<p>有一件事改變了，而它改變了一切：<strong>車輛不再被告知自己在哪裡。</strong> 它必須每秒十次，靠
-把 LiDAR 回波與地圖匹配來推算。那個估計可能變慢、出錯或完全失去，而看著它成功或失敗
-正是這一頁的用意。</p>
-<p>這就是<a href="../01-first-run/">步驟 1</a> 替你執行的東西。</p>
+<p>與上一頁相同的堆疊，但把感測、定位與感知放了回去，並由一段真實行駛的錄製供應。<strong>車輛不再被告知自己在哪裡</strong>：它每秒十次靠把 LiDAR 回波與地圖匹配來推算，而這個估計可能變慢、出錯或完全失去。這就是<a href="../01-first-run/">第 1 章</a>替你執行的東西。</p>
 <figure style="text-align: center; margin: 1.5em auto; max-width: 960px;">
   <video autoplay="" loop="" muted="" playsinline="" controls="" style="width: 100%; border-radius: 8px;">
     <source src="../../../figures/logging_sim_video/logging-sim.webm" type="video/webm">
@@ -3822,49 +3787,13 @@
 </figure>
 
 <h2 id="前置條件">前置條件<a class="headerlink" href="#%E5%89%8D%E7%BD%AE%E6%A2%9D%E4%BB%B6" title="Permanent link">#</a></h2>
-<p><strong>地圖已經在了。</strong> <code>data/COSS-map-planning</code> 已納入版本控制，clone 下來就同時拿到
-點雲地圖、lanelet2 地圖與佔據網格。不用下載，也不用設定。</p>
-<p><strong>錄製檔不在</strong>，因為它有 2.8 GB：</p>
+<p>地圖 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a> 已納入版本控制。2.8 GB 的錄製檔則沒有：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>coss<span class="w"> </span>download-rosbag<span class="w">    </span><span class="c1"># 只需一次</span>
 </span></code></pre></div>
-<p>它實際做的事，先講清楚免得意外：</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>需要</td>
-<td><code>synology-dl</code>；缺少時會用 <code>cargo install</code> 裝，所以必須先有 <a href="https://rustup.rs/">Rust</a>，沒有就會停下來告訴你</td>
-</tr>
-<tr>
-<td>下載</td>
-<td>從實驗室 Synology Drive 取得 1.6 GiB 的 zip</td>
-</tr>
-<tr>
-<td>產生</td>
-<td><code>data/rosbags/outdoor_20251226_153115</code>，2.8 GiB，zip 會刪掉</td>
-</tr>
-<tr>
-<td>磁碟需求</td>
-<td>過程中約 4.4 GiB，完成後 2.8 GiB</td>
-</tr>
-<tr>
-<td>驗證</td>
-<td><code>.db3</code> 的 SHA-256，不符就刪掉重下</td>
-</tr>
-</tbody>
-</table>
-<p>再跑一次只會檢查 checksum 然後結束，所以放進腳本裡安全，下載中斷後重跑也安全。</p>
-<p><code>just demo run</code> 會自動取得它，所以你可能已經有了。</p>
+<p>它以 <code>synology-dl</code> 從 NEWSLab 的 Synology Drive 下載 1.6 GiB 的 zip（以 <code>cargo install</code> 安裝，所以必須先有 <a href="https://rustup.rs/">Rust</a>），解開成 <code>data/rosbags/outdoor_20251226_153115</code>，並驗證其 SHA-256。過程中需要約 4.4 GiB 的空間。重跑只會檢查 checksum，所以下載中斷後重跑是安全的。<code>just demo run</code> 也會取得它，所以你可能已經有了。</p>
 <div class="admonition tip">
-<p class="admonition-title">上課時</p>
-<p>五十個人同時從一台 NAS 拉 1.6 GiB，是任何工作坊裡最慢的一段。事先把解開後的
-<code>data/rosbags/outdoor_20251226_153115</code> 目錄複製到每台機器，或發隨身碟；checksum
-檢查會讓 <code>just coss download-rosbag</code> 變成不做事，而不是再下載一次。</p>
+<p class="admonition-title">準備多台機器</p>
+<p>多台機器同時從一台檔案伺服器拉 1.6 GiB 會很慢。事先把解開後的 <code>data/rosbags/outdoor_20251226_153115</code> 目錄複製到每台機器；checksum 檢查會讓 <code>just coss download-rosbag</code> 不做任何事。</p>
 </div>
 <h2 id="啟動">啟動<a class="headerlink" href="#%E5%95%9F%E5%8B%95" title="Permanent link">#</a></h2>
 <p>兩個終端機都需要<a href="../../concepts/environment/">環境</a>。</p>
@@ -3875,13 +3804,7 @@
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>pose_source:<span class="o">=</span>ndt<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>launch_perception:<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
-<p><code>pose_source:=ndt</code> 選的是 CPU 版的掃描匹配器而不是 CUDA 版，
-<code>launch_perception:=false</code> 則讓物件偵測模型不啟動。這兩者加起來，就是它能在任何
-機器上跑起來的原因。下一節會說明為什麼。</p>
-<p>注意 <code>.yaml</code>：旁邊還有一個 <code>logging_simulator.launch.xml</code>。那是 Autoware 的版本，不認得
-AutoSDV 的感測器。</p>
-<p>等它起來。點雲地圖有 490 萬個點，需要數十秒載入；掃描匹配器在它載完之前什麼都做不了。
-太早開始播放錄製只是浪費它的開頭。</p>
+<p>注意 <code>.yaml</code>：旁邊的 <code>logging_simulator.launch.xml</code> 是 Autoware 的版本，不認得 AutoSDV 的感測器。開始播放錄製前，先等數十秒讓 490 萬點的地圖載入；在那之前掃描匹配器什麼都做不了。</p>
 <p><strong>終端機 2，資料：</strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -3889,10 +3812,7 @@ AutoSDV 的感測器。</p>
 </span></code></pre></div>
 <div class="admonition danger">
 <p class="admonition-title"><code>--clock</code> 不是選用的</p>
-<p><code>logging_simulator.launch.yaml</code> 設定了 <code>use_sim_time:=true</code>，所以整個堆疊跑在
-取自 <code>/clock</code> 主題的模擬時間上。沒有 <code>--clock</code>，就沒有東西發佈那個主題，時鐘
-永遠不會前進，系統就只是坐在那裡什麼都不做，而且沒有任何錯誤。</p>
-<p>這是本頁最常見的失敗。如果什麼都沒發生，先檢查這個：</p>
+<p>堆疊跑在取自 <code>/clock</code> 主題的模擬時間上。沒有 <code>--clock</code> 就沒有東西發佈它，時鐘永遠不會前進，系統什麼都不做，也沒有任何錯誤。這是本頁最常見的失敗。如果什麼都沒發生，先檢查：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/clock<span class="w"> </span>--once
 </span></code></pre></div>
 </div>
@@ -3904,53 +3824,31 @@ AutoSDV 的感測器。</p>
 </span></code></pre></div>
 </details>
 <h2 id="無支援-gpu-時的執行方式">無支援 GPU 時的執行方式<a class="headerlink" href="#%E7%84%A1%E6%94%AF%E6%8F%B4-gpu-%E6%99%82%E7%9A%84%E5%9F%B7%E8%A1%8C%E6%96%B9%E5%BC%8F" title="Permanent link">#</a></h2>
-<p>預設值假設你有：<code>pose_source:=cuda_ndt</code> 需要 CUDA，而感知會載入 TensorRT 模型。
-兩個參數就能移除這兩個需求：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>pose_source:<span class="o">=</span>ndt<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>launch_perception:<span class="o">=</span><span class="nb">false</span>
-</span></code></pre></div>
+<p>預設值需要 GPU：<code>pose_source:=cuda_ndt</code> 使用 CUDA，而感知會載入 TensorRT 模型。上面啟動指令中的兩個參數移除了這兩個需求：</p>
 <ul>
-<li><code>pose_source:=ndt</code> 選用 Autoware 以 OpenMP 實作的 <strong>CPU</strong> 掃描匹配器。每個掃描
-  較慢，但正確。</li>
-<li><code>launch_perception:=false</code> 發佈空的物件清單，而不載入任何模型。定位並不依賴感知，
-  所以如果你是來看定位的，這不會有任何損失。</li>
+<li><code>pose_source:=ndt</code> 選用 Autoware 以 OpenMP 實作的 <strong>CPU</strong> 掃描匹配器：每個掃描較慢，但正確。在桌上型 CPU 上它維持了完整的 10 Hz，行駛階段 p95 為 44 毫秒，預算是 100 毫秒。如果姿態落後車輛，就是機器的預算用盡了。</li>
+<li><code>launch_perception:=false</code> 發佈空的物件清單，而不載入模型。定位並不依賴感知。</li>
 </ul>
-<p>在一台桌上型 CPU 上以 <code>pose_source:=ndt</code> 量測，匹配器維持了感測器完整的 10 Hz，
-行駛階段的 p95 為 44 毫秒，預算是 100 毫秒。在筆電上預期會更差；如果姿態開始落後
-車輛，那就是預算用盡的樣子。</p>
 <div class="admonition warning">
 <p class="admonition-title">顯卡比 CUDA toolkit 新，結果和沒有 GPU 一樣</p>
-<p><code>cuda_ndt</code> 在執行期才編譯 kernel，所以機器上的 toolkit 必須認得該 GPU 的架構。
-在 RTX 5090（compute capability 12.0）配 CUDA 12.3 上它不認得，匹配器在第一個
-掃描就掛掉：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>thread 'main' panicked at cubecl-cuda-0.8.1/src/compute/context.rs:161:17:
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>[Compilation Error]
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    nvrtc: error: invalid value for --gpu-architecture (-arch)
+<p><code>cuda_ndt</code> 在執行期才編譯 kernel，所以 toolkit 必須認得該 GPU 的架構。不認得時，匹配器在第一個掃描就掛掉：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>thread 'main' panicked at cubecl-cuda-0.8.1/src/compute/context.rs:161:17:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>[Compilation Error]
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    nvrtc: error: invalid value for --gpu-architecture (-arch)
 </span></code></pre></div>
-<p>兩種情況下 launcher 都回報每個節點就緒，而下游<strong>什麼都沒有</strong>發佈（匹配器沒有，
-連 EKF 也沒有），所以症狀是一個啟動得非常漂亮、卻完全沒有定位的堆疊。</p>
-<p>重新編譯救不了，因為根本沒有東西是事先編譯的。把工作空間指向夠新的 toolkit 就
-能原樣運作（sm_120 需要 CUDA 12.8）：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check<span class="w">                                  </span><span class="c1"># 會說它們合不合</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">CUDA_HOME</span><span class="o">=</span>/usr/local/cuda-12.8<span class="w"> </span>direnv<span class="w"> </span>reload<span class="w">     </span><span class="c1"># 或用 update-alternatives</span>
+<p>launcher 仍回報每個節點就緒，但下游什麼都沒有發佈，連 EKF 也沒有。重新編譯救不了；把工作空間指向對該顯卡夠新的 toolkit（RTX 5090，sm_120，需要 CUDA 12.8）：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check<span class="w">                                  </span><span class="c1"># 會說它們合不合</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nv">CUDA_HOME</span><span class="o">=</span>/usr/local/cuda-12.8<span class="w"> </span>direnv<span class="w"> </span>reload<span class="w">     </span><span class="c1"># 或用 update-alternatives</span>
 </span></code></pre></div>
-<p><code>.envrc</code> 會依序解析 <code>CUDA_HOME</code>、<code>CUDA_PATH</code>、<code>/usr/local/cuda</code>，並把該
-toolkit 的 <code>lib64</code> 放進 <code>LD_LIBRARY_PATH</code>，那才是決定實際載入哪個 NVRTC 的
-地方。選用 CUDA 12.8 後，同一份錄製就會以感測器的完整速率發佈姿態。</p>
-<p>如果機器上沒有夠新的 toolkit，<code>pose_source:=ndt</code> 是通往下一步的路。車輛使用的
-Jetson Orin 是 compute capability 8.7，兩種情況都不受影響。</p>
+<p><code>.envrc</code> 會依序解析 <code>CUDA_HOME</code>、<code>CUDA_PATH</code>、<code>/usr/local/cuda</code>，並把該 toolkit 的 <code>lib64</code> 放進 <code>LD_LIBRARY_PATH</code>。沒有夠新的 toolkit 時，請用 <code>pose_source:=ndt</code>。車輛的 Jetson Orin 不受影響。</p>
 </div>
 <h2 id="初始姿態">初始姿態<a class="headerlink" href="#%E5%88%9D%E5%A7%8B%E5%A7%BF%E6%85%8B" title="Permanent link">#</a></h2>
-<p>NDT 需要一個起點。它會精修一個估計值，而不是搜尋整張地圖。</p>
+<p>NDT 精修一個估計值，而不是搜尋整張地圖，所以需要一個起點。</p>
 <ul>
-<li><strong>在 RViz 中</strong>：用 <code>2D Pose Estimate</code>，就像路徑規劃模擬那樣，點在錄製起始位置
-  附近。</li>
-<li><strong>自動</strong>：<code>just coss demo</code> 會在重播開始 8 秒時發佈一個已知姿態，那正是它的結果
-  可重現的原因。沒有那個植入，同一段錄製跑兩次可能不同。</li>
+<li><strong>在 RViz 中</strong>：用 <code>2D Pose Estimate</code>，點在錄製起始位置附近。</li>
+<li><strong>自動</strong>：<code>just coss demo</code> 會在重播開始 8 秒時發佈一個已知姿態，讓結果可重現。</li>
 </ul>
-<p><strong>要在 bag 播放中設定。</strong> 初始化器會跑一次 NDT 對齊，那需要即時的掃描與正在前進的
-時鐘。在重播開始前點，什麼都不會發生。</p>
+<p><strong>要在 bag 播放中設定。</strong> 初始化器會跑一次 NDT 對齊，需要即時掃描與正在前進的時鐘；在重播開始前點，什麼都不會發生。</p>
 <div class="admonition tip">
 <p class="admonition-title">錄製從哪裡開始</p>
 <table>
@@ -3971,32 +3869,25 @@ Jetson Orin 是 compute capability 8.7，兩種情況都不受影響。</p>
 </tr>
 </tbody>
 </table>
-<p>單位是 <code>map</code> 座標系的公尺。NDT 會精修你給的任何值，所以點在兩公尺內、大致沿著
-道路方向就夠了；其中<strong>朝向</strong>最重要，因為在路上朝反方向的姿態不會收斂。</p>
+<p>單位是 <code>map</code> 座標系的公尺。點在兩公尺內就夠了；<strong>朝向</strong>最重要，因為朝反方向的姿態不會收斂。</p>
 </div>
-<p>錄製本身的 GNSS <em>不會</em>被使用（<code>use_gnss:=false</code>）：它是單點定位、約有 20 公尺的
-散佈，而且與行進方向不一致，所以讓它來初始化定位會讓車輛每次落在不同地方。那是一個
-真實的問題，不是這份資料集的怪癖。</p>
+<p>錄製本身的 GNSS <em>不會</em>被使用（<code>use_gnss:=false</code>）：它是單點定位、約有 20 公尺的散佈，而且與行進方向不一致，會讓車輛每次被初始化在不同地方。</p>
 <h2 id="重播監看">重播監看<a class="headerlink" href="#%E9%87%8D%E6%92%AD%E7%9B%A3%E7%9C%8B" title="Permanent link">#</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">車輛在前 116 秒是停著的</p>
-<p>錄製長 157 秒。第一次超過 0.2 m/s 的移動在 <strong>+116.3 秒</strong>，接著行駛 41 秒，最高
-1.58 m/s。兩分鐘的靜止車輛就是這段錄製。</p>
+<p>第一次超過 0.2 m/s 的移動在 <strong>+116.3 秒</strong>；接著行駛 41 秒，最高 1.58 m/s。</p>
 </div>
-<p><strong>在 RViz 中</strong>，要看的是即時點雲與地圖的關係。如果定位正常運作，點雲會<em>貼在</em>地圖
-上：牆對齊牆。如果失敗，點雲會相對地圖滑動，或以固定偏移停在旁邊。那個視覺判斷比
-任何節點自己回報的狀態都可靠。</p>
-<p><strong>在第三個終端機中</strong>，看數字：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/pose_estimator/pose_with_covariance
+<p><strong>在 RViz 中</strong>，看即時點雲與地圖的關係。定位正常時，點雲<em>貼在</em>地圖上，牆對齊牆；失敗時，點雲會滑動或以固定偏移停在旁邊。這比任何節點自己回報的狀態都可靠。</p>
+<p><strong>在第三個終端機中</strong>：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/pose_estimator/pose_with_covariance
 </span></code></pre></div>
-<p>預期約 10 Hz，與 LiDAR 相符，因為 NDT 每個掃描跑一次。明顯低於它就表示匹配器跟不上。</p>
-<p>AutoSDV 附了用來分辨「節點在跑」與「定位正常運作」的檢查，這兩者並不是同一個主張：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_ndt_activated.py
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_alignment_report.py
+<p>預期約 10 Hz，每個 LiDAR 掃描一個姿態；明顯偏低表示匹配器跟不上。以下腳本檢查的是定位正常運作，而不只是節點在跑：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_ndt_activated.py
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_alignment_report.py
 </span></code></pre></div>
 <h2 id="讀懂結果">讀懂結果<a class="headerlink" href="#%E8%AE%80%E6%87%82%E7%B5%90%E6%9E%9C" title="Permanent link">#</a></h2>
-<p><code>just demo run</code> 印出的量測數據（以及這些腳本產生的）值得理解一次。</p>
+<p><code>just demo run</code> 與這些腳本印出的量測數據：</p>
 <table>
 <thead>
 <tr>
@@ -4035,41 +3926,29 @@ Jetson Orin 是 compute capability 8.7，兩種情況都不受影響。</p>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">迭代次數卡在上限，代表根本沒有姿態</p>
-<p><code>max_iterations</code> 是上限，碰到上限不是「算比較久」。Autoware 的匹配器會把碰到
-上限的那一幀當成<strong>未收斂</strong>，把結果丟掉，姿態因此從來沒有發佈過：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>The number of iterations has reached its upper limit.
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>The number of iterations: 30, Limit: 30.
+<p>碰到 <code>max_iterations</code> 的那一幀會被當成<strong>未收斂</strong>而丟掉，所以沒有發佈姿態：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>The number of iterations has reached its upper limit.
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>The number of iterations: 30, Limit: 30.
 </span></code></pre></div>
-<p>而整套系統看起來仍然「定位正常」，因為 EKF 仍然只靠輪速里程計與 IMU 持續發佈
-<code>/localization/kinematic_state</code>。真正的線索是這一對：
-<code>/localization/pose_estimator/pose_with_covariance</code> 是 0 則訊息，而
-<code>/localization/kinematic_state</code> 有好幾千則。</p>
+<p>整套系統看起來仍然「定位正常」，因為 EKF 持續以輪速里程計與 IMU 發佈 <code>/localization/kinematic_state</code>。線索是：<code>/localization/pose_estimator/pose_with_covariance</code> 是 0 則訊息，而 <code>/localization/kinematic_state</code> 有好幾千則。</p>
 </div>
-<p>最有資訊量的分割是 <strong><code>init</code> 與 <code>track</code></strong>：停著的時候匹配容易，因為每個掃描都像上
-一個。一旦車輛移動，同樣的工作大約要花兩倍。如果一台機器處於邊緣，它會在那裡
-失敗，而不是在啟動時。</p>
+<p><code>track</code>（移動中）的匹配成本約是 <code>init</code>（停著）的兩倍，所以處於邊緣的機器會在車輛移動時失敗，而不是在啟動時。</p>
 <h2 id="疑難排解">疑難排解<a class="headerlink" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3" title="Permanent link">#</a></h2>
-<p><strong>播放 bag 時什麼都沒發生。</strong> <code>--clock</code>。見上文。</p>
-<p><strong>姿態始終沒出現，或跳到原點。</strong> 沒有設定初始姿態，或設定的位置離真實位置太遠，使
-NDT 無法收斂。請重新設定，並靠近一些。</p>
-<p><strong>點雲在中途漂離地圖。</strong> 匹配失去了。注意 NVTL：在視覺上的漂移變明顯之前，它就已經
-崩落了。</p>
+<p><strong>播放 bag 時什麼都沒發生。</strong> <code>--clock</code>；見上文。</p>
+<p><strong>姿態始終沒出現，或跳到原點。</strong> 沒有初始姿態，或離真實位置太遠而無法收斂。請重新設定，並靠近一些。</p>
+<p><strong>點雲在中途漂離地圖。</strong> 匹配失去了；NVTL 會在漂移可見之前就崩落。</p>
 <p><strong>主題存在但沒有人訂閱。</strong> 比對兩端的 QoS：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>-v<span class="w"> </span>/sensing/lidar/concatenated/pointcloud
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>-v<span class="w"> </span>/sensing/lidar/concatenated/pointcloud
 </span></code></pre></div>
-<p><code>RELIABLE</code> 的訂閱者不會從 <code>BEST_EFFORT</code> 的發佈者收到東西。參閱
-<a href="../../concepts/inspecting/">執行時檢視</a>。</p>
-<p><strong>感知要花好幾分鐘啟動。</strong> TensorRT 正在編譯引擎。執行一次
-<code>just setup-autoware-data</code>，接著 <code>just build-engines</code>；少了前者，引擎無法被快取，
-它會在<em>每一次</em>啟動時發生。</p>
+<p><code>RELIABLE</code> 的訂閱者不會從 <code>BEST_EFFORT</code> 的發佈者收到東西。參閱<a href="../../concepts/inspecting/">執行時檢視</a>。</p>
+<p><strong>感知要花好幾分鐘啟動。</strong> TensorRT 正在編譯引擎。執行一次 <code>just setup-autoware-data</code>，接著 <code>just build-engines</code>；少了前者，引擎會在<em>每一次</em>啟動時重建。</p>
 <h2 id="定位方法比較">定位方法比較<a class="headerlink" href="#%E5%AE%9A%E4%BD%8D%E6%96%B9%E6%B3%95%E6%AF%94%E8%BC%83" title="Permanent link">#</a></h2>
-<p>重播是比較它們的正確場合，因為每次執行的輸入逐位元組完全相同：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>cuda_ndt
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>ndt
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>mcl
+<p>重播每次都餵入相同的輸入，所以是比較方法的地方：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>cuda_ndt
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>ndt
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span>pose_source:<span class="o">=</span>mcl
 </span></code></pre></div>
-<p><code>mcl</code> 需要的是佔據網格而非點雲地圖，以及 2D <code>LaserScan</code> 而非 3D 點雲。參閱
-<a href="../../guides/localization-methods/">定位方法</a>。</p>
+<p><code>mcl</code> 需要佔據網格與 2D <code>LaserScan</code>。參閱<a href="../../guides/localization-methods/">定位方法</a>。</p>
 <h2 id="摘要">摘要<a class="headerlink" href="#%E6%91%98%E8%A6%81" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4102,8 +3981,7 @@ NDT 無法收斂。請重新設定，並靠近一些。</p>
 </tr>
 </tbody>
 </table>
-<p><strong>接下來：</strong> <a href="../04-behind-the-recipe/">4. 啟動層次</a>，看 <code>just demo run</code> 一直
-以來到底在做什麼。</p></div>
+<p><strong>接下來：</strong> <a href="../04-behind-the-recipe/">4. 啟動層次</a>，看 <code>just demo run</code> 一直以來在做什麼。</p></div>
 
 
 

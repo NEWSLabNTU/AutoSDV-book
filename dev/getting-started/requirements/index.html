@@ -1276,6 +1276,8 @@
       
         
       
+        
+      
     
     
     
@@ -1747,6 +1749,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1765,10 +1795,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1786,8 +1816,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1804,14 +1834,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2441,8 +2471,6 @@
       
         
       
-        
-      
     
     
     
@@ -2643,34 +2671,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3232,8 +3232,6 @@
       
         
       
-        
-      
     
     
     
@@ -3556,34 +3554,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3788,17 +3758,12 @@
 
 
 <div><h1 id="machine-requirements">Machine Requirements<a class="headerlink" href="#machine-requirements" title="Permanent link">#</a></h1>
-<p><strong>Read this first if you are installing on your own laptop or desktop.</strong> It is
-the prerequisite for <a href="../installation/recommended/">Recommended Installation</a>,
-and the answer is probably "the machine you already have": both simulations run
-on four cores, 8 GB and no GPU at all.</p>
-<p><strong>This is not the vehicle's computer.</strong> The car runs a Jetson AGX Orin with
-LiDAR, camera, GNSS and the vehicle interface attached, and its numbers are
-dominated by sensor traffic that a simulation never generates. That machine is
-described under <a href="../../platform-models/">The Vehicle</a> →
-<a href="../hardware-assembly/">Vehicle Assembly</a>; nothing on this page constrains it.</p>
-<p>Everything below was measured, on one desktop, with the method named under each
-table. Treat it as a floor to design a purchase around, not a guarantee.</p>
+<p>Read this before installing on your own laptop or desktop. Both simulations run
+on four cores, 8 GB and no GPU, so the machine you already have probably
+suffices. The figures were measured on one desktop: treat them as a floor, not a
+guarantee.</p>
+<p>This page is not about the vehicle's computer, a Jetson AGX Orin whose load is
+dominated by sensor traffic; see <a href="../hardware-assembly/">Vehicle Assembly</a>.</p>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3836,29 +3801,23 @@ table. Treat it as a floor to design a purchase around, not a guarantee.</p>
 </tr>
 </tbody>
 </table>
-<p>A machine at the minimum runs both simulations and builds the workspace. A
-machine at "comfortable" does it without you noticing, and leaves room for the
-GPU path and for perception.</p>
+<p>The minimum runs both simulations and builds the workspace; "comfortable" also
+leaves room for the GPU path and perception.</p>
 <h3 id="ubuntu-2204-requirement">Ubuntu 22.04 Requirement<a class="headerlink" href="#ubuntu-2204-requirement" title="Permanent link">#</a></h3>
-<p>AutoSDV is built on ROS 2 Humble, which targets Ubuntu 22.04 and is not
-packaged for 24.04. This is the one row with no flexibility: not a newer Ubuntu,
-not Debian, not WSL as a first choice. A virtual machine works for the
-simulations if it gets enough cores and RAM, but it will not get the GPU.</p>
+<p>AutoSDV is built on ROS 2 Humble, which is not packaged for 24.04: not a newer
+Ubuntu, not Debian, not WSL as a first choice. A virtual machine with enough
+cores and RAM runs the simulations, but without the GPU.</p>
 <h2 id="disk">Disk<a class="headerlink" href="#disk" title="Permanent link">#</a></h2>
 <p>About <strong>11 GB</strong> all told: Autoware 4.8 GB, the repository ~1 GB, the built
 workspace ~1 GB, and a 2.8 GB rosbag that only the logging simulation needs.</p>
-<p>Keep <strong>20 GB</strong> free: the rosbag's download and its unpacked copy coexist for a
-while, and run logs accumulate under <code>play_log/</code>. Make it 40 GB if you intend to
-record your own bags.</p>
-<p>The map needs no download: <code>data/COSS-map-planning</code> is in the repository. The
-rosbag is the only large fetch; see
-<a href="../../running/datasets/">Datasets and Rosbags</a>.</p>
+<p>Keep <strong>20 GB</strong> free, since the rosbag's download and unpacked copy coexist for a
+while and logs accumulate under <code>play_log/</code>; 40 GB if you record your own bags.
+The map, <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>, is in the repository; the rosbag
+is the only large fetch (<a href="../../running/datasets/">Datasets and Rosbags</a>).</p>
 <h2 id="gpu">GPU<a class="headerlink" href="#gpu" title="Permanent link">#</a></h2>
-<p><strong>Neither simulation requires one.</strong> This is the part most often assumed wrong.
-The planning simulation has no sensors and never touches a GPU; the logging
-simulation runs on the CPU with <code>pose_source:=ndt launch_perception:=false</code> and
-still keeps up with the recording.</p>
-<p>A GPU buys two things:</p>
+<p><strong>Neither simulation requires one.</strong> The planning simulation never touches a
+GPU; the logging simulation keeps up with the recording on the CPU with
+<code>pose_source:=ndt launch_perception:=false</code>. A GPU buys two things:</p>
 <table>
 <thead>
 <tr>
@@ -3880,35 +3839,28 @@ still keeps up with the recording.</p>
 </tr>
 </tbody>
 </table>
-<p>The engine build is a one-off per machine and per Autoware version, and
-<code>just build-engines</code> does it deliberately instead of during your first launch.
-Until then, <code>launch_perception:=false</code> is the honest way to run on a laptop.</p>
+<p>The engine build is once per machine and Autoware version; <code>just build-engines</code>
+runs it ahead of your first launch. Until then, use <code>launch_perception:=false</code>.</p>
 <h3 id="very-new-gpus">Very New GPUs<a class="headerlink" href="#very-new-gpus" title="Permanent link">#</a></h3>
-<p><code>cuda_ndt</code> compiles its kernels at run time, so the CUDA toolkit has to know
-your card's architecture. A card newer than the toolkit fails exactly like
-having no GPU, except louder and later: the launcher reports every node ready
-and then nothing publishes. Blackwell (RTX 50-series, sm_120) needs <strong>CUDA
-12.8</strong> or newer.</p>
+<p><code>cuda_ndt</code> compiles its kernels at run time, so the CUDA toolkit must know your
+card's architecture. With a card newer than the toolkit, the launcher reports
+every node ready and then nothing publishes. Blackwell (RTX 50-series, sm_120)
+needs <strong>CUDA 12.8</strong> or newer.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>scripts/check-cuda-arch.sh<span class="w">     </span><span class="c1"># also part of `just demo check`</span>
 </span></code></pre></div>
-<p>It compares your GPU against the selected toolkit and, if they disagree, names
-the installed toolkits that would work. Select one by setting <code>CUDA_HOME</code> to its
-folder before you build.</p>
+<p>If your GPU and the selected toolkit disagree, it names the installed toolkits
+that would work; set <code>CUDA_HOME</code> to one before you build.</p>
 <h3 id="opengl-for-rviz">OpenGL for RViz<a class="headerlink" href="#opengl-for-rviz" title="Permanent link">#</a></h3>
-<p>RViz is the one part that wants a real graphics stack. Over a VNC server with
-software rendering it draws about one frame a second: enough to confirm
-something is on screen, useless for watching a vehicle drive. Use a local
-display, or VNC with GPU acceleration.</p>
+<p>RViz needs a real graphics stack: over VNC with software rendering it draws
+about one frame a second. Use a local display, or VNC with GPU acceleration.</p>
 <h2 id="machine-check">Machine Check<a class="headerlink" href="#machine-check" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check
 </span></code></pre></div>
 <p>Reports the rosbag, the map, the build, <code>play_launch</code>, the CUDA toolkit against
-your GPU, and whether a display is available. Everything it names as missing has
-a fix on the page it points to.</p>
-<hr>
-<p>The measured figures behind this page (per-workload memory and CPU, the build
-peak and how to cap it, the disk itemisation) are kept in the repository, in
-<code>docs/reports/host-resource-measurements.md</code>.</p></div>
+your GPU, and whether a display is available, each missing item with a page that
+fixes it. The measurements behind this page, including the build's memory peak
+and how to cap it, are in
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/reports/host-resource-measurements.md"><code>docs/reports/host-resource-measurements.md</code></a>.</p></div>
 
 
 

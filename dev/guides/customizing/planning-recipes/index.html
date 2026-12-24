@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3217,8 +3217,6 @@
       
         
       
-        
-      
     
     
     
@@ -3541,34 +3539,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3765,18 +3735,17 @@
 
 
 <div><h1 id="planning-recipes-for-small-lanes">Planning Recipes for Small Lanes<a class="headerlink" href="#planning-recipes-for-small-lanes" title="Permanent link">#</a></h1>
-<p>Four Autoware mechanisms cover most of what a project asks of the planner on a small
-car: changing speed, turning round, parking at the side, and getting past an obstacle.
-For each, this page gives the mechanism and its file, how AutoSDV's
-shipped values behave in 1 m lanes, the parameter changes that worked, and the pitfalls.</p>
+<p>Four Autoware mechanisms cover most of what a project asks of the planner on a small car:
+changing speed, turning round, parking at the side, and passing an obstacle. For each: the
+mechanism and its file, how AutoSDV's shipped values behave in 1 m lanes, the changes that
+worked, and the pitfalls.</p>
 <div class="admonition note">
 <p class="admonition-title">Tested in simulation, not on the car</p>
 <p>Every value here was tested in simulation with AutoSDV's
-<a href="../settings/#rc-planning-files">RC planning files</a>, at 3-5 km/h, on the example map below and on a straight test
-lane. They are a starting point for your own tests, not values tuned for a car.</p>
+<a href="../settings/#rc-planning-files">RC planning files</a>, at 3-5 km/h. They are a starting
+point for your own tests, not values tuned for a car.</p>
 </div>
-<p>Each recipe names the file to edit. They are in two places, and
-<a href="../settings/#rc-planning-files">Setting Resolution</a> says why:</p>
+<p>The files are in two places (<a href="../settings/#rc-planning-files">Setting Resolution</a> says why):</p>
 <table>
 <thead>
 <tr>
@@ -3787,19 +3756,19 @@ lane. They are a starting point for your own tests, not values tuned for a car.<
 <tbody>
 <tr>
 <td><code>velocity_smoother</code>, <code>trajectory_checker</code>, <code>goal_planner</code> <code>.param.yaml</code></td>
-<td><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code>, the car's own values (a submodule)</td>
+<td><a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code></a>, the car's own values (a submodule)</td>
 </tr>
 <tr>
 <td><code>obstacle_stop</code>, <code>static_obstacle_avoidance</code> <code>.param.yaml</code></td>
-<td><code>src/launcher/autosdv_launch/config/planning/</code>, Autoware's values</td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/planning"><code>src/launcher/autosdv_launch/config/planning/</code></a>, Autoware's values</td>
 </tr>
 </tbody>
 </table>
-<p>Parameters are read when a node starts: edit, then restart the stack. <code>ros2 param set</code> on a running node changed the
-result for some parameters and not for others; do not rely on it.</p>
+<p>Nodes read parameters at start: edit, then restart the stack. Do not rely on <code>ros2 param
+set</code> on a running node; it works for some parameters and not others.</p>
 <h2 id="example-map">Example Map<a class="headerlink" href="#example-map" title="Permanent link">#</a></h2>
-<p>A round trip of an indoor corridor: leave the start mark, drive the north corridor to its
-far end, turn round, come back to a goal beside the start. Lanes are 1.0 m wide, one way.</p>
+<p>A round trip of an indoor corridor: from the start mark along the north corridor to its far
+end, round, and back to a goal beside the start. Lanes are 1.0 m wide, one way.</p>
 <div class="grid">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/guides/customizing/example-map.webp" data-desc-position="bottom"><img alt="The example map over its point cloud" src="../../../figures/guides/customizing/example-map.webp"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/guides/customizing/example-map-route.webp" data-desc-position="bottom"><img alt="The example map in RViz with a route" src="../../../figures/guides/customizing/example-map-route.webp"></a></p>
@@ -3830,12 +3799,11 @@ far end, turn round, come back to a goal beside the start. Lanes are 1.0 m wide,
 </tr>
 </tbody>
 </table>
-<p>Draw your own the same way, in <a href="../../../tutorial/vector-map-builder/">Vector Map Builder</a> on
-your own point cloud, as in <a href="../../../tutorial/11-build-the-map/">Tutorial 11</a>.</p>
+<p>Draw your own in <a href="../../../tutorial/vector-map-builder/">Vector Map Builder</a> on your point
+cloud, as in <a href="../../../tutorial/11-build-the-map/">Tutorial 11</a>.</p>
 <h2 id="speed-layers">Speed Layers<a class="headerlink" href="#speed-layers" title="Permanent link">#</a></h2>
-<p><strong>Mechanism.</strong> The speed the car is asked to drive is the minimum of three limits, which
-the velocity smoother then turns into a profile respecting acceleration, jerk and
-curvature limits:</p>
+<p><strong>Mechanism.</strong> The requested speed is the minimum of three limits, which the velocity
+smoother turns into a profile within acceleration, jerk and curvature limits:</p>
 <table>
 <thead>
 <tr>
@@ -3852,7 +3820,7 @@ curvature limits:</p>
 </tr>
 <tr>
 <td>overall limit</td>
-<td><code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code>, <code>max_speed_kmh</code> (at most 10), published on <code>/planning/scenario_planning/max_velocity_default</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_speed_limit/config/speed_limit.yaml"><code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code></a>, <code>max_speed_kmh</code> (at most 10), published on <code>/planning/scenario_planning/max_velocity_default</code></td>
 <td>within about a second of saving</td>
 </tr>
 <tr>
@@ -3862,107 +3830,46 @@ curvature limits:</p>
 </tr>
 </tbody>
 </table>
-<p><code>autosdv.launch.yaml</code> starts the overall limit's node (off with <code>use_speed_limit:=false</code>). The
-planning simulator and the RC simulator do not, so there only the lanelet limits and RViz
-cap the speed.</p>
-<p>A velocity limit set from RViz also lands on <code>max_velocity_default</code>; the speed-limit node
-adopts it and keeps publishing it until the YAML file next changes, when the file wins
-again.</p>
+<p><code>autosdv.launch.yaml</code> starts the overall limit's node (off with <code>use_speed_limit:=false</code>);
+the planning and RC simulators do not, so there only the lanelet limits and RViz cap the
+speed. A limit set from RViz also lands on <code>max_velocity_default</code> and holds until the YAML
+file next changes, when the file wins again.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/guides/customizing/speed-layers.webp" data-desc-position="bottom"><img alt="Speed layers over one run" src="../../../figures/guides/customizing/speed-layers.webp"></a></p>
 <p><em>One run on the example map, lanelet 1047 set to 4 km/h: the commanded speed follows the
 lowest limit, and every change is a ramp.</em></p>
-<table>
-<thead>
-<tr>
-<th>leg</th>
-<th>file</th>
-<th>RViz</th>
-<th>lanelet</th>
-<th>commanded</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>out</td>
-<td>3 km/h</td>
-<td>-</td>
-<td>10 km/h</td>
-<td>0.83 m/s (3 km/h)</td>
-</tr>
-<tr>
-<td>out</td>
-<td>file changed to 1.5</td>
-<td>-</td>
-<td>10</td>
-<td>0.42 m/s, settled in about 2 s</td>
-</tr>
-<tr>
-<td>out</td>
-<td>1.5</td>
-<td>6 km/h</td>
-<td>10</td>
-<td>1.67 m/s (6 km/h): RViz overrides</td>
-</tr>
-<tr>
-<td>back</td>
-<td>1.5</td>
-<td>6</td>
-<td>4</td>
-<td>1.11 m/s (4 km/h): the lanelet is lower</td>
-</tr>
-<tr>
-<td>back</td>
-<td>file changed to 2</td>
-<td>(overridden)</td>
-<td>4</td>
-<td>0.56 m/s (2 km/h): the file change wins</td>
-</tr>
-</tbody>
-</table>
 <p><strong>Pitfalls.</strong></p>
 <ul>
-<li>A speed change is a ramp, not a step: the smoother limits acceleration and jerk.</li>
 <li>The smoother's curve slowdown never triggers at these speeds (<code>min_curve_velocity</code>
-  2.0 m/s is above any limit you will set), so the car does not slow for a U-turn by
-  itself; at 6 km/h it took the turn on the outer edge of the lane. Give tight turns a
-  lower lanelet limit.</li>
-<li>Two people setting limits (RViz and the file) is a source of confusion; agree on one.</li>
+  2.0 m/s exceeds any limit you will set), so the car does not slow for a U-turn by itself;
+  at 6 km/h it took the turn on the lane's outer edge. Give tight turns a lower lanelet
+  limit.</li>
+<li>Two people setting limits (RViz and the file) confuses; agree on one.</li>
 </ul>
 <p><strong>Further reading.</strong> Autoware
-<a href="https://autowarefoundation.github.io/autoware_core/main/planning/autoware_velocity_smoother/">velocity_smoother</a>;
-Y. Shimizu et al., "Jerk Constrained Velocity Planning for an Autonomous Vehicle: Linear
-Programming Approach", ICRA 2022; the lanelet
+<a href="https://autowarefoundation.github.io/autoware_core/main/planning/autoware_velocity_smoother/">velocity_smoother</a>
+and the lanelet
 <a href="https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/main/autoware_lanelet2_extension/docs/lanelet2_format_extension.md"><code>speed_limit</code> tag</a>.</p>
 <h2 id="routes-u-turns-and-ad-api-scripting">Routes, U-Turns and AD API Scripting<a class="headerlink" href="#routes-u-turns-and-ad-api-scripting" title="Permanent link">#</a></h2>
-<p><strong>Mechanism.</strong> The mission planner turns a goal (and optional waypoints) into a sequence
-of lanelets; everything downstream follows it. On Autoware 1.5.0 the car drives forward
-only, so a U-turn is lanelet topology: an outbound lanelet, a U-turn lanelet and a return
-lanelet, connected in the map. The car's minimum turning radius is the kinematic bicycle
-limit</p>
+<p><strong>Mechanism.</strong> The mission planner turns a goal (and optional waypoints) into a lanelet
+sequence that everything downstream follows. On Autoware 1.5.0 the car drives forward
+only, so a U-turn is lanelet topology: outbound, U-turn and return lanelets connected in
+the map. The minimum turning radius is the kinematic bicycle limit</p>
 <div class="arithmatex">\[
 R = \frac{\text{wheel\_base}}{\tan(\text{max\_steer\_angle})} = \frac{0.319}{\tan 0.349} \approx 0.88\ \text{m}
 \]</div>
 <p>(<code>autosdv_vehicle_description/config/vehicle_info.param.yaml</code>). <strong>Nothing in planning
 rejects a U-turn lanelet tighter than that.</strong></p>
-<p><strong>Shipped behaviour.</strong> On the example map (U-turn of radius 0.9 m) the shipped values drive
-the U-turn: both a single-goal route and a route with a waypoint on the return leg
-arrived, with no validator or control warning. The steering command saturated at the
-car's limit through the turn, and the driven radius was 0.90 m: a 0.9 m U-turn is at
-the edge of what the car can do.</p>
+<p><strong>Shipped behaviour.</strong> On the example map the shipped values drive the 0.9 m U-turn, with
+the steering saturated: a 0.9 m U-turn is at the edge of what the car can do.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/guides/customizing/uturn-radius.webp" data-desc-position="bottom"><img alt="U-turn chords and a too-tight lanelet" src="../../../figures/guides/customizing/uturn-radius.webp"></a></p>
 <p><em>Left: with 4 m resampling, the velocity smoother cuts a 0.9 m U-turn into chords. Right:
 a 0.7 m lanelet, driven: the car is still limited to about 0.9 m and leaves the lane.</em></p>
-<p><strong>Why the resampling interval was changed, and what it teaches.</strong> With Autoware's upstream value the
-same route failed: the car drove about 2 m and stopped for good, the diagnostics reported
-<code>planning_validator: trajectory_validation_relative_angle</code>, and the log said
-<code>planning trajectory yaw angle varies too fast</code>. The velocity smoother resamples the
-trajectory densely for the first 2 s and sparsely beyond, one point every
-<code>sparse_min_interval_distance</code>, 4 m upstream. Four-metre chords turn a 0.9 m semicircle
-into a few segments whose heading jumps by more than the validator's 2.0 rad limit, and
-the emergency stop holds the car before the turn. The 90° corners of a corridor loop
-survive 4 m chords; a 180° turn does not.</p>
-<p>The lesson generalises: <strong>a value sized for a full-size car can break a small car in a
-way that surfaces in a different module from the one at fault.</strong></p>
+<p><strong>The resampling change.</strong> Beyond its first 2 s, the velocity smoother resamples the path
+every <code>sparse_min_interval_distance</code>, 4 m in Autoware. Four-metre chords cut a 0.9 m
+semicircle into segments whose heading jumps exceed the planning validator's 2.0 rad
+limit, and the car stops for good before the turn, with
+<code>planning_validator: trajectory_validation_relative_angle</code> in the diagnostics. A value
+sized for a full-size car can break a small car in a module other than the one at fault.</p>
 <table>
 <thead>
 <tr>
@@ -3981,22 +3888,18 @@ way that surfaces in a different module from the one at fault.</strong></p>
 </tr>
 </tbody>
 </table>
-<p>Turning off the check instead (<code>trajectory_checker.param.yaml</code>,
-<code>trajectory_checker.relative_angle.enable: false</code>) also lets the car through, but it
-removes a safety check rather than the cause.</p>
+<p>Disabling the check (<code>trajectory_checker.relative_angle.enable: false</code>) also lets the car
+through, but removes a safety check rather than the cause.</p>
 <p><strong>Pitfalls.</strong></p>
 <ul>
-<li>On a copy of the map with a 0.7 m U-turn the car never moved until
-  <code>post_sparse_min_interval_distance</code> was also lowered (1.0 to 0.2); it then arrived
-  but, still limited to about 0.9 m, ran wide with part of its body about 0.2 m outside
-  the lane, with no warning. Check the turn radius on paper before you draw it.</li>
+<li>The car cannot follow a U-turn tighter than 0.88 m: driven on a 0.7 m lanelet, it put
+  part of its body about 0.2 m outside the lane, without warning. Check the radius on paper
+  before drawing it.</li>
 <li>The goal must lie in a lanelet <em>before</em> the start's lanelet on the route (one goal per
   lap); on a round trip, put it on the return lanelet.</li>
-<li>The trajectory checker's curvature limit (1.2) never fired in these tests; it is not
-  what stops a too-tight turn.</li>
 </ul>
-<p><strong>Scripting a route.</strong> Everything RViz does is an AD API service, so a run can be
-repeated exactly:</p>
+<p><strong>Scripting a route.</strong> Everything RViz does is an AD API service, so a run can be repeated
+exactly:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. initial pose (empty request: the pose initializer estimates it; or pass a pose)</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/api/localization/initialize<span class="w"> </span>autoware_adapi_v1_msgs/srv/InitializeLocalization<span class="w"> </span><span class="s2">"{}"</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># 2. route: goal (and waypoints) in the map frame; yaw as quaternion z = sin(yaw/2), w = cos(yaw/2)</span>
@@ -4008,18 +3911,15 @@ repeated exactly:</p>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/api/operation_mode/change_to_autonomous<span class="w"> </span>autoware_adapi_v1_msgs/srv/ChangeOperationMode<span class="w"> </span><span class="s2">"{}"</span>
 </span></code></pre></div>
 <p>Replace <code>X</code>, <code>Y</code>, <code>QZ</code>, <code>QW</code> with numbers; the <a href="../debugging/#engage-failure-ladder">ladder's</a>
-state topics say when each step has taken effect. For Python,
-<code>scripts/testing/rc_sim/smoke.py</code> makes the route and engage calls and waits on the
+state topics show when each step took effect. In Python,
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/rc_sim/smoke.py"><code>scripts/testing/rc_sim/smoke.py</code></a> makes the route and engage calls and waits on the
 state topics.</p>
-<p><strong>Further reading.</strong> F. Poggenhans et al., "Lanelet2: A high-definition map framework for
-the future of automated driving", ITSC 2018; J. Kong et al., "Kinematic and dynamic
-vehicle models for autonomous driving control design", IV 2015; Autoware
+<p><strong>Further reading.</strong> Autoware
 <a href="https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/">MPC lateral controller</a>.</p>
 <h2 id="road-side-parking">Road-Side Parking<a class="headerlink" href="#road-side-parking" title="Permanent link">#</a></h2>
-<p><strong>Mechanism.</strong> The goal planner module of the behaviour path planner
-(<code>goal_planner.param.yaml</code>) searches for a pull-over goal near the requested
-one and plans a shift to it. It searches <strong>only when the route request allows goal
-modification</strong>:</p>
+<p><strong>Mechanism.</strong> The behaviour path planner's goal planner module (<code>goal_planner.param.yaml</code>)
+searches for a pull-over goal near the requested one and plans a shift to it, <strong>only when
+the route request allows goal modification</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -4046,13 +3946,13 @@ modification</strong>:</p>
 </tr>
 </tbody>
 </table>
-<p>No <code>road_shoulder</code> lanelet is needed. The pull-over side is <code>parking_policy:
-"left_side"</code>.</p>
-<p><strong>Shipped behaviour in 1 m lanes.</strong> With goal modification allowed, the shipped values
-find <strong>no goal candidate and the car never leaves the start</strong>
+<p>No <code>road_shoulder</code> lanelet is needed; the pull-over side is
+<code>parking_policy: "left_side"</code>.</p>
+<p><strong>Shipped behaviour in 1 m lanes.</strong> With goal modification allowed, the shipped values find
+<strong>no goal candidate and the car never leaves the start</strong>
 (<code>/planning/planning_factors/goal_planner</code> reports <code>no goal candidate</code>):
-<code>margin_from_boundary</code> 0.75 m from the left bound plus the car's 0.333 m width ends
-outside a 1.0 m lane.</p>
+<code>margin_from_boundary</code> 0.75 m from the left bound plus the car's 0.333 m width ends outside
+a 1.0 m lane.</p>
 <p><strong>Changes that worked.</strong></p>
 <table>
 <thead>
@@ -4090,52 +3990,37 @@ outside a 1.0 m lane.</p>
 </tr>
 </tbody>
 </table>
-<p>With these, a round trip with the goal beside the start parked 0.28 m toward the wall,
-0.17 m before the requested goal, and arrived. The margin must be at least
-<code>lane_departure_check_expansion_margin</code>, or no path is found. With the shipped
-<code>max_lateral_offset</code> 1.0 and interval 0.5, the second row of candidates lies right of the
-centre line, and the planner chose one of them 4.2 m early, on the wrong side and short.
-In every run the car stopped 0.30-0.33 m short of the path's end (the longitudinal
-controller's smooth stop), with a lateral error of at most 0.02 m.</p>
-<p><strong>The cheapest alternative.</strong> If all you need is to stop beside the wall, give a fixed
-goal about 0.28 m off the centre line toward it: the path ends there and no goal-planner
-tuning is needed.</p>
+<p>With these, the car parked 0.28 m toward the wall, beside the requested goal. The margin
+must be at least <code>lane_departure_check_expansion_margin</code>, or no path is found. With the
+shipped lateral offset and interval, the planner can choose a candidate right of the centre
+line, on the wrong side.</p>
+<p><strong>The cheapest alternative.</strong> To just stop beside the wall, give a fixed goal about 0.28 m
+off the centre line toward it: the path ends there, no goal-planner tuning needed.</p>
 <p><strong>Pitfalls.</strong></p>
 <ul>
-<li>For about 3 s after the route is set the module reports <code>no path candidate</code> or
-  <code>dynamic object risk</code> before it decides; the car sometimes waited about 10 s after
-  engaging before it moved.</li>
-<li>Reverse and freespace parking are off in the RC planning files: the car cannot reverse on
-  Autoware 1.5.0, and parallel parking into a tight slot needs reversing.</li>
+<li>For about 3 s after the route is set, the module reports <code>no path candidate</code> or
+  <code>dynamic object risk</code> before deciding; the car sometimes waited about 10 s after
+  engaging before moving.</li>
+<li>Reverse and freespace parking are off in the RC planning files: the car cannot reverse
+  on Autoware 1.5.0, and parallel parking into a tight slot needs reversing.</li>
 </ul>
 <p><strong>Further reading.</strong> Autoware
-<a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_goal_planner_module/">goal_planner</a>;
-J. A. Reeds, L. A. Shepp, "Optimal paths for a car that goes both forwards and
-backwards", Pacific J. Math., 1990; D. Dolgov et al., "Path Planning for Autonomous
-Vehicles in Unknown Semi-structured Environments", IJRR, 2010.</p>
+<a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_goal_planner_module/">goal_planner</a>.</p>
 <h2 id="obstacle-avoidance">Obstacle Avoidance<a class="headerlink" href="#obstacle-avoidance" title="Permanent link">#</a></h2>
 <p><strong>Mechanism.</strong> Two modules compete for a stopped object in the lane:</p>
 <ul>
-<li><strong>static obstacle avoidance</strong> (behaviour path planner) shifts the path sideways around
-  it: <code>static_obstacle_avoidance.param.yaml</code>;</li>
-<li><strong>obstacle stop</strong> (motion velocity planner) stops the car in front of anything in the
-  path: <code>obstacle_stop.param.yaml</code>.</li>
+<li><strong>static obstacle avoidance</strong> (behaviour path planner) shifts the path around it:
+  <code>static_obstacle_avoidance.param.yaml</code>;</li>
+<li><strong>obstacle stop</strong> (motion velocity planner) stops the car before anything in the path:
+  <code>obstacle_stop.param.yaml</code>.</li>
 </ul>
 <p>With <code>perception_preset:=lidar_only</code>, a box on the floor is a LiDAR cluster classified
-<code>UNKNOWN</code>, so the avoidance module's <code>unknown</code> settings apply.</p>
-<div class="admonition note">
-<p class="admonition-title">How the box was simulated is not recorded</p>
-<p>How the box reached planning in these tests was not recorded, so repeat a test before
-you rely on its numbers. The RC simulator publishes an empty object list unless it is
-told otherwise:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>map:<span class="o">=</span>MAP_DIR<span class="w"> </span>enable_object_recognition:<span class="o">=</span><span class="nb">true</span>
-</span></code></pre></div>
-<p>Then place a dummy object in RViz. A dummy car or pedestrian is judged by the margins
-of its own class, not by the <code>unknown</code> ones below.</p>
-</div>
-<p><strong>Shipped behaviour in 1 m lanes.</strong> No shift: <strong>obstacle stop stops the car first</strong>,
-about <code>stop_margin</code> (5 m) before the box. The avoidance module's margins for unknown
-objects plus its drivable-area margins leave no room to shift in a 1 m lane.</p>
+<code>UNKNOWN</code>, so the avoidance module's <code>unknown</code> settings apply. In the RC simulator, start
+with <code>enable_object_recognition:=true</code>; <a href="../../../tutorial/15-integration-test/">Tutorial 15</a>
+places the box used below from the command line.</p>
+<p><strong>Shipped behaviour in 1 m lanes.</strong> No shift: <strong>obstacle stop stops the car first</strong>, about
+<code>stop_margin</code> (5 m) before the box. The avoidance module's margins leave no room to shift in
+a 1 m lane.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/guides/customizing/avoid-shift.webp" data-desc-position="bottom"><img alt="Stock stop versus tuned shift" src="../../../figures/guides/customizing/avoid-shift.webp"></a></p>
 <p><em>A 0.3 m box 0.2 m left of the centre line: with the shipped values the car stops 5 m
 before it (red); with the values below it shifts right and passes (green).</em></p>
@@ -4187,6 +4072,12 @@ before it (red); with the values below it shifts right and passes (green).</em><
 <td>1.0</td>
 </tr>
 <tr>
+<td>same</td>
+<td><code>avoidance.resample_interval_for_output</code></td>
+<td>4.0</td>
+<td>0.5</td>
+</tr>
+<tr>
 <td><code>obstacle_stop.param.yaml</code></td>
 <td><code>obstacle_stop.stop_planning.stop_margin</code></td>
 <td>5.0</td>
@@ -4206,32 +4097,27 @@ before it (red); with the values below it shifts right and passes (green).</em><
 </tr>
 </tbody>
 </table>
-<p>With these the car shifted right 7.5 m before the box, passed it with about 0.09 m of
-clearance, returned to the centre and arrived. Without <code>nominal_avoidance_speed</code> 1.0 the
-return shift is about 25 m long, sized for a 30 km/h car. Without the obstacle-stop
-lateral margin, obstacle stop still blocks the shifted path.</p>
+<p>With these the car shifted right, passed with about 0.09 m clearance, returned to the
+centre and arrived. Each change matters: without <code>nominal_avoidance_speed</code> 1.0 the return
+shift is about 25 m long; without the obstacle-stop lateral margin, obstacle stop still
+blocks the shifted path; without <code>resample_interval_for_output</code> 0.5 the planning validator
+rejects the path ("yaw angle varies too fast") and the car ends in an MRM before the box.
+AutoSDV ships 0.5 on <code>develop</code>, after release 0.2.0.</p>
 <p><strong>Pitfalls.</strong></p>
 <ul>
-<li><strong>No avoidance within 20 m of the goal.</strong> An object closer than
-  <code>avoidance.target_filtering.object_check_goal_distance</code> (20 m) to the route's goal is
-  never an avoidance target; obstacle stop handles it. On a one-goal lap the goal is just
-  behind the start, so the last 20 m avoid nothing. Lowering it to 2 m was not enough:
-  the return shift must also end <code>avoidance.avoidance.return_dead_line.goal.buffer</code> (3 m)
-  before the goal. Place obstacles early in the route, or split the lap into two routes.</li>
+<li><strong>No avoidance within 20 m of the goal</strong>
+  (<code>avoidance.target_filtering.object_check_goal_distance</code>); obstacle stop handles such an
+  object. On a one-goal lap the goal is just behind the start, so the last 20 m avoid
+  nothing. Place obstacles early in the route, or split the lap into two routes.</li>
 <li><strong>A neighbour lane changes everything.</strong> With a same-direction lane on the left sharing
-  the boundary, the <em>shipped</em> margins worked and the car moved 0.44 m into the
-  neighbour; without a neighbour, they stopped.</li>
-<li>0.09 m of clearance in simulation is very little on a real car whose pose error is a
-  few centimetres; measure your localization error before you trust it.</li>
-<li><code>ros2 param set</code> changed the avoidance margins live; the same on the obstacle-stop
-  parameters did not move the stop. Relaunch to be sure.</li>
+  the boundary, the <em>shipped</em> margins shift the car into it.</li>
+<li>0.09 m clearance in simulation is very little on a real car with a pose error of a few
+  centimetres; measure your localization error before trusting it.</li>
 </ul>
 <p><strong>Further reading.</strong> Autoware
 <a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_static_obstacle_avoidance_module/">static_obstacle_avoidance</a>,
 <a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_planner_common/docs/behavior_path_planner_path_generation_design/">path shifter design</a>,
-<a href="https://autowarefoundation.github.io/autoware_core/main/planning/motion_velocity_planner/autoware_motion_velocity_obstacle_stop_module/">obstacle_stop</a>;
-M. Werling et al., "Optimal trajectory generation for dynamic street scenarios in a
-Frenét Frame", ICRA 2010.</p>
+<a href="https://autowarefoundation.github.io/autoware_core/main/planning/motion_velocity_planner/autoware_motion_velocity_obstacle_stop_module/">obstacle_stop</a>.</p>
 <p>The published Autoware documentation follows Autoware's <code>main</code> branch, not 1.5.0: read it
 for concepts, and take parameter names and defaults from the 1.5.0 files.</p></div>
 

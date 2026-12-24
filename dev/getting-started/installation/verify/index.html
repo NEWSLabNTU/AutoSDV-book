@@ -784,17 +784,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Troubleshooting
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1220,6 +1209,8 @@
   
     
     
+      
+        
       
         
       
@@ -1726,6 +1717,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1744,10 +1763,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1765,8 +1784,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1783,14 +1802,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2420,8 +2439,6 @@
       
         
       
-        
-      
     
     
     
@@ -2622,34 +2639,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3211,8 +3200,6 @@
       
         
       
-        
-      
     
     
     
@@ -3535,34 +3522,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3645,17 +3604,6 @@
     <span class="md-ellipsis">
       
         Demo Check
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Troubleshooting
       
     </span>
   </a>
@@ -3762,25 +3710,22 @@
 
 
 <div><h1 id="verifying-the-installation">Verifying the Installation<a class="headerlink" href="#verifying-the-installation" title="Permanent link">#</a></h1>
-<p>Four quick checks that the software is on disk and visible to ROS. None of them
-starts a vehicle stack; that is what
-<a href="../../../tutorial/00-what-you-will-build/">the tutorial</a> is for, and it is the
-real proof.</p>
+<p>Four quick checks that the software is on disk and visible to ROS. None starts a
+vehicle stack; <a href="../../../tutorial/00-what-you-will-build/">the tutorial</a> does.</p>
 <h2 id="1-setup-status">1. Setup Status<a class="headerlink" href="#1-setup-status" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>./setup.sh<span class="w"> </span>--status
 </span></code></pre></div>
-<p>Nothing you selected should report as missing. For a step you skipped on purpose
-(<code>zed-sdk</code> with no ZED camera), reporting as not installed is the correct result.</p>
-<p>This command reads the machine where it can, so its answer can differ from what
-you remember running. Where they differ, it is usually right.</p>
+<p>Nothing you selected should report as missing; a step you skipped on purpose
+(<code>zed-sdk</code> with no ZED camera) correctly reports as not installed. It reads the
+machine where it can, so where it disagrees with your memory it is usually
+right.</p>
 <h2 id="2-autoware-location">2. Autoware Location<a class="headerlink" href="#2-autoware-location" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ls<span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w">      </span><span class="c1"># the environment script</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ls<span class="w"> </span>data/autoware_data<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w">           </span><span class="c1"># the writable model tree</span>
 </span></code></pre></div>
-<p>Both must exist. The second is a farm of symlinks the setup program creates; if
-it is missing, perception rebuilds its models on every launch.</p>
+<p>Both must exist. Without the second, a symlink tree the setup program creates,
+perception rebuilds its models on every launch.</p>
 <h2 id="3-ros-package-visibility">3. ROS Package Visibility<a class="headerlink" href="#3-ros-package-visibility" title="Permanent link">#</a></h2>
-<p>Source the environment, then ask ROS what it has:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>/opt/autoware/1.5.0/setup.bash<span class="w">  </span><span class="c1"># includes ROS 2</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">source</span><span class="w"> </span>install/setup.bash<span class="w">              </span><span class="c1"># the workspace you just built</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -3788,29 +3733,24 @@ it is missing, perception rebuilds its models on every launch.</p>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ros2<span class="w"> </span>pkg<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>autosdv<span class="w">           </span><span class="c1"># this project's packages</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>autoware_launch<span class="w">        </span><span class="c1"># Autoware, from the Debian install</span>
 </span></code></pre></div>
-<p><code>grep autosdv</code> should name the launcher, the sensor kit and the vehicle
-packages. If <code>ros2</code> itself is not found, the environment is not sourced, which
-is the whole subject of <a href="../../../concepts/environment/">Environment Setup</a>.</p>
+<p><code>grep autosdv</code> should name the launcher, sensor kit and vehicle packages. If
+<code>ros2</code> itself is not found, the environment is not sourced; see
+<a href="../../../concepts/environment/">Environment Setup</a>.</p>
 <h2 id="4-rust-package-build">4. Rust Package Build<a class="headerlink" href="#4-rust-package-build" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ls<span class="w"> </span>install/cuda_ndt_matcher
 </span></code></pre></div>
-<p>Worth its own check because it is the one that fails quietly: without the Rust
-toolchain or the colcon plugin, colcon skips it and the build still reports
-success. See
-<a href="../recommended/#missing-cuda_ndt_matcher-after-a-successful-build">the troubleshooting section</a>.</p>
+<p>This one fails quietly: without the Rust toolchain or the colcon plugin, colcon
+skips it and still reports success
+(<a href="../recommended/#missing-cuda_ndt_matcher-after-a-successful-build">fix</a>).</p>
 <h2 id="demo-check">Demo Check<a class="headerlink" href="#demo-check" title="Permanent link">#</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>demo<span class="w"> </span>check
 </span></code></pre></div>
 <p>Reports the rosbag, the map, the build, <code>play_launch</code>, the CUDA toolkit against
-your GPU, and whether a display is available.</p>
-<p>After that, go to <a href="../../../tutorial/00-what-you-will-build/">the tutorial</a>. It
-starts the planning simulation (no sensors, no GPU, no downloads), and if that
-drives to a goal, every layer underneath it is sound.</p>
-<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
-<p><a href="../recommended/#troubleshooting">Troubleshooting</a> on the installation page
-covers the failures with causes worth naming: a silently skipped Rust package,
-kernel socket buffers too small for any node to start, a loopback interface that
-lost multicast across a reboot, and models that recompile on every launch.</p></div>
+your GPU, and whether a display is available. For failures, see
+<a href="../recommended/#troubleshooting">Troubleshooting</a>.</p>
+<p>Then go to <a href="../../../tutorial/00-what-you-will-build/">the tutorial</a>: if its
+planning simulation (no sensors, GPU or downloads) drives to a goal, every layer
+underneath is sound.</p></div>
 
 
 

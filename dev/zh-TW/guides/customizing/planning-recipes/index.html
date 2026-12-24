@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3217,8 +3217,6 @@
       
         
       
-        
-      
     
     
     
@@ -3541,34 +3539,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3765,12 +3735,12 @@
 
 
 <div><h1 id="窄車道規劃秘訣">窄車道規劃秘訣<a class="headerlink" href="#%E7%AA%84%E8%BB%8A%E9%81%93%E8%A6%8F%E5%8A%83%E7%A7%98%E8%A8%A3" title="Permanent link">#</a></h1>
-<p>四種 Autoware 機制涵蓋了專案對小型車規劃器的大部分要求：改變速度、掉頭、在路邊停車，以及通過障礙物。對每一種，本頁說明它的機制與檔案、AutoSDV 隨附的數值在 1 m 車道中的表現、有效的參數修改，以及陷阱。</p>
+<p>四種 Autoware 機制涵蓋了專案對小型車規劃器的大部分要求：改變速度、掉頭、在路邊停車，以及通過障礙物。每一種都說明機制與檔案、AutoSDV 隨附的數值在 1 m 車道中的表現、有效的修改，以及陷阱。</p>
 <div class="admonition note">
 <p class="admonition-title">在模擬中測試，未在車上測試</p>
-<p>這裡的每個數值都是在模擬中測試的，使用 AutoSDV 的<a href="../settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a>，速度 3-5 km/h，在下方的範例地圖與一條筆直的測試車道上。它們是你自己測試的起點，不是為某台車調校好的數值。</p>
+<p>這裡的每個數值都是在模擬中測試的，使用 AutoSDV 的<a href="../settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">RC 規劃檔</a>，速度 3-5 km/h。它們是你自己測試的起點，不是為某台車調校好的數值。</p>
 </div>
-<p>每個秘訣都指名要編輯的檔案。它們位於兩個地方，原因見<a href="../settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">設定的解析順序</a>：</p>
+<p>檔案位於兩個地方（原因見<a href="../settings/#rc-%E8%A6%8F%E5%8A%83%E6%AA%94">設定的解析順序</a>）：</p>
 <table>
 <thead>
 <tr>
@@ -3781,17 +3751,17 @@
 <tbody>
 <tr>
 <td><code>velocity_smoother</code>、<code>trajectory_checker</code>、<code>goal_planner</code> 的 <code>.param.yaml</code></td>
-<td><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code>，車輛自己的數值（一個子模組）</td>
+<td><a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code></a>，車輛自己的數值（一個子模組）</td>
 </tr>
 <tr>
 <td><code>obstacle_stop</code>、<code>static_obstacle_avoidance</code> 的 <code>.param.yaml</code></td>
-<td><code>src/launcher/autosdv_launch/config/planning/</code>，Autoware 的數值</td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/planning"><code>src/launcher/autosdv_launch/config/planning/</code></a>，Autoware 的數值</td>
 </tr>
 </tbody>
 </table>
-<p>參數在節點啟動時讀取：編輯之後，請重新啟動堆疊。對執行中的節點使用 <code>ros2 param set</code>，對某些參數會改變結果，對其他的則不會；不要依賴它。</p>
+<p>節點在啟動時讀取參數：編輯後請重新啟動堆疊。不要依賴對執行中的節點使用 <code>ros2 param set</code>；它對某些參數有效、某些無效。</p>
 <h2 id="範例地圖">範例地圖<a class="headerlink" href="#%E7%AF%84%E4%BE%8B%E5%9C%B0%E5%9C%96" title="Permanent link">#</a></h2>
-<p>在室內走廊往返一趟：離開起點標記，沿北側走廊開到盡頭，掉頭，再回到起點旁的目標。車道寬 1.0 m，單行。</p>
+<p>在室內走廊往返一趟：從起點標記沿北側走廊開到盡頭，掉頭，回到起點旁的目標。車道寬 1.0 m，單行。</p>
 <div class="grid">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/guides/customizing/example-map.webp" data-desc-position="bottom"><img alt="疊在點雲上的範例地圖" src="../../../../figures/guides/customizing/example-map.webp"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/guides/customizing/example-map-route.webp" data-desc-position="bottom"><img alt="RViz 中帶有路線的範例地圖" src="../../../../figures/guides/customizing/example-map-route.webp"></a></p>
@@ -3822,9 +3792,9 @@
 </tr>
 </tbody>
 </table>
-<p>你可以用同樣的方式，在 <a href="../../../tutorial/vector-map-builder/">Vector Map Builder</a> 中於你自己的點雲上繪製，如<a href="../../../tutorial/11-build-the-map/">第 11 章</a>所示。</p>
+<p>在 <a href="../../../tutorial/vector-map-builder/">Vector Map Builder</a> 中於你自己的點雲上繪製，如<a href="../../../tutorial/11-build-the-map/">第 11 章</a>所示。</p>
 <h2 id="速度層級">速度層級<a class="headerlink" href="#%E9%80%9F%E5%BA%A6%E5%B1%A4%E7%B4%9A" title="Permanent link">#</a></h2>
-<p>**機制。**要求車輛行駛的速度是三個限制中的最小值，再由速度平滑器轉換成符合加速度、急動度與曲率限制的速度曲線：</p>
+<p>**機制。**要求的速度是三個限制中的最小值，再由速度平滑器轉換成符合加速度、急動度與曲率限制的速度曲線：</p>
 <table>
 <thead>
 <tr>
@@ -3841,7 +3811,7 @@
 </tr>
 <tr>
 <td>整體限制</td>
-<td><code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code> 的 <code>max_speed_kmh</code>（最多 10），發佈在 <code>/planning/scenario_planning/max_velocity_default</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_speed_limit/config/speed_limit.yaml"><code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code></a> 的 <code>max_speed_kmh</code>（最多 10），發佈在 <code>/planning/scenario_planning/max_velocity_default</code></td>
 <td>儲存後約一秒內</td>
 </tr>
 <tr>
@@ -3851,76 +3821,25 @@
 </tr>
 </tbody>
 </table>
-<p><code>autosdv.launch.yaml</code> 會啟動整體限制的節點（以 <code>use_speed_limit:=false</code> 關閉）。路徑規劃模擬器與 RC 模擬器不會，所以在那裡只有 lanelet 的限制與 RViz 會限制速度。</p>
-<p>從 RViz 設定的速限也會送到 <code>max_velocity_default</code>；速限節點會採用它並持續發佈，直到 YAML 檔下一次改變，這時又以檔案為準。</p>
+<p><code>autosdv.launch.yaml</code> 會啟動整體限制的節點（以 <code>use_speed_limit:=false</code> 關閉）；路徑規劃與 RC 模擬器不會，所以那裡只有 lanelet 的限制與 RViz 限制速度。從 RViz 設定的速限也會送到 <code>max_velocity_default</code>，並維持到 YAML 檔下一次改變，又以檔案為準。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/guides/customizing/speed-layers.webp" data-desc-position="bottom"><img alt="一次執行中的速度層級" src="../../../../figures/guides/customizing/speed-layers.webp"></a></p>
 <p><em>範例地圖上的一次執行，lanelet 1047 設為 4 km/h：命令速度跟隨最低的限制，而且每次改變都是斜坡。</em></p>
-<table>
-<thead>
-<tr>
-<th>路段</th>
-<th>檔案</th>
-<th>RViz</th>
-<th>lanelet</th>
-<th>命令值</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>去程</td>
-<td>3 km/h</td>
-<td>-</td>
-<td>10 km/h</td>
-<td>0.83 m/s（3 km/h）</td>
-</tr>
-<tr>
-<td>去程</td>
-<td>檔案改為 1.5</td>
-<td>-</td>
-<td>10</td>
-<td>0.42 m/s，約 2 s 後穩定</td>
-</tr>
-<tr>
-<td>去程</td>
-<td>1.5</td>
-<td>6 km/h</td>
-<td>10</td>
-<td>1.67 m/s（6 km/h）：RViz 覆寫</td>
-</tr>
-<tr>
-<td>回程</td>
-<td>1.5</td>
-<td>6</td>
-<td>4</td>
-<td>1.11 m/s（4 km/h）：lanelet 較低</td>
-</tr>
-<tr>
-<td>回程</td>
-<td>檔案改為 2</td>
-<td>（被覆寫）</td>
-<td>4</td>
-<td>0.56 m/s（2 km/h）：以檔案的改變為準</td>
-</tr>
-</tbody>
-</table>
 <p><strong>陷阱。</strong></p>
 <ul>
-<li>速度的改變是斜坡，不是階梯：平滑器會限制加速度與急動度。</li>
 <li>平滑器的彎道減速在這些速度下從不觸發（<code>min_curve_velocity</code> 2.0 m/s 高於你會設定的任何限制），所以車輛不會自行為迴轉減速；在 6 km/h 時，它是貼著車道外緣轉彎的。請為急彎設定較低的 lanelet 限制。</li>
-<li>兩個人同時設定限制（RViz 與檔案）會造成混亂；請約定只用其中一個。</li>
+<li>兩個人設定限制（RViz 與檔案）會造成混亂；請約定一個。</li>
 </ul>
-<p>**延伸閱讀。**Autoware <a href="https://autowarefoundation.github.io/autoware_core/main/planning/autoware_velocity_smoother/">velocity_smoother</a>；Y. Shimizu et al., "Jerk Constrained Velocity Planning for an Autonomous Vehicle: Linear Programming Approach", ICRA 2022；lanelet 的 <a href="https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/main/autoware_lanelet2_extension/docs/lanelet2_format_extension.md"><code>speed_limit</code> 標籤</a>。</p>
+<p>**延伸閱讀。**Autoware <a href="https://autowarefoundation.github.io/autoware_core/main/planning/autoware_velocity_smoother/">velocity_smoother</a>，以及 lanelet 的 <a href="https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/main/autoware_lanelet2_extension/docs/lanelet2_format_extension.md"><code>speed_limit</code> 標籤</a>。</p>
 <h2 id="路線迴轉與-ad-api-腳本">路線、迴轉與 AD API 腳本<a class="headerlink" href="#%E8%B7%AF%E7%B7%9A%E8%BF%B4%E8%BD%89%E8%88%87-ad-api-%E8%85%B3%E6%9C%AC" title="Permanent link">#</a></h2>
-<p>**機制。**任務規劃器把目標（與可選的路徑點）轉換成一串 lanelet；下游的一切都跟隨它。在 Autoware 1.5.0 上，車輛只能前進，所以迴轉是 lanelet 的拓撲：一個去程 lanelet、一個迴轉 lanelet 與一個回程 lanelet，在地圖中相連。車輛的最小迴轉半徑是運動學自行車模型的極限</p>
+<p>**機制。**任務規劃器把目標（與可選的路徑點）轉換成下游一切所跟隨的 lanelet 序列。在 Autoware 1.5.0 上車輛只能前進，所以迴轉是 lanelet 的拓撲：去程、迴轉與回程 lanelet 在地圖中相連。最小迴轉半徑是運動學自行車模型的極限</p>
 <div class="arithmatex">\[
 R = \frac{\text{wheel\_base}}{\tan(\text{max\_steer\_angle})} = \frac{0.319}{\tan 0.349} \approx 0.88\ \text{m}
 \]</div>
 <p>（<code>autosdv_vehicle_description/config/vehicle_info.param.yaml</code>）。<strong>規劃中沒有任何東西會拒絕比這更急的迴轉 lanelet。</strong></p>
-<p>**隨附數值的表現。**在範例地圖上（迴轉半徑 0.9 m），隨附的數值能開過迴轉：單一目標的路線，以及在回程上有一個路徑點的路線都抵達了，沒有驗證器或控制警告。整個轉彎期間，轉向命令飽和在車輛的極限，而實際行駛的半徑是 0.90 m：0.9 m 的迴轉已在車輛能力的邊緣。</p>
+<p>**隨附數值的表現。**在範例地圖上，隨附的數值能開過 0.9 m 的迴轉，轉向處於飽和：0.9 m 的迴轉已在車輛能力的邊緣。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/guides/customizing/uturn-radius.webp" data-desc-position="bottom"><img alt="迴轉弦線與過急的 lanelet" src="../../../../figures/guides/customizing/uturn-radius.webp"></a></p>
 <p><em>左：以 4 m 重新取樣時，速度平滑器把 0.9 m 的迴轉切成弦線。右：實際行駛 0.7 m 的 lanelet：車輛仍受限於約 0.9 m，並離開車道。</em></p>
-<p>**為什麼更改重新取樣的間隔，以及它帶來的教訓。**使用 Autoware 上游的數值時，同一條路線會失敗：車輛行駛約 2 m 後就停住不再走，診斷回報 <code>planning_validator: trajectory_validation_relative_angle</code>，而日誌寫著 <code>planning trajectory yaw angle varies too fast</code>。速度平滑器對軌跡的前 2 s 密集地重新取樣，之後則稀疏地取樣，每隔 <code>sparse_min_interval_distance</code> 一個點，在上游是 4 m。四公尺的弦線會把 0.9 m 的半圓變成少數幾段，航向的跳動超過驗證器 2.0 rad 的限制，於是緊急停車在轉彎之前就把車停住。走廊迴圈的 90° 轉角承受得住 4 m 的弦線；180° 的轉彎則不行。</p>
-<p>這個教訓可以推而廣之：<strong>依全尺寸車輛設定的數值可能會讓小型車出錯，而且問題浮現的模組不是真正出錯的那一個。</strong></p>
+<p>**重新取樣的修改。**速度平滑器在前 2 s 之後，每隔 <code>sparse_min_interval_distance</code>（Autoware 為 4 m）重新取樣路徑。四公尺的弦線把 0.9 m 的半圓切成數段，航向跳動超過規劃驗證器 2.0 rad 的限制，車輛便在轉彎前停住不再走，診斷中出現 <code>planning_validator: trajectory_validation_relative_angle</code>。依全尺寸車輛設定的數值可能會讓小型車出錯，而且問題浮現的模組不是真正出錯的那一個。</p>
 <table>
 <thead>
 <tr>
@@ -3939,14 +3858,13 @@ R = \frac{\text{wheel\_base}}{\tan(\text{max\_steer\_angle})} = \frac{0.319}{\ta
 </tr>
 </tbody>
 </table>
-<p>改為關閉該項檢查（<code>trajectory_checker.param.yaml</code> 的 <code>trajectory_checker.relative_angle.enable: false</code>）也能讓車輛通過，但那是移除安全檢查，而不是移除原因。</p>
+<p>關閉該項檢查（<code>trajectory_checker.relative_angle.enable: false</code>）也能讓車輛通過，但移除的是安全檢查而非原因。</p>
 <p><strong>陷阱。</strong></p>
 <ul>
-<li>在一份迴轉半徑為 0.7 m 的地圖複本上，車輛一直不動，直到 <code>post_sparse_min_interval_distance</code> 也調低（1.0 改為 0.2）；之後它抵達了，但仍受限於約 0.9 m，所以轉得太寬，車身有一部分超出車道約 0.2 m，而且沒有任何警告。繪製之前，請先在紙上檢查轉彎半徑。</li>
+<li>車輛無法跟隨比 0.88 m 更急的迴轉：在 0.7 m 的 lanelet 上行駛時，車身一部分超出車道約 0.2 m，且沒有警告。繪製前請先在紙上檢查轉彎半徑。</li>
 <li>目標必須位於路線上起點 lanelet <em>之前</em>的 lanelet 中（每圈一個目標）；在往返路線上，請把它放在回程的 lanelet。</li>
-<li>軌跡檢查器的曲率限制（1.2）在這些測試中從未觸發；擋下過急轉彎的不是它。</li>
 </ul>
-<p>**以腳本設定路線。**RViz 所做的一切都是 AD API 服務，所以一次執行可以精確地重複：</p>
+<p>**以腳本設定路線。**RViz 所做的一切都是 AD API 服務，所以一次執行可以精確重複：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. 初始姿態（空的請求：由姿態初始化器估計；也可以傳入姿態）</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/api/localization/initialize<span class="w"> </span>autoware_adapi_v1_msgs/srv/InitializeLocalization<span class="w"> </span><span class="s2">"{}"</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># 2. 路線：map 座標系中的目標（與路徑點）；偏航角以四元數表示，z = sin(yaw/2)、w = cos(yaw/2)</span>
@@ -3957,10 +3875,10 @@ R = \frac{\text{wheel\_base}}{\tan(\text{max\_steer\_angle})} = \frac{0.319}{\ta
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># 3. 啟用自動駕駛</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/api/operation_mode/change_to_autonomous<span class="w"> </span>autoware_adapi_v1_msgs/srv/ChangeOperationMode<span class="w"> </span><span class="s2">"{}"</span>
 </span></code></pre></div>
-<p>把 <code>X</code>、<code>Y</code>、<code>QZ</code>、<code>QW</code> 換成數字；<a href="../debugging/#%E7%84%A1%E6%B3%95%E9%80%B2%E5%85%A5%E8%87%AA%E5%8B%95%E9%A7%95%E9%A7%9B%E7%9A%84%E6%AA%A2%E6%9F%A5%E9%9A%8E%E6%A2%AF">階梯</a>中的狀態主題會告訴你每一步何時生效。若要使用 Python，<code>scripts/testing/rc_sim/smoke.py</code> 會進行設定路線與啟用自動駕駛的呼叫，並等待狀態主題。</p>
-<p>**延伸閱讀。**F. Poggenhans et al., "Lanelet2: A high-definition map framework for the future of automated driving", ITSC 2018；J. Kong et al., "Kinematic and dynamic vehicle models for autonomous driving control design", IV 2015；Autoware <a href="https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/">MPC 橫向控制器</a>。</p>
+<p>把 <code>X</code>、<code>Y</code>、<code>QZ</code>、<code>QW</code> 換成數字；<a href="../debugging/#%E7%84%A1%E6%B3%95%E9%80%B2%E5%85%A5%E8%87%AA%E5%8B%95%E9%A7%95%E9%A7%9B%E7%9A%84%E6%AA%A2%E6%9F%A5%E9%9A%8E%E6%A2%AF">階梯</a>中的狀態主題顯示每一步何時生效。若用 Python，<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/rc_sim/smoke.py"><code>scripts/testing/rc_sim/smoke.py</code></a> 會進行設定路線與啟用自動駕駛的呼叫，並等待狀態主題。</p>
+<p>**延伸閱讀。**Autoware <a href="https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/">MPC 橫向控制器</a>。</p>
 <h2 id="路邊停車">路邊停車<a class="headerlink" href="#%E8%B7%AF%E9%82%8A%E5%81%9C%E8%BB%8A" title="Permanent link">#</a></h2>
-<p><strong>機制。<strong>行為路徑規劃器的目標規劃模組（<code>goal_planner.param.yaml</code>）會在所要求的目標附近搜尋靠邊停車的目標，並規劃一段移過去的路徑。它</strong>只在路線請求允許修改目標時</strong>才會搜尋：</p>
+<p>**機制。**行為路徑規劃器的目標規劃模組（<code>goal_planner.param.yaml</code>）在要求的目標附近搜尋靠邊停車的目標並規劃移過去的路徑，<strong>只在路線請求允許修改目標時</strong>才搜尋：</p>
 <table>
 <thead>
 <tr>
@@ -3987,7 +3905,7 @@ R = \frac{\text{wheel\_base}}{\tan(\text{max\_steer\_angle})} = \frac{0.319}{\ta
 </tr>
 </tbody>
 </table>
-<p>不需要 <code>road_shoulder</code> lanelet。靠邊停車的那一側由 <code>parking_policy: "left_side"</code> 決定。</p>
+<p>不需要 <code>road_shoulder</code> lanelet；靠邊的一側是 <code>parking_policy: "left_side"</code>。</p>
 <p><strong>隨附數值在 1 m 車道中的表現。<strong>允許修改目標時，隨附的數值</strong>找不到任何候選目標，車輛從不離開起點</strong>（<code>/planning/planning_factors/goal_planner</code> 回報 <code>no goal candidate</code>）：距左邊界 0.75 m 的 <code>margin_from_boundary</code> 加上車輛 0.333 m 的寬度，會落在 1.0 m 車道之外。</p>
 <p><strong>有效的修改。</strong></p>
 <table>
@@ -4026,29 +3944,22 @@ R = \frac{\text{wheel\_base}}{\tan(\text{max\_steer\_angle})} = \frac{0.319}{\ta
 </tr>
 </tbody>
 </table>
-<p>使用這些數值時，一趟目標在起點旁的往返，停在往牆偏 0.28 m、比要求的目標早 0.17 m 的地方，並判定抵達。這個餘裕必須至少等於 <code>lane_departure_check_expansion_margin</code>，否則找不到路徑。使用隨附的 <code>max_lateral_offset</code> 1.0 與間隔 0.5 時，第二排候選位於中心線右側，而規劃器選了其中一個，提早 4.2 m，在錯誤的一側而且沒到目標。每次執行中，車輛都停在路徑終點前 0.30-0.33 m（縱向控制器的平滑停車），橫向誤差最多 0.02 m。</p>
-<p>**最省事的替代方案。**如果你只需要停在牆邊，請給一個固定的目標，從中心線往牆偏約 0.28 m：路徑會在那裡結束，不需要調校目標規劃器。</p>
+<p>使用這些數值時，車輛在要求的目標旁停下，往牆偏 0.28 m。這個餘裕必須至少等於 <code>lane_departure_check_expansion_margin</code>，否則找不到路徑。使用隨附的橫向偏移與間隔時，規劃器可能選中中心線右側的候選，停在錯誤的一側。</p>
+<p>**最省事的替代方案。**只要停在牆邊時，給一個從中心線往牆偏約 0.28 m 的固定目標：路徑在那裡結束，不需要調校目標規劃器。</p>
 <p><strong>陷阱。</strong></p>
 <ul>
-<li>設定路線後約 3 s 內，該模組會先回報 <code>no path candidate</code> 或 <code>dynamic object risk</code>，之後才做出決定；車輛有時在啟用自動駕駛後等了約 10 s 才移動。</li>
+<li>設定路線後約 3 s 內，該模組會先回報 <code>no path candidate</code> 或 <code>dynamic object risk</code> 才做出決定；車輛有時在啟用後等了約 10 s 才移動。</li>
 <li>RC 規劃檔中關閉了倒車與自由空間停車：車輛在 Autoware 1.5.0 上無法倒車，而平行停進狹窄的車位需要倒車。</li>
 </ul>
-<p>**延伸閱讀。**Autoware <a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_goal_planner_module/">goal_planner</a>；J. A. Reeds, L. A. Shepp, "Optimal paths for a car that goes both forwards and backwards", Pacific J. Math., 1990；D. Dolgov et al., "Path Planning for Autonomous Vehicles in Unknown Semi-structured Environments", IJRR, 2010。</p>
+<p>**延伸閱讀。**Autoware <a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_goal_planner_module/">goal_planner</a>。</p>
 <h2 id="避障">避障<a class="headerlink" href="#%E9%81%BF%E9%9A%9C" title="Permanent link">#</a></h2>
 <p>**機制。**有兩個模組會爭相處理車道中靜止的物件：</p>
 <ul>
-<li><strong>靜態避障</strong>（行為路徑規劃器）把路徑往側邊移，繞過它：<code>static_obstacle_avoidance.param.yaml</code>；</li>
-<li><strong>障礙物停車</strong>（動作速度規劃器）在路徑上的任何東西前方停車：<code>obstacle_stop.param.yaml</code>。</li>
+<li><strong>靜態避障</strong>（行為路徑規劃器）把路徑移開繞過它：<code>static_obstacle_avoidance.param.yaml</code>；</li>
+<li><strong>障礙物停車</strong>（動作速度規劃器）在路徑上任何東西之前停車：<code>obstacle_stop.param.yaml</code>。</li>
 </ul>
-<p>使用 <code>perception_preset:=lidar_only</code> 時，地板上的箱子是分類為 <code>UNKNOWN</code> 的 LiDAR 分群，所以適用避障模組的 <code>unknown</code> 設定。</p>
-<div class="admonition note">
-<p class="admonition-title">箱子如何模擬沒有留下記錄</p>
-<p>這些測試中的箱子是如何到達規劃的，並沒有記錄下來，所以在你依賴它的數字之前，請先重做測試。除非另外指定，RC 模擬器發佈的是空的物件清單：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>sim<span class="w"> </span>rc<span class="w"> </span>map:<span class="o">=</span>MAP_DIR<span class="w"> </span>enable_object_recognition:<span class="o">=</span><span class="nb">true</span>
-</span></code></pre></div>
-<p>然後在 RViz 中放置虛擬物件。虛擬的車或行人是依它自己類別的餘裕判斷，而不是依下方 <code>unknown</code> 的那些。</p>
-</div>
-<p>**隨附數值在 1 m 車道中的表現。**不會偏移：<strong>障礙物停車先把車停下</strong>，約在箱子前 <code>stop_margin</code>（5 m）處。避障模組對未知物件的餘裕，加上它對可行駛區域的餘裕，在 1 m 車道中沒有留下偏移的空間。</p>
+<p>使用 <code>perception_preset:=lidar_only</code> 時，地板上的箱子是分類為 <code>UNKNOWN</code> 的 LiDAR 分群，所以適用避障模組的 <code>unknown</code> 設定。在 RC 模擬器中請以 <code>enable_object_recognition:=true</code> 啟動；<a href="../../../tutorial/15-integration-test/">教學 15</a> 從命令列放置下方所用的箱子。</p>
+<p>**隨附數值在 1 m 車道中的表現。**不會偏移：<strong>障礙物停車先把車停下</strong>，約在箱子前 <code>stop_margin</code>（5 m）處。避障模組的餘裕在 1 m 車道中沒有偏移的空間。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../figures/guides/customizing/avoid-shift.webp" data-desc-position="bottom"><img alt="原始的停車與調校後的偏移" src="../../../../figures/guides/customizing/avoid-shift.webp"></a></p>
 <p><em>一個 0.3 m 的箱子，位於中心線左側 0.2 m：使用隨附的數值，車輛在它前方 5 m 停下（紅色）；使用下方的數值，它往右偏移並通過（綠色）。</em></p>
 <p><strong>有效的修改</strong>（0.3 m 的箱子，中心在中心線左側 0.2 m，1.0 m 車道）：</p>
@@ -4099,6 +4010,12 @@ R = \frac{\text{wheel\_base}}{\tan(\text{max\_steer\_angle})} = \frac{0.319}{\ta
 <td>1.0</td>
 </tr>
 <tr>
+<td>同上</td>
+<td><code>avoidance.resample_interval_for_output</code></td>
+<td>4.0</td>
+<td>0.5</td>
+</tr>
+<tr>
 <td><code>obstacle_stop.param.yaml</code></td>
 <td><code>obstacle_stop.stop_planning.stop_margin</code></td>
 <td>5.0</td>
@@ -4118,15 +4035,14 @@ R = \frac{\text{wheel\_base}}{\tan(\text{max\_steer\_angle})} = \frac{0.319}{\ta
 </tr>
 </tbody>
 </table>
-<p>使用這些數值時，車輛在箱子前 7.5 m 往右偏移，以約 0.09 m 的間隙通過，回到中央並抵達。若沒有把 <code>nominal_avoidance_speed</code> 設為 1.0，返回的偏移約長 25 m，那是依 30 km/h 的車設定的。若沒有修改障礙物停車的橫向餘裕，它仍會擋住偏移後的路徑。</p>
+<p>使用這些數值時，車輛往右偏移，以約 0.09 m 間隙通過，回到中央並抵達。每一項修改都有作用：沒有 <code>nominal_avoidance_speed</code> 1.0 時，返回的偏移約長 25 m；沒有障礙物停車的橫向餘裕時，它仍會擋住偏移後的路徑；沒有 <code>resample_interval_for_output</code> 0.5 時，規劃驗證器會拒絕路徑（「yaw angle varies too fast」），車輛在到達箱子之前就以 MRM 收場。AutoSDV 的 <code>develop</code> 自 0.2.0 版之後已改為 0.5。</p>
 <p><strong>陷阱。</strong></p>
 <ul>
-<li>**距離目標 20 m 以內不會避障。**物件若距路線目標不到 <code>avoidance.target_filtering.object_check_goal_distance</code>（20 m），就永遠不會成為避障對象；由障礙物停車處理它。在每圈一個目標的路線上，目標就在起點後方，所以最後 20 m 不會避開任何東西。把它降到 2 m 並不夠：返回的偏移還必須在目標前 <code>avoidance.avoidance.return_dead_line.goal.buffer</code>（3 m）處結束。請把障礙物放在路線的前段，或把一圈拆成兩條路線。</li>
-<li>**相鄰車道會改變一切。**左側有一條共用邊界的同向車道時，<em>隨附</em>的餘裕就可行，車輛往相鄰車道移動了 0.44 m；沒有相鄰車道時則停車。</li>
-<li>在模擬中 0.09 m 的間隙，對姿態誤差有好幾公分的實車來說非常小；信任它之前，請先量測你的定位誤差。</li>
-<li><code>ros2 param set</code> 能即時改變避障的餘裕；對障礙物停車的參數做同樣的事，則沒有移動停車點。請重新啟動以確保生效。</li>
+<li><strong>距離目標 20 m 以內不會避障</strong>（<code>avoidance.target_filtering.object_check_goal_distance</code>）；這樣的物件由障礙物停車處理。在每圈一個目標的路線上，目標就在起點後方，所以最後 20 m 不會避開任何東西。請把障礙物放在路線的前段，或把一圈拆成兩條路線。</li>
+<li>**相鄰車道會改變一切。**左側有一條共用邊界的同向車道時，<em>隨附</em>的餘裕會讓車輛偏移進入那條車道。</li>
+<li>模擬中 0.09 m 的間隙，對姿態誤差有幾公分的實車來說非常小；信任它之前請先量測你的定位誤差。</li>
 </ul>
-<p>**延伸閱讀。**Autoware <a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_static_obstacle_avoidance_module/">static_obstacle_avoidance</a>、<a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_planner_common/docs/behavior_path_planner_path_generation_design/">路徑偏移器的設計</a>、<a href="https://autowarefoundation.github.io/autoware_core/main/planning/motion_velocity_planner/autoware_motion_velocity_obstacle_stop_module/">obstacle_stop</a>；M. Werling et al., "Optimal trajectory generation for dynamic street scenarios in a Frenét Frame", ICRA 2010。</p>
+<p>**延伸閱讀。**Autoware <a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_static_obstacle_avoidance_module/">static_obstacle_avoidance</a>、<a href="https://autowarefoundation.github.io/autoware_universe/main/planning/behavior_path_planner/autoware_behavior_path_planner_common/docs/behavior_path_planner_path_generation_design/">路徑偏移器的設計</a>、<a href="https://autowarefoundation.github.io/autoware_core/main/planning/motion_velocity_planner/autoware_motion_velocity_obstacle_stop_module/">obstacle_stop</a>。</p>
 <p>公開的 Autoware 文件跟隨 Autoware 的 <code>main</code> 分支，而不是 1.5.0：請用它了解概念，並以 1.5.0 的檔案為準取得參數名稱與預設值。</p></div>
 
 

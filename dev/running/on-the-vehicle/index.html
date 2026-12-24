@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -1945,22 +1975,16 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Launch Command">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#play_launch-vs-ros2-launch" class="md-nav__link">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vehicle-instances" class="md-nav__link">
     <span class="md-ellipsis">
       
-        play_launch vs ros2 launch
+        Vehicle Instances
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2096,17 +2120,6 @@
     <span class="md-ellipsis">
       
         Shutdown
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
       
     </span>
   </a>
@@ -2536,8 +2549,6 @@
       
         
       
-        
-      
     
     
     
@@ -2741,34 +2752,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3339,8 +3322,6 @@
       
         
       
-        
-      
     
     
     
@@ -3663,34 +3644,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3733,22 +3686,16 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Launch Command">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#play_launch-vs-ros2-launch" class="md-nav__link">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vehicle-instances" class="md-nav__link">
     <span class="md-ellipsis">
       
-        play_launch vs ros2 launch
+        Vehicle Instances
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -3890,17 +3837,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4009,40 +3945,78 @@
 
 
 <div><h1 id="on-the-vehicle">On the Vehicle<a class="headerlink" href="#on-the-vehicle" title="Permanent link">#</a></h1>
-<p>The command that starts AutoSDV on a car, and every argument it takes. For a guided
-first start on a car, follow <a href="../../tutorial/08-bring-up-sensors/">Sensor Bring-up</a> and
+<p>The command that starts AutoSDV on a car, and its arguments. For a guided first start,
+follow <a href="../../tutorial/08-bring-up-sensors/">Sensor Bring-up</a> and
 <a href="../../tutorial/09-drive-the-vehicle/">Vehicle Actuation and Speed Control</a>.</p>
 <h2 id="launch-command">Launch Command<a class="headerlink" href="#launch-command" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b pose_source:=ndt launch_perception:=false"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car pose_source:=ndt launch_perception:=false"</span>
 </span></code></pre></div>
-<p><code>vehicle_id</code> is required and has no default: it names the car, and the cars differ in
-their stop PWM. Several arguments go in <strong>one quoted string</strong>, without an <code>ARGS=</code> prefix;
-the recipe refuses that spelling.</p>
-<p>The recipe sources the environment and runs:</p>
+<p><code>vehicle_id</code> is required and has no default, because the cars differ in their stop PWM.
+Several arguments go in <strong>one quoted string</strong>; the recipe refuses an <code>ARGS=</code> prefix. It
+sources the environment and runs:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>--web-addr<span class="w"> </span><span class="m">0</span>.0.0.0:8081<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>
 </span></code></pre></div>
-<p>It adds <code>rviz:=false</code> when <code>$DISPLAY</code> is unset. The web UI is on port 8081 and reachable
-from other machines on the network.</p>
-<h3 id="play_launch-vs-ros2-launch"><code>play_launch</code> vs <code>ros2 launch</code><a class="headerlink" href="#play_launch-vs-ros2-launch" title="Permanent link">#</a></h3>
-<p><code>play_launch</code> takes the same package, file and arguments as <code>ros2 launch</code>, and stops the
-whole process group on Ctrl-C. What it adds, its options, and how to fall back to
-<code>ros2 launch</code> are in <a href="../../tutorial/06-play-launch/">play_launch</a>.</p>
+<p>It adds <code>rviz:=false</code> when <code>$DISPLAY</code> is unset. The web UI, on port 8081, is reachable
+from the network. <code>play_launch</code> takes the same arguments as <code>ros2 launch</code>; see
+<a href="../../tutorial/06-play-launch/">play_launch</a>.</p>
+<h2 id="vehicle-instances">Vehicle Instances<a class="headerlink" href="#vehicle-instances" title="Permanent link">#</a></h2>
+<p><code>vehicle_id</code> names a folder, <code>individual_params/config/&lt;vehicle_id&gt;/</code>, in the
+<code>individual_params</code> package (<a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config"><code>src/param/autoware_individual_params</code></a>).
+The folder holds the values measured on one physical car:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autosdv_vehicle/actuator.param.yaml</code></td>
+<td>ESC neutral (stop) and brake PWM, servo centre and ends, steering ratio</td>
+</tr>
+<tr>
+<td><code>autosdv_vehicle/speed_controller.param.yaml</code></td>
+<td>the car's tuning of the speed controller; empty until tuned</td>
+</tr>
+<tr>
+<td><code>autosdv_sensor_kit/</code></td>
+<td>sensor calibration (<code>sensor_kit_calibration.yaml</code>) and IMU bias (<code>imu_corrector.param.yaml</code>)</td>
+</tr>
+<tr>
+<td><code>autosdv.preset.yaml</code></td>
+<td>defaults for <code>sensor_model</code>, <code>vehicle_model</code>, <code>sensor_suite</code> and <code>use_gnss</code></td>
+</tr>
+</tbody>
+</table>
+<p>The repository ships example instances for its own cars, plus <code>sim</code>, the simulated
+nominal car (the nominal <code>actuator.yaml</code> values, never a physical car). To add your car,
+copy <code>sim</code> to a new name, edit the files, and rebuild the package:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>src/param/autoware_individual_params/individual_params/config
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cp<span class="w"> </span>-r<span class="w"> </span>sim<span class="w"> </span>my_car
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># edit my_car/autosdv.preset.yaml, my_car/autosdv_vehicle/actuator.param.yaml, ...</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">cd</span><span class="w"> </span>-
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--symlink-install<span class="w"> </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span>--packages-select<span class="w"> </span>individual_params<span class="w">     </span><span class="c1"># or: just build</span>
+</span></code></pre></div>
+<p>The tools that take <code>--vehicle-id</code> read the same folders, so a new instance needs no other
+registration; the PWM and calibration tools (<code>keyboard_pwm_control.py</code>, the steering and
+motor fits) list the folders in <code>--help</code> and refuse an unknown name. Another fleet keeps its cars in its own <code>individual_params</code>
+package (same package name, its own repository), not in ours.</p>
 <h2 id="argument-syntax">Argument Syntax<a class="headerlink" href="#argument-syntax" title="Permanent link">#</a></h2>
 <ul>
-<li>Arguments are written <code>name:=value</code>, in any order.</li>
-<li>Booleans are lowercase <code>true</code> and <code>false</code>.</li>
+<li><code>name:=value</code>, in any order; booleans are lowercase <code>true</code> and <code>false</code>.</li>
 <li>An empty default (<code>""</code>) means "use the sensor suite's value".</li>
 <li>A misspelled argument is accepted silently, and the default is used.</li>
 </ul>
-<p>To see what a set of arguments resolves to, without starting any node:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>play_launch<span class="w"> </span>resolve<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>-o<span class="w"> </span>./tmp/resolved.yaml
+<p>To resolve a set of arguments without starting any node:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>play_launch<span class="w"> </span>resolve<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>-o<span class="w"> </span>./tmp/resolved.yaml
 </span></code></pre></div>
-<p>Where a setting comes from when several files define it is described in
-<a href="../../guides/customizing/settings/">Setting Resolution</a>.</p>
+<p>Which file wins when several define a setting: <a href="../../guides/customizing/settings/">Setting Resolution</a>.</p>
 <h2 id="launch-arguments">Launch Arguments<a class="headerlink" href="#launch-arguments" title="Permanent link">#</a></h2>
-<p>Defaults are those of <code>src/launcher/autosdv_launch/launch/autosdv.launch.yaml</code>.</p>
+<p>Defaults are those of <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/launch/autosdv.launch.yaml"><code>src/launcher/autosdv_launch/launch/autosdv.launch.yaml</code></a>.</p>
 <h3 id="vehicle-selection">Vehicle Selection<a class="headerlink" href="#vehicle-selection" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4056,12 +4030,12 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 <tr>
 <td><code>vehicle_id</code></td>
 <td><em>(required)</em></td>
-<td>The car: <code>car_a</code>, <code>car_b</code> or <code>car_c</code>, a folder in <code>src/param/autoware_individual_params/individual_params/config/</code> with its calibration, actuator values and preset</td>
+<td>the car's folder in <a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config"><code>individual_params/config/</code></a>; see <a href="#vehicle-instances">Vehicle Instances</a></td>
 </tr>
 <tr>
 <td><code>vehicle_model</code></td>
 <td><code>autosdv_vehicle</code></td>
-<td>Vehicle description package prefix. It also selects the planning values: <code>autosdv_vehicle</code> carries the small-car ones</td>
+<td>Vehicle description package prefix; also selects the planning values (<code>autosdv_vehicle</code> carries the small-car ones)</td>
 </tr>
 <tr>
 <td><code>sensor_model</code></td>
@@ -4071,7 +4045,7 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 </tbody>
 </table>
 <p>The car's <code>autosdv.preset.yaml</code> sets the defaults of <code>sensor_model</code>, <code>vehicle_model</code>,
-<code>sensor_suite</code> and <code>use_gnss</code>. The command line overrides the preset.</p>
+<code>sensor_suite</code> and <code>use_gnss</code>; the command line overrides it.</p>
 <h3 id="sensor-selection">Sensor Selection<a class="headerlink" href="#sensor-selection" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4109,7 +4083,7 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 </tr>
 <tr>
 <td><code>use_gnss</code></td>
-<td>the car's preset (<code>false</code> on all three cars)</td>
+<td>the car's preset (<code>false</code> in every shipped instance)</td>
 <td><code>true</code>, <code>false</code></td>
 </tr>
 <tr>
@@ -4142,7 +4116,7 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 <tr>
 <td><code>pose_source_package</code></td>
 <td><code>auto</code></td>
-<td>Derived from <code>pose_source</code>. Set it only to plug in a third-party estimator</td>
+<td>Derived from <code>pose_source</code>; set only for a third-party estimator</td>
 </tr>
 <tr>
 <td><code>ndt_param_file</code></td>
@@ -4166,7 +4140,7 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 </tr>
 <tr>
 <td><code>map_path</code></td>
-<td><code>./data/COSS-map-planning</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>./data/COSS-map-planning</code></a></td>
 <td>Map directory</td>
 </tr>
 <tr>
@@ -4187,7 +4161,7 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 <tr>
 <td><code>adapi_initialize_by_board</code></td>
 <td><code>false</code></td>
-<td>RViz's <em>Initialize with GNSS</em> button runs the board pose initializer, which you launch separately</td>
+<td>RViz's <em>Initialize with GNSS</em> button runs the board pose initializer (launched separately)</td>
 </tr>
 </tbody>
 </table>
@@ -4219,7 +4193,7 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 <tr>
 <td><code>data_path</code></td>
 <td><code>$AUTOSDV_DATA_PATH</code>, else <code>./data/autoware_data</code></td>
-<td>Autoware model directory. Must be writable, or TensorRT cannot cache its engines</td>
+<td>Autoware model directory; must be writable for TensorRT to cache its engines</td>
 </tr>
 </tbody>
 </table>
@@ -4241,39 +4215,19 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 <tr>
 <td><code>speed_limit_config</code></td>
 <td><code>autosdv_speed_limit</code>'s <code>config/speed_limit.yaml</code></td>
-<td>YAML with <code>max_speed_kmh</code>: 3 km/h as shipped, at most 10. Re-read within a second of saving</td>
+<td>YAML with <code>max_speed_kmh</code>: 3 km/h as shipped, at most 10; re-read within a second of saving</td>
 </tr>
 </tbody>
 </table>
-<p><code>use_speed_limit:=false</code> leaves only the map's own lanelet limits.</p>
-<p>No argument selects the planning and control values. The planning files come from
+<p><code>use_speed_limit:=false</code> leaves only the map's lanelet limits. No argument selects the
+planning and control values: the planning files come from
 <code>autosdv_vehicle_description/config/planning/</code>, the rest from <code>autosdv_launch/config/</code>; see
 <a href="../../concepts/launch-files/#component-launch-files">Launch Files and Configuration</a>.</p>
 <h3 id="point-cloud-backends">Point Cloud Backends<a class="headerlink" href="#point-cloud-backends" title="Permanent link">#</a></h3>
-<table>
-<thead>
-<tr>
-<th>Argument</th>
-<th>Default</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>pointcloud_backend</code></td>
-<td><code>cpu</code></td>
-<td><code>cpu</code> or <code>cuda</code>: sensing preprocessing</td>
-</tr>
-<tr>
-<td><code>localization_pointcloud_backend</code></td>
-<td><code>cpu</code></td>
-<td><code>cpu</code> or <code>cuda</code>: the NDT input chain</td>
-</tr>
-</tbody>
-</table>
-<p>See <a href="../../guides/cuda-pipeline/">CUDA Point Cloud Pipeline</a>.</p>
+<p><code>pointcloud_backend</code> (sensing) and <code>localization_pointcloud_backend</code> (the NDT input chain),
+both <code>cpu</code> by default, take <code>cuda</code>; see <a href="../../guides/sensor-integration/lidar/#preprocessing-chain">Preprocessing Chain</a>.</p>
 <h3 id="module-toggles">Module Toggles<a class="headerlink" href="#module-toggles" title="Permanent link">#</a></h3>
-<p>Each defaults to <code>true</code>; <code>false</code> turns the module off.</p>
+<p>Each defaults to <code>true</code>.</p>
 <table>
 <thead>
 <tr>
@@ -4366,16 +4320,6 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 <td>AutoSDV's <code>rviz/autosdv.rviz</code></td>
 <td>RViz layout to load</td>
 </tr>
-<tr>
-<td><code>diagnostic_graph_aggregator_graph_path</code></td>
-<td><code>""</code> (from <code>pose_source</code>)</td>
-<td>Diagnostic graph that gates autonomous mode</td>
-</tr>
-<tr>
-<td><code>component_state_monitor_topic_path</code></td>
-<td><code>""</code> (from <code>pose_source</code>)</td>
-<td>Topic list of the component state monitor</td>
-</tr>
 </tbody>
 </table>
 <h2 id="example-launches">Example Launches<a class="headerlink" href="#example-launches" title="Permanent link">#</a></h2>
@@ -4383,7 +4327,7 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 <thead>
 <tr>
 <th>Purpose</th>
-<th>Arguments, after <code>vehicle_id:=car_b</code></th>
+<th>Arguments, after <code>vehicle_id:=my_car</code></th>
 </tr>
 </thead>
 <tbody>
@@ -4414,16 +4358,11 @@ whole process group on Ctrl-C. What it adds, its options, and how to fall back t
 </tbody>
 </table>
 <h2 id="shutdown">Shutdown<a class="headerlink" href="#shutdown" title="Permanent link">#</a></h2>
-<p>Press Ctrl-C in the launch terminal. <code>ros2 node list</code> should then print nothing. If nodes
-remain, see <a href="../../tutorial/06-play-launch/#fallback-ladder">the fallback ladder</a> for
-stopping a process group. Logs are in <code>play_log/latest/</code>.</p>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../../reference/commands/">Command Reference</a>: every <code>just</code> recipe</li>
-<li><a href="../../guides/sensor-integration/using-sensors/">Using Sensors</a>: suites, topics and frames</li>
-<li><a href="../../guides/customizing/debugging/">Engage and Drive Debugging</a>: when the car does not
-  engage or move</li>
-</ul></div>
+<p>Press Ctrl-C in the launch terminal; <code>ros2 node list</code> should then print nothing. If nodes
+remain, see <a href="../../tutorial/06-play-launch/#fallback-ladder">the fallback ladder</a>. Logs are
+in <code>play_log/latest/</code>.
+If the car does not engage or move, see
+<a href="../../guides/customizing/debugging/">Engage and Drive Debugging</a>.</p></div>
 
 
 

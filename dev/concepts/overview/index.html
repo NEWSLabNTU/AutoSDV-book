@@ -1228,6 +1228,8 @@
       
         
       
+        
+      
     
     
     
@@ -1699,6 +1701,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1717,10 +1747,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1738,8 +1768,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1756,14 +1786,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2393,8 +2423,6 @@
       
         
       
-        
-      
     
     
     
@@ -2595,34 +2623,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3184,8 +3184,6 @@
       
         
       
-        
-      
     
     
     
@@ -3508,34 +3506,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3696,72 +3666,41 @@
 
 <div><h1 id="autosdv-architecture">AutoSDV Architecture<a class="headerlink" href="#autosdv-architecture" title="Permanent link">#</a></h1>
 <p>AutoSDV is Autoware, the open-source autonomous driving stack, fitted to a 1:10 car.
-Three ideas explain almost everything else in this book: the software comes in
-<strong>layers</strong>, the driving system is Autoware's <strong>pipeline</strong> of components, and one
-<strong>launch file</strong> assembles that pipeline for one particular car.</p>
+Three ideas explain most of this book: the software comes in <strong>layers</strong>, the driving
+system is Autoware's <strong>pipeline</strong> of components, and one <strong>launch file</strong> assembles
+that pipeline for a particular car.</p>
 <h2 id="software-layers">Software Layers<a class="headerlink" href="#software-layers" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/layers.webp" data-desc-position="bottom"><img alt="The four software layers of an AutoSDV machine" src="../../figures/diagrams/layers.webp"></a></p>
-<p>Only the top layer is built on your machine. Autoware arrives as prebuilt Debian
-packages in <code>/opt/autoware/1.5.0</code>, so there is no Autoware source tree to compile;
-AutoSDV's own packages (the launch files, the sensor kit, the vehicle interface, the
-per-car settings) are a colcon workspace you build with <code>just build</code>. A terminal must
-know about all four layers before anything runs: <a href="../environment/">Environment Setup</a>
-shows how, and what each missing layer looks like.</p>
+<p>Only the top layer is built on your machine: Autoware arrives as prebuilt Debian
+packages in <code>/opt/autoware/1.5.0</code>, while AutoSDV's own packages (launch files, sensor
+kit, vehicle interface, per-car settings) are a colcon workspace built with
+<code>just build</code>. <a href="../environment/">Environment Setup</a> shows how a terminal finds all four
+layers.</p>
 <h2 id="autoware-pipeline">Autoware Pipeline<a class="headerlink" href="#autoware-pipeline" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/pipeline.webp" data-desc-position="bottom"><img alt="The Autoware pipeline as AutoSDV runs it" src="../../figures/diagrams/pipeline.webp"></a></p>
 <p>Each box is an Autoware <strong>component</strong>, a group of nodes under one topic namespace
 (<code>/sensing</code>, <code>/localization</code>, <code>/perception</code>, <code>/planning</code>, <code>/control</code>, <code>/vehicle</code>).
-Data flows left to right: the car senses, works out where it is, sees what is around
-it, plans a trajectory, and turns it into motor and steering commands. Two loops close
-it: the <strong>map</strong> feeds localization, perception and planning, and the <strong>vehicle
-interface</strong> reports the measured speed and steering back.</p>
-<p>What is AutoSDV's own sits at the two ends. Sensing is AutoSDV's sensor kit (the
-drivers for its LiDARs and the ZED camera, and where they are mounted); the vehicle
-interface is AutoSDV's PWM driver for the ESC and the steering servo. Between them run
-Autoware's own components, with settings for a small car.
-<a href="../autoware-conventions/">Autoware Pipeline and Topic Names</a> reads topic names, frames and message
-types off this picture.</p>
+Data flows left to right, from sensors to motor and steering commands. The <strong>map</strong>
+feeds localization, perception and planning, and the <strong>vehicle interface</strong> reports
+measured speed and steering back.</p>
+<p>AutoSDV's own code sits at the two ends: the sensor kit (drivers for its LiDARs and
+ZED camera, and their mounting) and the vehicle interface (a PWM driver for the ESC
+and steering servo). Between them run Autoware's components, with settings for a small
+car. <a href="../autoware-conventions/">Autoware Pipeline and Topic Names</a> reads topic names,
+frames and message types off this picture.</p>
 <h2 id="launch-entry-point">Launch Entry Point<a class="headerlink" href="#launch-entry-point" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/launch-tree.webp" data-desc-position="bottom"><img alt="What just launch starts: the include tree of autosdv.launch.yaml" src="../../figures/diagrams/launch-tree.webp"></a></p>
-<p><code>just launch vehicle_id:=car_b</code> runs <code>autosdv.launch.yaml</code> with <code>play_launch</code>. It
-first loads the car's own preset from <code>individual_params</code>, so the same command picks
-the right sensors on every car; then the perception and localization presets; then one
-include per component. Every default along the way can be overridden on the command
-line (<code>pose_source:=ndt</code>, <code>localization_preset:=indoor</code>, <code>launch_perception:=false</code>).
-<a href="../launch-files/">Launch Files</a> follows an argument through this tree, and
-<a href="../../guides/customizing/settings/">Setting Resolution</a> shows where a
-setting can come from.</p>
+<p><code>just launch vehicle_id:=my_car</code> runs <code>autosdv.launch.yaml</code>, which loads the car's
+preset (so each car gets its own sensors), then the perception and localization
+presets, then one include per component; the command line overrides any default.
+<a href="../launch-files/">Launch Files</a> walks this tree, and
+<a href="../../guides/customizing/settings/">Setting Resolution</a> shows where a setting can come
+from.</p>
 <h2 id="further-reading">Further Reading<a class="headerlink" href="#further-reading" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>you want to</th>
-<th>read</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>learn the system step by step, in simulation first and then on the car</td>
-<td>the <a href="../../tutorial/00-what-you-will-build/">Tutorial</a></td>
-</tr>
-<tr>
-<td>look up a launch argument, a sensor, a localization method, a parameter</td>
-<td>the <a href="../../running/on-the-vehicle/">User Manual</a></td>
-</tr>
-<tr>
-<td>see what is running and why something is silent</td>
-<td><a href="../inspecting/">Runtime Inspection</a></td>
-</tr>
-<tr>
-<td>change AutoSDV for a project of your own</td>
-<td>the <a href="../../guides/customizing/">Developer Guide</a></td>
-</tr>
-<tr>
-<td>learn ROS 2 itself: nodes, topics, QoS, launch syntax</td>
-<td>the official <a href="https://docs.ros.org/en/humble/Tutorials.html">ROS 2 Humble tutorials</a>, then <a href="../../tutorial/07-ros2-instrumenting-a-drive/">Tutorial 7</a></td>
-</tr>
-</tbody>
-</table></div>
+<p>New to ROS 2? Start with the
+<a href="https://docs.ros.org/en/humble/Tutorials.html">ROS 2 Humble tutorials</a>, then
+<a href="../../tutorial/07-ros2-instrumenting-a-drive/">Tutorial 7</a>. To learn AutoSDV step by
+step, follow the <a href="../../tutorial/00-what-you-will-build/">Tutorial</a>.</p></div>
 
 
 

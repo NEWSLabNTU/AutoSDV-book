@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2037,17 +2067,6 @@
     <span class="md-ellipsis">
       
         just build
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-launch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just launch
       
     </span>
   </a>
@@ -2558,8 +2577,6 @@
       
         
       
-        
-      
     
     
     
@@ -2763,34 +2780,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3361,8 +3350,6 @@
       
         
       
-        
-      
     
     
     
@@ -3685,34 +3672,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3763,17 +3722,6 @@
     <span class="md-ellipsis">
       
         just build
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#just-launch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        just launch
       
     </span>
   </a>
@@ -4053,72 +4001,13 @@
 
 
 <div><h1 id="command-reference">Command Reference<a class="headerlink" href="#command-reference" title="Permanent link">#</a></h1>
-<p>Every <code>just</code> recipe of the AutoSDV repository. Run them from the repository root.</p>
+<p>The <code>just</code> recipes of the AutoSDV repository, run from the repository root.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w">              </span><span class="c1"># every recipe, modules expanded</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>bag<span class="w">          </span><span class="c1"># one module's recipes</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>just<span class="w"> </span>bag<span class="w"> </span>play<span class="w">     </span><span class="c1"># a module's recipe; `just bag::play` is the same</span>
 </span></code></pre></div>
-<p>Most recipes source the environment and wrap one command. The recipes are in <code>justfile</code>,
-<code>just/*.just</code> and <code>demo/justfile</code>. Arguments written <code>KEY:=VALUE</code> go to the launch file.
-How to add a module is explained by the comments at the top of <code>justfile</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Covers</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#arbiter-rc-override-firmware"><code>arbiter</code></a></td>
-<td>firmware of the RC override arbiter board</td>
-</tr>
-<tr>
-<td><a href="#aruco-map-marker-maps"><code>aruco-map</code></a></td>
-<td>surveying ArUco boards into a map</td>
-</tr>
-<tr>
-<td><a href="#bag-recording-and-playback"><code>bag</code></a></td>
-<td>rosbag recording, playback and mapping</td>
-</tr>
-<tr>
-<td><a href="#calibration-field-calibration"><code>calibration</code></a></td>
-<td>speed steps, motor fit, braking and detector reports</td>
-</tr>
-<tr>
-<td><a href="#control-control-system-testing"><code>control</code></a></td>
-<td>control test launch and canned trajectories</td>
-</tr>
-<tr>
-<td><a href="#coss-coss-park-scenario"><code>coss</code></a></td>
-<td>the COSS Park recording and its two simulations</td>
-</tr>
-<tr>
-<td><a href="#demo-end-to-end-scenarios"><code>demo</code></a></td>
-<td>end-to-end replay, reports, localization benchmarks</td>
-</tr>
-<tr>
-<td><a href="#map-map-construction-and-validation"><code>map</code></a></td>
-<td>mapping drives, point cloud, lanelet and grid maps, replay against a map</td>
-</tr>
-<tr>
-<td><a href="#sim-simulation"><code>sim</code></a></td>
-<td>the planning simulator and the RC car simulator</td>
-</tr>
-<tr>
-<td><a href="#tool-development-and-monitoring"><code>tool</code></a></td>
-<td>RViz, PlotJuggler, drive monitor, manual control</td>
-</tr>
-<tr>
-<td><a href="#twin-isaac-sim-digital-twin"><code>twin</code></a></td>
-<td>car A's digital twin in Isaac Sim</td>
-</tr>
-<tr>
-<td><a href="#waypoint-waypoint-follower"><code>waypoint</code></a></td>
-<td>following a route with ArUco localization</td>
-</tr>
-</tbody>
-</table>
+<p>They are in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/justfile"><code>justfile</code></a>, <code>just/*.just</code> and
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/demo/justfile"><code>demo/justfile</code></a>. <code>KEY:=VALUE</code> arguments go to the launch file.</p>
 <h2 id="root-recipes">Root Recipes<a class="headerlink" href="#root-recipes" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4146,15 +4035,15 @@ How to add a module is explained by the comments at the top of <code>justfile</c
 </tr>
 <tr>
 <td><code>just checkout</code></td>
-<td>set every submodule to its recorded commit, moving those that differ</td>
+<td>move every submodule to its recorded commit</td>
 </tr>
 <tr>
 <td><code>just setup</code></td>
-<td>run <code>./setup.sh</code>, the interactive installer</td>
+<td>run <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/setup.sh"><code>./setup.sh</code></a>, the interactive installer</td>
 </tr>
 <tr>
 <td><code>just setup-autoware-data</code></td>
-<td>mirror Autoware's model tree into <code>data/autoware_data</code>, which is writable</td>
+<td>mirror Autoware's model tree into the writable <code>data/autoware_data</code></td>
 </tr>
 <tr>
 <td><code>just engines</code></td>
@@ -4175,32 +4064,21 @@ How to add a module is explained by the comments at the top of <code>justfile</c
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--symlink-install<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span>--cargo-args<span class="w"> </span>--release
 </span></code></pre></div>
-<p>Before that, the recipe checks the Python environment, selects a CUDA toolkit that the
-driver can run and that knows the GPU (<code>CUDA_HOME</code> overrides the choice), and clears the
-builds of packages configured with another one.</p>
-<p>To build one package by hand, keep all these flags and add <code>--packages-select &lt;package&gt;</code>.
-Without <code>--cargo-args --release</code>, the CUDA NDT matcher is built unoptimized and takes about
-80 ms per scan instead of 5.</p>
-<h3 id="just-launch"><code>just launch</code><a class="headerlink" href="#just-launch" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b use_gnss:=true"</span>
-</span></code></pre></div>
-<p>See <a href="../../running/on-the-vehicle/#launch-arguments">On the Vehicle</a> for the command it runs
-and all its arguments.</p>
+<p>The recipe also selects a CUDA toolkit the driver can run (<code>CUDA_HOME</code> overrides). To
+build one package by hand, keep these flags and add <code>--packages-select &lt;package&gt;</code>. Without
+<code>--cargo-args --release</code>, the CUDA NDT matcher takes about 80 ms per scan instead of 5.
+Arguments of <code>just launch</code>: <a href="../../running/on-the-vehicle/#launch-arguments">On the Vehicle</a>.</p>
 <h3 id="tensorrt-engines">TensorRT Engines<a class="headerlink" href="#tensorrt-engines" title="Permanent link">#</a></h3>
-<p>A perception node compiles its ONNX model into a TensorRT engine the first time it starts,
-which takes minutes per model. The engine recipes do this ahead of the first launch.</p>
-<p><code>just build-engines</code> builds five models: CenterPoint tiny, the YOLOX camera detector, and
-three traffic light models. <code>just engines</code>, which the setup program runs, first looks for
-a published set that matches this board.</p>
+<p>A perception node compiles its ONNX model into a TensorRT engine on first start, minutes
+per model; these recipes do it ahead of the first launch. <code>just engines</code> (run by the setup
+program) first looks for a published set matching this board.</p>
 <ul>
-<li>Engines are specific to the GPU and the TensorRT version. Run the recipe on the target
-  board, and again after an Autoware or JetPack upgrade.</li>
-<li>Autoware saves an engine beside its model. If that directory is not writable, every
+<li>Engines are specific to the GPU and TensorRT version: build on the target board, and
+  again after an Autoware or JetPack upgrade.</li>
+<li>Autoware saves an engine beside its model; if that directory is not writable, every
   launch compiles again.</li>
-<li>On amd64, Autoware discards engines built with another patch version of TensorRT than
-  its own. <code>just build-engines</code> compares the versions and warns; the <code>tensorrt-runtime</code>
-  setup step installs the matching one.</li>
+<li>On amd64, Autoware discards engines built with another TensorRT patch version.
+  <code>just build-engines</code> warns; the <code>tensorrt-runtime</code> setup step installs the matching one.</li>
 </ul>
 <h2 id="arbiter-rc-override-firmware"><code>arbiter</code>: RC Override Firmware<a class="headerlink" href="#arbiter-rc-override-firmware" title="Permanent link">#</a></h2>
 <p>Needs PlatformIO (<code>./setup.sh --run --only platformio</code>).</p>
@@ -4222,7 +4100,7 @@ a published set that matches this board.</p>
 </tr>
 <tr>
 <td><code>just arbiter flash</code></td>
-<td>flash over USB. The first time, hold BOOT while plugging the board in</td>
+<td>flash over USB; the first time, hold BOOT while plugging in</td>
 </tr>
 <tr>
 <td><code>just arbiter monitor</code></td>
@@ -4234,11 +4112,9 @@ a published set that matches this board.</p>
 </tr>
 </tbody>
 </table>
-<p>A second build of the same logic, on Zephyr with nano-ros, has the recipes <code>nros-setup</code>
-(about 1 GB, once), <code>nros-build</code>, <code>nros-flash</code>, <code>nros-clean</code>, <code>nros-sim</code> (Wokwi) and
-<code>nros-qemu</code>.</p>
+<p>The same logic on Zephyr with nano-ros has the <code>nros-*</code> recipes; <code>just arbiter</code> lists them.</p>
 <h2 id="aruco-map-marker-maps"><code>aruco-map</code>: Marker Maps<a class="headerlink" href="#aruco-map-marker-maps" title="Permanent link">#</a></h2>
-<p>Surveys ArUco boards with the car's ZED. Nothing here drives the car.</p>
+<p>Surveys ArUco boards with the car's ZED; nothing here drives the car.</p>
 <table>
 <thead>
 <tr>
@@ -4273,8 +4149,8 @@ a published set that matches this board.</p>
 </tr>
 </tbody>
 </table>
-<p><code>DIR</code> is a new <code>surveys/&lt;date&gt;_&lt;time&gt;</code> for a survey, and <code>surveys/latest</code> for the others.
-Pass <code>vehicle_id:=&lt;car&gt;</code> for the car's calibration.</p>
+<p><code>DIR</code> is a new <code>surveys/&lt;date&gt;_&lt;time&gt;</code> for a survey, <code>surveys/latest</code> otherwise. Pass
+<code>vehicle_id:=&lt;car&gt;</code> for the car's calibration.</p>
 <h2 id="bag-recording-and-playback"><code>bag</code>: Recording and Playback<a class="headerlink" href="#bag-recording-and-playback" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4286,7 +4162,7 @@ Pass <code>vehicle_id:=&lt;car&gt;</code> for the car's calibration.</p>
 <tbody>
 <tr>
 <td><code>just bag record</code></td>
-<td>record the topics of <code>scripts/rosbag/outdoor_topics.txt</code> to <code>rosbags/outdoor_&lt;date&gt;_&lt;time&gt;</code></td>
+<td>record the topics of <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/rosbag/outdoor_topics.txt"><code>scripts/rosbag/outdoor_topics.txt</code></a> to <code>rosbags/outdoor_&lt;date&gt;_&lt;time&gt;</code></td>
 </tr>
 <tr>
 <td><code>just bag record-proof [OUT]</code></td>
@@ -4302,13 +4178,11 @@ Pass <code>vehicle_id:=&lt;car&gt;</code> for the car's calibration.</p>
 </tr>
 </tbody>
 </table>
-<p>What a recording contains is in
-<a href="../../running/datasets/#your-recordings">Datasets and Rosbags</a>. <code>bag map</code> works for cars
-with a VLP-16 or a Robin-W, and writes <code>&lt;BAG&gt;_glim/raw_map.pcd</code>.</p>
+<p>Contents: <a href="../../running/datasets/#your-recordings">Datasets and Rosbags</a>. <code>bag map</code> works
+with a VLP-16 or a Robin-W and writes <code>&lt;BAG&gt;_glim/raw_map.pcd</code>.</p>
 <h2 id="calibration-field-calibration"><code>calibration</code>: Field Calibration<a class="headerlink" href="#calibration-field-calibration" title="Permanent link">#</a></h2>
-<p>Measures the car's motor and braking with a scripted drive that has no planner. Three
-terminals, in this order: <code>vehicle</code>, <code>record</code>, <code>speed-steps</code>. The car starts when you run
-<code>just waypoint engage</code>.</p>
+<p>Measures motor and braking with a scripted drive, no planner. Three terminals, in order:
+<code>vehicle</code>, <code>record</code>, <code>speed-steps</code>; the car starts at <code>just waypoint engage</code>.</p>
 <table>
 <thead>
 <tr>
@@ -4353,7 +4227,7 @@ terminals, in this order: <code>vehicle</code>, <code>record</code>, <code>speed
 </thead>
 <tbody>
 <tr>
-<td><code>just control basic vehicle_id:=car_b</code></td>
+<td><code>just control basic vehicle_id:=my_car</code></td>
 <td>the vehicle interface alone, with the car's tuning</td>
 </tr>
 <tr>
@@ -4366,8 +4240,8 @@ terminals, in this order: <code>vehicle</code>, <code>record</code>, <code>speed
 </tr>
 </tbody>
 </table>
-<p>Start <code>basic</code> first. The two trajectories are sent straight to the vehicle interface: no
-planner and no speed limit applies to them. Lift the wheels for a first try. See
+<p>Start <code>basic</code> first. The trajectories go straight to the vehicle interface, with no
+planner and no speed limit; lift the wheels for a first try. See
 <a href="../../guides/vehicle-control/tuning-and-testing/">Tuning and Testing</a>.</p>
 <h2 id="coss-coss-park-scenario"><code>coss</code>: COSS Park Scenario<a class="headerlink" href="#coss-coss-park-scenario" title="Permanent link">#</a></h2>
 <table>
@@ -4400,14 +4274,12 @@ planner and no speed limit applies to them. Lift the wheels for a first try. See
 </tr>
 </tbody>
 </table>
-<p><code>logging-sim cpu</code>, the default, passes <code>pose_source:=ndt launch_perception:=false</code>; <code>gpu</code>
-passes <code>pose_source:=cuda_ndt</code> and runs perception. Each launch recipe prints the
-<code>play_launch</code> command it runs. See
+<p><code>logging-sim cpu</code> (default) passes <code>pose_source:=ndt launch_perception:=false</code>; <code>gpu</code>
+passes <code>pose_source:=cuda_ndt</code> and runs perception. Each launch recipe prints its
+<code>play_launch</code> command. See
 <a href="../../tutorial/02-planning-simulation/">Planning Simulation</a> and
 <a href="../../tutorial/03-logging-simulation/">Logging Simulation</a>.</p>
 <h2 id="demo-end-to-end-scenarios"><code>demo</code>: End-to-End Scenarios<a class="headerlink" href="#demo-end-to-end-scenarios" title="Permanent link">#</a></h2>
-<p>What the run, its variants and its reports do is in
-<a href="../../running/coss-park-scenario/">COSS Park Scenario</a>.</p>
 <table>
 <thead>
 <tr>
@@ -4418,54 +4290,29 @@ passes <code>pose_source:=cuda_ndt</code> and runs perception. Each launch recip
 <tbody>
 <tr>
 <td><code>just demo check</code></td>
-<td>check the rosbag, map, build, <code>play_launch</code> and CUDA toolkit; exits non-zero if something is missing</td>
-</tr>
-<tr>
-<td><code>just demo fetch-data</code></td>
-<td>download the rosbag if it is missing</td>
-</tr>
-<tr>
-<td><code>just demo prepare</code></td>
-<td><code>fetch-data</code>, then <code>just build</code></td>
+<td>check the prerequisites; exits non-zero if something is missing</td>
 </tr>
 <tr>
 <td><code>just demo run [LABEL]</code></td>
 <td>the COSS replay, end to end</td>
 </tr>
 <tr>
-<td><code>just demo run-headless</code>, <code>run-manual-init</code>, <code>run-raw-speed</code></td>
-<td>its variants</td>
-</tr>
-<tr>
 <td><code>just demo stop</code></td>
 <td>stop the stack a run left up</td>
 </tr>
 <tr>
-<td><code>just demo list-runs</code>, <code>clean</code></td>
-<td>list or delete the recorded runs</td>
-</tr>
-<tr>
-<td><code>just demo report</code>, <code>yaw-bias</code>, <code>map-quality [RUN_DIR]</code></td>
-<td>reports on a run, by default the newest</td>
-</tr>
-<tr>
-<td><code>just demo compare a=DIR b=DIR</code></td>
-<td>runs side by side</td>
-</tr>
-<tr>
-<td><code>just demo bench</code>, <code>bench-offline</code>, <code>bench-nvtl-probe</code>, <code>bench-report</code></td>
-<td>matcher benchmarks</td>
+<td><code>just demo report [RUN_DIR]</code></td>
+<td>the metrics of a run, by default the newest</td>
 </tr>
 <tr>
 <td><code>just demo exhibition VEHICLE_ID [MODEL]</code></td>
-<td>live perception on a car, without map, localization, planning or control</td>
+<td>live perception on a car, shown in RViz, without map, localization, planning or control; <code>MODEL</code> defaults to <code>centerpoint</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>exhibition</code> shows the detections in RViz. <code>MODEL</code> is <code>centerpoint</code> by default;
-<code>centerpoint_tiny</code> needs less of the GPU.</p>
+<p>The variants, reports and benchmarks: <a href="../../running/coss-park-scenario/">COSS Park Scenario</a>.</p>
 <h2 id="map-map-construction-and-validation"><code>map</code>: Map Construction and Validation<a class="headerlink" href="#map-map-construction-and-validation" title="Permanent link">#</a></h2>
-<p>From a mapping drive to a map directory, in order. <code>BAG</code> and <code>MAP_DIR</code> are directories.</p>
+<p>From mapping drive to map directory, in order; <code>BAG</code> and <code>MAP_DIR</code> are directories.</p>
 <table>
 <thead>
 <tr>
@@ -4520,15 +4367,8 @@ passes <code>pose_source:=cuda_ndt</code> and runs perception. Each launch recip
 </tr>
 </tbody>
 </table>
-<ul>
-<li><code>record --kind run --map MAP_DIR</code> records a drive on a map instead, with the localization,
-  planning and control topics.</li>
-<li><code>check-lanelet</code> takes <code>--direction cw|ccw</code> and <code>--start-boundary [MIN,MAX]</code> to require more.</li>
-<li><code>check</code> also verifies that the grid and the lanelet2 map are in the same frame. Without
-  the z limits, <code>grid-from-pcd</code> prints the height distribution and a suggested band. Further
-  flags: <code>--resolution</code>, <code>--min-points</code> (PCD) and <code>--min-hits</code> (bag).</li>
-</ul>
-<p>See <a href="../../guides/maps/">Maps</a> for what each step needs and writes.</p>
+<p><code>record --kind run --map MAP_DIR</code> records a drive on a map, with localization, planning and
+control topics. What each step needs and writes: <a href="../../guides/maps/">Maps</a>.</p>
 <h2 id="sim-simulation"><code>sim</code>: Simulation<a class="headerlink" href="#sim-simulation" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4556,41 +4396,9 @@ passes <code>pose_source:=cuda_ndt</code> and runs perception. Each launch recip
 </tr>
 </tbody>
 </table>
-<p>Arguments of <code>just sim rc</code>:</p>
-<table>
-<thead>
-<tr>
-<th>Argument</th>
-<th>Default</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>map</code> or <code>track</code></td>
-<td>a straight</td>
-<td>a map directory</td>
-</tr>
-<tr>
-<td><code>variant</code></td>
-<td><code>nominal</code></td>
-<td>the vehicle model variant</td>
-</tr>
-<tr>
-<td><code>rviz</code></td>
-<td><code>true</code> with a display</td>
-<td>start RViz</td>
-</tr>
-<tr>
-<td><code>enable_object_recognition</code></td>
-<td><code>false</code></td>
-<td><code>true</code> passes dummy objects placed in RViz on to planning</td>
-</tr>
-</tbody>
-</table>
-<p>The others are in <a href="../../guides/rc-simulator/#launch-arguments">RC Simulator</a>.</p>
+<p>Arguments of <code>just sim rc</code>: <a href="../../guides/rc-simulator/#launch-arguments">RC Simulator</a>.</p>
 <h3 id="deprecated-names">Deprecated Names<a class="headerlink" href="#deprecated-names" title="Permanent link">#</a></h3>
-<p>They still work, and print the new name.</p>
+<p>They still work and print the new name.</p>
 <table>
 <thead>
 <tr>
@@ -4644,15 +4452,13 @@ passes <code>pose_source:=cuda_ndt</code> and runs perception. Each launch recip
 </tr>
 </tbody>
 </table>
-<p><strong><code>tui</code></strong> also drives the system from the keyboard: it sets the initial pose and the route
-from named poses, engages, stops and limits the speed, so it works over SSH without RViz.
-The poses are in <code>scripts/testing/drive/poses.json</code> and are those of COSS Park.</p>
-<p><strong><code>controller</code></strong> moves the car without the planner. Its speed and steering limits are in
-<code>src/vehicle/control_test/config/keyboard_control.yaml</code> (1 m/s as shipped).</p>
+<p><code>tui</code> also sets the initial pose and route from named poses
+(<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/drive/poses.json"><code>poses.json</code></a>), engages and stops, so it
+works over SSH without RViz. <code>controller</code> moves the car without the planner; its limits are
+in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/vehicle/control_test/config/keyboard_control.yaml"><code>keyboard_control.yaml</code></a> (1 m/s as shipped).</p>
 <h2 id="twin-isaac-sim-digital-twin"><code>twin</code>: Isaac Sim Digital Twin<a class="headerlink" href="#twin-isaac-sim-digital-twin" title="Permanent link">#</a></h2>
-<p>Car A in Isaac Sim 6.1, driven by AutoSDV's Autoware. Needs Isaac Sim (<code>ISAAC_ROOT</code>) and a
-checkout of scenario-world-bridge (<code>SWB_ROOT</code>). The guide is <code>docs/guides/isaac-twin.md</code> in
-the AutoSDV repository.</p>
+<p>The VLP-16 build in Isaac Sim 6.1, as its own instance, <code>vehicle_id:=twin</code>. Needs Isaac Sim (<code>ISAAC_ROOT</code>) and a scenario-world-bridge checkout
+(<code>SWB_ROOT</code>). Guide: <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/isaac-twin.md"><code>docs/guides/isaac-twin.md</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -4681,20 +4487,12 @@ the AutoSDV repository.</p>
 <td><code>just twin down</code></td>
 <td>stop what <code>up</code> started</td>
 </tr>
-<tr>
-<td><code>just twin generate</code>, <code>check</code></td>
-<td>write the files generated from the vehicle's specification, or check that they are current</td>
-</tr>
-<tr>
-<td><code>just twin vehicle-check</code></td>
-<td>test the simulated car alone on a flat plane</td>
-</tr>
 </tbody>
 </table>
 <h2 id="waypoint-waypoint-follower"><code>waypoint</code>: Waypoint Follower<a class="headerlink" href="#waypoint-waypoint-follower" title="Permanent link">#</a></h2>
-<p>Follows a route with a path tracker (pure pursuit by default) and ArUco localization,
-instead of Autoware's planner. A route is a directory with <code>route.yaml</code>, <code>path.csv</code> and
-its marker map; <code>route:=NAME</code> or <code>route_dir:=DIR</code> selects one.</p>
+<p>Follows a route with a path tracker (pure pursuit by default) and ArUco localization instead
+of Autoware's planner. A route is a directory with <code>route.yaml</code>, <code>path.csv</code> and its marker
+map, selected by <code>route:=NAME</code> or <code>route_dir:=DIR</code>.</p>
 <table>
 <thead>
 <tr>
@@ -4726,10 +4524,6 @@ its marker map; <code>route:=NAME</code> or <code>route_dir:=DIR</code> selects 
 <tr>
 <td><code>just waypoint reinit</code></td>
 <td>localize again, with the car back in the start box</td>
-</tr>
-<tr>
-<td><code>just waypoint health</code></td>
-<td>rates, CPU, memory, GPU and temperatures of the running stack</td>
 </tr>
 <tr>
 <td><code>just waypoint camera-check [ROUTE_DIR] [SECONDS]</code></td>

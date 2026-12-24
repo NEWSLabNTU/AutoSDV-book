@@ -8,7 +8,7 @@
         <link rel="canonical" href="https://NEWSLabNTU.github.io/AutoSDV-book/dev/zh-TW/tutorial/vector-map-builder/">
       
       
-        <link rel="prev" href="../15-aruco-waypoint-pursuit/">
+        <link rel="prev" href="../16-aruco-waypoint-pursuit/">
       
       
         <link rel="next" href="../../running/on-the-vehicle/">
@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1608,6 +1610,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1629,10 +1659,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1650,8 +1680,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1668,14 +1698,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2440,8 +2470,6 @@
       
         
       
-        
-      
     
     
     
@@ -2642,34 +2670,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3231,8 +3231,6 @@
       
         
       
-        
-      
     
     
     
@@ -3555,34 +3553,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3786,7 +3756,7 @@
 
 
 <div><h1 id="vector-map-builder-參考">Vector Map Builder 參考<a class="headerlink" href="#vector-map-builder-%E5%8F%83%E8%80%83" title="Permanent link">#</a></h1>
-<p><a href="https://tools.tier4.jp/vector_map_builder_ll2/">Vector Map Builder</a> 是 TIER IV 以瀏覽器執行的 lanelet2 地圖編輯器。它在瀏覽器中執行（不需安裝），並要求你以免費的 TIER IV 帳號登入。本頁以範例走廊地圖，說明<a href="../11-build-the-map/">第 11 章</a>在點雲地圖上畫出封閉迴路所需的操作。</p>
+<p><a href="https://tools.tier4.jp/vector_map_builder_ll2/">Vector Map Builder</a> 是 TIER IV 以瀏覽器執行的 lanelet2 編輯器；不需安裝，只需要一個免費的 TIER IV 帳號。本頁說明<a href="../11-build-the-map/">第 11 章</a>在點雲地圖上畫出封閉迴路所需的操作。</p>
 <h2 id="視窗配置">視窗配置<a class="headerlink" href="#%E8%A6%96%E7%AA%97%E9%85%8D%E7%BD%AE" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab3/window_overview.webp" data-desc-position="bottom"><img alt="載入點雲後的 Vector Map Builder" src="../../../figures/labs/lab3/window_overview.webp"></a></p>
 <table>
@@ -3855,7 +3825,7 @@
 <p><code>map_projector_info.yaml</code> 寫的是 <code>projector_type: Local</code>。以其他投影器建立的 lanelet 地圖儲存的是經緯度，Autoware 便無法把它放到你的點雲上。</p>
 </div>
 <h2 id="直線-lanelet">直線 Lanelet<a class="headerlink" href="#%E7%9B%B4%E7%B7%9A-lanelet" title="Permanent link">#</a></h2>
-<p>一個 lanelet 有左右兩條邊界（兩條線串）與一個方向，由起點到終點。請沿著迴路的每一邊各畫一個直線 lanelet；轉角先留空。</p>
+<p>一個 lanelet 有左右兩條邊界與一個方向。請沿著迴路的每一邊各畫一個直線 lanelet；轉角先留空。</p>
 <ol>
 <li>在 <strong>Lanelet2Maps</strong> 上開啟 <strong>Lanelet</strong>。</li>
 <li>在車子要走的線上，依照行駛方向，先點直線的起點，再點終點。<em>Project</em> 會列出 <em>Lanelets (1)</em>。按 <strong>Esc</strong> 離開工具。</li>
@@ -3872,7 +3842,7 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab3/direction_before_deck.webp" data-desc-position="bottom"><img alt="Reverse Direction 之前" src="../../../figures/labs/lab3/direction_before_deck.webp"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab3/direction_after_deck.webp" data-desc-position="bottom"><img alt="Reverse Direction 之後" src="../../../figures/labs/lab3/direction_after_deck.webp"></a></p>
 </div>
-<p><strong>在起始標記處切割。</strong> 開啟 <strong>SplitLanelet</strong>，在 <strong>原點後方 0.5 m</strong> 處（以 <em>Measure distance</em> 量測）點選穿過起始標記的直線。後半段會成為前半段的後繼；這就是讓一個目標能行駛一整圈的起始邊界。</p>
+<p><strong>在起始標記處切割。</strong> 開啟 <strong>SplitLanelet</strong>，在 <strong>原點後方 0.5 m</strong> 處（用 <em>Measure distance</em>）點選穿過起始標記的直線。這就是讓一個目標能行駛一整圈的起始邊界。</p>
 <h2 id="轉角add-joint-lanelet">轉角：Add Joint Lanelet<a class="headerlink" href="#%E8%BD%89%E8%A7%92add-joint-lanelet" title="Permanent link">#</a></h2>
 <ol>
 <li>選取通往轉角的直線，再 <strong>Shift + 點選</strong> 離開轉角的那一段。</li>
@@ -3887,7 +3857,7 @@
 <h2 id="速限驗證與匯出">速限、驗證與匯出<a class="headerlink" href="#%E9%80%9F%E9%99%90%E9%A9%97%E8%AD%89%E8%88%87%E5%8C%AF%E5%87%BA" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>速限</strong>：對每個 lanelet（包括轉角），在 <em>Edit</em> 的 <strong>speed limit</strong> 中輸入 km/h 值，最高 10。轉角的速限可以比直線低。匯出之後可以用 <code>just map lanelet-speed</code> 變更速限。</li>
-<li><strong>Problem</strong>：匯出之前數量應該是 0；每個問題都會指出它的物件。最終判斷以 <code>just map check-lanelet</code> 為準，而不是這個分頁。</li>
+<li><strong>Problem</strong>：匯出之前數量應該是 0；最終判斷以 <code>just map check-lanelet</code> 為準。</li>
 <li><strong>File → Export Lanelet2Maps</strong> 會把 <code>lanelet2_maps.osm</code> 存到瀏覽器的下載資料夾。請把它以 <code>lanelet2_map.osm</code>（注意：沒有 <code>s</code>）存到地圖資料夾。在共用的桌面上，重複下載的檔案會命名為 <code>lanelet2_maps (1).osm</code>；請移動最新的那個：<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mv<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ls<span class="w"> </span>-t<span class="w"> </span>~/Downloads/lanelet2_maps*.osm<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="nv">$HOME</span>/maps/corridor/lanelet2_map.osm
 </span></code></pre></div>
 </li>
@@ -3895,7 +3865,7 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab3/speed_limit_field_deck.webp" data-desc-position="bottom"><img alt="速限欄位" src="../../../figures/labs/lab3/speed_limit_field_deck.webp" width="420"></a></p>
 <p><strong>不要</strong> 匯出投影器檔案：請保留 <code>just map downsample</code> 寫出的 <code>map_projector_info.yaml</code>。之後若要編輯，請匯入點雲，再匯入你的 <code>lanelet2_map.osm</code>（<em>File → Import Lanelet2 map</em>），而不是重新畫一次。</p>
 <h2 id="距離量測">距離量測<a class="headerlink" href="#%E8%B7%9D%E9%9B%A2%E9%87%8F%E6%B8%AC" title="Permanent link">#</a></h2>
-<p><em>Measure distance</em>（<em>Action</em>）：點選兩端；結果會出現在底部列的尺規圖示旁；再按一次按鈕即可離開。可以用它量測車道寬度、轉角的空隙、與牆的間距，以及從原點到起始邊界的距離。</p>
+<p><em>Measure distance</em>（<em>Action</em>）：點選兩端；結果會出現在底部列的尺規圖示旁；再按一次按鈕即可離開。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/labs/lab3/measure_readout_deck.webp" data-desc-position="bottom"><img alt="距離讀數" src="../../../figures/labs/lab3/measure_readout_deck.webp" width="360"></a></p></div>
 
 
@@ -3932,7 +3902,7 @@
       <nav class="md-footer__inner md-grid" aria-label="頁腳">
         
           
-          <a href="../15-aruco-waypoint-pursuit/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 15. ArUco 定位與路徑點追蹤">
+          <a href="../16-aruco-waypoint-pursuit/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 16. ArUco 定位與路徑點追蹤">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -3942,7 +3912,7 @@
                 上一頁
               </span>
               <div class="md-ellipsis">
-                15. ArUco 定位與路徑點追蹤
+                16. ArUco 定位與路徑點追蹤
               </div>
             </div>
           </a>

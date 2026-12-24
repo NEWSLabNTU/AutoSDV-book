@@ -1132,6 +1132,8 @@
       
         
       
+        
+      
     
     
     
@@ -1603,6 +1605,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1621,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1642,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1660,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2297,8 +2327,6 @@
       
         
       
-        
-      
     
     
     
@@ -2499,34 +2527,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3090,8 +3090,6 @@
       
         
       
-        
-      
     
     
     
@@ -3602,34 +3600,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3896,14 +3866,11 @@
 
 
 <div><h1 id="setting-resolution">Setting Resolution<a class="headerlink" href="#setting-resolution" title="Permanent link">#</a></h1>
-<p>A parameter a node uses travels from a command line or a file through several launch
-files before the node reads it. This page shows that path in AutoSDV, the places a
-setting can be changed, which one wins, and how to prove which value a node loaded. The
-layout of the launch files is in
-<a href="../../../concepts/launch-files/">Launch Files and Configuration</a>.</p>
+<p>How a parameter travels from the command line or a file to the node, where it can be
+changed, which value wins, and how to prove what a node loaded. The launch files' layout
+is in <a href="../../../concepts/launch-files/">Launch Files and Configuration</a>.</p>
 <h2 id="launch-tree">Launch Tree<a class="headerlink" href="#launch-tree" title="Permanent link">#</a></h2>
-<p><code>just launch</code> starts <code>src/launcher/autosdv_launch/launch/autosdv.launch.yaml</code>. Its include
-tree:</p>
+<p><code>just launch</code> starts <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/launch/autosdv.launch.yaml"><code>src/launcher/autosdv_launch/launch/autosdv.launch.yaml</code></a>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>autosdv.launch.yaml
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├─ individual_params/config/$(vehicle_id)/autosdv.preset.yaml     the car's defaults
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├─ config/localization/preset/$(localization_preset)_preset.yaml  default "default"
@@ -3922,14 +3889,13 @@ tree:</p>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>├─ autosdv_speed_limit node                                       overall speed cap (use_speed_limit)
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>└─ autosdv_system_monitor                                         web monitor (launch_system_monitor)
 </span></code></pre></div>
-<p>Paths are relative to <code>src/launcher/autosdv_launch/</code> unless a package is named. The
+<p>Paths are relative to <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch/</code></a> unless a package is named. The
 <code>components/</code> files choose which parameter file each Autoware module reads.</p>
 <h2 id="the-autoware_launch-fork">The <code>autoware_launch</code> Fork<a class="headerlink" href="#the-autoware_launch-fork" title="Permanent link">#</a></h2>
-<p><code>autosdv_launch</code> is a fork of Autoware 1.5.0's <code>autoware_launch</code>. Its <code>config/</code> and
-<code>launch/</code> hold every upstream file at the same sub-path, so the stack never reads
-<code>/opt/autoware/1.5.0/share/autoware_launch</code>, and a page of the Autoware documentation that
-names a file under <code>autoware_launch/config/</code> names the file to edit under
-<code>src/launcher/autosdv_launch/config/</code>.</p>
+<p><code>autosdv_launch</code> is a fork of Autoware 1.5.0's <code>autoware_launch</code>, with every upstream file
+at the same sub-path; the stack never reads <code>/opt/autoware/1.5.0/share/autoware_launch</code>.
+A file the Autoware documentation names under <code>autoware_launch/config/</code> is edited under
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config"><code>src/launcher/autosdv_launch/config/</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -3952,8 +3918,8 @@ names a file under <code>autoware_launch/config/</code> names the file to edit u
 </tr>
 </tbody>
 </table>
-<p><code>scripts/launch/diff-autoware-launch.sh --check-headers</code> lists the files of each kind. It
-fails when an upstream file is missing or a changed file has no such first line.</p>
+<p><code>scripts/launch/diff-autoware-launch.sh --check-headers</code> lists the files of each kind, and
+fails when an upstream file is missing or a changed file lacks that first line.</p>
 <div class="admonition note">
 <p class="admonition-title">Two pairs of similar names</p>
 <p><code>launch/logging_simulator.launch.yaml</code> is AutoSDV's replay launch;
@@ -3993,12 +3959,13 @@ fails when an upstream file is missing or a changed file has no such first line.
 </tr>
 </tbody>
 </table>
-<p>Two more places hold values of one kind only:</p>
+<p>Two more places hold one kind of value each:</p>
 <ul>
-<li><strong>Per car:</strong> <code>vehicle_id:=car_b</code> selects
-  <code>src/param/autoware_individual_params/individual_params/config/car_b/</code>: calibration,
-  actuator PWM points, speed controller and preset. Change it only for a measured,
-  car-specific reason.</li>
+<li><strong>Per car:</strong> <code>vehicle_id:=my_car</code> selects
+  <a href="https://github.com/NEWSLabNTU/autoware_individual_params/tree/09eba9be97c96a7405579c50a995bf9ab1ce005d/individual_params/config"><code>src/param/autoware_individual_params/individual_params/config/my_car/</code></a>: calibration,
+  actuator PWM points, speed controller and preset (see
+  <a href="../../../running/on-the-vehicle/#vehicle-instances">Vehicle Instances</a>). Change it only for a
+  measured reason.</li>
 <li><strong>Vehicle geometry:</strong> <code>vehicle_info.param.yaml</code> in <code>autosdv_vehicle_description/config/</code>,
   read by planning, control and the actuator.</li>
 </ul>
@@ -4011,13 +3978,12 @@ fails when an upstream file is missing or a changed file has no such first line.
 <li>the localization or perception preset;</li>
 <li>the default in <code>autosdv.launch.yaml</code>.</li>
 </ol>
-<p>So <code>localization_preset:=indoor</code> selects the indoor NDT files, and an <code>ndt_param_file:=</code>
-on the same command line still replaces one of them.</p>
+<p>So <code>ndt_param_file:=</code> on the command line replaces one of the files
+<code>localization_preset:=indoor</code> selects.</p>
 <h2 id="rc-planning-files">RC Planning Files<a class="headerlink" href="#rc-planning-files" title="Permanent link">#</a></h2>
-<p>Autoware's planning values are sized for a full-size car. The seven files that a 1/10-scale
-car needs changed are in
-<code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code>, at the
-sub-path they have in <code>autosdv_launch/config/planning/</code>:</p>
+<p>Seven planning files are resized for the 1/10-scale car, in
+<a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a/autosdv_vehicle_description/config/planning"><code>src/vehicle/autosdv_vehicle_launch/autosdv_vehicle_description/config/planning/</code></a>, at their
+<code>autosdv_launch/config/planning/</code> sub-path:</p>
 <table>
 <thead>
 <tr>
@@ -4056,11 +4022,9 @@ sub-path they have in <code>autosdv_launch/config/planning/</code>:</p>
 </tr>
 </tbody>
 </table>
-<p>Each changed line is marked <code>AutoSDV rc:</code>, and the folder's <code>README.md</code> gives the reason
-for each.</p>
-<p><strong>The vehicle model selects them.</strong> For each of the seven, the planning component takes
-the file of the package <code>&lt;vehicle_model&gt;_description</code> if it has one, else the one in
-<code>autosdv_launch/config/</code>:</p>
+<p>Each changed line is marked <code>AutoSDV rc:</code>; the folder's <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/README.md"><code>README.md</code></a> gives the reasons.</p>
+<p><strong>The vehicle model selects them.</strong> The planning component takes each file from
+<code>&lt;vehicle_model&gt;_description</code> if that package has it, else from <code>autosdv_launch/config/</code>:</p>
 <table>
 <thead>
 <tr>
@@ -4087,33 +4051,23 @@ the file of the package <code>&lt;vehicle_model&gt;_description</code> if it has
 <p><code>autosdv_launch/config/planning/</code> also holds the seven files, with Autoware's values.
 With <code>vehicle_model:=autosdv_vehicle</code>, editing those copies changes nothing.</p>
 </div>
-<p><strong>Control has no RC files.</strong> The MPC, emergency braking, control validator and lane
-departure files in <code>autosdv_launch/config/control/</code> hold Autoware's values. One control file
-is changed: <code>trajectory_follower/longitudinal/pid.param.yaml</code>, where
-<code>enable_keep_stopped_until_steer_convergence</code> is off, because the car has no steering
-sensor to converge.</p>
-<p>AutoSDV's <code>docs/guides/planning-rc-tuning.md</code> lists the parameters that most often stop or
-slow the car indoors, and the file of each.</p>
+<p><strong>Control has no RC files</strong>; <code>autosdv_launch/config/control/</code> holds Autoware's values except
+in <code>trajectory_follower/longitudinal/pid.param.yaml</code>, where
+<code>enable_keep_stopped_until_steer_convergence</code> is off because the car has no steering sensor.</p>
+<p><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/planning-rc-tuning.md"><code>docs/guides/planning-rc-tuning.md</code></a> lists the parameters that most often stop or
+slow the car indoors, and their files.</p>
 <h2 id="example-trace-ndt_param_file">Example Trace: <code>ndt_param_file</code><a class="headerlink" href="#example-trace-ndt_param_file" title="Permanent link">#</a></h2>
-<p>With <code>localization_preset:=indoor pose_source:=ndt</code>, NDT's parameter file travels:</p>
-<ol>
-<li><code>config/localization/preset/indoor_preset.yaml</code> sets <code>ndt_param_file</code> to
-   <code>config/localization/indoor/ndt_scan_matcher_builtin.param.yaml</code>.</li>
-<li><code>autosdv.launch.yaml</code> forwards it to <code>autoware.launch.xml</code>.</li>
-<li><code>autoware.launch.xml</code> forwards it to
-   <code>components/tier4_localization_component.launch.xml</code>.</li>
-<li>That component passes it as <code>ndt_scan_matcher/ndt_scan_matcher_param_path</code> to
-   <code>localization.launch.xml</code> of <code>tier4_localization_launch</code> (AutoSDV's fork, in
-   <code>src/localization/tier4_localization_launch/</code>).</li>
-<li><code>launch/pose_twist_estimator/ndt_scan_matcher.launch.xml</code> there hands it to
-   Autoware's <code>autoware_ndt_scan_matcher</code> launch as <code>param_file</code>.</li>
-<li>The node <code>/localization/pose_estimator/ndt_scan_matcher</code> loads it.</li>
-</ol>
-<p>The indoor preset also sets <code>ndt_voxel_grid_param_file</code> and
-<code>pointcloud_map_filter_param_path</code>, which <code>autosdv.launch.yaml</code> does not forward. They
-still work: a launch argument is visible to every nested launch file that declares an
-argument of the same name, unless an include in between sets it explicitly. The same rule
-has two consequences:</p>
+<p><code>config/localization/preset/indoor_preset.yaml</code> sets <code>ndt_param_file</code>. It is forwarded by
+<code>autosdv.launch.yaml</code>, <code>autoware.launch.xml</code> and
+<code>components/tier4_localization_component.launch.xml</code> (as
+<code>ndt_scan_matcher/ndt_scan_matcher_param_path</code>) to AutoSDV's fork of
+<a href="https://github.com/NEWSLabNTU/tier4_localization_launch/tree/42317426ec2721235897c432ab92d5da8bda0de2"><code>tier4_localization_launch</code></a>, whose <code>ndt_scan_matcher.launch.xml</code> hands it as
+<code>param_file</code> to Autoware's <code>autoware_ndt_scan_matcher</code> launch; the node
+<code>/localization/pose_estimator/ndt_scan_matcher</code> loads it.</p>
+<p>The preset's <code>ndt_voxel_grid_param_file</code> and <code>pointcloud_map_filter_param_path</code> are not
+forwarded by <code>autosdv.launch.yaml</code>, yet still work: a launch argument is visible to every
+nested launch file that declares the same name, unless an include in between sets it.
+The same rule has two consequences:</p>
 <div class="admonition warning">
 <p class="admonition-title">Two ways an argument silently does nothing</p>
 <ul>
@@ -4126,33 +4080,28 @@ has two consequences:</p>
   command line changes nothing.</li>
 </ul>
 </div>
-<p>Never assume an argument took effect. Check it.</p>
 <h2 id="loaded-parameter-inspection">Loaded Parameter Inspection<a class="headerlink" href="#loaded-parameter-inspection" title="Permanent link">#</a></h2>
-<p><strong>Before running: <code>play_launch dump</code>.</strong> It resolves the whole launch tree without starting
-anything, and writes every node with its parameters:</p>
+<p><strong>Before running: <code>play_launch dump</code></strong> resolves the launch tree without starting anything,
+and writes every node with its parameters:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>play_launch<span class="w"> </span>dump<span class="w"> </span>-o<span class="w"> </span>tmp/dump.yaml<span class="w"> </span>launch<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>map_path:<span class="o">=</span><span class="nv">$PWD</span>/data/COSS-map-planning<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>map_path:<span class="o">=</span><span class="nv">$PWD</span>/data/COSS-map-planning<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>localization_preset:<span class="o">=</span>indoor<span class="w"> </span>pose_source:<span class="o">=</span>ndt<span class="w"> </span>use_ntrip:<span class="o">=</span><span class="nb">false</span><span class="w"> </span>rviz:<span class="o">=</span><span class="nb">false</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">node</span><span class="o">=</span>/localization/pose_estimator/ndt_scan_matcher
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">"\#^    </span><span class="nv">$node</span><span class="s2">:#,\#^    /#p"</span><span class="w"> </span>tmp/dump.yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>required_distance
 </span></code></pre></div>
-<p>Pass the arguments of your own launch, and set <code>node</code> to the full node name. The <code>sed</code>
-line prints that node's entry only. Do not search the whole file: it also repeats every
-launch argument you typed, including misspelt ones that reached no node. Take a dump before
-and after a change and <code>diff</code> the two files to see exactly what moved.</p>
-<p><strong>While running.</strong> <code>play_launch</code> writes a log per run, with <code>play_log/latest/</code> the
-newest. For each node, <code>play_log/latest/node/&lt;node_name&gt;/</code> holds <code>cmdline</code> (the exact
-command, with its <code>--params-file</code> arguments), <code>params_files/</code>, <code>out</code> and <code>err</code>. Or ask
-the live node:</p>
+<p>Pass your own launch arguments and the full node name. The <code>sed</code> line prints that node's
+entry only; the rest of the file also repeats every argument you typed, misspelt ones
+included. <code>diff</code> a dump taken before and after a change to see what moved.</p>
+<p><strong>While running</strong>, <code>play_log/latest/node/&lt;node_name&gt;/</code> holds each node's <code>cmdline</code> (with
+its <code>--params-file</code> arguments), <code>params_files/</code>, <code>out</code> and <code>err</code>. Or ask the live node:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/localization/pose_estimator/ndt_scan_matcher<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>score_estimation.converged_param_nearest_voxel_transformation_likelihood
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ros2<span class="w"> </span>param<span class="w"> </span>dump<span class="w"> </span>/localization/pose_estimator/ndt_scan_matcher<span class="w"> </span>&gt;<span class="w"> </span>tmp/ndt_params.yaml
 </span></code></pre></div>
-<p>Parameters are read when a node starts: after editing a parameter file, restart the
-stack. The one exception is the overall speed limit,
-<code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code>, which is re-read within a
-second of saving.</p>
+<p>Parameters are read when a node starts, so restart the stack after an edit. The exception
+is the overall speed limit,
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/planning/autosdv_speed_limit/config/speed_limit.yaml"><code>src/planning/autosdv_speed_limit/config/speed_limit.yaml</code></a>, re-read within a second.</p>
 <h2 id="parameter-file-edits">Parameter File Edits<a class="headerlink" href="#parameter-file-edits" title="Permanent link">#</a></h2>
 <h3 id="files-in-autosdv_launch">Files in <code>autosdv_launch</code><a class="headerlink" href="#files-in-autosdv_launch" title="Permanent link">#</a></h3>
 <p>Example: the static obstacle avoidance module, which
@@ -4164,8 +4113,7 @@ second of saving.</p>
 </span></code></pre></div>
 </li>
 <li>
-<p>If the file was unchanged until now, add a first line in this form, with the file's full
-   sub-path and what you changed:</p>
+<p>If the file was unchanged until now, add a first line naming its sub-path and your change:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># autoware_launch config/planning/&lt;sub-path&gt;/static_obstacle_avoidance.param.yaml (1.5.0), AutoSDV: margins for 1 m lanes</span>
 </span></code></pre></div>
 </li>
@@ -4175,32 +4123,29 @@ second of saving.</p>
 </span></code></pre></div>
 </li>
 <li>
-<p>Restart the stack. With <code>--symlink-install</code> no rebuild is needed for an existing file.</p>
+<p>Restart the stack; an existing file needs no rebuild.</p>
 </li>
 </ol>
 <p>The edit applies to every vehicle model.</p>
 <h3 id="files-in-the-vehicle-description">Files in the Vehicle Description<a class="headerlink" href="#files-in-the-vehicle-description" title="Permanent link">#</a></h3>
 <p>Edit one of the seven <a href="#rc-planning-files">RC planning files</a> in place and mark the line
-<code>AutoSDV rc:</code>. The folder belongs to the submodule <code>src/vehicle/autosdv_vehicle_launch</code>, so
-push the submodule before you record its new pin:
-<a href="../#submodule-push-order">Submodule Push Order</a>.</p>
+<code>AutoSDV rc:</code>. The folder is in the submodule <a href="https://github.com/NEWSLabNTU/autosdv_vehicle_launch/tree/74bf51356db4c721a799f025149472d4daa8ba4a"><code>src/vehicle/autosdv_vehicle_launch</code></a>;
+<a href="../#submodule-push-order">push it before its pin</a>.</p>
 <p>To make another planning file specific to the car:</p>
 <ol>
 <li>Copy it from <code>autosdv_launch/config/planning/</code> to the same sub-path under
    <code>autosdv_vehicle_description/config/planning/</code>, and edit the copy.</li>
 <li>In <code>tier4_planning_component.launch.xml</code>, add an include of
    <code>launch/vehicle_param.launch.py</code> with a new variable name and the file's sub-path, and
-   use that variable as the module's <code>*_param_path</code> value. The seven existing files show
-   the pattern at the top of the component.</li>
-<li>Rebuild once, because the copy is a new file: <code>just build</code>.</li>
+   use the variable as the module's <code>*_param_path</code>, following the seven at the top.</li>
+<li><code>just build</code> once, for the new file.</li>
 <li>Confirm with a dump that the node loads the copied values.</li>
 </ol>
 <h3 id="autoware-upgrades-and-the-fork">Autoware Upgrades and the Fork<a class="headerlink" href="#autoware-upgrades-and-the-fork" title="Permanent link">#</a></h3>
 <p>After an Autoware upgrade, run the script of
-<a href="#the-autoware_launch-fork">The <code>autoware_launch</code> Fork</a> against the new installation. Copy
-the new upstream files in, and apply each changed file's edit to the new upstream version
-again; its first line says what the edit is. The RC planning files must be compared by
-hand.</p></div>
+<a href="#the-autoware_launch-fork">The <code>autoware_launch</code> Fork</a> against the new installation, copy
+the new upstream files in, and reapply each changed file's edit, which its first line
+describes. Compare the RC planning files by hand.</p></div>
 
 
 

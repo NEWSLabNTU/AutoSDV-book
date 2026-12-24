@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2464,8 +2494,6 @@
       
         
       
-        
-      
     
     
     
@@ -2669,34 +2697,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3267,8 +3267,6 @@
       
         
       
-        
-      
     
     
     
@@ -3591,34 +3589,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3865,9 +3835,8 @@
 
 
 <div><h1 id="desktop-container">Desktop Container<a class="headerlink" href="#desktop-container" title="Permanent link">#</a></h1>
-<p>A Docker image with ROS 2, Autoware and AutoSDV's prerequisites, and a desktop with RViz
-that you open in a browser. It runs on Windows, Linux and macOS (Intel and Apple Silicon).
-It is not the unmaintained <a href="../../getting-started/installation/docker/"><code>docker/</code> image</a>.</p>
+<p>A Docker image with ROS 2, Autoware, AutoSDV's prerequisites and a browser desktop with
+RViz, for Windows, Linux and macOS (Intel and Apple Silicon). It is not the unmaintained <a href="../../getting-started/installation/docker/"><code>docker/</code> image</a>.</p>
 <h2 id="images">Images<a class="headerlink" href="#images" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3879,16 +3848,16 @@ It is not the unmaintained <a href="../../getting-started/installation/docker/">
 <tbody>
 <tr>
 <td><code>jerry73204/autosdv:desktop</code> <em>(launcher default)</em></td>
-<td>every prerequisite, <strong>no AutoSDV build</strong>. Your checkout is mounted at <code>/workspace</code>, and you build it there</td>
+<td>every prerequisite, <strong>no AutoSDV build</strong>; you build your checkout, mounted at <code>/workspace</code></td>
 </tr>
 <tr>
 <td><code>jerry73204/autosdv:sim</code></td>
-<td>the same with a workspace already built at <code>/opt/AutoSDV</code>: simulations run without a build. Frozen in September 2026</td>
+<td>the same plus a built workspace at <code>/opt/AutoSDV</code>, so simulations need no build. Frozen in September 2026</td>
 </tr>
 </tbody>
 </table>
-<p><code>:desktop</code> is a multi-architecture tag: Docker pulls the amd64 image on Windows, Linux and
-Intel Macs, and the arm64 image on Apple Silicon.</p>
+<p><code>:desktop</code> is multi-architecture: amd64 on Windows, Linux and Intel Macs, arm64 on Apple
+Silicon.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3916,9 +3885,9 @@ Intel Macs, and the arm64 image on Apple Silicon.</p>
 </tr>
 </tbody>
 </table>
-<p>No GPU is needed. On macOS none is possible: the hypervisor exposes no GPU to a container.</p>
+<p>No GPU is needed; on macOS none is possible, as the hypervisor exposes none to a container.</p>
 <h2 id="container-start">Container Start<a class="headerlink" href="#container-start" title="Permanent link">#</a></h2>
-<p>The map is in the repository, not in the image, so clone it first, then run the launcher:</p>
+<p>The map is in the repository, not the image, so clone it, then run the launcher:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3934,19 +3903,18 @@ Intel Macs, and the arm64 image on Apple Silicon.</p>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">.\</span><span class="n">docker</span><span class="p">\</span><span class="n">desktop</span><span class="p">\</span><span class="n">autosdv</span><span class="p">.</span><span class="n">ps1</span>                                      <span class="c"># :desktop</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">.\</span><span class="n">docker</span><span class="p">\</span><span class="n">desktop</span><span class="p">\</span><span class="n">autosdv</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Image</span> <span class="n">jerry73204</span><span class="p">/</span><span class="n">autosdv</span><span class="p">:</span><span class="n">sim</span>        <span class="c"># or :sim</span>
 </span></code></pre></div>
-<p>If PowerShell answers <em>"running scripts is disabled"</em>, allow local scripts for your
-account, once:</p>
+<p>If PowerShell answers <em>"running scripts is disabled"</em>, allow local scripts once:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">Set-ExecutionPolicy</span> <span class="n">-Scope</span> <span class="n">CurrentUser</span> <span class="n">RemoteSigned</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
-<p>The first run pulls the image, starts the container and opens a shell in it with ROS 2 and
+<p>The first run pulls the image, starts the container and opens a shell with ROS 2 and
 Autoware sourced. The desktop is at:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>http://localhost:6080/vnc.html?autoconnect=1&amp;resize=remote
 </span></code></pre></div>
-<p>Run the launcher again for a <strong>second shell in the same container</strong>; the logging
-simulation needs two. The container keeps running when a shell closes.</p>
+<p>Run the launcher again for a <strong>second shell in the same container</strong> (the logging
+simulation needs two). Closing a shell leaves the container running.</p>
 <h3 id="mounts">Mounts<a class="headerlink" href="#mounts" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -3960,7 +3928,7 @@ simulation needs two. The container keeps running when a shell closes.</p>
 <tr>
 <td><code>/workspace</code></td>
 <td>the repository, or <code>--workspace DIR</code></td>
-<td>your work. The only place whose contents survive removing the container</td>
+<td>your work; the only contents that survive removing the container</td>
 </tr>
 <tr>
 <td><code>/opt/AutoSDV/data</code></td>
@@ -3969,8 +3937,8 @@ simulation needs two. The container keeps running when a shell closes.</p>
 </tr>
 </tbody>
 </table>
-<p>Mounts, image and GPU access are fixed when the container is created. To change one, stop
-the container and start it again.</p>
+<p>Mounts, image and GPU access are fixed at creation; to change one, stop the container and
+start it again.</p>
 <h3 id="launcher-options">Launcher Options<a class="headerlink" href="#launcher-options" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4026,84 +3994,44 @@ the container and start it again.</p>
 </tr>
 </tbody>
 </table>
-<p><code>--gpu</code> needs the NVIDIA Container Toolkit on Linux and an NVIDIA driver of at least
-570.124.06. On Windows it goes through Docker Desktop's WSL2 GPU support.</p>
+<p><code>--gpu</code> needs the NVIDIA Container Toolkit on Linux and NVIDIA driver 570.124.06 or newer;
+on Windows it uses Docker Desktop's WSL2 GPU support.</p>
 <h2 id="simulations">Simulations<a class="headerlink" href="#simulations" title="Permanent link">#</a></h2>
-<p>In <code>:desktop</code>, build your checkout once, in <code>/workspace</code>:</p>
+<p>In <code>:desktop</code>, build your checkout once in <code>/workspace</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>build
 </span></code></pre></div>
 <p>Then, in either image, run the simulations of <a href="../../tutorial/01-first-run/">First Run</a>.
 RViz stays black for about 90 seconds while the map loads.</p>
-<p>When you call <code>play_launch</code> yourself, add <code>--container-mode observable</code>. The default
-(<code>isolated</code>) starts one process per composable node, which can exhaust Docker's memory.
-Measured on the logging simulation:</p>
-<table>
-<thead>
-<tr>
-<th><code>--container-mode</code></th>
-<th>processes</th>
-<th>memory</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>isolated</code> (default)</td>
-<td>126</td>
-<td>4.56 GiB</td>
-</tr>
-<tr>
-<td><code>observable</code></td>
-<td>49</td>
-<td>2.05 GiB</td>
-</tr>
-</tbody>
-</table>
-<p><a href="../../tutorial/06-play-launch/#container-mode">play_launch</a> describes the modes.</p>
+<p>Calling <code>play_launch</code> yourself, add <code>--container-mode observable</code>: the default
+(<code>isolated</code>) starts one process per composable node and needs more than twice the memory
+(4.56 GiB against 2.05 GiB on the logging simulation). The modes:
+<a href="../../tutorial/06-play-launch/#container-mode">play_launch</a>.</p>
 <h2 id="docker-memory">Docker Memory<a class="headerlink" href="#docker-memory" title="Permanent link">#</a></h2>
-<p>Set it in <strong>Docker Desktop, Settings, Resources, Memory</strong>: 12 GB if the machine can spare
-it, 8 GB at least. Docker Engine on Linux has no such limit.</p>
-<p>With too little memory, unrelated nodes crash as they start, and nothing mentions memory:</p>
+<p>Set it in <strong>Docker Desktop, Settings, Resources, Memory</strong>: 12 GB if possible, 8 GB at
+least (Docker Engine on Linux has no such limit). With too little, unrelated nodes crash
+as they start, and nothing mentions memory:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Composable node '/map/lanelet2_map_visualization' crashed: killed by signal 6 (Aborted)
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Composable node '/adapi/node/vehicle_metrics' crashed: killed by signal 6 (Aborted)
 </span></code></pre></div>
 <p>Raise the memory and use <code>--container-mode observable</code> before looking for a bug.</p>
 <h2 id="offline-distribution">Offline Distribution<a class="headerlink" href="#offline-distribution" title="Permanent link">#</a></h2>
-<p>To install on many machines, export the images once and serve them on the local network:</p>
+<p>For many machines, export the images once and serve them on the local network:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nv">OUT_DIR</span><span class="o">=</span>/srv/autosdv<span class="w"> </span>./docker/desktop/export-images.sh<span class="w">          </span><span class="c1"># both architectures</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>./docker/desktop/serve-images.sh<span class="w"> </span>/srv/autosdv<span class="w">                   </span><span class="c1"># prints the address</span>
 </span></code></pre></div>
-<p><code>AUTOSDV_IMAGE</code> or <code>AUTOSDV_VARIANT</code> selects another image. The export also holds the
-COSS Park recording (<code>ROSBAG=0</code> leaves it out) and a <code>READ-ME-FIRST.txt</code>. Each user
-downloads the file for their machine and loads it; the launcher then pulls nothing:</p>
-<table>
-<thead>
-<tr>
-<th>Machine</th>
-<th>File</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Windows, Linux, Intel Mac</td>
-<td><code>AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz</code></td>
-</tr>
-<tr>
-<td>Apple Silicon Mac</td>
-<td><code>AutoSDV-for-Apple-Silicon-Mac.tar.gz</code></td>
-</tr>
-</tbody>
-</table>
+<p>The export also holds the COSS Park recording (<code>ROSBAG=0</code> omits it). Each user loads the
+file for their machine (<code>AutoSDV-for-Apple-Silicon-Mac.tar.gz</code> or
+<code>AutoSDV-for-Windows-Linux-and-Intel-Mac.tar.gz</code>), and the launcher then pulls nothing:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>load<span class="w"> </span>-i<span class="w"> </span>AutoSDV-for-Apple-Silicon-Mac.tar.gz
 </span></code></pre></div>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>The vehicle.</strong> Run AutoSDV on a car from a
-  <a href="../../getting-started/installation/overview/">native installation</a>.</li>
-<li><strong><code>pose_source:=cuda_ndt</code></strong> needs an NVIDIA GPU. Without one, use <code>pose_source:=ndt</code>.</li>
-<li><strong>Perception</strong> needs a GPU and TensorRT engines, which the image does not contain. Use
+<li><strong>The vehicle</strong> needs a <a href="../../getting-started/installation/overview/">native installation</a>.</li>
+<li><strong><code>pose_source:=cuda_ndt</code></strong> needs an NVIDIA GPU; otherwise use <code>pose_source:=ndt</code>.</li>
+<li><strong>Perception</strong> needs a GPU and TensorRT engines, which the image lacks; use
   <code>launch_perception:=false</code>.</li>
-<li><strong>A missing map crashes the map loader.</strong> <code>lanelet2_map_loader</code> ends with <code>killed by
-  signal 11</code> when <code>map_path</code> holds no map; in <code>:sim</code>, check the <code>data</code> mount.</li>
+<li><strong>A missing map crashes the map loader</strong>: <code>lanelet2_map_loader</code> ends with <code>killed by
+  signal 11</code>. In <code>:sim</code>, check the <code>data</code> mount.</li>
 </ul></div>
 
 

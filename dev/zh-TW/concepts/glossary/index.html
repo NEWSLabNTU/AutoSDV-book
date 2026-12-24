@@ -1202,17 +1202,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#下一步" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        下一步
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1237,6 +1226,8 @@
   
     
     
+      
+        
       
         
       
@@ -1743,6 +1734,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1761,10 +1780,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1782,8 +1801,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1800,14 +1819,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2437,8 +2456,6 @@
       
         
       
-        
-      
     
     
     
@@ -2639,34 +2656,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3228,8 +3217,6 @@
       
         
       
-        
-      
     
     
     
@@ -3552,34 +3539,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3690,17 +3649,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#下一步" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        下一步
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3783,102 +3731,88 @@
 
 
 <div><h1 id="詞彙表">詞彙表<a class="headerlink" href="#%E8%A9%9E%E5%BD%99%E8%A1%A8" title="Permanent link">#</a></h1>
-<p>本書中出現的術語，以 AutoSDV 使用它們的意義為準。</p>
+<p>本書所用的術語。</p>
 <h2 id="軟體與環境">軟體與環境<a class="headerlink" href="#%E8%BB%9F%E9%AB%94%E8%88%87%E7%92%B0%E5%A2%83" title="Permanent link">#</a></h2>
 <p><strong>Workspace（工作空間）</strong>：一個 <code>src/</code> 底下放著 ROS 2 套件的目錄，由 colcon
-建置成 <code>build/</code> 與 <code>install/</code>。AutoSDV 的儲存庫根目錄就是一個。</p>
-<p><strong>Package（套件）</strong>：ROS 2 安裝與尋找東西的單位。啟動檔的定址方式是
+建置成 <code>build/</code> 與 <code>install/</code>，例如 AutoSDV 的儲存庫根目錄。</p>
+<p><strong>Package（套件）</strong>：ROS 2 安裝與尋找東西的單位；啟動檔的定址方式是
 <code>&lt;package&gt; &lt;file&gt;</code>。</p>
-<p><strong>Overlay / underlay（覆蓋層／底層）</strong>：載入的環境會堆疊。每個
-<code>source …/setup.bash</code> 都在先前的內容之上加一個 overlay；底下各層則是 underlay。
-AutoSDV 的工作空間是 Autoware 的 overlay，而 Autoware 是 ROS 2 的 overlay。參閱
-<a href="../environment/">環境設定</a>。</p>
-<p><strong>colcon</strong>：建置工具。<code>just build</code> 以本專案所需的旗標包裝它。</p>
-<p><strong>rosdep</strong>：解析套件所宣告的系統與 ROS 相依項，這也是 AutoSDV 沒有個別驅動程式
-<code>apt install</code> 步驟的原因。</p>
-<p><strong>direnv</strong>：讀取 <code>.envrc</code> 並在你進入目錄時載入環境的工具。它是那兩行 <code>source</code>
-的便利包裝，不是理解它們的替代品。</p>
+<p><strong>Overlay / underlay（覆蓋層／底層）</strong>：每個 <code>source …/setup.bash</code> 都在已載入的
+環境（它的 underlay）之上加一個 overlay。AutoSDV 覆蓋 Autoware，Autoware 覆蓋
+ROS 2（<a href="../environment/">環境設定</a>）。</p>
+<p><strong>colcon</strong>：建置工具，由 <code>just build</code> 包裝。</p>
+<p><strong>rosdep</strong>：安裝套件所宣告的系統與 ROS 相依項，所以 AutoSDV 沒有個別驅動程式的
+<code>apt install</code> 步驟。</p>
+<p><strong>direnv</strong>：在你進入目錄時從 <code>.envrc</code> 載入環境；是那兩行 <code>source</code> 的便利包裝。</p>
 <h2 id="啟動">啟動<a class="headerlink" href="#%E5%95%9F%E5%8B%95" title="Permanent link">#</a></h2>
 <p><strong>Launch file（啟動檔）</strong>：以參數與重新對應啟動節點、並 include 其他啟動檔的
-檔案。以 YAML、XML 或 Python 撰寫。</p>
-<p><strong>Launch argument（啟動參數）</strong>：啟動檔的輸入，以 <code>name:=value</code> 傳入。只在啟動
-檔被求值期間存在。永遠是字串。</p>
-<p><strong>Parameter（節點參數）</strong>：屬於某個執行中節點的具名值，可用 <code>ros2 param get</code>
-讀取。</p>
+YAML、XML 或 Python 檔案。</p>
+<p><strong>Launch argument（啟動參數）</strong>：啟動檔的輸入，<code>name:=value</code>；永遠是字串，啟動檔
+求值完就消失。</p>
+<p><strong>Parameter（節點參數）</strong>：執行中節點的具名值，以 <code>ros2 param get</code> 讀取。</p>
 <p><strong>Substitution（替換）</strong>：在啟動求值期間計算出的值：<code>$(var x)</code>、
 <code>$(find-pkg-share pkg)</code>、<code>$(env NAME default)</code>、<code>$(eval "...")</code>。</p>
-<p><strong>Preset（預設組態）</strong>：只宣告參數預設值、以名稱選取的啟動檔。AutoSDV 有感知與
-定位兩種預設組態。</p>
-<p><strong>Composable node（可組合節點）</strong>：載入到共用行程而非各自獨立執行的節點，因此
-訊息在行程內傳遞。</p>
-<p><strong>Component container（組件容器）</strong>：承載可組合節點的行程。以 PID 而非行程群組
-殺掉啟動器，會讓這些容器變成孤兒行程。</p>
-<p><strong><code>play_launch</code></strong>：AutoSDV 的啟動執行器，<code>ros2 launch</code> 的直接替代品，額外提供
-行程群組關閉、網頁介面與監控。它是我們自己的軟體；何時該退回官方作法，參閱
-<a href="../../tutorial/06-play-launch/">play_launch</a>。</p>
+<p><strong>Preset（預設組態）</strong>：只含參數預設值、以名稱選取的啟動檔（感知與定位）。</p>
+<p><strong>Composable node（可組合節點）</strong>：載入到共用行程的節點，因此訊息在行程內傳遞。</p>
+<p><strong>Component container（組件容器）</strong>：承載可組合節點的行程；以 PID 而非行程群組
+殺掉啟動器，會讓它們變成孤兒。</p>
+<p><strong><code>play_launch</code></strong>：AutoSDV 自己的啟動執行器，<code>ros2 launch</code> 的直接替代品，提供
+行程群組關閉、網頁介面與監控（<a href="../../tutorial/06-play-launch/">何時退回官方作法</a>）。</p>
 <h2 id="訊息傳遞">訊息傳遞<a class="headerlink" href="#%E8%A8%8A%E6%81%AF%E5%82%B3%E9%81%9E" title="Permanent link">#</a></h2>
-<p><strong>Node（節點）</strong>：參與 ROS 圖的行程（或可組合節點）。</p>
-<p><strong>Topic（主題）</strong>：具名的通道。發佈者寫入，訂閱者讀取。</p>
-<p><strong>QoS</strong>：Quality of Service，決定發佈者與訂閱者是否會連上的端點政策。
-<code>RELIABLE</code> 的訂閱者不會從 <code>BEST_EFFORT</code> 的發佈者收到東西。參閱
-<a href="../inspecting/">執行時檢視</a>。</p>
-<p><strong>TF</strong>：轉換系統，也就是座標系構成的樹與它們之間的關係。<code>/tf</code> 承載會變動的轉換，
-<code>/tf_static</code> 承載固定的。</p>
-<p><strong>rosbag</strong>：主題流量的錄製，以 <code>ros2 bag play</code> 重播。當堆疊跑在模擬時間上時
-必須加 <code>--clock</code>。</p>
+<p><strong>Node（節點）</strong>：ROS 圖中的行程（或可組合節點）。</p>
+<p><strong>Topic（主題）</strong>：具名的通道；發佈者寫入，訂閱者讀取。</p>
+<p><strong>QoS</strong>：Quality of Service，決定發佈者與訂閱者是否連上的端點政策；<code>RELIABLE</code> 的
+訂閱者收不到 <code>BEST_EFFORT</code> 發佈者的東西（<a href="../inspecting/">執行時檢視</a>）。</p>
+<p><strong>TF</strong>：座標系構成的樹；<code>/tf</code> 承載會變動的轉換，<code>/tf_static</code> 承載固定的。</p>
+<p><strong>rosbag</strong>：主題流量的錄製，以 <code>ros2 bag play</code> 重播，堆疊跑在模擬時間上時要加
+<code>--clock</code>。</p>
 <h2 id="車輛狀態">車輛狀態<a class="headerlink" href="#%E8%BB%8A%E8%BC%9B%E7%8B%80%E6%85%8B" title="Permanent link">#</a></h2>
-<p><strong>Pose（姿態）</strong>：位置與朝向。本書中通常指車輛在 <code>map</code> 座標系中的姿態。</p>
-<p><strong>Twist</strong>：線速度與角速度。與姿態分開估計；<code>localization_preset</code> 選擇 twist
-的來源。</p>
-<p><strong>Odometry（里程計）</strong>：透過積分輪子轉動與 IMU 估計出的運動。平滑且在局部準確，
-但會無界漂移。</p>
-<p><strong><code>base_link</code></strong>：車體座標系，位於後軸中心。感測器座標系都相對它定義。</p>
+<p><strong>Pose（姿態）</strong>：位置與朝向，通常指車輛在 <code>map</code> 座標系中的姿態。</p>
+<p><strong>Twist</strong>：線速度與角速度，與姿態分開估計；<code>localization_preset</code> 選擇其來源。</p>
+<p><strong>Odometry（里程計）</strong>：由輪子轉動與 IMU 積分出的運動；平滑且局部準確，但會無界
+漂移。</p>
+<p><strong><code>base_link</code></strong>：車體座標系，位於後軸中心；感測器座標系都相對於它。</p>
 <h2 id="定位">定位<a class="headerlink" href="#%E5%AE%9A%E4%BD%8D" title="Permanent link">#</a></h2>
-<p><strong>NDT</strong>：Normal Distributions Transform。把地圖表示為高斯分佈的網格，藉此將 3D
-掃描與點雲地圖匹配。AutoSDV 的預設是 <code>cuda_ndt</code>（GPU），並有 CPU 備援（<code>ndt</code>）。</p>
-<p><strong>MCL</strong>：Monte Carlo Localization。以粒子濾波器將 2D <code>LaserScan</code> 與佔據網格匹配。</p>
-<p><strong>PCD</strong>：Point Cloud Data，NDT 所匹配的 3D 地圖檔案格式。</p>
-<p><strong>Occupancy grid（佔據網格）</strong>：由自由／被佔據／未知格子構成的 2D 地圖，形式是
-一張 <code>.pgm</code> 影像加上描述解析度與原點的 <code>.yaml</code>。MCL 需要的是它，而不是 PCD。</p>
-<p><strong>lanelet2</strong>：道路網地圖格式：車道、停止線、交通規則。供規劃使用，感知也用它過濾。
+<p><strong>NDT</strong>：Normal Distributions Transform；把 3D 掃描與以高斯網格表示的點雲地圖匹配。
+AutoSDV 的預設是 <code>cuda_ndt</code>（GPU），以 <code>ndt</code>（CPU）為備援。</p>
+<p><strong>MCL</strong>：Monte Carlo Localization；以粒子濾波器將 2D <code>LaserScan</code> 與佔據網格匹配。</p>
+<p><strong>PCD</strong>：Point Cloud Data，NDT 3D 地圖的檔案格式。</p>
+<p><strong>Occupancy grid（佔據網格）</strong>：MCL 的 2D 地圖，由自由／被佔據／未知格子構成：一張
+<code>.pgm</code> 影像加上記錄解析度與原點的 <code>.yaml</code>。</p>
+<p><strong>lanelet2</strong>：道路網地圖格式（車道、停止線、交通規則），供規劃使用，感知也用它過濾；
 儲存為 <code>lanelet2_map.osm</code>。</p>
-<p><strong>NVTL</strong>：Nearest Voxel Transformation Likelihood，NDT 回報的掃描與地圖匹配程度
-分數。數值低表示匹配不良。</p>
+<p><strong>NVTL</strong>：Nearest Voxel Transformation Likelihood，NDT 對掃描與地圖匹配程度的分數；
+低表示不良。</p>
 <p><strong>TP</strong>：Transformation Probability，NDT 的另一個匹配分數。</p>
-<p><strong>收斂門檻（convergence gate）</strong>：NVTL 的門檻值；低於它，匹配器就把該幀判為未
-收斂並丟棄結果。碰到 <code>max_iterations</code> 上限的幀同樣算未收斂，於是姿態根本不會發佈。</p>
-<p><strong>GLIM</strong>：用來建立點雲地圖的 LiDAR 慣性 SLAM 套件。它保留可再編輯的 dump（因子圖、
+<p><strong>收斂門檻（convergence gate）</strong>：NVTL 的門檻值，低於它匹配器就把該掃描判為未收斂
+而丟棄，碰到 <code>max_iterations</code> 的幀也一樣；這些幀不會發佈姿態。</p>
+<p><strong>GLIM</strong>：建立點雲地圖的 LiDAR 慣性 SLAM 套件，保留可再編輯的 dump（因子圖、
 submap、軌跡），而不只是一團點雲。</p>
-<p><strong>迴路閉合（loop closure）</strong>：認出曾經到過的地點，並修正兩次造訪之間累積的漂移。
-受限的視野會讓這件事變難，而它屬於建圖的問題，不是定位的問題。</p>
+<p><strong>迴路閉合（loop closure）</strong>：認出重訪的地點，並修正其間累積的漂移；屬於建圖的問題，
+受限的視野會讓它變難。</p>
 <h2 id="感測與感知">感測與感知<a class="headerlink" href="#%E6%84%9F%E6%B8%AC%E8%88%87%E6%84%9F%E7%9F%A5" title="Permanent link">#</a></h2>
-<p><strong>Deskew（去畸變）</strong>：修正掃描期間車輛運動造成的失真。需要每個點的時間偏移量，
+<p><strong>Deskew（去畸變）</strong>：修正掃描期間車輛運動造成的失真；需要每個點的時間偏移量，
 而不是每個 LiDAR 驅動程式都提供。</p>
-<p><strong>Ring（環）</strong>：旋轉式 LiDAR 中一條固定仰角的掃描線。環的抽取就是從 3D 感測器
-產生 2D <code>LaserScan</code> 的方式。</p>
+<p><strong>Ring（環）</strong>：旋轉式 LiDAR 中一條固定仰角的掃描線，抽取出來就能從 3D 感測器產生
+2D <code>LaserScan</code>。</p>
 <p><strong>Voxel grid（體素網格）</strong>：每個 3D 網格單元只保留一個點的降採樣方式。</p>
 <p><strong>CenterPoint</strong>：AutoSDV 所執行的 LiDAR 3D 物件偵測模型。</p>
-<p><strong>TensorRT</strong>：NVIDIA 的推論執行期。它把 <code>.onnx</code> 模型編譯成同時綁定 TensorRT
-版本與特定 GPU 的 <code>.engine</code>，這就是引擎無法在別處建好再搬過來的原因。</p>
-<p><strong><code>cuda_blackboard</code></strong>：CUDA 管線各階段用來傳遞 GPU 指標的機制。它是行程內的，
-這就是所有 CUDA 階段必須共用一個容器的原因。</p>
+<p><strong>TensorRT</strong>：NVIDIA 的推論執行期；它把 <code>.onnx</code> 模型編譯成綁定 TensorRT 版本與
+GPU 的 <code>.engine</code>，所以引擎無法預先建好再發佈。</p>
+<p><strong><code>cuda_blackboard</code></strong>：CUDA 管線各階段傳遞 GPU 指標的方式；它是行程內的，所以所有
+CUDA 階段必須共用一個容器。</p>
 <h2 id="操作">操作<a class="headerlink" href="#%E6%93%8D%E4%BD%9C" title="Permanent link">#</a></h2>
-<p><strong>MRM</strong>：Minimum Risk Manoeuvre，最小風險操作。系統必須安全停下時所做的事。</p>
-<p><strong>舒適停車（comfortable stop）</strong>：兩種 MRM 行為中較溫和的那一種：受控的減速，
-相對於緊急停車所用的最大可用煞車力。</p>
-<p><strong>診斷圖（diagnostic graph）</strong>：Autoware 把各項健康檢查匯聚成單一系統判定的那棵
-樹，也是決定要不要啟動 MRM 的依據。</p>
-<p><strong>ODD</strong>：Operational Design Domain，系統被設計來運作的條件範圍。</p>
-<p><strong>Planning simulator（路徑規劃模擬器）</strong>：使用運動學車輛模型、沒有感測器的模擬。
-運作到規劃與控制。</p>
-<p><strong>Logging simulation（記錄重播模擬）</strong>：將錄製的感測器資料重播通過真實堆疊。
-同時運作到定位與感知。</p>
-<p><strong>Mapless mode（無地圖模式）</strong>：在沒有地圖也沒有定位的情況下運作，供室內使用。</p>
-<h2 id="下一步">下一步<a class="headerlink" href="#%E4%B8%8B%E4%B8%80%E6%AD%A5" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../environment/">環境設定</a></li>
-<li><a href="../autoware-conventions/">Autoware 管線與主題名稱</a></li>
-</ul></div>
+<p><strong>MRM</strong>：Minimum Risk Manoeuvre，最小風險操作，系統安全停下的方式。</p>
+<p><strong>舒適停車（comfortable stop）</strong>：較溫和的 MRM，受控的減速，相對於緊急停車的最大
+煞車力。</p>
+<p><strong>診斷圖（diagnostic graph）</strong>：Autoware 把各項健康檢查匯聚成單一判定的那棵樹，
+由它決定何時需要 MRM。</p>
+<p><strong>ODD</strong>：Operational Design Domain，系統被設計來運作的條件。</p>
+<p><strong>Planning simulator（路徑規劃模擬器）</strong>：運動學車輛模型、沒有感測器；運作到規劃
+與控制。</p>
+<p><strong>Logging simulation（記錄重播模擬）</strong>：錄製的感測器資料重播通過真實堆疊；也運作到
+定位與感知。</p>
+<p><strong>Mapless mode（無地圖模式）</strong>：沒有地圖也沒有定位的室內運作。</p></div>
 
 
 

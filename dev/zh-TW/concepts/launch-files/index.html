@@ -1272,6 +1272,8 @@
       
         
       
+        
+      
     
     
     
@@ -1743,6 +1745,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1761,10 +1791,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1782,8 +1812,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1800,14 +1830,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2437,8 +2467,6 @@
       
         
       
-        
-      
     
     
     
@@ -2639,34 +2667,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3228,8 +3228,6 @@
       
         
       
-        
-      
     
     
     
@@ -3552,34 +3550,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3783,10 +3753,9 @@
 
 
 <div><h1 id="啟動檔與設定">啟動檔與設定<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E6%AA%94%E8%88%87%E8%A8%AD%E5%AE%9A" title="Permanent link">#</a></h1>
-<p>一道指令就啟動整個駕駛系統：<code>just launch vehicle_id:=car_b</code>。它的背後是一個進入點啟動檔、每個 Autoware 組件各一個的啟動檔，以及儲存庫中四個地方的設定。本頁是這些檔案的地圖，讓你在更改任何東西之前知道該看哪裡。</p>
-<p>它假設你已具備 ROS 2 launch 的基礎（啟動檔、引數、參數、替換）；ROS 2 教學有介紹這些：<a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html">Launch</a>、<a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-Substitutions.html">Substitutions</a>、<a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Parameters</a>。</p>
+<p><code>just launch vehicle_id:=my_car</code> 以一個進入點啟動檔、每個 Autoware 組件各一個的啟動檔，以及儲存庫中四個地方的設定，啟動整個駕駛系統。本頁是這些檔案的地圖。它假設你已具備 ROS 2 launch 的基礎：<a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html">Launch</a>、<a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-Substitutions.html">Substitutions</a>、<a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Parameters</a>。</p>
 <h2 id="進入點autosdv_launch">進入點：<code>autosdv_launch</code><a class="headerlink" href="#%E9%80%B2%E5%85%A5%E9%BB%9Eautosdv_launch" title="Permanent link">#</a></h2>
-<p>執行 AutoSDV 的每一種方式都從同一個套件開始：<code>src/launcher/autosdv_launch</code>。它的 <code>launch/</code> 資料夾存放進入點檔案：</p>
+<p>執行 AutoSDV 的每一種方式都從 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch</code></a> 開始，它的 <code>launch/</code> 資料夾存放進入點檔案：</p>
 <table>
 <thead>
 <tr>
@@ -3803,7 +3772,7 @@
 </tr>
 <tr>
 <td><code>logging_simulator.launch.yaml</code></td>
-<td>由 rosbag 供應資料的完整堆疊，沒有驅動程式，也沒有車輛</td>
+<td>由 rosbag 供應資料的完整堆疊</td>
 <td><code>just coss logging-sim</code>，<a href="../../tutorial/03-logging-simulation/">第 3 章</a></td>
 </tr>
 <tr>
@@ -3813,38 +3782,38 @@
 </tr>
 <tr>
 <td><code>mapping.launch.xml</code></td>
-<td>只有車上的感測器，用於建圖行駛</td>
+<td>只有感測器，用於建圖行駛</td>
 <td><code>just map stack</code>，<a href="../../tutorial/11-build-the-map/">第 11 章</a></td>
 </tr>
 <tr>
 <td><code>waypoint_follow.launch.xml</code>、<code>waypoint_follow_bench.launch.xml</code></td>
-<td>AutoSDV 自己的路徑點堆疊，分別在車上與電腦上</td>
-<td><code>just waypoint stack</code> 與 <code>bench</code>，<a href="../../tutorial/15-aruco-waypoint-pursuit/">附加功能章節</a></td>
+<td>AutoSDV 的路徑點堆疊，分別在車上與電腦上</td>
+<td><code>just waypoint stack</code> 與 <code>bench</code>，<a href="../../tutorial/16-aruco-waypoint-pursuit/">第 16 章</a></td>
 </tr>
 </tbody>
 </table>
 <p><code>just launch</code> 以你的參數執行 <code>play_launch launch autosdv_launch autosdv.launch.yaml</code>（<a href="../../tutorial/06-play-launch/">為什麼用 play_launch</a>）。</p>
 <div class="admonition note">
 <p class="admonition-title">兩個名為 <code>logging_simulator</code> 的檔案</p>
-<p>重播的進入點是 <code>.yaml</code>。它旁邊的 <code>logging_simulator.launch.xml</code> 是 Autoware 的版本，屬於<a href="#%E7%B5%84%E4%BB%B6%E5%95%9F%E5%8B%95%E6%AA%94">下文</a>所述複本的一部分。它不認識 AutoSDV 的感測器。</p>
+<p>重播的進入點是 <code>.yaml</code>。它旁邊的 <code>.xml</code> 是 Autoware 的版本，屬於<a href="#%E7%B5%84%E4%BB%B6%E5%95%9F%E5%8B%95%E6%AA%94">下文</a>所述複本的一部分，不認識 AutoSDV 的感測器。</p>
 </div>
 <h2 id="啟動樹">啟動樹<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E6%A8%B9" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/launch-tree.webp" data-desc-position="bottom"><img alt="just launch 啟動的內容：autosdv.launch.yaml 的 include 樹" src="../../../figures/diagrams/launch-tree.webp"></a></p>
-<p><code>autosdv.launch.yaml</code> 由上往下讀取：</p>
+<p><code>autosdv.launch.yaml</code>，由上往下：</p>
 <ol>
 <li><strong>車輛。</strong><code>vehicle_id</code> 選定 <code>individual_params/config/&lt;vehicle_id&gt;/</code> 與其中的 <code>autosdv.preset.yaml</code>，後者設定該車的預設值（感測器組合、車輛與感測器模型、GNSS）。</li>
 <li><strong>預設組態。</strong><code>perception_preset</code> 與 <code>localization_preset</code> 各自引入一個參數預設值的小檔案（<a href="../../guides/presets/">預設組態</a>）。</li>
 <li><strong>組件。</strong><code>autoware.launch.xml</code> 為每個 Autoware 組件引入一個啟動檔。</li>
 <li>**AutoSDV 加入的部分。**速限（<code>use_speed_limit</code>，預設開啟）與系統監控。</li>
 </ol>
-<p>在命令列另有指定之前，每個值都只是預設值：<code>just launch "vehicle_id:=car_b pose_source:=ndt"</code> 優先於該車的預設組態與每一個檔案。</p>
+<p>命令列優先於該車的預設組態與每一個檔案：<code>just launch "vehicle_id:=my_car pose_source:=ndt"</code>。</p>
 <h2 id="組件啟動檔">組件啟動檔<a class="headerlink" href="#%E7%B5%84%E4%BB%B6%E5%95%9F%E5%8B%95%E6%AA%94" title="Permanent link">#</a></h2>
-<p>Autoware 以名為 <code>tier4_&lt;component&gt;_component.launch.xml</code> 的檔案啟動每個組件，這些檔案來自它的啟動套件 <code>autoware_launch</code>。AutoSDV 帶有整個套件的複本：<code>autosdv_launch/launch/</code> 與 <code>autosdv_launch/config/</code> 在相同的路徑上有相同的檔案。所以，若要找出是什麼啟動了某個組件，或由哪個檔案設定它，請看 <code>autosdv_launch</code>；<a href="https://autowarefoundation.github.io/autoware-documentation/main/">Autoware 文件</a>描述的是同樣的配置方式。</p>
+<p>Autoware 以來自其啟動套件 <code>autoware_launch</code> 的 <code>tier4_&lt;component&gt;_component.launch.xml</code> 啟動每個組件。AutoSDV 帶有整個套件的複本，在 <code>autosdv_launch/launch/</code> 與 <code>autosdv_launch/config/</code> 下以相同路徑存放相同檔案，所以要找啟動或設定某個組件的檔案，請看那裡；<a href="https://autowarefoundation.github.io/autoware-documentation/main/">Autoware 文件</a>描述的是同樣的配置方式。</p>
 <ul>
-<li>**AutoSDV 的修改都有標記。**修改過的檔案以一行註解開頭，寫明 Autoware 的檔案與修改內容。<code>scripts/launch/diff-autoware-launch.sh</code> 會列出修改過、未修改與新增的檔案。</li>
-<li>**組件背後的節點是 Autoware 的。**每個組件檔案都引入一個來自 <code>/opt/autoware/1.5.0</code> 的套件，例如 <code>tier4_planning_launch</code>。定位是例外：<code>tier4_localization_launch</code> 是 AutoSDV 的，位於 <code>src/localization/</code>，因為它加入了 <code>cuda_ndt</code> 與 <code>mcl</code>。</li>
-<li>**車輛的硬體以名稱接入。**Autoware 以 <code>&lt;sensor_model&gt;_launch</code> 尋找感測器套件，以 <code>&lt;vehicle_model&gt;_launch</code> 尋找車輛；AutoSDV 的是 <code>autosdv_sensor_kit_launch</code> 與 <code>autosdv_vehicle_launch</code>，由該車的預設組態選定。</li>
-<li>**規劃的數值跟隨車輛。**對七個規劃檔，規劃組件會先查看車輛的描述套件 <code>autosdv_vehicle_description/config/planning/</code>，找不到才用 <code>autosdv_launch/config/planning/</code>。前者存放的是適合無法倒車的小型車的數值。只要 <code>vehicle_model</code> 是 <code>autosdv_vehicle</code> 就會套用：在每台車上與每種模擬器中都是如此。</li>
+<li>**修改都有標記。**修改過的檔案以一行註解開頭，寫明 Autoware 的檔案與修改內容；<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/launch/diff-autoware-launch.sh"><code>scripts/launch/diff-autoware-launch.sh</code></a> 會列出修改過、未修改與新增的檔案。</li>
+<li>**節點是 Autoware 的。**每個組件檔案都引入一個來自 <code>/opt/autoware/1.5.0</code> 的套件，例如 <code>tier4_planning_launch</code>，定位除外：<code>tier4_localization_launch</code> 是 AutoSDV 的，位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/localization"><code>src/localization/</code></a>，加入了 <code>cuda_ndt</code> 與 <code>mcl</code>。</li>
+<li>**硬體以名稱接入。**Autoware 載入 <code>&lt;sensor_model&gt;_launch</code> 與 <code>&lt;vehicle_model&gt;_launch</code>；該車的預設組態選定 <code>autosdv_sensor_kit_launch</code> 與 <code>autosdv_vehicle_launch</code>。</li>
+<li>**規劃的數值跟隨車輛。**對七個規劃檔，規劃會先查看 <code>autosdv_vehicle_description/config/planning/</code>（適合無法倒車的小型車的數值），再查看 <code>autosdv_launch/config/planning/</code>。只要 <code>vehicle_model</code> 是 <code>autosdv_vehicle</code>，前者就會套用：在每台車上與每種模擬器中都是如此。</li>
 </ul>
 <h2 id="設定的位置">設定的位置<a class="headerlink" href="#%E8%A8%AD%E5%AE%9A%E7%9A%84%E4%BD%8D%E7%BD%AE" title="Permanent link">#</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../figures/diagrams/config-map.webp" data-desc-position="bottom"><img alt="AutoSDV 的設定存放在哪裡" src="../../../figures/diagrams/config-map.webp"></a></p>
@@ -3859,54 +3828,50 @@
 <tbody>
 <tr>
 <td><strong>1</strong> <code>individual_params/config/&lt;vehicle_id&gt;/</code></td>
-<td>各車之間所有的差異：預設組態、感測器校正、IMU 偏差、ESC 與伺服的 PWM 點、速度調校</td>
+<td>各車之間的差異：預設組態、感測器校正、IMU 偏差、ESC 與伺服的 PWM 點、速度調校</td>
 <td>你量測了這台車：<a href="../../tutorial/09-drive-the-vehicle/">第 9 章</a>、<a href="../../tutorial/10-lidar-camera-calibration/">第 10 章</a></td>
 </tr>
 <tr>
 <td><strong>2</strong> <code>autosdv_sensor_kit_launch</code></td>
-<td>每種感測器組合啟動哪些驅動程式、驅動程式設定、感測器座標系</td>
+<td>各感測器組合的驅動程式、驅動程式設定、感測器座標系</td>
 <td>你新增或重新設定感測器：<a href="../../guides/sensor-integration/adding-sensor/">新增感測器</a></td>
 </tr>
 <tr>
 <td><strong>3</strong> <code>autosdv_vehicle_launch</code></td>
-<td>車輛介面、所有車輛共用的預設值、車輛的尺寸、適合這種大小的車的規劃數值</td>
-<td>硬體改變，而不是只有某一台車改變；或你在調校<a href="../../guides/customizing/planning-recipes/">規劃</a></td>
+<td>車輛介面、所有車輛共用的預設值、尺寸、適合這種大小的規劃數值</td>
+<td>硬體改變；或你在調校<a href="../../guides/customizing/planning-recipes/">規劃</a></td>
 </tr>
 <tr>
 <td><strong>4</strong> <code>autosdv_launch/config/</code></td>
-<td>每個 Autoware 組件的設定：預設組態、NDT、規劃、控制、系統</td>
+<td>每個 Autoware 組件的設定</td>
 <td>你在調校堆疊：<a href="../../guides/customizing/settings/">設定的解析順序</a></td>
 </tr>
 <tr>
 <td><strong>5</strong> <code>/opt/autoware/1.5.0/</code></td>
-<td>Autoware 本身：節點、它們的啟動套件，以及複製到位置 4 的檔案的原始版本</td>
+<td>Autoware 本身，包括位置 4 檔案的原始版本</td>
 <td>永遠不要：請更改位置 4 的複本</td>
 </tr>
 </tbody>
 </table>
 <p>各車資料夾與兩個硬體套件都是 git 子模組；位置 4 則在 AutoSDV 儲存庫本身之中。</p>
 <h2 id="啟動解析">啟動解析<a class="headerlink" href="#%E5%95%9F%E5%8B%95%E8%A7%A3%E6%9E%90" title="Permanent link">#</a></h2>
-<p>不要猜測以哪個檔案或數值為準。請解析啟動，而不執行任何東西：</p>
+<p>不要猜測以哪個檔案或數值為準；解析啟動而不執行它：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>play_launch<span class="w"> </span>resolve<span class="w"> </span>autosdv_launch<span class="w"> </span>autosdv.launch.yaml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>-o<span class="w"> </span>./tmp/resolved.yaml
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>pose_source:<span class="o">=</span>mcl<span class="w"> </span>-o<span class="w"> </span>./tmp/resolved.yaml
 </span></code></pre></div>
-<p>輸出會列出每個將要啟動的節點，以及它會得到的每個參數檔。<code>ros2 launch autosdv_launch autosdv.launch.yaml --show-args</code> 則列出進入點檔案接受的參數。</p>
+<p>輸出會列出每個節點及它會得到的參數檔。<code>ros2 launch autosdv_launch autosdv.launch.yaml --show-args</code> 則列出進入點檔案的參數。</p>
 <h2 id="編輯與重新建置">編輯與重新建置<a class="headerlink" href="#%E7%B7%A8%E8%BC%AF%E8%88%87%E9%87%8D%E6%96%B0%E5%BB%BA%E7%BD%AE" title="Permanent link">#</a></h2>
-<p>工作區以 <code>--symlink-install</code> 建置，所以 <code>install/</code> 連結到你的原始檔：</p>
-<ul>
-<li><strong>編輯既有的</strong> <code>.yaml</code>、<code>.xml</code> 或 <code>.py</code> 會在下次啟動時生效，不需重新建置。</li>
-<li><strong>新增檔案</strong>（預設組態、設定檔的複本）需要 <code>just build</code> 來建立它的連結。在那之前 ROS 看不到它。</li>
-</ul>
+<p>工作區以 <code>--symlink-install</code> 建置，所以編輯既有的 <code>.yaml</code>、<code>.xml</code> 或 <code>.py</code> 會在下次啟動時生效。<strong>新增</strong>的檔案（預設組態、設定檔的複本）要先 <code>just build</code>，ROS 才看得到。</p>
 <h2 id="組件容器">組件容器<a class="headerlink" href="#%E7%B5%84%E4%BB%B6%E5%AE%B9%E5%99%A8" title="Permanent link">#</a></h2>
-<p>Autoware 把許多節點載入共用的行程，也就是<strong>組件容器</strong>，讓點雲在同一個行程內傳遞，而不是經過網路（<a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Composition.html">ROS 2：composition</a>）。這在 AutoSDV 中有兩個後果：</p>
+<p>Autoware 把許多節點載入共用的行程，也就是<strong>組件容器</strong>，讓點雲留在同一個行程內（<a href="https://docs.ros.org/en/humble/Tutorials/Intermediate/Composition.html">ROS 2：composition</a>）。兩個後果：</p>
 <ul>
-<li>以 PID 終止啟動指令，會讓容器成為孤兒繼續執行，仍然佔用記憶體與 GPU。請改為終止整個行程群組（<code>play_launch</code> 會這麼做）。</li>
-<li>CUDA 點雲管線<em>要求</em>它的各階段位於同一個容器，因為它們彼此交付的是 GPU 指標，而不是資料。見 <a href="../../guides/cuda-pipeline/">CUDA 管線</a>。</li>
+<li>以 PID 終止啟動，會讓容器成為孤兒繼續執行，佔用記憶體與 GPU。請改為終止整個行程群組（<code>play_launch</code> 會這麼做）。</li>
+<li>CUDA 點雲的各階段<em>必須</em>共用一個容器，因為它們傳遞的是 GPU 指標而不是資料（<a href="../../guides/sensor-integration/lidar/#%E5%89%8D%E8%99%95%E7%90%86%E9%8F%88">CUDA 前處理鏈</a>）。</li>
 </ul>
 <h2 id="接下來">接下來<a class="headerlink" href="#%E6%8E%A5%E4%B8%8B%E4%BE%86" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../inspecting/">執行時檢視</a>：既然它已經在執行了</li>
-<li><a href="../autoware-conventions/">Autoware 管線與主題名稱</a>：主題名稱的意義</li>
+<li><a href="../inspecting/">執行時檢視</a></li>
+<li><a href="../autoware-conventions/">Autoware 管線與主題名稱</a></li>
 <li><a href="../../running/on-the-vehicle/">在車上執行</a>：每一個啟動參數</li>
 </ul></div>
 

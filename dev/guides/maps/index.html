@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -2816,17 +2816,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#recording-and-mapper-output-retention" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recording and Mapper Output Retention
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#map-directory-assembly" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2906,28 +2895,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#z-band-selection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Z Band Selection
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#default-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Default Map
-      
-    </span>
-  </a>
   
 </li>
       
@@ -3351,8 +3318,6 @@
       
         
       
-        
-      
     
     
     
@@ -3675,34 +3640,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3799,17 +3736,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#recording-and-mapper-output-retention" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recording and Mapper Output Retention
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#map-directory-assembly" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3889,28 +3815,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#z-band-selection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Z Band Selection
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#default-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Default Map
-      
-    </span>
-  </a>
   
 </li>
       
@@ -4033,9 +3937,9 @@
 
 
 <div><h1 id="maps">Maps<a class="headerlink" href="#maps" title="Permanent link">#</a></h1>
-<p>Different localization methods consume different map artefacts. Handing a method
-the wrong one usually fails <em>quietly</em> (it localizes badly rather than refusing
-to start), which is why this page is mostly about checking.</p>
+<p>Each localization method consumes a different map artefact, and the wrong one usually
+fails <em>quietly</em>: the stack localizes badly rather than refusing to start. Hence this page
+is mostly about building and checking.</p>
 <h2 id="map-requirements-per-method">Map Requirements per Method<a class="headerlink" href="#map-requirements-per-method" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4064,49 +3968,28 @@ to start), which is why this page is mostly about checking.</p>
 </tbody>
 </table>
 <p>A map directory is passed with <code>map_path</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b map_path:=data/my_site"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car map_path:=data/my_site"</span>
 </span></code></pre></div>
 <h3 id="map-artefact-relationships">Map Artefact Relationships<a class="headerlink" href="#map-artefact-relationships" title="Permanent link">#</a></h3>
-<p>They are not three independent things you obtain three independent ways. One of
-them is surveyed and the other two are built on top of it:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>a recorded drive
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>      |
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>      | SLAM (GLIM)
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>      v
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>pointcloud_map.pcd  ------ slice a height band -----&gt;  occupancy_grid.pgm/.yaml
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>      |                                                  (what mcl matches)
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>      | (what ndt / cuda_ndt match)
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>      |
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>      +-- drawn on top of, by hand ----&gt; lanelet2_map.osm  (what planning follows)
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/map-artefacts.webp" data-desc-position="bottom"><img alt="How the map files relate: SLAM turns a recorded drive into pointcloud_map.pcd; the occupancy grid is a height slice of it and lanelet2_map.osm is drawn over it by hand; mcl matches the grid, ndt and cuda_ndt match the point cloud, planning follows the lanelet2 map" src="../../figures/diagrams/map-artefacts.webp"></a></p>
+<p>The point cloud is the survey; the occupancy grid is a horizontal slice through it, and the
+lanelet2 map is drawn over it by hand. <code>map_projector_info.yaml</code> ties every file in the
+directory to one frame, georeferenced (<code>TransverseMercator</code>, <code>MGRS</code>, …) or local (<code>Local</code>).
+The default map, <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>, holds
+all of them:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>data/COSS-map-planning/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── pointcloud_map.pcd            74.7 MB   the survey
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>├── pointcloud_map_metadata.yaml            which PCD covers which tile
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>├── lanelet2_map.osm                        lanes, for planning
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>├── map_projector_info.yaml                 TransverseMercator @ 25.0201, 121.5423
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>├── occupancy_grid.pgm / .yaml              derived from the PCD, for mcl
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>└── autosdv_map.yaml                        provenance, optional
 </span></code></pre></div>
-<p>The point cloud is the survey. The occupancy grid is a horizontal slice through
-it, which is why <a href="#occupancy-grid-generation">building a grid</a> below starts from
-a PCD. The lanelet2 map is drawn over the cloud by a human deciding where lanes
-and stop lines go, and <code>map_projector_info.yaml</code> is what ties all of them to a
-common frame, georeferenced (<code>TransverseMercator</code>, <code>MGRS</code>, …) or local
-(<code>Local</code>), but the same one for every file in the directory.</p>
-<p>Which is also why a directory holds more than its name suggests.
-<code>data/COSS-map-planning</code> sounds like a planning map, and holds all four:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>data/COSS-map-planning/
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── pointcloud_map.pcd            74.7 MB   the survey
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>├── pointcloud_map_metadata.yaml            which PCD covers which tile
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>├── lanelet2_map.osm                        lanes, for planning
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>├── map_projector_info.yaml                 TransverseMercator @ 25.0201, 121.5423
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>├── occupancy_grid.pgm / .yaml              derived from the PCD, for mcl
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>└── autosdv_map.yaml                        provenance, optional
-</span></code></pre></div>
-<p>So a site is mapped once, and the artefacts for each <code>pose_source</code> are produced
-from that one survey.</p>
 <h2 id="point-cloud-map-creation">Point Cloud Map Creation<a class="headerlink" href="#point-cloud-map-creation" title="Permanent link">#</a></h2>
-<p><code>pointcloud_map.pcd</code> is the input everything else depends on. It comes from driving the
-site with the LiDAR and the IMU running, and putting the recording through a SLAM mapper,
-GLIM. The mapper estimates the trajectory, closes loops where the route revisits itself,
-and only then stacks the scans into one consistent cloud. Stacking scans at odometry poses
-does not work: the drift shows up as doubled walls.</p>
-<p><a href="../../tutorial/11-build-the-map/">Tutorial 11</a> walks through one map from the drive to the
-finished lanes. This section is the reference for its steps. They are set up for the
-VLP-16 (car A) and the Robin-W (cars B and C), and GLIM's settings are tuned for indoor
-sites driven at walking pace.</p>
+<p><code>pointcloud_map.pcd</code> comes from driving the site with the LiDAR and IMU running and putting
+the recording through GLIM, a SLAM mapper that closes loops before it stacks the scans.
+<a href="../../tutorial/11-build-the-map/">Tutorial 11</a> walks through one map; this section is the
+reference for its steps. They are set up for the VLP-16 and the Robin-W, with GLIM tuned for indoor sites at walking pace.</p>
 <table>
 <thead>
 <tr>
@@ -4118,12 +4001,12 @@ sites driven at walking pace.</p>
 <tbody>
 <tr>
 <td>sensors on, motor off</td>
-<td><code>just map stack car_b</code></td>
+<td><code>just map stack my_car</code></td>
 <td></td>
 </tr>
 <tr>
 <td>recording, in a second terminal</td>
-<td><code>just map record --vehicle-id car_b</code></td>
+<td><code>just map record --vehicle-id my_car</code></td>
 <td><code>rosbags/map_&lt;date&gt;_&lt;time&gt;</code></td>
 </tr>
 <tr>
@@ -4148,72 +4031,42 @@ sites driven at walking pace.</p>
 </tr>
 <tr>
 <td>replay against the map</td>
-<td><code>just map replay car_b &lt;map_dir&gt; &lt;bag&gt;</code></td>
+<td><code>just map replay my_car &lt;map_dir&gt; &lt;bag&gt;</code></td>
 <td>a localization report</td>
 </tr>
 </tbody>
 </table>
 <h3 id="drive-recording">Drive Recording<a class="headerlink" href="#drive-recording" title="Permanent link">#</a></h3>
-<p><code>just map record</code> records the raw LiDAR cloud, the ZED's IMU, the wheel speed and the
-transforms. It needs <code>/tf</code> as well as <code>/tf_static</code>: the ZED publishes the position of its
-IMU only on <code>/tf</code>, and without it GLIM assumes that the IMU sits at the LiDAR.</p>
-<p>How you drive decides how good the map can be, and no later processing recovers it:</p>
+<p><code>just map record</code> records the raw LiDAR cloud, the ZED's IMU, the wheel speed, <code>/tf</code> and
+<code>/tf_static</code>. The drive bounds the map's quality; no later processing recovers it:</p>
 <ul>
-<li><strong>Start where the map's origin should be.</strong> GLIM puts the origin at the car's position
-  when the recording begins.</li>
-<li><strong>Stand still for 10 s at the start and at the end.</strong> GLIM estimates gravity and the
-  IMU's bias from those seconds.</li>
+<li><strong>Start where the map's origin should be</strong>: GLIM puts the origin at the starting position.</li>
+<li><strong>Stand still for 10 s at the start and end</strong>: GLIM estimates gravity and IMU bias from
+  them.</li>
 <li><strong>Drive slowly</strong>, at 0.8 m/s or less, and turn gently.</li>
-<li><strong>Close the loop twice</strong>, returning to places you have seen from a similar viewpoint. A
-  route that never revisits itself cannot be corrected.</li>
-<li><strong>Avoid moving people and vehicles</strong> where you can. They become smeared ghosts in the
-  cloud.</li>
+<li><strong>Close the loop twice</strong>, returning to places seen from a similar viewpoint.</li>
+<li><strong>Avoid moving people and vehicles</strong> where possible; they become smeared ghosts.</li>
 </ul>
-<p>Ctrl-C ends the recording and checks it: topics, IMU rate, transforms, duration, speed and
-the still periods. Read the result before leaving the site. <code>just map check-bag &lt;bag&gt;</code>
-repeats the check.</p>
-<p>A general recording works too: <code>just bag record</code> keeps the same LiDAR, IMU and transform
-topics, and <code>just bag map car_b</code> runs GLIM on the newest one.</p>
+<p>Ctrl-C ends the recording and checks it; read the result before leaving the site.
+<code>just map check-bag &lt;bag&gt;</code> repeats the check. A general recording works too: <code>just bag
+record</code> keeps the same topics, and <code>just bag map my_car</code> runs GLIM on the newest one.</p>
 <div class="admonition warning">
 <p class="admonition-title">Robin-W clock</p>
-<p>The Robin-W stamps its clouds with a clock the car serves over PTP. When the <code>phc2sys</code>
-service is down, every cloud is 37 s in the past and GLIM aborts. Check
-<code>systemctl is-active ptp4l phc2sys</code> before recording: the stamps are in the bag and
-cannot be repaired.</p>
+<p>When the car's <code>phc2sys</code> service is down, every Robin-W cloud is stamped 37 s in the
+past and GLIM aborts. Check <code>systemctl is-active ptp4l phc2sys</code> before recording: the
+stamps cannot be repaired afterwards.</p>
 </div>
 <h3 id="point-cloud-building-with-glim">Point Cloud Building with GLIM<a class="headerlink" href="#point-cloud-building-with-glim" title="Permanent link">#</a></h3>
-<p>The <code>glim</code> setup step installs GLIM (<code>./setup.sh --run --only glim</code>): the build for the
-machine's CUDA toolkit, or the CPU build where there is no NVIDIA GPU.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>map<span class="w"> </span>glim<span class="w"> </span>rosbags/map_20261221_101500
+<p>The <code>glim</code> setup step (<code>./setup.sh --run --only glim</code>) installs GLIM for the machine's CUDA
+toolkit, or the CPU build without an NVIDIA GPU.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>map<span class="w"> </span>glim<span class="w"> </span>rosbags/map_20261221_101500
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Written to <code>&lt;bag&gt;_glim/</code></th>
-<th>What</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>raw_map.pcd</code></td>
-<td>the map with intensity, in GLIM's frame</td>
-</tr>
-<tr>
-<td><code>glim_report.yaml</code></td>
-<td>the inputs, the LiDAR to IMU transform and its source, timings, size</td>
-</tr>
-<tr>
-<td><code>glim_config/</code>, <code>glim_run.log</code></td>
-<td>the configuration that ran, and GLIM's output</td>
-</tr>
-</tbody>
-</table>
-<p>Options: <code>--cpu</code> uses GLIM's CPU modules, <code>-o DIR</code> writes elsewhere, <code>--keep-dump</code> keeps
-GLIM's own result in <code>glim_dump/</code>, and <code>--T-lidar-imu "x y z qx qy qz qw"</code> replaces a wrong
-or missing transform.</p>
-<p>Read the <code>T_lidar_imu</code> line it prints. <code>WARNING: T_lidar_imu is identity</code> means that the
-recording had no path from the LiDAR to the IMU, and the map is wrong. Then look at the
-cloud in a viewer:</p>
+<p>It writes <code>raw_map.pcd</code>, a <code>glim_report.yaml</code> and GLIM's log to <code>&lt;bag&gt;_glim/</code>. Options:
+<code>--cpu</code> uses GLIM's CPU modules, <code>-o DIR</code> writes elsewhere, <code>--keep-dump</code> keeps GLIM's own
+result in <code>glim_dump/</code>, and <code>--T-lidar-imu "x y z qx qy qz qw"</code> replaces a wrong or missing
+LiDAR-to-IMU transform.</p>
+<p><code>WARNING: T_lidar_imu is identity</code> in the output means the recording had no LiDAR-to-IMU
+path, and the map is wrong. Then view the cloud:</p>
 <table>
 <thead>
 <tr>
@@ -4236,121 +4089,95 @@ cloud in a viewer:</p>
 </tr>
 </tbody>
 </table>
-<p>To repair a map by hand instead of driving again, keep the dump and open it in GLIM's
-viewer, which can add loop closures, optimize again and export a <code>.ply</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>map<span class="w"> </span>glim<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>--keep-dump
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>glim_ros<span class="w"> </span>offline_viewer<span class="w"> </span>--map_path<span class="w"> </span>&lt;bag&gt;_glim/glim_dump
+<p>To repair a map without driving again, keep the dump and open it in GLIM's viewer, which
+can add loop closures, re-optimize and export a <code>.ply</code> (which <code>just map downsample</code> also
+reads):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>just<span class="w"> </span>map<span class="w"> </span>glim<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>--keep-dump
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>run<span class="w"> </span>glim_ros<span class="w"> </span>offline_viewer<span class="w"> </span>--map_path<span class="w"> </span>&lt;bag&gt;_glim/glim_dump
 </span></code></pre></div>
-<p><code>just map downsample</code> reads that <code>.ply</code> as well.</p>
-<h3 id="recording-and-mapper-output-retention">Recording and Mapper Output Retention<a class="headerlink" href="#recording-and-mapper-output-retention" title="Permanent link">#</a></h3>
-<p>Keep the bag, not only the map. It is the only artefact that can be processed again with
-other settings. GLIM's dump can still be corrected and optimized again. The <code>.pcd</code> cannot:
-it is a flat list of points, and a seam found in it months later means another trip to the
-site.</p>
+<p>Keep the bag and the dump: a <code>.pcd</code> cannot be corrected later.</p>
 <h3 id="map-directory-assembly">Map Directory Assembly<a class="headerlink" href="#map-directory-assembly" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>just<span class="w"> </span>map<span class="w"> </span>downsample<span class="w"> </span>&lt;bag&gt;_glim/raw_map.pcd<span class="w"> </span>data/my_site<span class="w"> </span>--voxel<span class="w"> </span><span class="m">0</span>.1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>just<span class="w"> </span>map<span class="w"> </span>downsample<span class="w"> </span>&lt;bag&gt;_glim/raw_map.pcd<span class="w"> </span>data/my_site<span class="w"> </span>--voxel<span class="w"> </span><span class="m">0</span>.1
 </span></code></pre></div>
 <p>This keeps one averaged point per 0.1 m cube and writes <code>pointcloud_map.pcd</code>, plus
-<code>map_projector_info.yaml</code> with <code>projector_type: Local</code> if there is none. It fails when the
-result is over 50 MB (<code>--max-mb</code>). A larger voxel loads faster but averages away the detail
-NDT matches against.</p>
+<code>map_projector_info.yaml</code> with <code>projector_type: Local</code> if absent. It fails above 50 MB
+(<code>--max-mb</code>). A larger voxel loads faster but averages away the detail NDT matches.</p>
 <p><code>map_projector_info.yaml</code> declares the frame of every file in the directory:</p>
 <ul>
-<li><code>Local</code>: metres from the map's own origin, for an indoor site. The lanelet2 map's nodes
-  must then carry <code>local_x</code> and <code>local_y</code> tags, which <code>just map check</code> verifies, and GNSS
-  cannot initialize the pose.</li>
-<li>Georeferenced, as the COSS map is:<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">projector_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TransverseMercator</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">vertical_datum</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WGS84</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">map_origin</span><span class="p">:</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">latitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25.0201</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">longitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">121.5423</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="nt">altitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25.0</span>
+<li><code>Local</code>: metres from the map's own origin, for an indoor site. The lanelet2 nodes then
+  need <code>local_x</code> and <code>local_y</code> tags (verified by <code>just map check</code>), and GNSS cannot
+  initialize the pose.</li>
+<li>Georeferenced, as the COSS map is:<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">projector_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TransverseMercator</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">vertical_datum</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WGS84</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">map_origin</span><span class="p">:</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">latitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25.0201</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">longitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">121.5423</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">altitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25.0</span>
 </span></code></pre></div>
 </li>
 </ul>
-<p><code>pointcloud_map_metadata.yaml</code> says which file covers which tile. <code>just map check</code> requires
-it. For a single cloud, write one cell large enough to contain it. The COSS map's is 300 m
-square, with its lower corner at (−150, −150):</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">x_resolution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300.0</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">y_resolution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300.0</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nt">pointcloud_map.pcd</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">-150</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-150</span><span class="p p-Indicator">]</span>
+<p><code>pointcloud_map_metadata.yaml</code>, required by <code>just map check</code>, says which file covers which
+tile. For a single cloud, write one cell large enough to contain it; the COSS map's is
+300 m square, lower corner at (−150, −150):</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">x_resolution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300.0</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">y_resolution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300.0</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">pointcloud_map.pcd</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">-150</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-150</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
-<p>The lanes are drawn by hand over the point cloud in
+<p>Lanes are drawn by hand over the point cloud in
 <a href="../../tutorial/vector-map-builder/">Vector Map Builder</a>. For a closed loop, check them and
-adjust their speed limits with:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>just<span class="w"> </span>map<span class="w"> </span>check-lanelet<span class="w"> </span>data/my_site<span class="w">                          </span><span class="c1"># one closed loop, limits of 10 km/h or less</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>just<span class="w"> </span>map<span class="w"> </span>lanelet-speed<span class="w"> </span>data/my_site<span class="w"> </span>--corners<span class="w"> </span><span class="m">4</span><span class="w"> </span>--straights<span class="w"> </span><span class="m">8</span><span class="w">   </span><span class="c1"># km/h; restart the stack to load them</span>
+adjust their speed limits:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>just<span class="w"> </span>map<span class="w"> </span>check-lanelet<span class="w"> </span>data/my_site<span class="w">                          </span><span class="c1"># one closed loop, limits of 10 km/h or less</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>just<span class="w"> </span>map<span class="w"> </span>lanelet-speed<span class="w"> </span>data/my_site<span class="w"> </span>--corners<span class="w"> </span><span class="m">4</span><span class="w"> </span>--straights<span class="w"> </span><span class="m">8</span><span class="w">   </span><span class="c1"># km/h; restart the stack to load them</span>
 </span></code></pre></div>
 <h2 id="map-validation">Map Validation<a class="headerlink" href="#map-validation" title="Permanent link">#</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>&lt;map_dir&gt;<span class="w"> </span><span class="o">[</span>pose_source<span class="o">]</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>data/COSS-map-planning<span class="w"> </span>cuda_ndt
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>data/COSS-map-planning<span class="w"> </span>mcl
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>&lt;map_dir&gt;<span class="w"> </span><span class="o">[</span>pose_source<span class="o">]</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>just<span class="w"> </span>map<span class="w"> </span>check<span class="w"> </span>data/COSS-map-planning<span class="w"> </span>mcl
 </span></code></pre></div>
-<p>This verifies that the artefacts the given method needs are present, and (the
-reason the tool exists) <strong>that the occupancy grid is in the lanelet2 map's
-frame</strong>. A grid built in the wrong frame produces a system that starts cleanly,
-localizes confidently, and is wrong by a constant offset. That failure class has
-cost days; the check takes a second.</p>
-<p>Extra flags pass through, for example <code>--grid-yaml NAME</code> to check a grid variant
-other than <code>occupancy_grid.yaml</code>.</p>
+<p>This verifies that the method's artefacts are present and <strong>that the occupancy grid is in
+the lanelet2 map's frame</strong>: a grid in the wrong frame starts cleanly and localizes
+confidently, off by a constant offset. <code>--grid-yaml NAME</code> checks a grid other than
+<code>occupancy_grid.yaml</code>.</p>
 <h3 id="recording-replay">Recording Replay<a class="headerlink" href="#recording-replay" title="Permanent link">#</a></h3>
-<p>The best test of a map is to localize on it. Without the car:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>car_b<span class="w"> </span>data/my_site<span class="w"> </span>rosbags/map_20261221_101500
+<p>The best test of a map is to localize on it, without the car:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>just<span class="w"> </span>map<span class="w"> </span>replay<span class="w"> </span>my_car<span class="w"> </span>data/my_site<span class="w"> </span>rosbags/map_20261221_101500
 </span></code></pre></div>
-<p>The recipe starts the logging simulation on the map with the
-indoor localization preset and <code>pose_source:=ndt</code>, sets the initial pose, plays the
-recording, and prints a report of how much of the drive was localized and how well. <code>KEY:=VALUE</code> arguments at the end go to the launch, for example
-<code>pose_source:=cuda_ndt</code>.</p>
-<p>The initial pose is the map's origin, which is right for the mapping recording itself. For
-a drive that starts elsewhere, give its start: <code>SEED_POSE="x y yaw" just map replay ...</code>, in
-metres and radians.</p>
+<p>The recipe starts the logging simulation on the map with the indoor localization preset
+and <code>pose_source:=ndt</code>, sets the initial pose, plays the recording, and reports how much of
+the drive was localized and how well. Trailing <code>KEY:=VALUE</code> arguments go to the launch,
+e.g. <code>pose_source:=cuda_ndt</code>. The initial pose is the map's origin; for a drive starting
+elsewhere, give its start: <code>SEED_POSE="x y yaw" just map replay ...</code>, in metres and radians.</p>
 <h2 id="occupancy-grid-generation">Occupancy Grid Generation<a class="headerlink" href="#occupancy-grid-generation" title="Permanent link">#</a></h2>
-<p>MCL needs a grid, and most sites only have a PCD. Two ways to get one.</p>
+<p>MCL needs a grid, and most sites have only a PCD.</p>
 <h3 id="from-an-existing-pcd-map">From an Existing PCD Map<a class="headerlink" href="#from-an-existing-pcd-map" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-pcd<span class="w"> </span>data/COSS-map-planning
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-pcd<span class="w"> </span>data/COSS-map-planning
 </span></code></pre></div>
-<p>Run it <strong>without flags first</strong>. It prints the height distribution of the point
-cloud, an estimated ground level and a suggested band, and then refuses to
-guess, because the z band is the one judgement that matters and it is not
-forgiving. A wrong band yields a valid-looking grid that localizes badly rather
-than an error.</p>
-<p>Then re-run with the band:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-pcd<span class="w"> </span>data/COSS-map-planning<span class="w"> </span>--z-min<span class="w"> </span><span class="m">9</span>.1<span class="w"> </span>--z-max<span class="w"> </span><span class="m">9</span>.4
-</span></code></pre></div>
-<p>This writes <code>occupancy_grid.pgm</code> and <code>occupancy_grid.yaml</code>, records how the grid
-was built in <code>autosdv_map.yaml</code>, and validates the result for
-<code>pose_source:=mcl</code>.</p>
-<p>Other flags: <code>--resolution</code> (default 0.05 m/px) and <code>--min-points</code>, the number
-of points that must fall in the band before a cell counts as occupied.</p>
-<h3 id="from-a-recorded-drive">From a Recorded Drive<a class="headerlink" href="#from-a-recorded-drive" title="Permanent link">#</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-bag<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>&lt;map_dir&gt;
-</span></code></pre></div>
-<p>Accumulates 2-D scans at their ground-truth poses. Here the band is relative to
-the <em>scan plane</em> rather than to site ground level, so the defaults
-(−0.15 … 0.15 m) are meaningful and often correct.</p>
-<p>Provenance is recorded in <code>autosdv_map.yaml</code> either way, so a grid can always be
-traced back to how it was made.</p>
-<h2 id="z-band-selection">Z Band Selection<a class="headerlink" href="#z-band-selection" title="Permanent link">#</a></h2>
-<p>The band is a horizontal slice through the point cloud. You want it:</p>
+<p>Run it <strong>without flags first</strong>: it prints the cloud's height distribution, an estimated
+ground level and a suggested band, then refuses to guess, because a wrong band yields a
+valid-looking grid that localizes badly. Choose a band:</p>
 <ul>
-<li><strong>above the ground</strong>, or every cell is occupied</li>
-<li><strong>below the overhangs</strong> (tree canopy, awnings, ceilings), or you map things
-  the LiDAR will not see from the vehicle</li>
-<li><strong>at roughly the height the scan plane will be</strong>, since that is what the
-  particle filter will compare against</li>
+<li><strong>above the ground</strong>, or every cell is occupied;</li>
+<li><strong>below the overhangs</strong> (tree canopy, awnings, ceilings), which the LiDAR does not see
+  from the vehicle;</li>
+<li><strong>at roughly the scan plane's height</strong>, what the particle filter compares against.</li>
 </ul>
-<p>A 0.3 m band starting a little above the estimated ground level is a reasonable
-first attempt. Then look at the <code>.pgm</code>: walls and building faces should be
-continuous lines, and open ground should be empty.</p>
-<h2 id="default-map">Default Map<a class="headerlink" href="#default-map" title="Permanent link">#</a></h2>
-<p><code>data/COSS-map-planning</code>, the COSS Park map, is the default for <code>map_path</code> and
-is what the <a href="../../tutorial/02-planning-simulation/">simulation guides</a> use.</p>
+<p>A 0.3 m band starting a little above the estimated ground is a reasonable first attempt.
+Then re-run with it:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-pcd<span class="w"> </span>data/COSS-map-planning<span class="w"> </span>--z-min<span class="w"> </span><span class="m">9</span>.1<span class="w"> </span>--z-max<span class="w"> </span><span class="m">9</span>.4
+</span></code></pre></div>
+<p>This writes <code>occupancy_grid.pgm</code> and <code>occupancy_grid.yaml</code>, records how the grid was built
+in <code>autosdv_map.yaml</code>, and validates it for <code>pose_source:=mcl</code>. Look at the <code>.pgm</code>: walls
+should be continuous lines, open ground empty. Other flags: <code>--resolution</code> (default
+0.05 m/px) and <code>--min-points</code>, the points needed in the band for a cell to be occupied.</p>
+<h3 id="from-a-recorded-drive">From a Recorded Drive<a class="headerlink" href="#from-a-recorded-drive" title="Permanent link">#</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>just<span class="w"> </span>map<span class="w"> </span>grid-from-bag<span class="w"> </span>&lt;bag&gt;<span class="w"> </span>&lt;map_dir&gt;
+</span></code></pre></div>
+<p>This accumulates 2-D scans at their ground-truth poses. The band is relative to the scan
+plane, so the defaults (−0.15 … 0.15 m) are usually right.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../localization-methods/">Localization Methods</a></li>
 <li><a href="../../reference/commands/#map-map-construction-and-validation">Command Reference</a>: every <code>just map</code> recipe</li>
-<li><a href="../ndt-tuning/">NDT Tuning</a>: once the map exists and NDT is running on it</li>
-<li><code>docs/design/map-handling-per-localization-method.md</code> in the repository</li>
+<li><a href="../ndt-tuning/">NDT Tuning</a>: once NDT is running on the map</li>
+<li><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/design/map-handling-per-localization-method.md"><code>docs/design/map-handling-per-localization-method.md</code></a> in the repository</li>
 </ul></div>
 
 

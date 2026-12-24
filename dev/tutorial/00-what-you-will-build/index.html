@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1766,6 +1768,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1787,10 +1817,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
             
   
   
@@ -1808,8 +1838,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1826,14 +1856,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2463,8 +2493,6 @@
       
         
       
-        
-      
     
     
     
@@ -2665,34 +2693,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3254,8 +3254,6 @@
       
         
       
-        
-      
     
     
     
@@ -3578,34 +3576,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3833,25 +3803,23 @@
 
 <div><h1 id="tutorial-overview">Tutorial Overview<a class="headerlink" href="#tutorial-overview" title="Permanent link">#</a></h1>
 <p>The tutorial follows the order in which an autonomous vehicle is brought up: the
-software first, then the car's sensors and actuators, then localization and planning on
-a map of your own.</p>
+software, then the car's sensors and actuators, then localization and planning on a
+map of your own. Any class, team or company with AutoSDV cars can run Parts 2 and 3.</p>
 <ul>
 <li><strong>Part 1, the software, at a desk (1-7).</strong> You drive an autonomous vehicle twice
   without owning one, take apart what you ran, and write a ROS 2 node of your own.</li>
 <li><strong>Part 2, the car (8-10).</strong> You bring up the sensors, make the car drive and tune its
   speed controller, and calibrate the camera against the LiDAR.</li>
-<li><strong>Part 3, localization and planning (11-14).</strong> You map a room, measure localization
-  on the map, drive laps with Autoware's planner, and stop for an obstacle.</li>
-<li><strong>Add-on feature (15).</strong> ArUco markers with AutoSDV's own waypoint pursuit planner, in
+<li><strong>Part 3, localization and planning (11-15).</strong> You map a room, measure localization
+  on the map, drive laps with Autoware's planner, stop for an obstacle, and test it all
+  together on a four-stage course in the simulator.</li>
+<li><strong>Add-on feature (16).</strong> ArUco markers with AutoSDV's own waypoint pursuit planner, in
   place of a LiDAR map and Autoware's planner.</li>
 </ul>
-<p>Parts 2 and 3 are written so that any class, team or company with AutoSDV cars can run
-them.</p>
 <h2 id="part-1-software-at-a-desk">Part 1: Software at a Desk<a class="headerlink" href="#part-1-software-at-a-desk" title="Permanent link">#</a></h2>
-<p>The two simulations teach different halves of the problem, and the order
-matters: <strong>first learn what the vehicle decides, with perception and
-localization taken away; then put the real world back, and watch those two
-become the hard part.</strong></p>
+<p>The order matters: <strong>first learn what the vehicle decides, with perception and
+localization taken away; then put the real world back, and watch those two become
+the hard part.</strong></p>
 <h3 id="planning-vs-logging-simulation">Planning vs Logging Simulation<a class="headerlink" href="#planning-vs-logging-simulation" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -3868,13 +3836,13 @@ become the hard part.</strong></p>
 <td>what a real drive looks like</td>
 </tr>
 <tr>
-<td><strong>Where the world comes from</strong></td>
-<td>a kinematic model; you place the vehicle and the obstacles</td>
-<td>recorded real sensor data from a real drive</td>
+<td><strong>World</strong></td>
+<td>a kinematic model; you place the vehicle and obstacles</td>
+<td>sensor data recorded on a real drive</td>
 </tr>
 <tr>
 <td><strong>Pose</strong></td>
-<td><em>given.</em> You set it, and it is true by construction</td>
+<td><em>given</em>: you set it, so it is true</td>
 <td><strong>estimated</strong> from LiDAR matched against the map</td>
 </tr>
 <tr>
@@ -3889,7 +3857,7 @@ become the hard part.</strong></p>
 </tr>
 <tr>
 <td><strong>Needs</strong></td>
-<td>the lanelet2 map only</td>
+<td>the lanelet2 map</td>
 <td>the map, the point cloud map, a 2.8 GB rosbag</td>
 </tr>
 <tr>
@@ -3898,65 +3866,57 @@ become the hard part.</strong></p>
 <td>not needed if you pass two arguments</td>
 </tr>
 <tr>
-<td><strong>Roughly</strong></td>
+<td><strong>Time</strong></td>
 <td>a minute to start</td>
 <td>a minute to start, then a 157 s replay</td>
 </tr>
 </tbody>
 </table>
-<p>The distinction that matters most is the <strong>pose</strong> row. In the planning
-simulation the vehicle's position is something you assert; nothing can be wrong
-with it. In the logging simulation the vehicle has to work out where it is from
-LiDAR returns, and that estimate can be wrong, late, or lost, which is why the
-second simulation feels like a real vehicle and the first does not.</p>
+<p>The <strong>pose</strong> row matters most: a pose you assert cannot be wrong, while a pose
+estimated from LiDAR can be wrong, late or lost. That is why the second simulation
+feels like a real vehicle.</p>
 <h3 id="pipeline-coverage">Pipeline Coverage<a class="headerlink" href="#pipeline-coverage" title="Permanent link">#</a></h3>
 <p>Against <a href="../../concepts/autoware-conventions/">the Autoware pipeline</a>:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../figures/diagrams/two-simulations.webp" data-desc-position="bottom"><img alt="The Autoware pipeline in the two simulations: in the planning simulation sensing, localization and perception are replaced by the mouse and the vehicle by a kinematic model, while planning and control run for real; in the logging simulation everything runs for real except the vehicle interface, and sensing is fed from a recorded rosbag" src="../../figures/diagrams/two-simulations.webp"></a></p>
-<p><strong>Planning simulation</strong>: sensing, localization and perception are replaced by
-your mouse. Planning and control run for real.</p>
-<p><strong>Logging simulation</strong>: everything runs for real except the vehicle interface;
-sensing is fed from a recording instead of from hardware.</p>
-<p>Neither drives a physical vehicle. That is the whole point: every part of the
-stack except the actuators can be exercised at a desk.</p>
+<ul>
+<li><strong>Planning simulation</strong>: your mouse replaces sensing, localization and perception;
+  planning and control run for real.</li>
+<li><strong>Logging simulation</strong>: everything runs for real except the vehicle interface;
+  sensing is fed from a recording.</li>
+</ul>
+<p>Neither drives a physical vehicle, so every part of the stack except the actuators
+can be exercised at a desk.</p>
 <h3 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">#</a></h3>
 <ul>
 <li>A machine that completed <a href="../../getting-started/installation/overview/">the installation</a>
   and <a href="../../getting-started/installation/verify/">verification</a></li>
-<li>A terminal with <a href="../../concepts/environment/">the environment sourced</a>: two
-  lines, and everything on this page depends on them</li>
+<li>A terminal with <a href="../../concepts/environment/">the environment sourced</a> (two lines)</li>
 <li>For the logging simulation, the COSS rosbag: <code>just coss download-rosbag</code>, about
   2.8 GB, fetched automatically by step 1</li>
 </ul>
 <p>You do <strong>not</strong> need a vehicle, a LiDAR, a camera, or a GPU.</p>
 <h3 id="coss-park-map-and-recording">COSS Park Map and Recording<a class="headerlink" href="#coss-park-map-and-recording" title="Permanent link">#</a></h3>
-<p>Both simulations use the same site: <strong>COSS Park</strong>, in <code>data/COSS-map-planning</code>.
-Do not be misled by the directory's name: it holds the road network <em>and</em> the
-point cloud map <em>and</em> an occupancy grid, and each simulation uses a different
-one. <a href="../05-map-and-rosbag/">Step 5</a> opens it up.</p>
-<p>The recording is 157 seconds from a real drive there. Worth knowing before you
-watch it: <strong>the vehicle is parked for the first 116 seconds</strong>, then drives for
-41 seconds at up to 1.58 m/s. Two minutes of a stationary vehicle is the correct
-behaviour, not a broken replay.</p>
+<p>Both simulations use <strong>COSS Park</strong>, in <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/data/COSS-map-planning"><code>data/COSS-map-planning</code></a>.
+Despite the name, the directory holds the road network, the point cloud map and an
+occupancy grid; <a href="../05-map-and-rosbag/">chapter 5</a> opens it up.</p>
+<p>The recording is 157 seconds of a real drive there. <strong>The vehicle is parked for the
+first 116 seconds</strong>, then drives for 41 seconds at up to 1.58 m/s; the long stationary
+start is not a broken replay.</p>
 <h3 id="chapter-order">Chapter Order<a class="headerlink" href="#chapter-order" title="Permanent link">#</a></h3>
 <ol>
-<li><strong><a href="../01-first-run/">First Run</a></strong>: one command that does everything, so you
-   see the finished thing working before you take it apart</li>
-<li><strong><a href="../02-planning-simulation/">Planning Simulation</a></strong>: the planning
-   component, on its own</li>
+<li><strong><a href="../01-first-run/">First Run</a></strong>: one command that does everything, so you see
+   the finished thing before you take it apart</li>
+<li><strong><a href="../02-planning-simulation/">Planning Simulation</a></strong>: the planning component alone</li>
 <li><strong><a href="../03-logging-simulation/">Logging Simulation</a></strong>: real sensor data, and
    localization that has to earn its answer</li>
-<li><strong><a href="../04-behind-the-recipe/">Launch Layers</a></strong>: what that first command
-   actually ran, layer by layer</li>
+<li><strong><a href="../04-behind-the-recipe/">Launch Layers</a></strong>: what the first command ran, layer by layer</li>
 <li><strong><a href="../05-map-and-rosbag/">Map and Rosbag Data</a></strong>: what the data is</li>
-<li><strong><a href="../06-play-launch/">play_launch</a></strong>: the launcher this project uses, and
-   when not to</li>
-<li><strong><a href="../07-ros2-instrumenting-a-drive/">ROS 2 Nodes, Topics and Launch</a></strong>: a
-   package of your own with publishers, subscriptions, parameters, a service and a
-   launch file, run against a recorded drive</li>
+<li><strong><a href="../06-play-launch/">play_launch</a></strong>: the launcher this project uses</li>
+<li><strong><a href="../07-ros2-instrumenting-a-drive/">ROS 2 Nodes, Topics and Launch</a></strong>: a package
+   of your own, run against a recorded drive</li>
 </ol>
-<p>Chapters 1-3 are the simulations proper. Chapters 4-6 explain what you have been doing,
-and are what you will need when something eventually fails. Chapter 7 is the ROS 2 you
-need for the rest of the tutorial.</p>
+<p>Chapters 4-6 explain what you have been doing, and are what you need when something
+fails.</p>
 <h2 id="parts-2-and-3-on-the-car">Parts 2 and 3: On the Car<a class="headerlink" href="#parts-2-and-3-on-the-car" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3974,17 +3934,17 @@ need for the rest of the tutorial.</p>
 </tr>
 <tr>
 <td><strong><a href="../08-bring-up-sensors/">8. Sensor Bring-up</a></strong></td>
-<td>the car's sensors running, every topic, rate and frame checked, a first recording</td>
+<td>the sensors running, topics, rates and frames checked, a first recording</td>
 <td>the car, motor off</td>
 </tr>
 <tr>
 <td><strong><a href="../09-drive-the-vehicle/">9. Vehicle Actuation and Speed Control</a></strong></td>
-<td>the ESC's PWM points measured, the car driven by hand, its built-in speed controller tuned</td>
+<td>the ESC's PWM points measured, the car driven by hand, its speed controller tuned</td>
 <td>the car</td>
 </tr>
 <tr>
 <td><strong><a href="../10-lidar-camera-calibration/">10. LiDAR-Camera Calibration</a></strong></td>
-<td>the camera's extrinsic pose from a board collection with LCTK, written into the car's sensor kit and verified in TF</td>
+<td>the camera's extrinsic pose from LCTK, written into the sensor kit and checked in TF</td>
 <td>the car (one recording), then a laptop</td>
 </tr>
 <tr>
@@ -3994,23 +3954,28 @@ need for the rest of the tutorial.</p>
 </tr>
 <tr>
 <td><strong><a href="../11-build-the-map/">11. Point-Cloud and Lanelet Maps</a></strong></td>
-<td>a point-cloud map with GLIM and a lanelet2 loop drawn in Vector Map Builder</td>
-<td>the car (one drive), then any GPU machine</td>
+<td>a point-cloud map with GLIM and a lanelet2 loop in Vector Map Builder</td>
+<td>the car (one drive), then a GPU machine</td>
 </tr>
 <tr>
 <td><strong><a href="../12-localize-on-the-map/">12. NDT Localization</a></strong></td>
 <td>a localization report from the mapping drive replayed against the map</td>
-<td>any GPU machine</td>
+<td>a GPU machine</td>
 </tr>
 <tr>
 <td><strong><a href="../13-ndt-lap/">13. Route Planning and Autonomous Driving</a></strong></td>
-<td>a lap rehearsed in the RC simulator, then an autonomous lap: NDT localization, one goal, Auto; recorded and measured</td>
+<td>a lap rehearsed in the RC simulator, then an autonomous lap, recorded and measured</td>
 <td>the car</td>
 </tr>
 <tr>
 <td><strong><a href="../14-stop-for-an-obstacle/">14. Obstacle Detection and Stopping</a></strong></td>
-<td>a box in the lane detected by LiDAR perception, and the car stopping before it</td>
+<td>a box in the lane detected by LiDAR, and the car stopping before it</td>
 <td>the car</td>
+</tr>
+<tr>
+<td><strong><a href="../15-integration-test/">15. Integration Test: The Full Course</a></strong></td>
+<td>parking, U-turn, obstacle and speed stages in one engagement, then the real car's recording replayed</td>
+<td>any machine</td>
 </tr>
 <tr>
 <td><a href="../vector-map-builder/">Vector Map Builder Reference</a></td>
@@ -4020,8 +3985,7 @@ need for the rest of the tutorial.</p>
 </tbody>
 </table>
 <h2 id="add-on-feature">Add-on Feature<a class="headerlink" href="#add-on-feature" title="Permanent link">#</a></h2>
-<p>This chapter uses AutoSDV's own tools beside Autoware's built-in ones. Do it after
-chapter 9.</p>
+<p>This chapter uses AutoSDV's own tools in place of Autoware's. Do it after chapter 9.</p>
 <table>
 <thead>
 <tr>
@@ -4032,16 +3996,15 @@ chapter 9.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong><a href="../15-aruco-waypoint-pursuit/">15. ArUco Localization and Waypoint Pursuit</a></strong></td>
+<td><strong><a href="../16-aruco-waypoint-pursuit/">16. ArUco Localization and Waypoint Pursuit</a></strong></td>
 <td>a surveyed map of printed ArUco boards and an autonomous U-turn on a taped route</td>
 <td>the car</td>
 </tr>
 </tbody>
 </table>
 <p><strong>After the tutorial</strong>, <a href="../../guides/customizing/">Customizing AutoSDV</a> shows
-where the levers are for a project of your own: how settings reach a node, debugging a
-car that will not drive, plugging in perception and localization, and tested planning
-recipes for 1 m lanes.</p>
+how settings reach a node, how to debug a car that will not drive, how to plug in
+perception and localization, and tested planning recipes for 1 m lanes.</p>
 <h3 id="safety-and-preparation-on-the-car">Safety and Preparation on the Car<a class="headerlink" href="#safety-and-preparation-on-the-car" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>The software.</strong> An AutoSDV clone built on the car, and on your own machine if you

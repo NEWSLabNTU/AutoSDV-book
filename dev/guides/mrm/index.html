@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3272,8 +3272,6 @@
       
         
       
-        
-      
     
     
     
@@ -3596,34 +3594,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3875,10 +3845,10 @@
 
 
 <div><h1 id="minimum-risk-manoeuvre">Minimum Risk Manoeuvre<a class="headerlink" href="#minimum-risk-manoeuvre" title="Permanent link">#</a></h1>
-<p>A <strong>minimum risk manoeuvre</strong> (MRM) is the stop that Autoware makes on its own when it can no
-longer drive safely. It is active on every AutoSDV launch.</p>
+<p>A <strong>minimum risk manoeuvre</strong> (MRM) is the stop Autoware makes by itself when it can no
+longer drive safely, active on every AutoSDV launch.</p>
 <h2 id="vehicle-stop-mechanisms">Vehicle Stop Mechanisms<a class="headerlink" href="#vehicle-stop-mechanisms" title="Permanent link">#</a></h2>
-<p>Several mechanisms can stop the car. Tell them apart first when a stop is unexplained.</p>
+<p>Several mechanisms can stop the car; tell them apart first when a stop is unexplained.</p>
 <table>
 <thead>
 <tr>
@@ -3912,23 +3882,14 @@ longer drive safely. It is active on every AutoSDV launch.</p>
 </table>
 <p>This page covers the first.</p>
 <h2 id="trigger-chain">Trigger Chain<a class="headerlink" href="#trigger-chain" title="Permanent link">#</a></h2>
-<p>An MRM starts when <em>autonomous mode is no longer available</em>, a yes-or-no value computed from
-a tree of diagnostics:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>every module's diagnostics
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    -&gt; diagnostic_graph_aggregator
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>         evaluates /autoware/modes/autonomous
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>         = map AND localization AND planning AND perception
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>           AND control AND vehicle AND system
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    -&gt; converter_node
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    -&gt; /system/operation_mode/availability
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    -&gt; mrm_handler
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>         autonomous mode unavailable, or no availability message
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>         for timeout_operation_mode_availability (0.5 s)
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    -&gt; an MRM operator
-</span></code></pre></div>
-<p><strong>Any branch can stop the vehicle.</strong> A perception node that stops publishing triggers an MRM
-as much as a localization failure does. Read the whole graph, not only the branch you suspect.</p>
-<p>The stop then reaches the car in two ways:</p>
+<p>An MRM starts when <em>autonomous mode is no longer available</em>. <code>diagnostic_graph_aggregator</code>
+combines every module's diagnostics into <code>/autoware/modes/autonomous</code> (map AND localization
+AND planning AND perception AND control AND vehicle AND system), and <code>mrm_handler</code> starts an
+MRM when it is false, or when no availability message has arrived for 0.5 s
+(<code>timeout_operation_mode_availability</code>); an MRM operator carries the stop out.</p>
+<p><strong>Any branch can stop the vehicle</strong>: a silent perception node triggers an MRM as surely as a
+localization failure. Read the whole graph, not only the suspect branch. The stop reaches
+the car in two ways:</p>
 <table>
 <thead>
 <tr>
@@ -3943,12 +3904,12 @@ as much as a localization failure does. Read the whole graph, not only the branc
 </tr>
 <tr>
 <td>Emergency stop</td>
-<td>the operator publishes <code>/system/emergency/control_cmd</code>, and <code>vehicle_cmd_gate</code> forwards it. The actuator also reads <code>/system/fail_safe/mrm_state</code> and brakes on it directly</td>
+<td>the operator publishes <code>/system/emergency/control_cmd</code>, forwarded by <code>vehicle_cmd_gate</code>; the actuator also brakes directly on <code>/system/fail_safe/mrm_state</code></td>
 </tr>
 </tbody>
 </table>
-<p>The graph is a set of YAML files in
-<code>src/launcher/autosdv_launch/config/system/diagnostics/</code>:</p>
+<p>The graph is YAML files in
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/system/diagnostics"><code>src/launcher/autosdv_launch/config/system/diagnostics/</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -3967,11 +3928,11 @@ as much as a localization failure does. Read the whole graph, not only the branc
 </tr>
 </tbody>
 </table>
-<p>The stock graph requires a point cloud map and an NDT matcher, which <code>mcl</code> does not have. The
-launch file selects the graph by itself.</p>
+<p>The stock graph requires a point cloud map and an NDT matcher, which <code>mcl</code> lacks; the launch
+file selects the graph itself.</p>
 <h2 id="mrm-monitoring">MRM Monitoring<a class="headerlink" href="#mrm-monitoring" title="Permanent link">#</a></h2>
-<p><code>just tool preflight</code> reads the MRM state and names the graph units that block autonomous
-mode. Start there. RViz and <code>just tool tui</code> do not show the MRM state.</p>
+<p>Start with <code>just tool preflight</code>, which reads the MRM state and names the graph units
+blocking autonomous mode; RViz and <code>just tool tui</code> do not show it.</p>
 <table>
 <thead>
 <tr>
@@ -3995,7 +3956,7 @@ mode. Start there. RViz and <code>just tool tui</code> do not show the MRM state
 </tbody>
 </table>
 <h2 id="mrm-states">MRM States<a class="headerlink" href="#mrm-states" title="Permanent link">#</a></h2>
-<p><code>/system/fail_safe/mrm_state</code> is an <code>autoware_adapi_v1_msgs/msg/MrmState</code>. <code>ros2 topic echo</code>
+<p><code>/system/fail_safe/mrm_state</code> is an <code>autoware_adapi_v1_msgs/msg/MrmState</code>; <code>ros2 topic echo</code>
 prints numbers:</p>
 <table>
 <thead>
@@ -4049,9 +4010,9 @@ prints numbers:</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Rapid switching between <code>NORMAL</code> and <code>MRM_OPERATING</code> is a symptom.</strong> A diagnostic is going in
-and out of ERROR, usually because a topic is late now and then. Find that topic; do not tune
-the MRM parameters.</p>
+<p><strong>Rapid switching between <code>NORMAL</code> and <code>MRM_OPERATING</code> is a symptom</strong> of a diagnostic flapping
+in and out of ERROR, usually an intermittently late topic. Find it; do not tune the MRM
+parameters.</p>
 <h2 id="vehicle-behaviour">Vehicle Behaviour<a class="headerlink" href="#vehicle-behaviour" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4080,30 +4041,28 @@ the MRM parameters.</p>
 </tbody>
 </table>
 <ul>
-<li><strong>Expect an emergency stop, not a comfortable one.</strong> The graph requires the same branches for
-  a comfortable stop as for autonomous mode, so a failed branch removes both.</li>
-<li><strong>The car brakes harder or softer than the parameters say.</strong> On an emergency stop, the
-  actuator applies the car's <code>brake_pwm</code> for at most 1.5 s, then neutral. It does not follow
-  the acceleration.</li>
-<li><strong>A comfortable stop does not trigger the actuator's brake</strong>, unless the vehicle interface
+<li><strong>Expect an emergency stop, not a comfortable one.</strong> A comfortable stop needs the same
+  graph branches as autonomous mode, so a failed branch removes both.</li>
+<li><strong>The car brakes harder or softer than the parameters say</strong>: on an emergency stop the
+  actuator applies the car's <code>brake_pwm</code> for at most 1.5 s, then neutral, ignoring the
+  acceleration.</li>
+<li><strong>A comfortable stop does not trigger the actuator's brake</strong> unless the vehicle interface
   runs with <code>emergency_stop_on_any_mrm:=true</code>.</li>
-<li>Autoware sets the hazard light status on an emergency
-  (<code>turning_hazard_on.emergency: true</code>). The car has no lamps.</li>
 <li>The emergency is not latched after its cause clears (<code>use_emergency_holding: false</code>).</li>
 </ul>
 <h2 id="parameter-locations">Parameter Locations<a class="headerlink" href="#parameter-locations" title="Permanent link">#</a></h2>
-<p>The MRM parameters in effect are Autoware's values, in
-<code>src/launcher/autosdv_launch/config/system/</code>:</p>
+<p>The MRM parameters in effect are Autoware's, in
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/system"><code>src/launcher/autosdv_launch/config/system/</code></a>:</p>
 <ul>
 <li><code>mrm_handler/mrm_handler.param.yaml</code></li>
 <li><code>mrm_emergency_stop_operator/mrm_emergency_stop_operator.param.yaml</code></li>
 <li><code>mrm_comfortable_stop_operator/mrm_comfortable_stop_operator.param.yaml</code></li>
 </ul>
-<p>There is no launch argument for them. To change a value, edit the file there and restart the
-stack (<a href="../customizing/settings/#parameter-file-edits">Parameter File Edits</a>). The files under
+<p>No launch argument sets them: edit the file there and restart the stack
+(<a href="../customizing/settings/#parameter-file-edits">Parameter File Edits</a>). Files under
 <code>/opt/autoware</code> are not read.</p>
 <h2 id="localization-accuracy-check">Localization Accuracy Check<a class="headerlink" href="#localization-accuracy-check" title="Permanent link">#</a></h2>
-<p>An uncertain pose also triggers an MRM. <code>localization_error_monitor</code> reports an error when the
+<p>An uncertain pose also triggers an MRM: <code>localization_error_monitor</code> reports an error when the
 pose's error ellipse is too large:</p>
 <table>
 <thead>
@@ -4131,18 +4090,17 @@ pose's error ellipse is too large:</p>
 </tr>
 </tbody>
 </table>
-<p>The check is active for every <code>pose_source</code>. The values are in
-<code>src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml</code>.</p>
+<p>The check is active for every <code>pose_source</code>; the values are in
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml"><code>src/launcher/autosdv_launch/config/localization/localization_error_monitor.param.yaml</code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title"><code>mcl</code> has no check of the estimator itself</p>
 <p>The particle filter publishes no diagnostic, so a filter that diverges silently raises
 none. The rate, accuracy and EKF checks still apply.</p>
 </div>
 <h2 id="stop-diagnosis">Stop Diagnosis<a class="headerlink" href="#stop-diagnosis" title="Permanent link">#</a></h2>
-<p><code>play_launch</code> writes one log per node. Start with the handler, then look for topics that timed
-out:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>grep<span class="w"> </span><span class="s2">"MRM State"</span><span class="w"> </span>play_log/latest/node/mrm_handler/err
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"timeout|ERROR"</span><span class="w"> </span>play_log/latest/node/topic_state_monitor_*/err<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail
+<p><code>play_launch</code> writes one log per node. Start with the handler, then look for timed-out topics:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>grep<span class="w"> </span><span class="s2">"MRM State"</span><span class="w"> </span>play_log/latest/node/mrm_handler/err
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"timeout|ERROR"</span><span class="w"> </span>play_log/latest/node/topic_state_monitor_*/err<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail
 </span></code></pre></div>
 <table>
 <thead>
@@ -4170,19 +4128,15 @@ out:</p>
 </tr>
 </tbody>
 </table>
-<p>A late pose also causes tracking errors and rejected trajectories in other logs. Those are
-consequences. <code>docs/guides/mrm_troubleshooting.md</code> in the repository lists the messages of
-each failure.</p>
+<p><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/guides/mrm_troubleshooting.md"><code>docs/guides/mrm_troubleshooting.md</code></a> lists each failure's messages.</p>
 <h2 id="mrm-without-the-system-component">MRM Without the System Component<a class="headerlink" href="#mrm-without-the-system-component" title="Permanent link">#</a></h2>
-<p>There is no switch for MRM alone. <code>launch_system:=false</code> removes the whole system component,
-with the diagnostic graph and the monitors:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>car_b<span class="w"> </span>launch_system:<span class="o">=</span><span class="nb">false</span>
+<p>No switch turns off MRM alone; <code>launch_system:=false</code> removes the whole system component,
+diagnostic graph and monitors included:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>launch<span class="w"> </span>vehicle_id:<span class="o">=</span>my_car<span class="w"> </span>launch_system:<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
-<p>Use it only on the bench, to run sensing or perception alone. <strong>Do not drive with it.</strong></p>
+<p>Use it only on the bench, for sensing or perception alone. <strong>Do not drive with it.</strong></p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../vehicle-control/overview/">Vehicle Control Overview</a>: the actuator's own safety stops</li>
-<li><a href="../localization-methods/">Localization Methods</a>: the <code>pose_source</code> values</li>
 <li>Autoware's
   <a href="https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture/fail-safe/">fail-safe design</a></li>
 </ul></div>

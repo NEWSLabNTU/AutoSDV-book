@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2392,8 +2422,6 @@
       
         
       
-        
-      
     
     
     
@@ -2597,34 +2625,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3195,8 +3195,6 @@
       
         
       
-        
-      
     
     
     
@@ -3519,34 +3517,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3721,9 +3691,9 @@
 
 
 <div><h1 id="預設組態">預設組態<a class="headerlink" href="#%E9%A0%90%E8%A8%AD%E7%B5%84%E6%85%8B" title="Permanent link">#</a></h1>
-<p>預設組態是一次設定多個參數預設值的啟動檔。以名稱選取它；命令列上的參數仍會覆寫它。</p>
+<p>預設組態是一次設定多個參數預設值的啟動檔；命令列仍會覆寫它。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 融合預設組態，但不含交通號誌</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=car_b perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>launch<span class="w"> </span><span class="s2">"vehicle_id:=my_car perception_preset:=camera_lidar_fusion use_traffic_light_recognition:=false"</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3751,7 +3721,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>config/</code> 位於 <code>src/launcher/autosdv_launch/</code> 中。</p>
+<p><code>config/</code> 位於 <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch"><code>src/launcher/autosdv_launch/</code></a> 中。</p>
 <h2 id="感知預設組態">感知預設組態<a class="headerlink" href="#%E6%84%9F%E7%9F%A5%E9%A0%90%E8%A8%AD%E7%B5%84%E6%85%8B" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3802,12 +3772,12 @@
 </tbody>
 </table>
 <ul>
-<li><strong><code>lidar_only</code></strong> 會把分群後的 LiDAR 點以 <code>UNKNOWN</code> 物件的形式送到追蹤器。這就是 <code>use_multi_channel_tracker_merger: false</code> 的作用，而且只有這個預設組態設定了它。</li>
+<li><strong><code>lidar_only</code></strong> 會把分群後的 LiDAR 點以 <code>UNKNOWN</code> 物件送到追蹤器（<code>use_multi_channel_tracker_merger: false</code>，只在此設定）。</li>
 <li><strong><code>camera_lidar_fusion</code></strong> 需要一台可正常運作的相機。</li>
 <li><strong><code>minimal</code></strong> 供開發與除錯使用。</li>
 <li>使用 <code>pose_source:=mcl</code> 時以及在無地圖模式下，<code>use_pointcloud_map</code> 會被強制設為 <code>false</code>。</li>
 </ul>
-<p>若要完全關閉感知，請使用 <code>launch_perception:=false</code>，而不是預設組態。</p>
+<p>若要關閉感知，請用 <code>launch_perception:=false</code>，而不是預設組態。</p>
 <h2 id="定位預設組態">定位預設組態<a class="headerlink" href="#%E5%AE%9A%E4%BD%8D%E9%A0%90%E8%A8%AD%E7%B5%84%E6%85%8B" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3826,7 +3796,7 @@
 <tr>
 <td><code>eagleye</code></td>
 <td><code>eagleye</code></td>
-<td>具有可用定位解的 GNSS，所以在各車上還需要 <code>use_gnss:=true</code></td>
+<td>可用的 GNSS 定位解，所以各車上需 <code>use_gnss:=true</code></td>
 </tr>
 <tr>
 <td><code>indoor</code></td>
@@ -3835,15 +3805,14 @@
 </tr>
 </tbody>
 </table>
-<p>這些選擇的是 <strong>twist</strong>（速度）估測器。<code>indoor</code> 另外會從 <code>config/localization/indoor/</code> 載入適合小型場地的 NDT 與輸入濾波器設定。姿態估測器是 <code>pose_source</code>；參閱<a href="../localization-methods/">定位方法</a>。</p>
+<p>這些選擇的是 <strong>twist</strong>（速度）估測器；<code>indoor</code> 另外從 <code>config/localization/indoor/</code> 載入小型場地的 NDT 與輸入濾波器設定。姿態估測器是 <code>pose_source</code>；參閱<a href="../localization-methods/">定位方法</a>。</p>
 <h2 id="自訂預設組態">自訂預設組態<a class="headerlink" href="#%E8%87%AA%E8%A8%82%E9%A0%90%E8%A8%AD%E7%B5%84%E6%85%8B" title="Permanent link">#</a></h2>
 <ol>
-<li>在同一個目錄中複製一個預設組態，例如複製成 <code>custom_preset.yaml</code>。<code>_preset.yaml</code> 後綴是查找規則的一部分。</li>
-<li>在副本中更改預設值。</li>
-<li>執行一次 <code>just build</code>，它會安裝這個新檔案。之後的編輯不需要建置。</li>
+<li>在同一個目錄中複製一個預設組態，例如複製成 <code>custom_preset.yaml</code>（<code>_preset.yaml</code> 後綴是查找規則的一部分），並更改其預設值。</li>
+<li>執行一次 <code>just build</code> 安裝新檔案；之後的編輯不需要建置。</li>
 <li>以 <code>perception_preset:=custom</code> 選取它。</li>
 </ol>
-<p>若要檢查預設組態解析後的結果，請使用 <code>play_launch resolve</code>，如<a href="../../running/on-the-vehicle/#%E5%8F%83%E6%95%B8%E8%AA%9E%E6%B3%95">參數語法</a>所示。</p></div>
+<p>以 <code>play_launch resolve</code> 檢查它解析後的結果，如<a href="../../running/on-the-vehicle/#%E5%8F%83%E6%95%B8%E8%AA%9E%E6%B3%95">參數語法</a>所示。</p></div>
 
 
 

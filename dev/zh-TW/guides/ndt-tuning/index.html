@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -2920,17 +2920,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#max_iterations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_iterations
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2952,17 +2941,6 @@
     <span class="md-ellipsis">
       
         常見陷阱
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#檢查清單" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        檢查清單
       
     </span>
   </a>
@@ -3361,8 +3339,6 @@
       
         
       
-        
-      
     
     
     
@@ -3685,34 +3661,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3885,17 +3833,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#max_iterations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        max_iterations
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -3917,17 +3854,6 @@
     <span class="md-ellipsis">
       
         常見陷阱
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#檢查清單" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        檢查清單
       
     </span>
   </a>
@@ -4053,23 +3979,11 @@
 
 
 <div><h1 id="ndt-調校">NDT 調校<a class="headerlink" href="#ndt-%E8%AA%BF%E6%A0%A1" title="Permanent link">#</a></h1>
-<p>NDT 是 <code>pose_source:=ndt</code> 與 <code>pose_source:=cuda_ndt</code> 背後的掃描匹配器。它接收一個
-姿態先驗、一份 LiDAR 掃描與一張點雲地圖，回傳修正後的姿態。本頁談的是當那個姿態
-錯了要改什麼、依什麼順序檢查，以及（更常見的情況）如何確認 NDT 裡根本沒有東西需要改。</p>
+<p>NDT 是 <code>pose_source:=ndt</code> 與 <code>pose_source:=cuda_ndt</code> 背後的掃描匹配器，把姿態先驗、LiDAR 掃描與點雲地圖轉成修正後的姿態。當那個姿態錯了，本頁依序說明該檢查哪裡；通常 NDT 裡沒有東西需要改。</p>
 <h2 id="上游失敗">上游失敗<a class="headerlink" href="#%E4%B8%8A%E6%B8%B8%E5%A4%B1%E6%95%97" title="Permanent link">#</a></h2>
-<p>匹配器位於一條鏈的末端：TF、IMU、twist、EKF、點雲前處理、地圖。鏈上較早的環節
-<em>安靜地</em>壞掉時，它會<em>大聲地</em>失敗，所以責任都算到它頭上。</p>
-<p>促成本頁的那次失敗看起來完全像調校問題。NDT 分數很差、拒絕多數影格，最後停止發佈。
-真正的原因是一條缺失的 TF：logging simulation 中沒有任何節點發佈 IMU 的轉換，所以
-EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何人第一個會伸手去動的參數
-（解析度、收斂門檻、crop box）都會被調成去補償那件事，而每一個在 TF 修好之後都會
-讓系統更糟。</p>
-<p>所以規則是：<strong>先證明整條鏈，再調匹配器。</strong> 以下章節刻意依此順序排列。</p>
+<p>匹配器位於一條鏈的末端（TF、IMU、twist、EKF、點雲前處理、地圖），鏈上較早的環節<em>安靜地</em>壞掉時，它會<em>大聲地</em>失敗：例如缺少 IMU 的轉換會讓 EKF 停擺，NDT 便在過期的先驗上得到很差的分數。為了補償而調出的參數，在真正的故障修好後就是錯的。因此：<strong>先證明整條鏈，再調匹配器</strong>，即以下的順序。</p>
 <h2 id="可重複的重播">可重複的重播<a class="headerlink" href="#%E5%8F%AF%E9%87%8D%E8%A4%87%E7%9A%84%E9%87%8D%E6%92%AD" title="Permanent link">#</a></h2>
-<p>如果每次執行無法互相比較，參數研究就毫無價值。固定錄製檔、地圖、初始姿態與節點集合，
-然後每次只改一件事。</p>
-<p>COSS 錄製檔是本專案調校時所用的固定素材。它需要兩個終端機，而這正是重點：整個系統
-跑在模擬時間上，在有 bag 驅動它的時鐘之前什麼都不會發生。</p>
+<p>固定錄製檔、地圖、初始姿態與節點集合，然後每次只改一件事。COSS 錄製檔是固定素材；系統跑在模擬時間上，要等 bag 驅動時鐘，因此需要兩個終端機。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 終端機 1：系統本身，等待時鐘</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>play_launch<span class="w"> </span>launch<span class="w"> </span>--web-addr<span class="w"> </span><span class="m">0</span>.0.0.0:8081<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>autosdv_launch<span class="w"> </span>logging_simulator.launch.yaml<span class="w"> </span><span class="se">\</span>
@@ -4079,28 +3993,18 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 終端機 2：錄製檔，驅動那個時鐘</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>data/rosbags/outdoor_20251226_153115<span class="w"> </span>--clock
 </span></code></pre></div>
-<p>同樣這兩道命令的捷徑：</p>
+<p>捷徑：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>just<span class="w"> </span>coss<span class="w"> </span>logging-sim<span class="w">        </span><span class="c1"># cpu 路徑（pose_source:=ndt）；用 `gpu` 走 cuda_ndt</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>just<span class="w"> </span>coss<span class="w"> </span>play-rosbag<span class="w">        </span><span class="c1"># --clock 不是選配，而這個 recipe 知道這件事</span>
 </span></code></pre></div>
-<p>若錄製檔尚未下載，<code>just coss download-rosbag</code> 會取得它（下載約 1.6 GB，解開後 2.8 GB）。</p>
-<p>有三件事讓連續多次執行可以互相比較，而三件都很容易被略過：</p>
+<p>讓多次執行可以比較：</p>
 <ul>
-<li><strong>刻意設定初始姿態。</strong> 不要交給 GNSS。在這份錄製檔上，GNSS 自動初始化每次落點相差
-  約 5 m，那個散布會出現在結果裡，看起來像是參數差異。擷取一次姿態再重放它；見
-  <a href="../localization-diagnostics/#%E8%87%AA%E5%8B%95%E5%A7%BF%E6%85%8B%E7%A8%AE%E5%AD%90">定位診斷</a>。</li>
-<li><strong>關掉你不在研究的東西。</strong> <code>launch_perception:=false</code> 移除 TensorRT 引擎編譯，連帶
-  移除 GPU 爭用。</li>
-<li><strong>用 release 建置。</strong> <code>-DCMAKE_BUILD_TYPE=Release</code> 到不了 Rust 套件，而
-  <code>cuda_ndt_matcher</code> 是 Rust 寫的。<code>just build</code> 正是為此傳入 <code>--cargo-args
-  --release</code>；debug 版匹配器大約慢一個數量級並且會丟掉掃描，那看起來像調校問題，但不是。</li>
+<li><strong>刻意設定初始姿態</strong>，不要交給 GNSS，它的自動初始化每次落點相差約 5 m；見<a href="../localization-diagnostics/#%E8%87%AA%E5%8B%95%E5%A7%BF%E6%85%8B%E7%A8%AE%E5%AD%90">定位診斷</a>。</li>
+<li><strong>關掉你不在研究的東西</strong>：<code>launch_perception:=false</code> 移除 TensorRT 引擎編譯及其 GPU 爭用。</li>
+<li><strong>以 <code>just build</code> 做 release 建置</strong>：debug 版的 <code>cuda_ndt_matcher</code> 大約慢十倍並會丟掉掃描，看起來像調校問題。</li>
 </ul>
-<div class="admonition note">
-<p class="admonition-title">這些命令需要已建置的工作空間與那份錄製檔</p>
-<p>撰寫本頁時並未實際執行它們。以下的參數名稱、預設值與檔案路徑<em>確實</em>是從程式樹讀出來的。</p>
-</div>
 <h2 id="參數檔">參數檔<a class="headerlink" href="#%E5%8F%83%E6%95%B8%E6%AA%94" title="Permanent link">#</a></h2>
-<p>兩個 pose source 不共用參數檔，而且數值不同。改錯檔案是「什麼都沒改到」最常見的方式。</p>
+<p>兩個 pose source 有各自的參數檔，數值也不同；改錯檔案是「什麼都沒改到」最常見的原因。</p>
 <table>
 <thead>
 <tr>
@@ -4111,56 +4015,40 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 <tbody>
 <tr>
 <td><code>ndt</code></td>
-<td><code>src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml"><code>src/launcher/autosdv_launch/config/localization/ndt_scan_matcher/ndt_scan_matcher.param.yaml</code></a></td>
 </tr>
 <tr>
 <td><code>cuda_ndt</code></td>
-<td><code>src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml</code></td>
+<td><a href="https://github.com/NEWSLabNTU/cuda_ndt_matcher/blob/6cd9cca6927c58c5c86f8879f775779c830fbff0/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml"><code>src/localization/cuda_ndt_matcher/src/cuda_ndt_matcher_launch/config/cuda_scan_matcher.param.yaml</code></a></td>
 </tr>
 <tr>
 <td>兩者皆同，搭配 <code>localization_preset:=indoor</code></td>
-<td><code>src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml"><code>src/launcher/autosdv_launch/config/localization/indoor/ndt_scan_matcher_builtin.param.yaml</code></a></td>
 </tr>
 </tbody>
 </table>
-<p>輸入前處理鏈（crop box、voxel grid、random downsample）以同樣方式分開，位於前兩個檔案
-旁邊的 <code>pointcloud_preprocessor/</code> 目錄下。室內 preset 會以同一個 <code>indoor/</code> 目錄中的檔案
-取代 voxel grid 與 random downsample 的檔案。<code>ndt_param_file:=</code> 與
-<code>cuda_ndt_param_file:=</code> 可為單次執行指定另一個檔案。</p>
-<p>有了 <code>--symlink-install</code>，編輯這些 YAML 會在下次啟動時生效，不需重新建置。這也表示你
-編輯的檔案<em>就是</em>載入的檔案，這值得確認而非假設，因為本儲存庫裡存在多個同名檔案：</p>
+<p>輸入鏈（crop box、voxel grid、random downsample）以同樣方式分開，位於前兩個檔案旁的 <code>pointcloud_preprocessor/</code> 目錄；室內 preset 以 <code>indoor/</code> 中自己的檔案取代 voxel grid 與 random downsample 的檔案。<code>ndt_param_file:=</code> 與 <code>cuda_ndt_param_file:=</code> 可為單次執行指定另一個檔案。</p>
+<p>有了 <code>--symlink-install</code>，編輯會在下次啟動時生效，不需重新建置。多個檔案同名，所以請問正在執行的節點實際載入了什麼：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/localization/pose_estimator/ndt_scan_matcher<span class="w"> </span>ndt.resolution
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/localization/util/crop_box_filter_measurement_range<span class="w"> </span>max_x
 </span></code></pre></div>
-<p>問正在執行的節點。那是唯一真正關於你眼前這套系統的答案。</p>
 <h2 id="診斷順序">診斷順序<a class="headerlink" href="#%E8%A8%BA%E6%96%B7%E9%A0%86%E5%BA%8F" title="Permanent link">#</a></h2>
 <h3 id="1-匹配器啟用狀態">1. 匹配器啟用狀態<a class="headerlink" href="#1-%E5%8C%B9%E9%85%8D%E5%99%A8%E5%95%9F%E7%94%A8%E7%8B%80%E6%85%8B" title="Permanent link">#</a></h3>
-<p>要看的是啟用（activated），而不只是「行程還活著嗎」。<code>ndt_scan_matcher</code> 有一個
-<code>is_activated_</code> 閂鎖，只有 trigger service 會設定它；若初始化在抵達那個服務之前丟出
-例外，NDT 就會永久維持關閉。沒有任何東西會重試。此時 EKF 繼續以 IMU 與輪速推算，
-<code>/localization/kinematic_state</code> 照樣以 40 Hz 運行，車輛也照樣在地圖上移動。這幅畫面裡
-沒有任何東西說「壞了」。</p>
+<p>若初始化失敗，NDT 會一直關閉且不會重試，而 EKF 繼續推算、車輛照樣在地圖上移動，所以看不出任何問題。請確認匹配器已啟用，而不只是還活著：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_ndt_activated.py
 </span></code></pre></div>
-<p>離開碼 0 代表已啟用。若不是，就停在這裡：改任何參數都沒有意義。</p>
+<p>離開碼 0 代表已啟用。否則就停在這裡：改任何參數都沒有意義。</p>
 <h3 id="2-先驗鏈健康狀態">2. 先驗鏈健康狀態<a class="headerlink" href="#2-%E5%85%88%E9%A9%97%E9%8F%88%E5%81%A5%E5%BA%B7%E7%8B%80%E6%85%8B" title="Permanent link">#</a></h3>
-<p>NDT 不是無中生有估出姿態；它修正 EKF 交給它的先驗。先驗過期時，無論匹配器怎麼做，匹配都會變差。</p>
+<p>NDT 修正 EKF 交給它的先驗，先驗過期時，無論匹配器怎麼做，匹配都會變差。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/sensing/imu/imu_data
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/twist_estimator/twist_with_covariance
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/localization/kinematic_state
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>base_link<span class="w"> </span>&lt;sensor_frame&gt;
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>python3<span class="w"> </span>scripts/testing/localization/check_imu_velocity.py<span class="w">   </span><span class="c1"># 軸向、正負號、尺度、缺口</span>
 </span></code></pre></div>
-<p>這裡出現零頻率的主題就是 bug。無法解析的 TF 也是。</p>
-<p>去讀<em>其他</em>節點的 log，不只是匹配器的：<code>play_log/latest/node/*/err</code>。COSS 那次失敗的
-自白是 <code>imu_corrector</code> 印出的數千行 <code>Please publish TF base_link to zedxm_imu_link</code>，
-那是沒人在看的節點，而 <code>ndt_scan_matcher</code> 只是回報分數偏低。</p>
-<p>先驗實際建立在其上的那兩個訊號有自己的檢查：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python3<span class="w"> </span>scripts/testing/localization/check_imu_velocity.py
-</span></code></pre></div>
-<p>它針對這兩個訊號會出錯的三種方式做檢查：軸向或正負號錯誤、尺度誤差，以及發佈率下陷或
-有缺口。</p>
+<p>這裡出現零頻率的主題或無法解析的 TF，就是 bug。也要讀<em>其他</em>節點的 log（<code>play_log/latest/node/*/err</code>）：缺少 IMU 轉換只會出現在 <code>imu_corrector</code> 的 log 中，而 <code>ndt_scan_matcher</code> 只回報分數偏低。</p>
 <h3 id="3-獨立的姿態品質">3. 獨立的姿態品質<a class="headerlink" href="#3-%E7%8D%A8%E7%AB%8B%E7%9A%84%E5%A7%BF%E6%85%8B%E5%93%81%E8%B3%AA" title="Permanent link">#</a></h3>
-<p>NDT 自己的分數無法告訴你 NDT 是不是對的。要用它不依賴的參照：</p>
+<p>NDT 自己的分數無法告訴你 NDT 是否正確。要用與它無關的參照：</p>
 <table>
 <thead>
 <tr>
@@ -4192,12 +4080,11 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 </tbody>
 </table>
 <p>其中兩項已寫成腳本：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py<span class="w">    </span><span class="c1"># 散布、yaw 步進、init-to-result</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_alignment_report.py<span class="w">  </span><span class="c1"># 掃描對地圖殘差</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_quality_report.py<span class="w">    </span><span class="c1"># 散布、yaw 步進、init-to-result</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python3<span class="w"> </span>scripts/testing/localization/ndt_alignment_report.py<span class="w">  </span><span class="c1"># 掃描對地圖殘差</span>
 </span></code></pre></div>
 <h3 id="4-參數">4. 參數<a class="headerlink" href="#4-%E5%8F%83%E6%95%B8" title="Permanent link">#</a></h3>
-<p>每次執行只改一個變數。當兩個候選原因互相混淆時，一個 2x2 只多花兩次執行就能定案：在這張
-地圖上，把解析度與裁切範圍交叉之後，單看其中任一項所得到的結論被推翻了。</p>
+<p>每次執行只改一個變數。兩個原因互相混淆時，用 2x2 交叉：在 COSS 地圖上，把解析度與裁切範圍交叉之後，推翻了單看任一項所得的結論。</p>
 <h2 id="指標">指標<a class="headerlink" href="#%E6%8C%87%E6%A8%99" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4250,30 +4137,14 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 </tr>
 </tbody>
 </table>
-<p><code>initial_to_result_distance</code> 是資訊量最大的單一數字，而且必須依運動狀態拆開看。停車時
-接近零、行進時大得多，代表問題在預測路徑上（twist 尺度、IMU 或某個外參），而不在匹配器。
-在 COSS 錄製檔上這組數字是行進 0.819 m 對停車 0.024 m；修正輪速尺度與 LiDAR 安裝 yaw
-之後，行進值降到 0.049 m，而完全沒有動過任何一個 NDT 參數。</p>
+<p><code>initial_to_result_distance</code> 是資訊量最大的單一數字。停車時接近零、行進時大得多，代表問題在預測路徑（twist 尺度、IMU 或某個外參），而不在匹配器：在 COSS 錄製檔上，修正輪速尺度與 LiDAR 安裝 yaw 後，行進值從 0.819 m 降到 0.049 m，沒有動任何 NDT 參數。</p>
 <h2 id="nvtl-作為收斂門檻">NVTL 作為收斂門檻<a class="headerlink" href="#nvtl-%E4%BD%9C%E7%82%BA%E6%94%B6%E6%96%82%E9%96%80%E6%AA%BB" title="Permanent link">#</a></h2>
-<p><code>nearest_voxel_transformation_likelihood</code> 會與
-<code>converged_param_nearest_voxel_transformation_likelihood</code> 比較，以決定是否發佈該影格。
-它是一道<em>門檻</em>。它不是準確度指標，而且以最大化它為目標調校會把答案反過來：</p>
+<p>當 <code>nearest_voxel_transformation_likelihood</code> 通過 <code>converged_param_nearest_voxel_transformation_likelihood</code> 時才發佈該影格。它是<em>門檻</em>而非準確度指標，最大化它會把答案反過來：</p>
 <ul>
-<li><strong>它隨 <code>ndt.resolution</code> 放大。</strong> 較粗的體素會抬高 NVTL 同時降低準確度。在這張地圖上，
-  解析度 4.0 的分數明顯高於 2.0，而每幀位置散布是後者的五倍。</li>
-<li><strong>誠實但不完美的遠距回波會拉低平均值卻改善姿態。</strong> 把 crop box 放寬使 NVTL 下降，
-  同時讓 yaw 誤差減半。</li>
+<li><strong>它隨 <code>ndt.resolution</code> 升高</strong>，準確度卻下降：在 COSS 地圖上，解析度 4.0 的分數高於 2.0，位置散布卻是五倍。</li>
+<li><strong>較寬的 crop box 會拉低它</strong>，同時改善姿態：放寬 crop box 讓 yaw 誤差減半。</li>
 </ul>
-<p>所以最大化 NVTL 是在挑選粗體素與窄 crop box，無論姿態是否變好。改用位置散布、yaw 步進、
-<code>initial_to_result_distance</code> 與發佈連續性來排序。</p>
-<p>關於它還有兩件事：</p>
-<p><strong>NVTL 偏低代表先驗不好的機率，至少與匹配器不好一樣高。</strong> 若它貼近門檻，先往上游看再去
-動匹配器，而且要注意這個失敗會自我強化。被拒絕的影格不發佈，先驗因此更舊，分數再往下掉。
-已發佈姿態率出現斷崖就是它的特徵。</p>
-<p><strong>絕對分數只在同一個建置內可比。</strong> NVTL 不是物理量：它取決於解析度、點數，以及計分程式
-是否正確。本專案 CUDA 匹配器中的兩個缺陷曾讓它虛高約 1.45 倍，直到 2026 年 8 月修正，
-所以在那之前記錄的任何門檻都是對著另一個尺度校準的。<strong>從你正在跑的那個建置的分數分布
-重新推導門檻</strong>；絕不要跨版本、跨地圖、跨解析度或跨降採樣點數沿用。</p>
+<p>請改用位置散布、yaw 步進、<code>initial_to_result_distance</code> 與發佈連續性來排序。<strong>NVTL 偏低代表先驗不好的機率，至少與匹配器不好一樣高</strong>，所以先往上游看。絕對分數只在同一個建置內可比：<strong>從你正在跑的建置重新推導門檻</strong>，絕不要跨版本、地圖、解析度或降採樣點數沿用。</p>
 <h2 id="調校參數">調校參數<a class="headerlink" href="#%E8%AA%BF%E6%A0%A1%E5%8F%83%E6%95%B8" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4316,9 +4187,9 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 </tr>
 </tbody>
 </table>
+<p>請把 <code>ndt.max_iterations</code> 維持在 Autoware 的值 30。Autoware 會把達到上限的影格視為未收斂而丟棄，所以過低的上限（AutoSDV 曾隨附 15）會完全不發佈姿態，而 EKF 讓系統看起來仍在定位；此時 log 會出現 <code>The number of iterations has reached its upper limit.</code></p>
 <h3 id="預設值">預設值<a class="headerlink" href="#%E9%A0%90%E8%A8%AD%E5%80%BC" title="Permanent link">#</a></h3>
-<p>讀自那兩個參數檔，2026-09-21。兩者不同之處是刻意的，而 CUDA 那個檔案在每個數值旁的註解
-中帶著量測資料。</p>
+<p>取自那兩個參數檔；CUDA 檔案在每個數值旁的註解中附上量測資料。兩個匹配器的輸入都經過同一組裁切框、體素格與隨機降採樣，用的是 AutoSDV 自己的檔案（<code>config/localization/ndt_scan_matcher/pointcloud_preprocessor/</code>）；<code>cuda_ndt_matcher_launch</code> 裡同名的檔案只用於該套件自己的獨立啟動檔。</p>
 <table>
 <thead>
 <tr>
@@ -4330,7 +4201,7 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 <tbody>
 <tr>
 <td><code>ndt.resolution</code></td>
-<td>4.0</td>
+<td>2.0</td>
 <td>2.0</td>
 </tr>
 <tr>
@@ -4355,8 +4226,8 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 </tr>
 <tr>
 <td><code>converged_param_nearest_voxel_transformation_likelihood</code></td>
-<td>2.2</td>
 <td>2.0</td>
+<td>2.3</td>
 </tr>
 <tr>
 <td><code>validation.skipping_publish_num</code></td>
@@ -4381,7 +4252,7 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 <tr>
 <td>crop box <code>min/max_x</code>、<code>min/max_y</code></td>
 <td>±40.0</td>
-<td>±60.0</td>
+<td>±40.0</td>
 </tr>
 <tr>
 <td>voxel grid <code>voxel_size_*</code></td>
@@ -4391,45 +4262,23 @@ EKF 從未推進，NDT 每一幀拿到的都是同一個過期的先驗。任何
 <tr>
 <td><code>random_downsample_filter.sample_num</code></td>
 <td>2000</td>
-<td>5000</td>
+<td>2000</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition warning">
-<p class="admonition-title">兩邊的解析度不一致，而量測結果支持 2.0</p>
-<p>本儲存庫自己在 COSS 地圖上的量測顯示，解析度 2.0 在每一項姿態品質指標上都勝過 4.0，
-而 NVTL 分數反而<em>較低</em>。<code>cuda_ndt</code> 隨附的是 2.0。內建的 <code>ndt</code> 路徑仍隨附 4.0，而它的
-crop box 註解記錄的量測卻是在 2.0 下做的。如果你在 <code>ndt</code> 路徑上調校，這是第一件該試
-的事；而且就程式樹中的任何資訊而言，這個差異並不是刻意的 CPU 對 GPU 取捨。</p>
+<div class="admonition note">
+<p class="admonition-title">解析度 2.0 是量測後的選擇</p>
+<p>在 COSS 地圖上，解析度 2.0 在每一項姿態品質指標上都勝過 4.0，兩個匹配器也都隨附 2.0。除非新的量測結果另有結論，否則請維持 2.0。</p>
 </div>
 <p><code>cuda_ndt</code> 有四個 CPU 路徑沒有的參數：</p>
 <ul>
-<li><code>ndt.use_line_search</code>（<code>true</code>）：批次平行線搜尋，可減少約四分之一的迭代次數。</li>
-<li><code>score_estimation.compute_before_scores</code>（<code>false</code>）：同時在初始姿態上計分，以填入兩個
-  沒有其他東西消費的診斷欄位。在 AGX Orin 上這一對約花 28 ms，而對位本身是 32 ms。調校時
-  打開它以觀察 NDT 把姿態搬了多遠，之後再關掉。關閉時這兩個欄位回報 NaN 而非 0.0，所以
-  被停用的分數不會被誤讀成真的是零。</li>
-<li><code>initial_pose_estimation.yaw_weight_sigma</code>（<code>30.0</code>，度）：初始化朝初始航向偏置的強度。</li>
+<li><code>ndt.use_line_search</code>（<code>false</code>，與 Autoware 的 NDT 相同）：設為 <code>true</code> 時改用批次平行線搜尋，會改變迭代路徑，可減少約四分之一的迭代次數。</li>
+<li><code>score_estimation.compute_before_scores</code>（<code>false</code>）：也在初始姿態上計分，顯示 NDT 把姿態搬了多遠，代價幾乎等於多做一次對位。調校時打開，之後關掉；關閉時兩個欄位回報 NaN。</li>
+<li><code>initial_pose_estimation.yaw_weight_sigma</code>（<code>30.0</code>，度）：初始化偏向初始航向的強度。</li>
 <li><code>batch.*</code>（<code>enabled: false</code>）：把數次掃描排入佇列以進行 GPU 平行對位。</li>
 </ul>
-<h3 id="max_iterations"><code>max_iterations</code><a class="headerlink" href="#max_iterations" title="Permanent link">#</a></h3>
-<p>值得留著，因為這個失敗看起來像成功。AutoSDV 曾經隨附 <code>max_iterations: 15</code>，對上 Autoware
-的 30，而 <code>pose_source:=ndt</code> 在 COSS 錄製檔上完全沒有發佈任何姿態。</p>
-<p>Autoware 的匹配器把達到上限的影格視為<strong>未收斂</strong>並丟棄結果，所以沒有任何東西到達
-<code>/localization/pose_estimator/pose_with_covariance</code>：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>The number of iterations has reached its upper limit.
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>The number of iterations: 15, Limit: 15.
-</span></code></pre></div>
-<p>而整個系統<em>看起來</em>仍然定位正常，因為 EKF 持續以輪速里程與 IMU 發佈
-<code>/localization/kinematic_state</code>。關鍵的對照是：那個主題有數千筆訊息，而姿態估計器的主題
-是零。</p>
-<p>把它還原成 30 既正確又<em>更快</em>。匹配器大約四次迭代就收斂，只有最初幾幀需要更多，所以那個
-過低的上限讓它永遠磨完全部 15 次，而不是接受那一幀能讓後面全部變容易的結果。現在兩邊
-都是 30；量測比較表在
-<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/guides/ndt-tuning.md#incident-a-max_iterations-cap-that-published-nothing">儲存庫的調校指南</a>。</p>
 <h2 id="不可調校的設定">不可調校的設定<a class="headerlink" href="#%E4%B8%8D%E5%8F%AF%E8%AA%BF%E6%A0%A1%E7%9A%84%E8%A8%AD%E5%AE%9A" title="Permanent link">#</a></h2>
-<p>以下這些是量測值。把它們弄對，而不是在它們上面搜尋，因為為了補償其中之一而調出來的參數，
-在其他每個地方都會是錯的：</p>
+<p>這些要量測，而不是搜尋；為了補償其中之一而調出的參數，在其他每個地方都會是錯的。</p>
 <ul>
 <li>感測器外參，位於 <code>sensor_kit_calibration.yaml</code></li>
 <li>輪徑與編碼器計數</li>
@@ -4437,75 +4286,20 @@ crop box 註解記錄的量測卻是在 2.0 下做的。如果你在 <code>ndt</
 <li>地圖本身</li>
 </ul>
 <h2 id="常見陷阱">常見陷阱<a class="headerlink" href="#%E5%B8%B8%E8%A6%8B%E9%99%B7%E9%98%B1" title="Permanent link">#</a></h2>
-<p><strong>未校正的安裝旋轉。</strong> 如果 LiDAR 相對 <code>base_link</code> 有 yaw 偏轉而校正檔寫 0，NDT 會把<em>感測器</em>
-擺對，軌跡看起來沒問題，但回報的航向會恆定地偏掉那個安裝誤差。它能通過每一項分數檢查，
-因為匹配本身是好的。症狀是：直線路段上航向與對地航跡角相差一個常數、yaw 的<em>變化</em>仍與陀螺儀
-一致，而 <code>initial_to_result_distance</code> 在行進時偏高、靜止時正常。及早檢查
-<code>sensor_kit_calibration.yaml</code>，並對一個全是零的檔案抱持懷疑。</p>
-<p><strong>相鄰影格統計會藏住緩慢漂移。</strong> 10 秒內累積 30 度的 yaw 誤差，每幀只有 0.3 度，在任何
-「步進 p95」指標中都很健康。要把絕對量對時間畫出來，並與獨立參照並排。</p>
-<p><strong>轉彎中的對地航跡角。</strong> 拿航向與行進方向比較是抓 yaw 偏移的方法，但有限弦長在曲線中會
-系統性地落後瞬時航向，製造出一個根本不存在的偏差。把比較限制在大約 |yaw rate| &lt; 2 deg/s。
-在 COSS 錄製檔上，這讓估計值從混淆的 -11.5 度變成乾淨的 -12.66 度。</p>
-<p><strong>共用的 GPU。</strong> CUDA NDT 在整場調查中量到每次掃描 67-83 ms，而它應該只要幾毫秒。匹配器
-沒問題；是另一個行程佔住了 32 GB 顯示卡中的 26 GB。線索是<em>只有</em>實際耗時在動：迭代次數與
-NVTL 完全相同，因為爭用付出的是時間，不是收斂。迭代次數不變的時間退化，指向演算法之外。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nvidia-smi<span class="w"> </span>--query-compute-apps<span class="o">=</span>pid,process_name,used_memory<span class="w"> </span>--format<span class="o">=</span>csv
-</span></code></pre></div>
-<p><strong>把消費級 GNSS 當成真值。</strong> 在信任 <code>/sensing/gnss/pose</code> 之前，檢查 <code>nav_sat_fix.status</code>
-以及 RTCM 是否有在流動。COSS 錄製檔的定位是 <code>status: 0</code> 且沒有 NTRIP：水平散布約 20 m、
-高度差了數十公尺，而且它與實際行進方向不一致。當作粗略的初始化種子可以，當參照則毫無用處。</p>
-<p><strong>錄製檔會把感測器誤差烙進去。</strong> 任何參數變更都無法消除已經寫進
-<code>/vehicle/status/velocity_status</code> 的輪速尺度誤差。你可以重新發佈一份縮放過的副本來測試
-假設，但修正要在車上做。也要留意死掉的訊號：COSS 錄製檔中的 <code>steering_status</code> 恆為零，
-因為這台車沒有轉向角感測器。</p>
-<p><strong>地圖的遠場沒有近場那麼好。</strong> 掃描對地圖的殘差隨距離增長，而超過某個距離地圖就直接結束了：
-在 COSS 地圖上大約是 60 m，超過之後幾乎沒有回波落在任何已建圖的網格上。在放寬 crop box
-之前，先量測地圖是否值得：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python3<span class="w"> </span>scripts/testing/localization/mapcheck/map_coverage.py<span class="w"> </span>--run<span class="w"> </span>&lt;run_dir&gt;
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>python3<span class="w"> </span>scripts/testing/localization/mapcheck/map_agreement.py<span class="w"> </span>--run<span class="w"> </span>&lt;run_dir&gt;
-</span></code></pre></div>
-<p>要分辨變形的地圖與會動的植被：比較同一個地圖網格從多個車輛姿態看過去的殘差。跨觀測者一致
-代表地圖在那裡位移了；隨機則代表是樹葉。</p>
-<h2 id="檢查清單">檢查清單<a class="headerlink" href="#%E6%AA%A2%E6%9F%A5%E6%B8%85%E5%96%AE" title="Permanent link">#</a></h2>
-<p>在調任何東西之前：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 重播能從頭跑到尾並記錄診斷資料</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 初始姿態刻意設定，每次執行都相同</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Release 建置：用 <code>just build</code>，而不是手寫、少了 <code>--cargo-args --release</code> 的 colcon</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <code>check_ndt_activated.py</code> 離開碼為 0</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> IMU 主題有在發佈，且 <code>imu_corrector</code> 的 log 乾淨</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> twist 有在發佈，且 EKF 位移在一段行駛中與現實相符</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 每個感測器 TF 都能從 <code>base_link</code> 解析</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 參數從執行中的節點讀回，而不是從你編輯的檔案</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 在把 GNSS 用於任何用途之前先確立其品質</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 若要相信任何時間數字，GPU 沒有與其他行程共用</li>
-</ul>
-<p>每次執行要記錄：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 已發佈姿態數、對位影格數，以及最糟的發佈間隔</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <code>initial_to_result_distance</code>，拆成停車與行進</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 每幀位置散布與 yaw 步進</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> NVTL 僅作為門檻檢查，連同它高於門檻的餘裕</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 迭代次數與 <code>exe_time_ms</code>，對照掃描週期</li>
-</ul>
-<p>相信之前先驗證：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> yaw 變化對積分陀螺儀，依時間分桶</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 航向對對地航跡角，僅限直線路段</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 行駛距離對輪速里程、也對地圖</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> 每次執行只改一個變數，或把混淆的那一對做完整交叉</li>
+<ul>
+<li><strong>未校正的安裝旋轉。</strong> NDT 會把感測器擺對，但每一幀的航向都偏掉安裝誤差，而這樣的匹配能通過每一項分數檢查。此時直線路段上航向與對地航跡角相差一個常數，且 <code>initial_to_result_distance</code> 只在行進時偏高。對全是零的 <code>sensor_kit_calibration.yaml</code> 要懷疑。</li>
+<li><strong>共用的 GPU</strong> 曾讓 CUDA NDT 每次掃描從幾毫秒變成 67-83 ms，迭代次數與 NVTL 卻不變；迭代次數不變的時間退化，指向演算法之外。以 <code>nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv</code> 檢查。</li>
+<li><strong>消費級 GNSS 不是真值。</strong> 沒有 RTK 時，COSS 的定位解散布約 20 m：信任 <code>/sensing/gnss/pose</code> 之前，檢查 <code>nav_sat_fix.status</code> 與 RTCM 是否流動。</li>
+<li><strong>地圖的遠場比近場差</strong>，最後地圖就結束了（在 COSS 地圖上約 60 m）。放寬 crop box 之前，先以 <code>mapcheck/map_coverage.py</code> 與 <code>map_agreement.py</code> 量測地圖是否值得；見<a href="../localization-diagnostics/">定位診斷</a>。</li>
 </ul>
 <h2 id="相關頁面">相關頁面<a class="headerlink" href="#%E7%9B%B8%E9%97%9C%E9%A0%81%E9%9D%A2" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../localization-diagnostics/">定位診斷</a>：本頁提到的每個腳本，以及它各自回答的問題</li>
-<li><a href="../localization-methods/">定位方法</a>：在 <code>ndt</code>、<code>cuda_ndt</code> 與 <code>mcl</code> 之間選擇</li>
-<li><a href="../maps/">地圖</a>：每種方法需要什麼，以及如何建立</li>
-<li><a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>：本頁所調校的那個重播，從頭講起</li>
-<li>本頁背後的量測結果放在儲存庫中：
-  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/cuda-ndt-coss-replay.md"><code>docs/reports/cuda-ndt-coss-replay.md</code></a>
+<li><a href="../localization-diagnostics/">定位診斷</a>：本頁提到的每個腳本</li>
+<li><a href="../../tutorial/03-logging-simulation/">記錄重播模擬</a>：本頁所調校的重播</li>
+<li>本頁背後的量測結果：
+  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/reports/cuda-ndt-coss-replay.md"><code>docs/reports/cuda-ndt-coss-replay.md</code></a>
   與
-  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/main/docs/reports/localization-open-questions.md"><code>docs/reports/localization-open-questions.md</code></a></li>
+  <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/docs/reports/localization-open-questions.md"><code>docs/reports/localization-open-questions.md</code></a></li>
 </ul></div>
 
 

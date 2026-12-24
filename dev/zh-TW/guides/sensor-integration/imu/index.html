@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 整合測試：完整賽道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco 定位與路徑點追蹤
+    16. ArUco 定位與路徑點追蹤
   
 
     
@@ -2312,8 +2342,6 @@
       
         
       
-        
-      
     
     
     
@@ -2597,34 +2625,6 @@
     
   
     感測器能力對照表
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA 點雲管線
   
 
     
@@ -3195,8 +3195,6 @@
       
         
       
-        
-      
     
     
     
@@ -3519,34 +3517,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    整合範例
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3721,13 +3691,35 @@
 
 
 <div><h1 id="imu-感測器">IMU 感測器<a class="headerlink" href="#imu-%E6%84%9F%E6%B8%AC%E5%99%A8" title="Permanent link">#</a></h1>
-<p>各車使用 ZED X Mini 內建的 IMU（<code>imu_source:=zed</code>）：加速度計與陀螺儀，以 100 Hz 發佈。</p>
+<p>各車使用 ZED X Mini 內建的 IMU（<code>imu_source:=zed</code>）：加速度計與陀螺儀，100 Hz。</p>
 <h2 id="資料流">資料流<a class="headerlink" href="#%E8%B3%87%E6%96%99%E6%B5%81" title="Permanent link">#</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ZED driver            /sensing/camera/zedxm/imu/data
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  -&gt; imu_corrector    /sensing/imu/imu_data
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  -&gt; gyro_odometer    twist for the EKF
-</span></code></pre></div>
-<p><code>imu_corrector</code> 會減去該車的陀螺儀偏差。<code>pointcloud_backend:=cuda</code> 的點雲去畸變也會讀取 <code>/sensing/imu/imu_data</code>。</p>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>節點</th>
+<th>發佈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ZED driver</td>
+<td><code>/sensing/camera/zedxm/imu/data</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>imu_corrector</code></td>
+<td><code>/sensing/imu/imu_data</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>gyro_odometer</code></td>
+<td>供 EKF 融合的 twist</td>
+</tr>
+</tbody>
+</table>
+<p><code>imu_corrector</code> 會減去該車的陀螺儀偏差。<code>pointcloud_backend:=cuda</code> 的去畸變也會讀取 <code>/sensing/imu/imu_data</code>。</p>
 <h2 id="參數">參數<a class="headerlink" href="#%E5%8F%83%E6%95%B8" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -3755,11 +3747,10 @@
 </tr>
 </tbody>
 </table>
-<p>該車的 <code>imu_corrector.param.yaml</code> 位於 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code> 中。它開頭的註解會說明偏差是否在那台車上量測過。</p>
+<p>該車的 <code>imu_corrector.param.yaml</code> 位於 <code>src/param/autoware_individual_params/individual_params/config/&lt;vehicle_id&gt;/</code> 中；開頭的註解說明偏差是否在那台車上量測過。</p>
 <h2 id="座標系">座標系<a class="headerlink" href="#%E5%BA%A7%E6%A8%99%E7%B3%BB" title="Permanent link">#</a></h2>
-<p>訊息位於座標系 <code>zedxm_imu_link</code> 中。到它的轉換由 ZED 驅動程式發佈（<code>sensors.publish_imu_tf</code>），發佈在 <code>/tf</code> 上；相機只為了 IMU 而執行時，則發佈在 <code>/tf_static</code> 上。它不在 <code>sensor_kit_calibration.yaml</code> 中。沒有那個轉換，<code>imu_corrector</code> 會丟棄每一則訊息。</p>
-<p><code>gyro_bias_estimator</code> 也會執行，並回報陀螺儀偏差的診斷。</p>
-<p>當原始主題有資料而 <code>/sensing/imu/imu_data</code> 沒有時，參閱<a href="../troubleshooting/#imu">感測器疑難排解</a>。</p></div>
+<p>訊息位於 <code>zedxm_imu_link</code>。ZED 驅動程式在 <code>/tf</code> 上發佈它的轉換（<code>sensors.publish_imu_tf</code>），相機只為 IMU 執行時則在 <code>/tf_static</code> 上；它不在 <code>sensor_kit_calibration.yaml</code> 中。沒有它，<code>imu_corrector</code> 會丟棄每一則訊息。<code>gyro_bias_estimator</code> 也會執行並回報陀螺儀偏差的診斷。</p>
+<p>原始主題有資料而 <code>/sensing/imu/imu_data</code> 沒有：參閱<a href="../troubleshooting/#imu">感測器疑難排解</a>。</p></div>
 
 
 

@@ -1134,6 +1134,8 @@
       
         
       
+        
+      
     
     
     
@@ -1605,6 +1607,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../../tutorial/15-integration-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Integration Test: The Full Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1623,10 +1653,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17">
         
           
-          <label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="0">
             
   
   
@@ -1644,8 +1674,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_16">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,14 +1692,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tutorial/15-aruco-waypoint-pursuit/" class="md-nav__link">
+      <a href="../../../tutorial/16-aruco-waypoint-pursuit/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    15. ArUco Localization and Waypoint Pursuit
+    16. ArUco Localization and Waypoint Pursuit
   
 
     
@@ -2310,8 +2340,6 @@
       
         
       
-        
-      
     
     
     
@@ -2515,34 +2543,6 @@
     
   
     Sensor Capability Matrix
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cuda-pipeline/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CUDA Point Cloud Pipeline
   
 
     
@@ -3235,17 +3235,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3306,8 +3295,6 @@
   
     
     
-      
-        
       
         
       
@@ -3641,34 +3628,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sensor-integration/integration-walkthrough/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Integration Walkthrough
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3846,17 +3805,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#related" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3965,9 +3913,8 @@
 
 
 <div><h1 id="tuning--testing">Tuning &amp; Testing<a class="headerlink" href="#tuning--testing" title="Permanent link">#</a></h1>
-<p>The tools that test the vehicle interface, what to plot, and what to check when the car
-does not respond. For the procedures, from the first PWM measurement to a tuned speed
-controller, follow
+<p>Tools that test the vehicle interface, what to plot, and what to check when the car does
+not respond. Procedures, from the first PWM measurement to a tuned speed controller:
 <a href="../../../tutorial/09-drive-the-vehicle/">Vehicle Actuation and Speed Control</a>.</p>
 <h2 id="test-tools">Test Tools<a class="headerlink" href="#test-tools" title="Permanent link">#</a></h2>
 <div class="admonition danger">
@@ -3985,7 +3932,7 @@ using a tool marked "directly". A second person must hold the transmitter.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>just control basic vehicle_id:=car_b</code></td>
+<td><code>just control basic vehicle_id:=my_car</code></td>
 <td>on command</td>
 <td>starts the vehicle interface and the ZED camera's IMU, without Autoware</td>
 </tr>
@@ -4005,12 +3952,12 @@ using a tool marked "directly". A second person must hold the transmitter.</p>
 <td>replays about one circle at 0.6 m/s with a 15° tire angle, then stops</td>
 </tr>
 <tr>
-<td><code>scripts/control/keyboard_pwm_control.py</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/control/keyboard_pwm_control.py"><code>scripts/control/keyboard_pwm_control.py</code></a></td>
 <td>directly</td>
 <td>sets raw motor and steering PWM from the keyboard, without ROS</td>
 </tr>
 <tr>
-<td><code>scripts/testing/speed_control/run_trial.sh</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/speed_control/run_trial.sh"><code>scripts/testing/speed_control/run_trial.sh</code></a></td>
 <td>directly</td>
 <td>runs a guarded speed step test and records it</td>
 </tr>
@@ -4025,7 +3972,7 @@ using a tool marked "directly". A second person must hold the transmitter.</p>
 <td>computes the steering ratio from measured circles</td>
 </tr>
 <tr>
-<td><code>just calibration vehicle car_b</code></td>
+<td><code>just calibration vehicle my_car</code></td>
 <td>on command</td>
 <td>starts the vehicle stack without a planner, for the speed steps</td>
 </tr>
@@ -4045,17 +3992,17 @@ using a tool marked "directly". A second person must hold the transmitter.</p>
 <td>fits the motor's dead band, gain and time constant to that recording</td>
 </tr>
 <tr>
-<td><code>scripts/testing/speed_control/hall_edges.py</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/testing/speed_control/hall_edges.py"><code>scripts/testing/speed_control/hall_edges.py</code></a></td>
 <td>no</td>
 <td>counts the hall sensor's edges and measures their widths</td>
 </tr>
 <tr>
-<td><code>scripts/control/gpio_read.py</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/control/gpio_read.py"><code>scripts/control/gpio_read.py</code></a></td>
 <td>no</td>
 <td>shows the hall sensor pin's level and edges live</td>
 </tr>
 <tr>
-<td><code>scripts/control/gpio_speed.py</code></td>
+<td><a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/scripts/control/gpio_speed.py"><code>scripts/control/gpio_speed.py</code></a></td>
 <td>no</td>
 <td>shows the wheel speed without ROS</td>
 </tr>
@@ -4077,11 +4024,11 @@ using a tool marked "directly". A second person must hold the transmitter.</p>
 </tbody>
 </table>
 <h3 id="vehicle-interface-alone">Vehicle Interface Alone<a class="headerlink" href="#vehicle-interface-alone" title="Permanent link">#</a></h3>
-<p><code>just control basic</code> loads the same parameter files as the full stack, including the car's
-<code>speed_controller.param.yaml</code>. It has no <code>vehicle_cmd_gate</code> and no planning, so the
+<p><code>just control basic</code> loads the full stack's parameter files, the car's
+<code>speed_controller.param.yaml</code> included, but without <code>vehicle_cmd_gate</code> or planning the
 <a href="../overview/#speed-limits">speed limit</a> does not apply.</p>
 <h3 id="keyboard-window">Keyboard Window<a class="headerlink" href="#keyboard-window" title="Permanent link">#</a></h3>
-<p><code>just tool controller</code> needs a display. Click the window to focus it.</p>
+<p><code>just tool controller</code> needs a display; click the window to focus it.</p>
 <table>
 <thead>
 <tr>
@@ -4116,9 +4063,8 @@ using a tool marked "directly". A second person must hold the transmitter.</p>
 </tr>
 </tbody>
 </table>
-<p>The steps and limits are in <code>src/vehicle/control_test/config/keyboard_control.yaml</code>. The
-target speed <strong>stays set when you release the key</strong>: press Space to stop. The window has two
-output presets:</p>
+<p>Steps and limits: <a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/vehicle/control_test/config/keyboard_control.yaml"><code>src/vehicle/control_test/config/keyboard_control.yaml</code></a>. The target
+speed <strong>stays set when you release the key</strong>: press Space to stop. Two output presets:</p>
 <table>
 <thead>
 <tr>
@@ -4142,26 +4088,25 @@ output presets:</p>
 </table>
 <h3 id="trajectory-replay">Trajectory Replay<a class="headerlink" href="#trajectory-replay" title="Permanent link">#</a></h3>
 <p><code>just control straight</code> and <code>just control circle</code> publish a timed profile from
-<code>src/vehicle/control_test/trajectories/</code>. Start <code>just control basic</code> first. The replay has
-no distance, overspeed or stall guard, and the profile's own speeds are the only limit. It
-prints the mean squared speed error at the end.</p>
+<a href="https://github.com/NEWSLabNTU/AutoSDV/blob/v0.2.0/src/vehicle/control_test/trajectories"><code>src/vehicle/control_test/trajectories/</code></a>, after <code>just control basic</code>. No distance, overspeed
+or stall guard: the profile's speeds are the only limit. It prints the mean squared speed
+error at the end.</p>
 <h3 id="raw-pwm-keyboard">Raw PWM Keyboard<a class="headerlink" href="#raw-pwm-keyboard" title="Permanent link">#</a></h3>
-<p><code>keyboard_pwm_control.py --vehicle-id car_b</code> reads the car's neutral, limits and centre from
-its <code>actuator.param.yaml</code>. Options such as <code>--stop</code>, <code>--motor-max</code> and <code>--centre</code> override
-them for one run, and <code>--motor-step</code> sets the count per key press. It applies none of the
-actuator's safety stops.</p>
+<p><code>keyboard_pwm_control.py --vehicle-id my_car</code> reads the car's neutral, limits and centre from
+its <code>actuator.param.yaml</code>; <code>--stop</code>, <code>--motor-max</code>, <code>--centre</code> and the like override them
+for one run, and <code>--motor-step</code> sets the count per key press. None of the actuator's safety
+stops apply.</p>
 <h3 id="speed-step-test">Speed Step Test<a class="headerlink" href="#speed-step-test" title="Permanent link">#</a></h3>
 <p><code>run_trial.sh &lt;vehicle_id&gt; &lt;name&gt;</code> runs <code>velocity_report</code> and the actuator alone, publishes
 a speed profile, and aborts on overspeed, stall, distance, a lost speed report or run time.
-It writes <code>tmp/speed_control/&lt;vehicle_id&gt;/&lt;name&gt;.csv</code> and prints the steady error, standard
-deviation, rise time and peak of each step.</p>
+It writes <code>tmp/speed_control/&lt;vehicle_id&gt;/&lt;name&gt;.csv</code> and prints each step's steady error,
+standard deviation, rise time and peak.</p>
 <ul>
 <li>Arguments before <code>--</code> are actuator parameters, for example <code>-p kp_speed:=8.0</code>.</li>
 <li>Arguments after <code>--</code> go to <code>step_test.py</code>, for example <code>--profile 0:1,0.3:2,0:2</code>.</li>
 <li><code>-p dry_run:=true</code> writes no PWM.</li>
 </ul>
-<p>The guards and their defaults are in
-<a href="../../../tutorial/09-drive-the-vehicle/#step-test">Step Test</a>.</p>
+<p>Guards and defaults: <a href="../../../tutorial/09-drive-the-vehicle/#step-test">Step Test</a>.</p>
 <h2 id="plot-topics">Plot Topics<a class="headerlink" href="#plot-topics" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -4193,17 +4138,16 @@ deviation, rise time and peak of each step.</p>
 </tr>
 </tbody>
 </table>
-<p><code>mode</code> and <code>esc_state</code>, next to <code>pwm_values</code>, are text: read them with <code>ros2 topic echo</code>. To
-turn a curve into a parameter change, see
-<a href="../../../tutorial/09-drive-the-vehicle/#response-curves">Response Curves</a>.</p>
-<p>To record the same signals:</p>
+<p><code>mode</code> and <code>esc_state</code>, beside <code>pwm_values</code>, are text; read them with <code>ros2 topic echo</code>. From
+curve to parameter change: <a href="../../../tutorial/09-drive-the-vehicle/#response-curves">Response Curves</a>.
+To record the same signals:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>tmp/control_test<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>/control/command/control_cmd<span class="w"> </span>/vehicle/status/velocity_status<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>/autosdv/actuator_node/debug/pwm_values<span class="w"> </span>/autosdv/actuator_node/debug/pid_values<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>/autosdv/actuator_node/debug/mode<span class="w"> </span>/autosdv/actuator_node/debug/esc_state
 </span></code></pre></div>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
-<p>Start with the actuator's mode, which says why the motor gets the PWM it gets:</p>
+<p>Start with the actuator's mode, which says why the motor gets its PWM:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--qos-durability<span class="w"> </span>transient_local<span class="w"> </span>/autosdv/actuator_node/debug/mode
 </span></code></pre></div>
 <h3 id="motor-without-response">Motor Without Response<a class="headerlink" href="#motor-without-response" title="Permanent link">#</a></h3>
@@ -4251,15 +4195,14 @@ turn a curve into a parameter change, see
 </table>
 <h3 id="zero-wheel-speed">Zero Wheel Speed<a class="headerlink" href="#zero-wheel-speed" title="Permanent link">#</a></h3>
 <ol>
-<li>Push the car on the floor, not on a stand, and watch the module's LED. If it stays off,
-   check the 5 V supply and the gap to the magnets.</li>
-<li>If the LED flashes, run <code>hall_edges.py</code>. If it counts nothing, the signal does not reach
-   pin 16.</li>
-<li>If it counts about 36 rising edges per metre, check that <code>velocity_report_node</code> runs and
-   that <code>pin</code> in <code>velocity_report.yaml</code> matches.</li>
+<li>Push the car on the floor, not a stand, and watch the module's LED. Off: check the 5 V
+   supply and the gap to the magnets.</li>
+<li>Flashing: run <code>hall_edges.py</code>. Counting nothing means the signal does not reach pin 16.</li>
+<li>About 36 rising edges per metre: check that <code>velocity_report_node</code> runs and that <code>pin</code> in
+   <code>velocity_report.yaml</code> matches.</li>
 </ol>
-<p>Stop the vehicle interface before running <code>hall_edges.py</code>, <code>gpio_read.py</code> or
-<code>gpio_speed.py</code>: only one program can hold the pin.</p>
+<p>Stop the vehicle interface before <code>hall_edges.py</code>, <code>gpio_read.py</code> or <code>gpio_speed.py</code>: only
+one program can hold the pin.</p>
 <h3 id="speed-oscillation">Speed Oscillation<a class="headerlink" href="#speed-oscillation" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -4313,13 +4256,7 @@ turn a curve into a parameter change, see
 <td>the servo's 6 V supply from the ESC, or a binding linkage</td>
 </tr>
 </tbody>
-</table>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
-<ul>
-<li><a href="../control-details/">Control Details</a>: every parameter and debug topic</li>
-<li><a href="../hardware/">Hardware</a>: the measured values of each car</li>
-<li><a href="../../../reference/commands/">Command Reference</a>: all recipes</li>
-</ul></div>
+</table></div>
 
 
 
