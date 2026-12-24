@@ -203,11 +203,13 @@ checks for a closed loop (this course is open) and for limits of 10 km/h or less
 
 The recording puts back the sensing and localization the simulator skipped: the real
 car's LiDAR, IMU and wheel speed, replayed against the same point cloud map. The first
-argument, `car_b`, is the instance the recording was made on, so the replay uses that
-car's sensor suite and calibration:
+argument names the instance whose sensor suite and calibration the replay uses. `sim`
+fits this recording: it has the recording car's suite (Robin-W and ZED X Mini) and the
+same LiDAR pose, so NDT sees the scans exactly as on the car. Use your own instance
+instead only if it carries the same suite:
 
 ```bash
-just map replay car_b data/indoor-course-run/map data/indoor-course-run/bag
+just map replay sim data/indoor-course-run/map data/indoor-course-run/bag
 ```
 
 It seeds the pose at the map origin, where the lap starts, and writes a localization

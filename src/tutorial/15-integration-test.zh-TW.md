@@ -186,10 +186,10 @@ ros2 topic pub --once -w 0 /simulation/dummy_perception_publisher/object_info ti
 
 ## 步驟 4：重播真實錄製
 
-錄製把模擬器略過的感測與定位放回來：真車的 LiDAR、IMU 與輪速，對著同一份點雲地圖重播。第一個參數 `car_b` 是錄製這份資料時所用的實例，所以重播會使用那台車的感測器組合與校正：
+錄製把模擬器略過的感測與定位放回來：真車的 LiDAR、IMU 與輪速，對著同一份點雲地圖重播。第一個參數指定重播使用哪個實例的感測器組合與校正。`sim` 適合這份錄製：它的感測器組合與錄製用的車相同（Robin-W 與 ZED X Mini），LiDAR 位置也相同，所以 NDT 看到的掃描和在車上時完全一樣。只有當你自己的實例裝的是同一組感測器時，才改用它：
 
 ```bash
-just map replay car_b data/indoor-course-run/map data/indoor-course-run/bag
+just map replay sim data/indoor-course-run/map data/indoor-course-run/bag
 ```
 
 它把初始位姿設在地圖原點（也就是一圈的起點），並在 bag 結束時寫出定位報告：
