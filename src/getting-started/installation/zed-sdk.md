@@ -86,10 +86,13 @@ the system's 10.9 for the ZED SDK:
 
 ## ZED Link Driver Installation (Optional)
 
-For a ZED X camera on a ZED Link capture card (Mono: one camera, Duo: two, Quad: four):
+For a ZED X camera on a ZED Link capture card (Mono: one camera, Duo: up to four, Quad: up to
+eight). On a Jetson AGX Orin developer kit the Duo or Quad goes in the camera connector
+slot, not a PCIe slot, and takes its power from the kit:
 
-1. Download the driver for your model and Ubuntu version from the
-   [Stereolabs Download Center](https://www.stereolabs.com/developers/release).
+1. Download the driver for your card model and L4T version (`cat /etc/nv_tegra_release`)
+   from [Stereolabs' driver page](https://www.stereolabs.com/developers/drivers). The file
+   is named `stereolabs-zedlink-<model>_<version>-<deserializer>-L4T<l4t>_arm64.deb`.
 2. Install the downloaded package, then reboot:
 
 ```bash
@@ -97,9 +100,10 @@ sudo dpkg -i ./<downloaded-driver>.deb
 sudo reboot
 ```
 
-3. Check that the SDK sees the camera:
+3. Check that the driver loaded, then that the SDK sees the camera:
 
 ```bash
+sudo dmesg | grep zedx
 /usr/local/zed/tools/ZED_Explorer --all
 ```
 

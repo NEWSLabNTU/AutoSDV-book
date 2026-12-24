@@ -90,10 +90,11 @@ amd64 版安裝檔附帶 TensorRT 10.9，但 Autoware 的感知需要**恰好** 
 
 ## ZED Link 驅動程式安裝（選用）
 
-ZED X 相機接在 ZED Link 擷取卡上時（Mono：一台相機、Duo：兩台、Quad：四台）：
+ZED X 相機接在 ZED Link 擷取卡上時（Mono：一台相機、Duo：最多四台、Quad：最多八台）。在 Jetson AGX Orin 開發套件上，Duo 或 Quad 插在相機連接器插槽，而不是 PCIe 插槽，電源也由套件供應：
 
-1. 從 [Stereolabs Download Center](https://www.stereolabs.com/developers/release)
-   下載適合你型號與 Ubuntu 版本的驅動程式。
+1. 從 [Stereolabs 的驅動程式頁面](https://www.stereolabs.com/developers/drivers)
+   下載符合你擷取卡型號與 L4T 版本（`cat /etc/nv_tegra_release`）的驅動程式。檔名形如
+   `stereolabs-zedlink-<model>_<version>-<deserializer>-L4T<l4t>_arm64.deb`。
 2. 安裝下載的套件，然後重新開機：
 
 ```bash
@@ -101,9 +102,10 @@ sudo dpkg -i ./<downloaded-driver>.deb
 sudo reboot
 ```
 
-3. 確認 SDK 看得到相機：
+3. 先確認驅動程式已載入，再確認 SDK 看得到相機：
 
 ```bash
+sudo dmesg | grep zedx
 /usr/local/zed/tools/ZED_Explorer --all
 ```
 
