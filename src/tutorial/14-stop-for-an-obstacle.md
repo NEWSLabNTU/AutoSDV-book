@@ -37,15 +37,19 @@ The car stops for a box because five stages agree that it is there and in the wa
 | `distance_threshold` | 0.5 m | `config/localization/indoor/pointcloud_map_filter.param.yaml` (`localization_preset:=indoor` loads it) | points this close to the map are dropped: what the map holds is never an obstacle |
 
 Paths starting `config/` are under [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch). Both ground settings
-are AutoSDV's changes: Autoware's values kept only points between 0.20 and 0.262 m,
-and the digital twin missed a 1.7 m box
-([`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md), section 11). The lower ground threshold may cause a false
+are AutoSDV's changes. Autoware drops ground points below 0.20 m and crops obstacles at
+the vehicle height, 0.262 m on this car, so only a 6 cm slice of anything on the road
+survived: a 1.7 m box on the digital twin left two points and was never detected
+([`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md), section 11; the tracker setting
+below was the other half of that miss). The lower ground threshold may cause a false
 stop at a kerb or a door sill.
 
 **Clustering and tracking.** The default `lidar_only` preset has no neural detector that
 works at this scale (CenterPoint is trained on roof-mounted LiDARs of full-size cars), so
 the clusters go straight to the tracker and a box reaches the planner as an `UNKNOWN`
-object on `/perception/object_recognition/objects`
+object on `/perception/object_recognition/objects`. This needs
+`use_multi_channel_tracker_merger:=false`, which the preset sets: with Autoware's `true`,
+the tracker reads only CenterPoint and the clusters reach nothing
 (`config/perception/preset/lidar_only_preset.yaml` explains why).
 
 **The stop.** The motion velocity planner's `obstacle_stop` module looks for objects in

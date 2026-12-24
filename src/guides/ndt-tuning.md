@@ -181,33 +181,37 @@ while the EKF keeps the stack looking localized; the log then says
 
 ### Default Values
 
-From the two parameter files; the CUDA file comments each value with its measurements.
+From the two parameter files; the CUDA file comments each value with its measurements. Both
+matchers take their input from the same crop box, voxel grid and random downsample, whose
+files are AutoSDV's (`config/localization/ndt_scan_matcher/pointcloud_preprocessor/`); the
+files of the same names in `cuda_ndt_matcher_launch` apply only to that package's
+standalone launches.
 
 | Parameter | `ndt` | `cuda_ndt` |
 |---|---|---|
-| `ndt.resolution` | 4.0 | 2.0 |
+| `ndt.resolution` | 2.0 | 2.0 |
 | `ndt.max_iterations` | 30 | 30 |
 | `ndt.trans_epsilon` | 0.01 | 0.01 |
 | `ndt.step_size` | 0.1 | 0.1 |
 | `ndt.num_threads` | 4 | 4 |
-| `converged_param_nearest_voxel_transformation_likelihood` | 2.2 | 2.0 |
+| `converged_param_nearest_voxel_transformation_likelihood` | 2.0 | 2.3 |
 | `validation.skipping_publish_num` | 5 | 5 |
 | `validation.critical_upper_bound_exe_time_ms` | 100.0 | 100.0 |
 | `sensor_points.required_distance` | 10.0 | 10.0 |
 | `initial_pose_estimation.particles_num` | 200 | 200 |
-| crop box `min/max_x`, `min/max_y` | ±40.0 | ±60.0 |
+| crop box `min/max_x`, `min/max_y` | ±40.0 | ±40.0 |
 | voxel grid `voxel_size_*` | 0.5 | 0.5 |
-| `random_downsample_filter.sample_num` | 2000 | 5000 |
+| `random_downsample_filter.sample_num` | 2000 | 2000 |
 
-!!! warning "The two resolutions disagree, and the measurement favours 2.0"
+!!! note "Resolution 2.0 is the measured choice"
 
-    On the COSS map, resolution 2.0 beat 4.0 on every pose-quality metric. `cuda_ndt` ships
-    2.0, the built-in `ndt` path still 4.0; tuning the `ndt` path, try 2.0 first.
+    On the COSS map, resolution 2.0 beat 4.0 on every pose-quality metric, and both matchers
+    ship 2.0. Keep it unless a new measurement says otherwise.
 
 `cuda_ndt` has four parameters the CPU path lacks:
 
-- `ndt.use_line_search` (`true`): batched parallel line search, which can cut iterations
-  by about a quarter.
+- `ndt.use_line_search` (`false`, as in Autoware's NDT): `true` runs a batched parallel
+  line search, which changes the iteration path and can cut iterations by about a quarter.
 - `score_estimation.compute_before_scores` (`false`): also scores the scan at the initial
   pose, showing how far NDT moved it, at nearly the cost of a second alignment. Turn it on
   while tuning, then off; while off, both fields report NaN.

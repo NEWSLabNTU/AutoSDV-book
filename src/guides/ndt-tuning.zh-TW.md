@@ -151,31 +151,31 @@ python3 scripts/testing/localization/ndt_alignment_report.py  # 掃描對地圖�
 
 ### 預設值
 
-取自那兩個參數檔；CUDA 檔案在每個數值旁的註解中附上量測資料。
+取自那兩個參數檔；CUDA 檔案在每個數值旁的註解中附上量測資料。兩個匹配器的輸入都經過同一組裁切框、體素格與隨機降採樣，用的是 AutoSDV 自己的檔案（`config/localization/ndt_scan_matcher/pointcloud_preprocessor/`）；`cuda_ndt_matcher_launch` 裡同名的檔案只用於該套件自己的獨立啟動檔。
 
 | 參數 | `ndt` | `cuda_ndt` |
 |---|---|---|
-| `ndt.resolution` | 4.0 | 2.0 |
+| `ndt.resolution` | 2.0 | 2.0 |
 | `ndt.max_iterations` | 30 | 30 |
 | `ndt.trans_epsilon` | 0.01 | 0.01 |
 | `ndt.step_size` | 0.1 | 0.1 |
 | `ndt.num_threads` | 4 | 4 |
-| `converged_param_nearest_voxel_transformation_likelihood` | 2.2 | 2.0 |
+| `converged_param_nearest_voxel_transformation_likelihood` | 2.0 | 2.3 |
 | `validation.skipping_publish_num` | 5 | 5 |
 | `validation.critical_upper_bound_exe_time_ms` | 100.0 | 100.0 |
 | `sensor_points.required_distance` | 10.0 | 10.0 |
 | `initial_pose_estimation.particles_num` | 200 | 200 |
-| crop box `min/max_x`、`min/max_y` | ±40.0 | ±60.0 |
+| crop box `min/max_x`、`min/max_y` | ±40.0 | ±40.0 |
 | voxel grid `voxel_size_*` | 0.5 | 0.5 |
-| `random_downsample_filter.sample_num` | 2000 | 5000 |
+| `random_downsample_filter.sample_num` | 2000 | 2000 |
 
-!!! warning "兩邊的解析度不一致，而量測結果支持 2.0"
+!!! note "解析度 2.0 是量測後的選擇"
 
-    在 COSS 地圖上，解析度 2.0 在每一項姿態品質指標上都勝過 4.0。`cuda_ndt` 隨附 2.0，內建的 `ndt` 路徑仍是 4.0；在 `ndt` 路徑上調校時，請先試 2.0。
+    在 COSS 地圖上，解析度 2.0 在每一項姿態品質指標上都勝過 4.0，兩個匹配器也都隨附 2.0。除非新的量測結果另有結論，否則請維持 2.0。
 
 `cuda_ndt` 有四個 CPU 路徑沒有的參數：
 
-- `ndt.use_line_search`（`true`）：批次平行線搜尋，可減少約四分之一的迭代次數。
+- `ndt.use_line_search`（`false`，與 Autoware 的 NDT 相同）：設為 `true` 時改用批次平行線搜尋，會改變迭代路徑，可減少約四分之一的迭代次數。
 - `score_estimation.compute_before_scores`（`false`）：也在初始姿態上計分，顯示 NDT 把姿態搬了多遠，代價幾乎等於多做一次對位。調校時打開，之後關掉；關閉時兩個欄位回報 NaN。
 - `initial_pose_estimation.yaw_weight_sigma`（`30.0`，度）：初始化偏向初始航向的強度。
 - `batch.*`（`enabled: false`）：把數次掃描排入佇列以進行 GPU 平行對位。

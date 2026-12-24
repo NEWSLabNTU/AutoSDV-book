@@ -280,8 +280,8 @@ Measure the effect:
 
 1. Save the full collection as `detections_all.json`, then in the review page trim it,
    removing whole placements (all their Captures), to **six**, **four**, **two** and
-   **one** well-spread placements, exporting each once the estimate has recomputed. **Load archive…** restores the full
-   collection.
+   **one** well-spread placements, exporting each once the estimate has recomputed.
+   **Load archive…** restores the full collection.
 2. Record a **held-out collection** with the same rig and different placements, never
    used for solving.
 3. For each candidate, project each held-out board corner $\mathbf{p}_l$ (LiDAR

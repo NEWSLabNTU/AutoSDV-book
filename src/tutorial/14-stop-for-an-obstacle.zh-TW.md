@@ -37,9 +37,9 @@ Translation Metadata:
 | `margin_max_z` | 1.0 m | 同上 | 障礙物保留到 `vehicle_height`（0.262 m）加上這個值，也就是 1.26 m |
 | `distance_threshold` | 0.5 m | `config/localization/indoor/pointcloud_map_filter.param.yaml`（由 `localization_preset:=indoor` 載入） | 離地圖這麼近的點會被捨棄：地圖裡已有的東西永遠不會是障礙物 |
 
-以 `config/` 開頭的路徑都位於 [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch) 之下。兩項地面設定都是 AutoSDV 的修改：Autoware 的值只保留 0.20 到 0.262 m 之間的點，而數位分身因此漏掉了一個 1.7 m 高的箱子（[`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md) 第 11 節）。較低的地面門檻可能在路緣或門檻前造成誤停。
+以 `config/` 開頭的路徑都位於 [`src/launcher/autosdv_launch/`]([[ autosdv_src ]]/src/launcher/autosdv_launch) 之下。兩項地面設定都是 AutoSDV 的修改。Autoware 把 0.20 m 以下的點當成地面丟掉，又在車高（這台車是 0.262 m）處裁掉障礙物，所以路上任何東西只剩 6 cm 高的一片：數位分身上一個 1.7 m 高的箱子只留下兩個點，從未被偵測到（[`docs/known-config-defects.md`]([[ autosdv_src ]]/docs/known-config-defects.md) 第 11 節；那次漏偵測的另一半原因是下面的追蹤器設定）。較低的地面門檻可能在路緣或門檻前造成誤停。
 
-**分群與追蹤。** 預設的 `lidar_only` 預設組態沒有能在這個尺度運作的神經網路偵測器（CenterPoint 是以全尺寸車輛車頂上的 LiDAR 訓練的），所以點雲群集直接送進追蹤器，箱子到達規劃器時，是 `/perception/object_recognition/objects` 上一個 `UNKNOWN` 物件（`config/perception/preset/lidar_only_preset.yaml` 說明了原因）。
+**分群與追蹤。** 預設的 `lidar_only` 預設組態沒有能在這個尺度運作的神經網路偵測器（CenterPoint 是以全尺寸車輛車頂上的 LiDAR 訓練的），所以點雲群集直接送進追蹤器，箱子到達規劃器時，是 `/perception/object_recognition/objects` 上一個 `UNKNOWN` 物件。這需要 `use_multi_channel_tracker_merger:=false`，預設組態已設好：若是 Autoware 的 `true`，追蹤器只讀 CenterPoint，群集就送不到任何地方（`config/perception/preset/lidar_only_preset.yaml` 說明了原因）。
 
 **停車。** 運動速度規劃器的 `obstacle_stop` 模組，會在車子將要掃過的帶狀區域中尋找物件：車子的輪廓沿著軌跡掃過的範圍，兩側各加上橫向裕度。對於這個區域內的物件，它會在物件前方 `stop_margin` 處放一個停止點，距離從車頭算起。它的設定在 `obstacle_stop.param.yaml`，位於這個資料夾：
 

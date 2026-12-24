@@ -72,7 +72,10 @@ play_launch launch autosdv_launch autosdv.launch.yaml \
 
 **Use a small group of adjacent rings, not a single ring.** On the sample site three rings
 averaged 0.789 m and passed on all five seeds; a single ring, too sparse, averaged 0.992 m
-and passed on three.
+and passed on three. That was a 128-ring VLS128, whose three adjacent rings span 0.22°.
+On a 16-ring VLP-16 the rings are 1.33° (Hi-Res) or 2° apart, so a group is far from
+flat; the launch file accepts a VLP-16, but MCL has not been measured on one. Start with
+the single ring nearest horizontal that `inspect_rings.py` reports.
 
 Only spinning LiDARs have rings of constant elevation. The Robin-W's and Cube1's channel
 index is not an elevation, and their narrow view constrains MCL poorly; use them with NDT,
